@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Alcalá Look</title>
+<style>
+:root {
+  --ink:#222c26; --paper:#f6f7f0; --ribbon:#e7ecdf;
+  --hero:#263c32; --hero-ink:#f6f8ed; --hero-rule:#9baa91;
+  --hero-button:#e0ebbc; --hero-button-ink:#263c32; --accent:#355943;
+  --rule:#d3ddcc; --card:#fff; --radius:.45rem;
+  --display:system-ui,sans-serif; --display-weight:690;
+}
+* { box-sizing:border-box }
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+html { scroll-padding-bottom:5.75rem }
+body { margin:0; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width:min(65rem,calc(100% - 2rem)); margin-inline:auto }
+a { color:inherit; text-underline-offset:.22em }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.02; letter-spacing:-.045em }
+h1 { font-size:clamp(2.65rem,9vw,5.75rem) }
+h2 { font-size:clamp(2.05rem,5vw,3.4rem) }
+h3 { font-size:1.08rem; line-height:1.35 }
+.preview { background:var(--ribbon); padding:.42rem 0; font-size:.875rem; text-align:center }
+.preview .wrap { display:block }
+.site-header .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 1.25rem; padding-block:.3rem }
+.site-header strong { letter-spacing:.025em }
+nav { display:flex; flex-wrap:wrap; gap:0 1rem }
+nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.9rem; font-weight:650 }
+.hero { color:var(--hero-ink); background:var(--hero); padding-block:clamp(2.5rem,7vw,5.5rem) }
+.hero .wrap { display:grid; align-items:end; gap:1.35rem }
+.hero .intro { max-width:42ch; margin-top:1rem; font-size:clamp(1.05rem,2vw,1.25rem) }
+.hero aside { border-top:1px solid var(--hero-rule); padding-top:1rem }
+.hero aside > p { margin-bottom:.8rem; font-weight:650 }
+.actions { display:flex; flex-wrap:wrap; gap:.55rem }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border:1px solid transparent; border-radius:var(--radius); padding:.5rem .9rem; background:var(--accent); color:#fff; font-weight:700; text-align:center; text-decoration:none }
+.button:hover { text-decoration:underline }
+.button:focus-visible { outline-color:var(--ink) }
+.hero .button { background:var(--hero-button); color:var(--hero-button-ink) }
+.hero .button:focus-visible { outline-color:var(--hero-ink) }
+.hero .secondary { border-color:var(--hero-rule); background:transparent; color:var(--hero-ink) }
+.section { padding-block:clamp(2rem,5.5vw,3.75rem) }
+.section + .section { border-top:1px solid var(--rule) }
+.services,.visit { display:grid; gap:.8rem; margin:1.15rem 0 0 }
+.services { list-style:none; padding:0 }
+.services li,.visit article { min-width:0; padding:clamp(1rem,3vw,1.45rem); border:1px solid var(--rule); border-radius:var(--radius); background:var(--card); overflow-wrap:anywhere }
+.services li { border-top:3px solid var(--accent) }
+.visit address { margin-top:.4rem }
+.visit .actions { margin-top:.85rem }
+address { font-style:normal }
+.contact { margin-top:1.15rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1.25rem }
+.contact a { font-weight:650; overflow-wrap:anywhere }
+footer .wrap { border-top:1px solid var(--rule); padding-block:1rem }
+.contact-bar { position:fixed; z-index:1; inset:auto 0 0; display:flex; justify-content:center; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background:var(--paper); border-top:1px solid var(--rule) }
+.contact-bar .button { width:min(100%,24rem) }
+@media (min-width:43rem) {
+  .hero .wrap { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:2rem }
+  .hero aside { border-top:0; border-left:1px solid var(--hero-rule); padding:0 0 0 1.25rem }
+  .services { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .visit { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+</style>
+</head>
+<body>
+  <p class="preview"><span class="wrap">Propuesta de rediseño rápido — Vista previa privada preparada por Daniel</span></p>
+  <header class="site-header">
+    <div class="wrap">
+      <strong>Alcalá Look</strong>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#visita">Nuestros salones</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Alcalá Look</h1>
+          <p class="intro">Peluquería unisex y estética en dos salones de Alcalá de Henares.</p>
+        </div>
+        <aside aria-label="Reserva y ubicación">
+          <p>Pide cita por teléfono.</p>
+          <div class="actions">
+            <a class="button" href="tel:+34918258164">Llamar · 918 25 81 64</a>
+            <a class="button secondary" href="#visita">Nuestros salones</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <section id="servicios" class="wrap section" aria-labelledby="services-title">
+      <h2 id="services-title">Servicios</h2>
+      <ul class="services">
+        <li><h3>Balayage y coloración</h3></li>
+        <li><h3>Alisados</h3></li>
+        <li><h3>Tratamientos capilares</h3></li>
+      </ul>
+    </section>
+    <section id="visita" class="wrap section" aria-labelledby="visit-title">
+      <h2 id="visit-title">Nuestros salones</h2>
+      <div class="visit">
+        <article>
+          <h3>Salón Juan Carlos I</h3>
+          <address>Avda. Juan Carlos I, 9, <br>28806 Alcalá de Henares, Madrid</address>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Avda.%20Juan%20Carlos%20I%2C%209%2C%2028806%20Alcal%C3%A1%20de%20Henares%2C%20Madrid" target="_blank" rel="noopener noreferrer">Cómo llegar a Juan Carlos I</a>
+          </div>
+        </article>
+        <article>
+          <h3>Salón Pedro Sarmiento de Gamboa</h3>
+          <address>C/ Pedro Sarmiento de Gamboa, 8, <br>28806 Alcalá de Henares, Madrid</address>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=C%2F%20Pedro%20Sarmiento%20de%20Gamboa%2C%208%2C%2028806%20Alcal%C3%A1%20de%20Henares%2C%20Madrid" target="_blank" rel="noopener noreferrer">Cómo llegar a Pedro Sarmiento</a>
+          </div>
+        </article>
+      </div>
+      <div class="contact">
+        <h3>Contacto</h3>
+        <a href="tel:+34918258164">918 25 81 64</a>
+        <a href="mailto:info@alcalalook.es">info@alcalalook.es</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Alcalá Look</div>
+  </footer>
+  <div class="contact-bar">
+    <a class="button" href="tel:+34918258164">Llamar · 918 25 81 64</a>
+  </div>
+</body>
+</html>

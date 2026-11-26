@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Peluquería Merinos &amp; CO</title>
+<style>
+:root {
+  --ink:#392a31; --paper:#fff9f5; --ribbon:#f4e9e4;
+  --hero:#4a2b3c; --hero-ink:#fff7f2; --hero-rule:#ba94a4;
+  --hero-button:#f8d9cc; --hero-button-ink:#47283a; --accent:#783f55;
+  --rule:#e6d3d6; --card:#fffdfb; --radius:.6rem;
+  --display:Georgia,serif; --display-weight:500;
+}
+* { box-sizing:border-box }
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+html { scroll-padding-bottom:5.75rem }
+body { margin:0; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width:min(65rem,calc(100% - 2rem)); margin-inline:auto }
+a { color:inherit; text-underline-offset:.22em }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+h1,h2,h3,p,figure { margin:0 }
+h1,h2 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.02; letter-spacing:-.045em }
+h1 { font-size:clamp(2.65rem,9vw,5.75rem) }
+h2 { font-size:clamp(2.05rem,5vw,3.4rem) }
+h3 { font-size:1.08rem; line-height:1.35 }
+.preview { background:var(--ribbon); padding:.42rem 0; font-size:.875rem; text-align:center }
+.preview .wrap { display:block }
+.site-header .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 1.25rem; padding-block:.3rem }
+.site-header strong { letter-spacing:.025em }
+nav { display:flex; flex-wrap:wrap; gap:0 1rem }
+nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.9rem; font-weight:650 }
+.hero { color:var(--hero-ink); background:var(--hero); padding-block:clamp(2.5rem,7vw,5.5rem) }
+.hero .wrap { display:grid; align-items:end; gap:1.35rem }
+.hero .intro { max-width:42ch; margin-top:1rem; font-size:clamp(1.05rem,2vw,1.25rem) }
+.hero aside { border-top:1px solid var(--hero-rule); padding-top:1rem }
+.hero aside > p { margin-bottom:.8rem; font-weight:650 }
+.actions { display:flex; flex-wrap:wrap; gap:.55rem }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border:1px solid transparent; border-radius:var(--radius); padding:.5rem .9rem; background:var(--accent); color:#fff; font-weight:700; text-align:center; text-decoration:none }
+.button:hover { text-decoration:underline }
+.button:focus-visible { outline-color:var(--ink) }
+.hero .button { background:var(--hero-button); color:var(--hero-button-ink) }
+.hero .button:focus-visible { outline-color:var(--hero-ink) }
+.hero .secondary { border-color:var(--hero-rule); background:transparent; color:var(--hero-ink) }
+.section { padding-block:clamp(2rem,5.5vw,3.75rem) }
+.section + .section { border-top:1px solid var(--rule) }
+.services,.visit { display:grid; gap:.8rem; margin:1.15rem 0 0 }
+.services { list-style:none; padding:0 }
+.services li,.visit article { min-width:0; padding:clamp(1rem,3vw,1.45rem); border:1px solid var(--rule); border-radius:var(--radius); background:var(--card); overflow-wrap:anywhere }
+.services li { border-top:3px solid var(--accent) }
+.services p,.visit address { margin-top:.4rem }
+.visit .actions { margin-top:.85rem }
+address { font-style:normal }
+.contact { margin-top:1.15rem; display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1.25rem }
+.contact a { font-weight:650; overflow-wrap:anywhere }
+footer .wrap { border-top:1px solid var(--rule); padding-block:1rem }
+.contact-bar { position:fixed; z-index:1; inset:auto 0 0; display:flex; justify-content:center; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background:var(--paper); border-top:1px solid var(--rule) }
+.contact-bar .button { width:min(100%,24rem) }
+@media (min-width:43rem) {
+  .hero .wrap { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:2rem }
+  .hero aside { border-top:0; border-left:1px solid var(--hero-rule); padding:0 0 0 1.25rem }
+  .services { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .visit { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+.gallery { margin-top:1.15rem }
+.gallery-art { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.35rem,1.8vw,1rem) }
+.gallery-art svg { display:block; width:100%; height:auto; border-radius:var(--radius) }
+.gallery figcaption { margin-top:.65rem; font-size:.9rem }
+.visit.single { grid-template-columns:minmax(0,1fr); max-width:38rem }
+</style>
+</head>
+<body>
+  <p class="preview"><span class="wrap">Propuesta de rediseño rápido — Vista previa privada preparada por Daniel</span></p>
+  <header class="site-header">
+    <div class="wrap">
+      <strong>Peluquería Merinos &amp; CO</strong>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#visita">Ubicación</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Peluquería <br>Merinos &amp; CO</h1>
+          <p class="intro">Peluquería y estética unisex en el centro de Alcalá de Henares.</p>
+        </div>
+        <aside aria-label="Reserva y ubicación">
+          <p>Pide cita por teléfono.</p>
+          <div class="actions">
+            <a class="button" href="tel:+34918882298">Llamar · 918 882 298</a>
+            <a class="button secondary" href="#visita">Ubicación</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <section id="servicios" class="wrap section" aria-labelledby="services-title">
+      <h2 id="services-title">Servicios</h2>
+      <ul class="services">
+        <li><h3>Cortes y peinados</h3></li>
+        <li><h3>Coloración y mechas</h3></li>
+        <li><h3>Cuidado capilar y facial</h3><p>Tratamientos capilares y estética facial.</p></li>
+      </ul>
+    </section>
+    <section id="galeria" class="wrap section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galería ilustrada</h2>
+      <figure class="gallery">
+        <div class="gallery-art" aria-hidden="true">
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#ead2ca" d="M0 0h300v210H0z"/>
+            <circle cx="198" cy="84" r="48" fill="#f8e9e0"/>
+            <path d="M-14 171C54 171 68 32 140 32c66 0 64 135 169 135" fill="none" stroke="#874e61" stroke-width="30"/>
+            <path d="M-14 194C62 194 72 56 140 56c54 0 61 133 169 133" fill="none" stroke="#b87981" stroke-width="9"/>
+            <path d="M-14 142C43 142 61 7 140 7" fill="none" stroke="#fff4eb" stroke-width="4"/>
+          </svg>
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#eadde4" d="M0 0h300v210H0z"/>
+            <circle cx="90" cy="104" r="49" fill="#f9edf0"/>
+            <path d="M128 210V95a61 61 0 0 1 122 0v115Z" fill="#ac778b"/>
+            <path d="M151 210V96a38 38 0 0 1 76 0v114Z" fill="#79485e"/>
+            <path d="M174 210V96a15 15 0 0 1 30 0v114Z" fill="#ebc4ce"/>
+            <path d="M103 210V95a86 86 0 0 1 172 0v115" fill="none" stroke="#9a6478" stroke-width="2"/>
+          </svg>
+          <svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#f1dfcf" d="M0 0h300v210H0z"/>
+            <circle cx="193" cy="91" r="63" fill="#d9a48b"/>
+            <path d="M-26 105c84-54 133 75 211 63 53-8 75-53 136-41" fill="none" stroke="#95566a" stroke-width="34"/>
+            <path d="M-26 135c84-54 133 75 211 63 53-8 75-53 136-41" fill="none" stroke="#b9767c" stroke-width="10"/>
+            <path d="M-26 77c84-54 133 75 211 63 53-8 75-53 136-41" fill="none" stroke="#fdf0df" stroke-width="5"/>
+          </svg>
+        </div>
+        <figcaption>Ilustraciones abstractas de color, forma y textura.</figcaption>
+      </figure>
+    </section>
+    <section id="visita" class="wrap section" aria-labelledby="visit-title">
+      <h2 id="visit-title">Ubicación</h2>
+      <div class="visit single">
+        <article>
+          <h3>Peluquería Merinos &amp; CO</h3>
+          <address>Plaza de los Irlandeses, 13, <br>28801 Alcalá de Henares, Madrid</address>
+          <div class="actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Plaza%20de%20los%20Irlandeses%2C%2013%2C%2028801%20Alcal%C3%A1%20de%20Henares%2C%20Madrid" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+          </div>
+        </article>
+      </div>
+      <div class="contact">
+        <h3>Contacto</h3>
+        <a href="tel:+34918882298">918 882 298</a>
+        <a href="mailto:merinos.estilistas@gmail.com">merinos.estilistas@gmail.com</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Peluquería Merinos &amp; CO</div>
+  </footer>
+  <div class="contact-bar">
+    <a class="button" href="tel:+34918882298">Llamar · 918 882 298</a>
+  </div>
+</body>
+</html>
