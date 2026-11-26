@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Daniel · CSV tools and reconciliation</title>
+<style>
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:#19352c; background:#f5f4ed }
+* { box-sizing:border-box }
+body { margin:0 }
+header,main,footer { width:min(65rem, calc(100% - 2rem)); margin-inline:auto }
+header { padding:1.15rem 0; border-bottom:1px solid #b6c6b9; font-weight:750 }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.03; letter-spacing:-.04em }
+h1 { max-width:16ch; font-size:clamp(2.8rem,8vw,5.75rem) }
+h2 { font-size:clamp(2rem,5vw,3.1rem) }
+h3 { font-size:clamp(1.85rem,4vw,2.75rem) }
+p { max-width:59ch }
+.intro { padding:clamp(2.5rem,8vw,6rem) 0 clamp(2rem,6vw,4rem) }
+.intro p { margin-top:1rem; color:#3c594e; font-size:1.125rem }
+.tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem }
+article,.service { padding:clamp(1.1rem,4vw,2.2rem); border-radius:.85rem }
+article { display:flex; flex-direction:column; align-items:flex-start; background:#fffefa; border:1px solid #b6c6b9 }
+article p,.service p { margin-top:.75rem }
+a { color:inherit; text-underline-offset:.2em }
+a:focus-visible { outline:3px solid #a85b28; outline-offset:4px }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1rem; padding-top:1.35rem; margin-top:auto }
+.button { display:inline-block; padding:.65rem 1rem; border-radius:.4rem; background:#184c3b; color:#fff; font-weight:700; text-decoration:none }
+.button:hover { background:#10382c }
+.service { margin:1rem 0 2rem; background:#193b30; color:#fffefa }
+.service .button { background:#e1ebd9; color:#183b2f }
+.service .button:hover { background:#fffefa }
+footer { padding:1rem 0 2rem; border-top:1px solid #b6c6b9; color:#3c594e; font-size:.9rem }
+@media(max-width:42rem) { .tools-grid { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header>Daniel</header>
+<main>
+<section class="intro" aria-labelledby="title">
+<h1 id="title">CSV tools and spreadsheet reconciliation</h1>
+<p>Check invoice arithmetic or spot overlapping crew bookings. Each free tool runs in your browser and accepts up to 15 data records per check.</p>
+</section>
+<section aria-labelledby="tools-title">
+<h2 id="tools-title">Free browser tools</h2>
+<div class="tools-grid">
+<article>
+<h3>Invoice Check</h3>
+<p>Recalculate invoice line amounts and compare the stated line totals plus tax with the invoice total.</p>
+<div class="actions"><a class="button" href="./invoice-check/">Open Invoice Check</a><a href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Get the full tool · $29</a></div>
+</article>
+<article>
+<h3>Crew Clash</h3>
+<p>Find double-booked crew in a roster, including bookings that use different time zones.</p>
+<div class="actions"><a class="button" href="./crew-clash/">Open Crew Clash</a><a href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Get the full tool · $19</a></div>
+</article>
+</div>
+</section>
+<section class="service" aria-labelledby="service-title">
+<h2 id="service-title">Spreadsheet reconciliation</h2>
+<p>Have two business exports compared to identify discrepancies and missing records.</p>
+<div class="actions"><a class="button" href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">View the reconciliation service · $149</a></div>
+</section>
+</main>
+<footer>CSV data entered in the tools stays in your browser.</footer>
+</body>
+</html>

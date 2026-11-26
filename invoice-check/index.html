@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Invoice Check — Offline arithmetic review</title>
+<style>
+:root { color-scheme:light; --ink:#173b34; --dim:#4c655d; --line:#cbd6ce; --paper:#fffefa; --green:#146149; --soft:#eaf1e9; }
+* { box-sizing:border-box }
+body { margin:0; background:#f4f4ed; color:var(--ink); font:16px/1.5 system-ui,-apple-system,sans-serif }
+main,header,footer { width:min(1220px,92%); margin:auto }
+header { display:flex; align-items:center; justify-content:space-between; padding:23px 0; border-bottom:1px solid #b9c8bd; gap:12px }
+.brand,.eyebrow,dt { font-size:.72rem; font-weight:720; letter-spacing:.11em; text-transform:uppercase }
+.brand { display:flex; align-items:center; gap:12px }
+.mark { display:grid; place-items:center; background:var(--ink); color:white; width:30px; height:30px; border-radius:5px; font:700 20px Georgia,serif }
+.intro { padding:32px 0 26px }
+.eyebrow { color:var(--green); margin:0 0 7px }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2 { font-family:Georgia,'Times New Roman',serif; font-weight:500; line-height:1.12 }
+h1 { font-size:clamp(2.6rem,5vw,4rem); letter-spacing:-.05em }
+.intro > p:not(.eyebrow) { margin-top:8px; color:var(--dim); max-width:78ch }
+.offers { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:18px }
+a { color:#105943; text-underline-offset:.18em }
+.offers a { display:inline-flex; align-items:center; min-height:44px; border:1px solid var(--ink); border-radius:5px; padding:9px 14px; font-weight:700 }
+.offers .upgrade { background:var(--ink); color:white }
+.workspace { display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr); align-items:start; gap:20px }
+.card { background:var(--paper); border:1px solid var(--line); border-radius:12px; min-width:0; padding:clamp(18px,2.5vw,30px) }
+h2 { font-size:1.8rem; letter-spacing:-.035em; margin-bottom:18px }
+label { display:block; margin-bottom:5px; font-weight:660; font-size:.91rem }
+.hint,.how { color:var(--dim); font-size:.83rem }
+textarea,input { width:100%; background:white; border:1px solid #8fa398; border-radius:5px; padding:10px 12px; color:var(--ink); font: .94rem/1.5 ui-monospace,Menlo,Consolas,monospace }
+textarea { height:142px; min-height:90px; resize:vertical; margin-top:8px; display:block; white-space:pre; overflow:auto }
+textarea::placeholder,input::placeholder { color:#63756e; opacity:1 }
+:focus-visible { outline:3px solid #117454; outline-offset:3px }
+[aria-invalid="true"] { border:2px solid #a94429 }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:19px 0 8px }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:21px }
+button { border:1px solid #7e978a; border-radius:5px; padding:10px 16px; background:white; color:var(--ink); font:650 .94rem/1.35 system-ui,sans-serif; cursor:pointer }
+button:hover { background:var(--soft) }
+#check { background:var(--green); border-color:var(--green); color:white }
+#check:hover { background:#104b3a }
+details { margin-top:18px; padding-top:13px; border-top:1px solid var(--line) }
+summary { width:fit-content; cursor:pointer; color:var(--green); font-size:.86rem; font-weight:650 }
+.how { margin-top:10px }
+.results { background:#fbfcf6; border-top:4px solid var(--ink); padding-top:calc(clamp(18px,2.5vw,30px) - 3px) }
+#status { padding:12px 14px; background:#e9ede8; border-left:3px solid #74857c; border-radius:3px; font-weight:650; line-height:1.4; margin-bottom:20px }
+#status[data-state="pass"] { background:#e0f0df; border-color:#257049; color:#214e35 }
+#status[data-state="mismatch"],#status[data-state="indeterminate"] { background:#faeadd; border-color:#a34c29; color:#79391e }
+.metric { display:flex; align-items:baseline; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); padding:7px 0 }
+dt { font-size:.68rem; color:var(--dim); letter-spacing:.07em }
+dd { text-align:right; font:600 1rem/1.35 ui-monospace,Menlo,Consolas,monospace; overflow-wrap:anywhere; min-width:0 }
+#invoice-outcome { margin:12px 0 20px; font-size:.93rem; overflow-wrap:anywhere }
+h3 { font-size:.95rem; margin-bottom:5px }
+#findings { padding-left:20px; margin:8px 0 0; font-size:.88rem }
+#findings:empty { display:none }
+li { margin-top:6px; overflow-wrap:anywhere }
+footer { border-top:1px solid var(--line); margin:26px auto; padding-top:13px; color:var(--dim); font-size:.78rem }
+@media(max-width:780px) { .workspace { grid-template-columns:1fr } .intro { padding-top:22px } }
+@media(max-width:450px) { .fields { grid-template-columns:1fr } header { padding:14px 0 } }
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">≡</span> Invoice worksheet</div><a href="../">Daniel’s tools</a></header>
+<main>
+<section class="intro" aria-labelledby="title"><p class="eyebrow">Accounts payable / Arithmetic review</p><h1 id="title">Invoice Check</h1><p>Check one invoice in one currency. Compare each line’s multiplication, then reconcile the stated line totals and tax with the invoice total.</p>
+<div class="offers"><a class="upgrade" href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Get Invoice Check · $29</a><a href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">Spreadsheet reconciliation service · $149</a></div></section>
+<div class="workspace">
+<section class="card" aria-labelledby="entry"><p class="eyebrow">01 / Source figures</p><h2 id="entry">Enter the invoice</h2>
+<label for="lines">Invoice lines (CSV)</label><p id="lines-hint" class="hint">Free limit: 15 line items, excluding the CSV header. <a id="limit-upgrade" href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Upgrade for more · $29</a></p>
+<textarea id="lines" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lines-hint" placeholder="line_id,quantity,unit_price,line_total"></textarea>
+<div class="fields"><div><label for="tax">Tax amount</label><input id="tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 0.00"></div><div><label for="total">Stated invoice total</label><input id="total" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 575.96"></div></div>
+<p class="hint" id="money-hint">Use amounts, not percentages. Enter 0 for no tax.</p>
+<div class="actions"><button type="button" id="check">Check invoice</button><button type="button" id="demo">Load demo</button></div>
+<details><summary>CSV format &amp; limits</summary><p class="how">Use this header in order: <code>line_id,quantity,unit_price,line_total</code>. Quote fields containing commas or newlines; double embedded quotes. Give each line a unique ID and a positive whole-number quantity. Amounts must be nonnegative, with a decimal point if needed and at most two decimal places. Omit currency signs and thousands separators. Limit: 1 MiB of UTF-8 CSV and 1,024 characters per number.</p></details>
+</section>
+<section class="card results" aria-labelledby="review"><p class="eyebrow">02 / Arithmetic review</p><h2 id="review">Check results</h2>
+<p id="status" role="status" aria-live="polite" aria-atomic="true" data-state="idle">Ready for an invoice.</p>
+<dl><div class="metric"><dt>Stated lines subtotal</dt><dd id="subtotal">—</dd></div><div class="metric"><dt>Subtotal + tax</dt><dd id="expected">—</dd></div><div class="metric"><dt>Stated invoice total</dt><dd id="stated">—</dd></div></dl>
+<p id="invoice-outcome" data-state="idle">Run the check to compare the invoice totals.</p>
+<h3>Findings</h3><p class="hint" id="findings-note">Line and input issues will appear here.</p><ul id="findings"></ul>
+</section></div></main>
+<footer>Runs in this page. No upload, network requests or saved invoice history. Arithmetic only; not accounting advice.</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const lines = byId('lines'), tax = byId('tax'), total = byId('total');
+const statusBox = byId('status'), outcome = byId('invoice-outcome'), findings = byId('findings');
+const expectedHeader = ['line_id', 'quantity', 'unit_price', 'line_total'];
+const maxBytes = 1024 * 1024, maxRows = 15, maxNumber = 1024;
+const rowLimitExceeded = Symbol();
+function displayState(node, state, text) { node.dataset.state = state; node.textContent = text; }
+function clearReview() {
+  for (const id of ['subtotal','expected','stated']) byId(id).textContent = '—';
+  for (const field of [lines,tax,total]) field.removeAttribute('aria-invalid');
+  findings.replaceChildren();
+}
+function reset() {
+  if (statusBox.dataset.state === 'stale') return;
+  clearReview();
+  byId('findings-note').textContent = 'Run the check to refresh the findings.';
+  displayState(outcome, 'stale', 'No current comparison.');
+  displayState(statusBox, 'stale', 'Inputs changed — check the invoice again.');
+}
+for (const field of [lines,tax,total]) field.addEventListener('input', reset);
+// Read one logical CSV record at a time. Reject excess columns or rows before
+// allocating arrays for the rest of the paste. Track physical lines for repair.
+function* records(source) {
+  let cells = [], field = '', quoted = false, closed = false, line = 1, start = 1, count = 0;
+  let i = source.charCodeAt(0) === 0xfeff ? 1 : 0;
+  for (; i <= source.length; i++) {
+    const end = i === source.length, ch = source[i];
+    const newline = ch === '\r' || ch === '\n';
+    if (quoted) {
+      if (end) throw Error(`Row starting at CSV line ${start}: close the quoted field.`);
+      if (ch === '"') {
+        if (source[i+1] === '"') { field += '"'; i++; } else { quoted = false; closed = true; }
+      } else if (newline) {
+        field += '\n'; if (ch === '\r' && source[i+1] === '\n') i++; line++;
+      } else field += ch;
+      continue;
+    }
+    if (end || newline || ch === ',') {
+      if (end && !cells.length && !field && !closed) break;
+      cells.push(field); field = ''; closed = false;
+      if (ch === ',') {
+        if (cells.length === 4) throw Error(`Row starting at CSV line ${start}: expected 4 columns. Remove extra columns or quote a comma within a field.`);
+      } else {
+        if (++count > maxRows + 1) throw rowLimitExceeded;
+        yield { cells, start }; cells = [];
+        if (ch === '\r' && source[i+1] === '\n') i++;
+        start = ++line;
+      }
+    } else if (closed) throw Error(`Row starting at CSV line ${start}: only a comma or a line ending may follow a closing quote.`);
+    else if (ch === '"') {
+      if (field !== '') throw Error(`Row starting at CSV line ${start}: quotes must enclose an entire field; double any quote inside it.`);
+      quoted = true;
+    } else field += ch;
+  }
+}
+function cents(value) {
+  if (value.length > maxNumber || !/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
+  const [whole, frac = ''] = value.split('.');
+  return BigInt(whole) * 100n + BigInt(frac.padEnd(2,'0'));
+}
+function money(amount) { return `${amount / 100n}.${String(amount % 100n).padStart(2,'0')}`; }
+function compare(stated, expected) {
+  const high = stated > expected;
+  return `${money(high ? stated - expected : expected - stated)} ${high ? 'higher' : 'lower'}`;
+}
+function checkInvoice() {
+  const notes = document.createDocumentFragment();
+  function note(text) { const item = document.createElement('li'); item.textContent = text; notes.append(item); }
+  for (const field of [lines,tax,total]) field.removeAttribute('aria-invalid');
+  let dataOK = true, rowCount = 0, headerSeen = false, lineErrors = 0, subtotal = 0n;
+  function csvError(text) { dataOK = false; lines.setAttribute('aria-invalid','true'); note(text); }
+  const seen = new Map();
+  const source = lines.value;
+  if (source.length > maxBytes || new TextEncoder().encode(source).byteLength > maxBytes) {
+    csvError('CSV exceeds 1 MiB. Reduce the paste to one invoice within the size limit.');
+  } else {
+    try {
+      for (const {cells, start} of records(source)) {
+        if (!headerSeen) {
+          headerSeen = true;
+          if (cells.length !== 4 || cells.some((v,i) => v.trim() !== expectedHeader[i])) {
+            csvError(`Header: use exactly ${expectedHeader.join(',')} in that order.`); break;
+          }
+          continue;
+        }
+        rowCount++;
+        if (cells.length !== 4) { csvError(`Row at CSV line ${start}: expected 4 columns, found ${cells.length}. Supply an ID, quantity, unit price and stated line total.`); continue; }
+        const [id,q,u,t] = cells.map(s => s.trim());
+        const label = `Row at CSV line ${start}${id ? ` (${id.length > 64 ? id.slice(0,64) + '…' : id})` : ''}`;
+        if (!id) csvError(`${label}: enter a unique line_id.`);
+        else if (seen.has(id)) csvError(`${label}: duplicate line_id, also used on CSV line ${seen.get(id)}. Assign distinct IDs or remove the repeated row.`);
+        else seen.set(id,start);
+        const qty = q.length <= maxNumber && /^\d+$/.test(q) ? BigInt(q) : null;
+        const unit = cents(u), statedLine = cents(t);
+        if (qty === null || qty === 0n) csvError(`${label}: quantity must be a positive whole number (at most ${maxNumber} digits).`);
+        if (unit === null) csvError(`${label}: enter a nonnegative unit_price with at most two decimal places (at most ${maxNumber} characters).`);
+        if (statedLine === null) csvError(`${label}: enter a nonnegative line_total with at most two decimal places (at most ${maxNumber} characters).`);
+        else subtotal += statedLine;
+        if (qty !== null && qty > 0n && unit !== null && statedLine !== null) {
+          const product = qty * unit;
+          if (statedLine !== product) { lineErrors++; note(`${label}: ${qty} × ${money(unit)} = ${money(product)}; stated line total ${money(statedLine)} is ${compare(statedLine,product)}. Review the three source figures.`); }
+        }
+      }
+    } catch (err) {
+      if (err === rowLimitExceeded) {
+        clearReview();
+        lines.setAttribute('aria-invalid','true');
+        displayState(statusBox, 'indeterminate', `This CSV exceeds the free limit of ${maxRows} data records. `);
+        const upgrade = byId('limit-upgrade').cloneNode(true);
+        upgrade.removeAttribute('id');
+        statusBox.append(upgrade);
+        displayState(outcome, 'indeterminate', 'No invoice comparison was run.');
+        byId('findings-note').textContent = 'No findings to display.';
+        return;
+      }
+      csvError(err.message);
+    }
+    if (dataOK && !rowCount) csvError(headerSeen ? 'No data rows. Add at least one invoice line below the header.' : `CSV is missing. Start with ${expectedHeader.join(',')} and add at least one invoice line.`);
+  }
+  function amountInput(input,name) {
+    const raw = input.value;
+    const amount = raw.length > maxNumber ? null : cents(raw.trim());
+    if (amount === null) { input.setAttribute('aria-invalid','true'); note(`${name}: enter a nonnegative amount with at most two decimal places (at most ${maxNumber} characters).`); }
+    return amount;
+  }
+  const taxAmount = amountInput(tax,'Tax amount'), statedTotal = amountInput(total,'Stated invoice total');
+  const expected = dataOK && taxAmount !== null ? subtotal + taxAmount : null;
+  const complete = expected !== null && statedTotal !== null;
+  const invoiceMismatch = complete && statedTotal !== expected;
+  byId('subtotal').textContent = dataOK ? money(subtotal) : '—';
+  byId('expected').textContent = expected === null ? '—' : money(expected);
+  byId('stated').textContent = statedTotal === null ? '—' : money(statedTotal);
+  if (!complete) displayState(outcome,'indeterminate','Invoice total comparison is indeterminate. Correct the flagged inputs and check again.');
+  else if (invoiceMismatch) {
+    displayState(outcome,'mismatch',`The stated invoice total (${money(statedTotal)}) is ${compare(statedTotal,expected)} than the stated lines plus tax (${money(expected)}).`);
+    note(`Invoice total: review the stated total and tax amount against the source invoice; the totals differ by ${money(statedTotal > expected ? statedTotal - expected : expected - statedTotal)}.`);
+  } else displayState(outcome,'pass',`Invoice total matches: ${money(subtotal)} in stated lines + ${money(taxAmount)} tax = ${money(statedTotal)}.`);
+  findings.replaceChildren(notes);
+  byId('findings-note').textContent = findings.childElementCount ? 'Review these items against the source invoice:' : 'No discrepancies found.';
+  if (!complete) displayState(statusBox,'indeterminate','Indeterminate — correct the flagged inputs.');
+  else if (lineErrors || invoiceMismatch) displayState(statusBox,'mismatch',`Mismatch — ${[lineErrors ? `${lineErrors} line ${lineErrors === 1 ? 'calculation differs' : 'calculations differ'}` : '', invoiceMismatch ? 'invoice total differs' : ''].filter(Boolean).join('; ')}.`);
+  else displayState(statusBox,'pass',`Pass — ${rowCount} ${rowCount === 1 ? 'line' : 'lines'} checked; line calculations and invoice total match.`);
+}
+byId('check').addEventListener('click',checkInvoice);
+byId('demo').addEventListener('click',() => {
+  lines.value = 'line_id,quantity,unit_price,line_total\nA,2,125.00,250.00\nB,4,56.50,226.00';
+  tax.value = '99.96'; total.value = '585.96'; checkInvoice();
+});
+</script>
+</body>
+</html>

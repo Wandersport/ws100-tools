@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew Clash · Roster overlap checker</title>
+<style>
+:root { color-scheme: light; font: 100%/1.5 system-ui, sans-serif; color: #162e2b; background: #eef3ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 76rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+header { border-top: .4rem solid #126258; padding-block: 1.25rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.8rem, 8vw, 5.8rem); line-height: 1.05; letter-spacing: -.065em; }
+h2 { font-size: 1.55rem; letter-spacing: -.035em; }
+.kicker { color: #116357; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
+.lede { max-width: 57ch; margin-top: .8rem; font-size: 1.1rem; }
+a { color: #10594e; text-underline-offset: .18em; }
+.upgrade { display: inline-block; margin-top: 1rem; border-radius: .45rem; padding: .55rem .9rem; background: #124a42; color: white; font-weight: 700; }
+.home { display: block; width: fit-content; margin-bottom: 1rem; }
+section { margin-top: 1rem; padding: clamp(1rem, 3vw, 2rem); background: #fff; border: 1px solid #bdcdc6; border-radius: .9rem; }
+.hint, details, footer { color: #425950; }
+.hint { margin-block: .25rem 1rem; }
+label { display: block; font-weight: 650; margin-bottom: .3rem; }
+textarea { width: 100%; min-height: 11rem; border: 1px solid #7d948b; border-radius: .45rem; background: #fafcf9; color: inherit; padding: .8rem; font: .93rem/1.55 ui-monospace, monospace; resize: vertical; }
+textarea::placeholder { color: #63746c; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 1rem; }
+button, input::file-selector-button { font: inherit; font-weight: 650; cursor: pointer; border: 1px solid #7d948b; border-radius: .45rem; padding: .6rem .95rem; background: #f5f9f6; color: #193f35; }
+button:hover, input::file-selector-button:hover { background: #e5eee8; }
+#check { background: #125e52; border-color: #125e52; color: white; }
+#check:hover { background: #08493f; }
+input[type=file] { max-width: 100%; font: inherit; font-size: .9rem; }
+input::file-selector-button { margin-right: .6rem; }
+:focus-visible { outline: 3px solid #245dba; outline-offset: 3px; }
+details { margin-top: 1.2rem; border-top: 1px solid #d8e2da; padding-top: .8rem; }
+summary { cursor: pointer; font-weight: 650; }
+ul { padding-left: 1.35rem; margin-bottom: 0; }
+li + li { margin-top: .25rem; }
+code { overflow-wrap: anywhere; }
+#status { margin-top: .65rem; border-left: .25rem solid #8a9e93; padding: .6rem .85rem; background: #f1f5f1; }
+#status[data-kind=error] { border-color: #ac3926; background: #ffefeb; color: #802718; }
+#status[data-kind=clear] { border-color: #287054; background: #edf7ed; }
+#status[data-kind=found] { border-color: #a87312; background: #fff5dc; }
+.scroll { margin-top: 1rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 63rem; text-align: left; font-size: .88rem; table-layout: fixed; }
+caption { text-align: left; font-weight: 650; padding-bottom: .5rem; }
+th, td { border-bottom: 1px solid #d2ddd5; padding: .55rem .45rem; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eaf1ec; font: 600 .78rem/1.5 ui-monospace, monospace; }
+th:nth-last-child(-n+2) { width: 19%; }
+td { white-space: pre-wrap; }
+tr:nth-child(even) td { background: #fafcf9; }
+footer { margin: 1.2rem .2rem; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="home" href="../">Daniel’s tools</a>
+<p class="kicker">Scheduling desk / Offline tool</p>
+<h1>Crew Clash</h1>
+<p class="lede">Spot double-booked crew before the call sheet goes out. Check a roster for overlapping bookings, even when projects use different time zones.</p>
+<a class="upgrade" href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Get Crew Clash · $19</a>
+</header>
+<section aria-labelledby="input-title">
+<h2 id="input-title">1. Load your roster</h2>
+<p class="hint" id="roster-limit">Free limit: 15 bookings, excluding the CSV header. <a id="limit-upgrade" href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Upgrade for more · $19</a></p>
+<label for="roster">Roster CSV</label>
+<textarea id="roster" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-describedby="roster-limit" placeholder="crew_id,booking_id,project,start,end"></textarea>
+<div class="actions"><button type="button" id="check">Check overlaps</button><button type="button" id="demo">Load example</button></div>
+<label for="file">Open a local CSV file</label>
+<input id="file" type="file" accept=".csv,text/csv,text/plain">
+<details><summary>CSV format and limits</summary>
+<ul>
+<li>Include <code>crew_id,booking_id,project,start,end</code> in any order. Extra named columns are ignored. Every row must have the same number of cells.</li>
+<li>Use a unique booking ID per crew member. Crew, booking and project cannot be blank. Wrap fields containing commas or line breaks in double quotes; double a quote inside a quoted field.</li>
+<li>Give every timestamp a date, time and UTC offset, e.g. <code>2026-11-25T09:30Z</code> or <code>2026-11-25T10:30:00+01:00</code>. Seconds are optional; fractional seconds are not supported. End must be later than start.</li>
+<li>Use a UTF-8 CSV file up to 1 MiB.</li>
+</ul></details>
+</section>
+<section aria-labelledby="output-title">
+<h2 id="output-title">2. Review overlaps</h2>
+<p class="hint">Each pair shares a crew ID. Times below are in UTC. One shift ending exactly when another begins is not a clash.</p>
+<p id="status" role="status" aria-live="polite" aria-atomic="true">No roster checked yet.</p>
+<div class="scroll" id="report" tabindex="0" role="region" aria-label="Overlap pairs, horizontally scrollable" hidden>
+<table><caption>Overlapping booking pairs</caption><thead><tr><th scope="col">crew_id</th><th scope="col">booking_a</th><th scope="col">project_a</th><th scope="col">booking_b</th><th scope="col">project_b</th><th scope="col">overlap_start_utc</th><th scope="col">overlap_end_utc</th></tr></thead><tbody id="results"></tbody></table>
+</div>
+</section>
+<footer>Runs in this browser tab. This tool does not upload or save your roster.</footer>
+<noscript>Enable JavaScript for this local file to check a roster.</noscript>
+</main>
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const roster = el('roster'), file = el('file'), status = el('status');
+  const results = el('results'), report = el('report');
+  const required = ['crew_id', 'booking_id', 'project', 'start', 'end'];
+  const byteLimit = 1024 * 1024, rowLimit = 15;
+  const rowLimitExceeded = Symbol();
+  const example = [required.join(','),
+    'A,B01,Setup,2026-11-25T09:00+01:00,2026-11-25T11:00+01:00',
+    'A,B02,Sound,2026-11-25T09:30Z,2026-11-25T10:30Z',
+    'A,B03,Doors,2026-11-25T10:30Z,2026-11-25T11:00Z'].join('\n');
+  const fail = message => { throw new Error(message); };
+
+  // Yield one logical CSV record at a time, including newlines inside quoted cells.
+  function* records(source) {
+    let i = source.charCodeAt(0) === 0xfeff ? 1 : 0, number = 1;
+    while (i < source.length) {
+      const row = [];
+      for (;;) {
+        let value;
+        if (source[i] === '"') {
+          const start = ++i;
+          for (;;) {
+            const quote = source.indexOf('"', i);
+            if (quote < 0) fail(`CSV record ${number}: quoted cell is not closed.`);
+            i = quote + 1;
+            if (source[i] !== '"') {
+              value = source.slice(start, quote).replace(/""/g, '"');
+              break;
+            }
+            i++;
+          }
+          if (i < source.length && ![',', '\r', '\n'].includes(source[i]))
+            fail(`CSV record ${number}: unexpected text after a closing quote.`);
+        } else {
+          const start = i;
+          while (i < source.length && source[i] !== ',' && source[i] !== '\n' && source[i] !== '\r') {
+            if (source[i] === '"') fail(`CSV record ${number}: unexpected quote in an unquoted cell.`);
+            i++;
+          }
+          value = source.slice(start, i);
+        }
+        row.push(value);
+        if (source[i] === ',') { i++; continue; }
+        if (source[i] === '\r') i++;
+        if (source[i] === '\n') i++;
+        break;
+      }
+      yield row;
+      number++;
+    }
+  }
+
+  function timestamp(text, label) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|([+-])(\d{2}):(\d{2}))$/.exec(text);
+    if (!m) fail(`${label}: use YYYY-MM-DDTHH:MM[:SS] followed by Z or ±HH:MM.`);
+    const year = +m[1], month = +m[2], day = +m[3], h = +m[4], min = +m[5], sec = +(m[6] || 0);
+    const offH = +(m[9] || 0), offM = +(m[10] || 0);
+    if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31 || h > 23 || min > 59 || sec > 59)
+      fail(`${label}: invalid calendar date or time.`);
+    if (offH > 23 || offM > 59) fail(`${label}: invalid UTC offset.`);
+    const date = new Date(0);
+    date.setUTCFullYear(year, month - 1, day);
+    if (date.getUTCDate() !== day) fail(`${label}: invalid day for this month.`);
+    date.setUTCHours(h, min, sec, 0);
+    const offset = (m[8] === '-' ? -1 : 1) * (offH * 60 + offM);
+    date.setTime(date.getTime() - offset * 60000);
+    if (date.getUTCFullYear() < 1 || date.getUTCFullYear() > 9999) fail(`${label}: UTC date is outside years 0001–9999.`);
+    return date.getTime();
+  }
+
+  function readRoster(source) {
+    if (source.length > byteLimit || new TextEncoder().encode(source).length > byteLimit)
+      fail('Input exceeds 1 MiB of UTF-8 CSV. Split the roster by crew.');
+    const iterator = records(source);
+    const header = iterator.next().value;
+    if (!header) fail('Paste roster CSV or choose a file first.');
+    if (header.some(h => !h.trim())) fail('CSV header contains a missing column name.');
+    if (new Set(header).size !== header.length) fail('Duplicate CSV header. Use each column name only once.');
+    const columns = required.map(h => header.indexOf(h));
+    const missing = required.filter((_, i) => columns[i] < 0);
+    if (missing.length) fail(`Missing required header: ${missing.join(', ')}.`);
+    const rows = [];
+    for (const row of iterator) {
+      if (rows.length === rowLimit) throw rowLimitExceeded;
+      rows.push(row);
+    }
+    const crews = new Map();
+    for (const [index, row] of rows.entries()) {
+      const label = `CSV record ${index + 2}`;
+      if (row.length !== header.length) fail(`${label}: expected ${header.length} cells, found ${row.length}.`);
+      const [crew, id, project, begin, finish] = columns.map(c => row[c].trim());
+      if (!crew || !id || !project) fail(`${label}: crew_id, booking_id and project must not be blank.`);
+      const start = timestamp(begin, `${label}, start`), end = timestamp(finish, `${label}, end`);
+      if (end <= start) fail(`${label}: end must be later than start.`);
+      if (!crews.has(crew)) crews.set(crew, new Map());
+      const bookings = crews.get(crew);
+      if (bookings.has(id)) fail(`${label}: duplicate booking_id for the same crew_id.`);
+      bookings.set(id, { id, project, start, end });
+    }
+    return { crews, count: rows.length };
+  }
+
+  // Compare Unicode code points to preserve the reference checker's ordering.
+  function compareText(a, b) {
+    let i = 0;
+    while (i < a.length && i < b.length) {
+      const left = a.codePointAt(i), right = b.codePointAt(i);
+      if (left !== right) return left - right;
+      i += left > 0xffff ? 2 : 1;
+    }
+    return a.length - b.length;
+  }
+  function conflicts(crews) {
+    const pairs = [];
+    for (const crew of [...crews.keys()].sort(compareText)) {
+      const bookings = [...crews.get(crew).values()].sort((a, b) => a.start - b.start || a.end - b.end || compareText(a.id, b.id));
+      let active = [];
+      for (const b of bookings) {
+        active = active.filter(a => a.end > b.start);
+        for (const a of active) pairs.push([crew, a, b]);
+        active.push(b);
+      }
+    }
+    return pairs;
+  }
+  const utc = n => new Date(n).toISOString().replace('.000Z', '+00:00');
+  function showPairs(pairs) {
+    const fragment = document.createDocumentFragment();
+    for (const [crew, a, b] of pairs) {
+      const tr = document.createElement('tr');
+      for (const value of [crew, a.id, a.project, b.id, b.project, utc(b.start), utc(Math.min(a.end, b.end))]) {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.append(td);
+      }
+      fragment.append(tr);
+    }
+    results.replaceChildren(fragment);
+    report.hidden = !pairs.length;
+  }
+  function message(kind, text) {
+    status.dataset.kind = kind;
+    status.textContent = text;
+  }
+  function clear() {
+    report.hidden = true;
+    results.replaceChildren();
+  }
+  function check(source) {
+    clear();
+    try {
+      const { crews, count } = readRoster(source), pairs = conflicts(crews);
+      showPairs(pairs);
+      const result = pairs.length ? `${pairs.length} overlap${pairs.length === 1 ? '' : 's'} found` : 'No overlaps found';
+      message(pairs.length ? 'found' : 'clear', `${result} across ${count} booking${count === 1 ? '' : 's'}.`);
+    } catch (error) {
+      clear();
+      if (error === rowLimitExceeded) {
+        message('error', `This CSV exceeds the free limit of ${rowLimit} data records. `);
+        const upgrade = el('limit-upgrade').cloneNode(true);
+        upgrade.removeAttribute('id');
+        status.append(upgrade);
+      } else {
+        message('error', `Cannot check roster: ${error.message}`);
+      }
+    }
+  }
+  let revision = 0;
+  roster.addEventListener('input', () => {
+    revision++;
+    file.value = '';
+    clear();
+    message('idle', 'Roster changed. Check overlaps to update the report.');
+  });
+  el('check').addEventListener('click', () => { revision++; check(roster.value); });
+  el('demo').addEventListener('click', () => {
+    revision++;
+    file.value = '';
+    roster.value = example;
+    check(example);
+  });
+  file.addEventListener('change', async () => {
+    const current = ++revision, chosen = file.files[0];
+    clear();
+    roster.value = '';
+    if (!chosen) { message('idle', 'No file selected.'); return; }
+    if (chosen.size > byteLimit) { message('error', 'Cannot open file: exceeds 1 MiB. Split the roster by crew.'); return; }
+    message('idle', 'Reading local file…');
+    try {
+      const bytes = await chosen.arrayBuffer();
+      if (current !== revision) return;
+      const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+      roster.value = text;
+      check(text);
+    } catch {
+      if (current === revision) message('error', 'Cannot open file. Choose a readable UTF-8 CSV file.');
+    }
+  });
+})();
+</script>
+</body>
+</html>

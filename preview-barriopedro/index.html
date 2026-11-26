@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Talleres Hnos. Barriopedro Gil</title>
+<style>
+:root {
+  --ink:#1d2732;
+  --paper:#f3f5f6;
+  --ribbon:#e5eaf0;
+  --hero:#1b2633;
+  --hero-ink:#f6f8fa;
+  --hero-rule:#8b9cac;
+  --hero-button:#f9bd59;
+  --hero-button-ink:#25241e;
+  --accent:#254564;
+  --rule:#c9d3dc;
+  --card:#fff;
+  --display:system-ui,sans-serif;
+  --display-weight:750;
+  --radius:.25rem;
+}
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+* { box-sizing:border-box }
+html { scroll-padding-bottom:6rem }
+body { margin:0; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width:min(65rem,calc(100% - 2rem)); margin-inline:auto }
+a { color:inherit; text-underline-offset:.22em }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-family:var(--display); font-weight:var(--display-weight); line-height:1.02; letter-spacing:-.04em }
+h1 { max-width:15ch; font-size:clamp(2.65rem,7vw,5.5rem); overflow-wrap:anywhere }
+h2 { font-size:clamp(2rem,4.5vw,3.4rem) }
+.preview { background:var(--ribbon); padding:.42rem 0; font-size:.875rem; text-align:center }
+.preview .wrap { display:block }
+.site-header .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0 1.25rem; padding-block:.28rem }
+.site-header strong { font-size:1rem; letter-spacing:.025em }
+nav { display:flex; flex-wrap:wrap; gap:0 1.15rem }
+nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650; font-size:.9rem }
+.hero { color:var(--hero-ink); background:var(--hero); padding:clamp(2.45rem,7vw,5.5rem) 0 }
+.hero .wrap { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:2rem; align-items:end }
+.hero .intro { max-width:42ch; margin-top:1rem; font-size:clamp(1.05rem,2vw,1.25rem) }
+.hero aside { border-left:1px solid var(--hero-rule); padding-left:1.25rem }
+.hero aside .phone { display:block; margin-bottom:.8rem; font-size:1.3rem; font-weight:700 }
+.section { padding-block:clamp(1.85rem,5.5vw,3.75rem) }
+#servicios { border-bottom:1px solid var(--rule) }
+.services,.visit { display:grid; gap:.8rem; margin:1.2rem 0 0 }
+.services { grid-template-columns:repeat(3,minmax(0,1fr)); list-style:none; padding:0 }
+.visit { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.services li,.visit article { min-width:0; padding:clamp(1rem,3vw,1.5rem); border:1px solid var(--rule); border-radius:var(--radius); background:var(--card); overflow-wrap:anywhere }
+.services li { border-top:3px solid var(--accent) }
+.services h3,.visit h3 { font-size:1.1rem; line-height:1.35 }
+.services p { margin-top:.35rem }
+.visit h3 { margin-bottom:.6rem }
+.visit dl { margin:0 }
+.visit dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.1rem .8rem; padding:.45rem 0; border-bottom:1px solid var(--rule) }
+.visit dl div:last-child { border-bottom:0 }
+.visit dt { font-weight:650 }
+.visit dd { margin:0 }
+address { font-style:normal }
+.visit .actions,.visit address + p { margin-top:.8rem }
+.actions { display:flex; flex-wrap:wrap; gap:.55rem }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border:1px solid transparent; border-radius:var(--radius); padding:.5rem .9rem; background:var(--accent); color:#fff; font-weight:700; text-align:center; text-decoration:none }
+.button:hover { text-decoration:underline }
+.button:focus-visible { outline-color:var(--ink) }
+.hero .button { background:var(--hero-button); color:var(--hero-button-ink) }
+.hero .button:focus-visible { outline-color:var(--hero-ink) }
+.hero .button.secondary { border-color:var(--hero-rule); background:transparent; color:var(--hero-ink) }
+footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem 1.25rem; border-top:1px solid var(--rule); padding-block:1rem }
+.contact-bar { position:fixed; z-index:1; inset:auto 0 0; display:flex; justify-content:center; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background:var(--paper); border-top:1px solid var(--rule) }
+.contact-bar .button { width:min(100%,24rem) }
+@media (max-width:42rem) {
+  .hero .wrap,.services,.visit { grid-template-columns:1fr }
+  .hero .wrap { gap:1.2rem }
+  .hero aside { border-left:0; border-top:1px solid var(--hero-rule); padding:1rem 0 0 }
+}
+</style>
+</head>
+<body>
+  <p class="preview"><span class="wrap">Propuesta de rediseño rápido — Vista previa privada preparada por Daniel</span></p>
+  <header class="site-header">
+    <div class="wrap">
+      <strong>Talleres Barriopedro Gil</strong>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#visita">Contacto y ubicación</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Talleres Hnos. Barriopedro Gil</h1>
+          <p class="intro">Taller multimarca y Servicio Oficial Eurorepar en Alcalá de Henares.</p>
+        </div>
+        <aside aria-label="Teléfono y contacto">
+          <p class="phone">918 810 266</p>
+          <div class="actions">
+            <a class="button" href="tel:+34918810266">Llamar al taller</a>
+            <a class="button secondary" href="mailto:taller@tallerbarriopedro.es?subject=Solicitud%20de%20presupuesto">Pedir presupuesto</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <section id="servicios" class="wrap section" aria-labelledby="services-title">
+      <h2 id="services-title">Servicios del taller</h2>
+      <ul class="services">
+        <li><h3>Mecánica general multimarca</h3></li>
+        <li><h3>Suspensión y frenos</h3></li>
+        <li><h3>Neumáticos</h3></li>
+        <li><h3>Pre-ITV y puesta a punto</h3></li>
+        <li><h3>Iluminación</h3></li>
+        <li><h3>Venta de vehículos Citroën</h3><p>Nuevos, seminuevos y de ocasión.</p></li>
+        <li><h3>Servicio Oficial Eurorepar</h3></li>
+      </ul>
+    </section>
+    <section id="visita" class="wrap section" aria-labelledby="visit-title">
+      <h2 id="visit-title">Contacto y ubicación</h2>
+      <div class="visit">
+        <article>
+          <h3>Contacto</h3>
+          <p><a href="tel:+34918810266">918 810 266</a></p>
+          <p><a href="mailto:taller@tallerbarriopedro.es">taller@tallerbarriopedro.es</a></p>
+        </article>
+        <article>
+          <h3>Dirección</h3>
+          <address>Ronda Pescadería, 24 bajo, 28801 Alcalá de Henares, Madrid</address>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Talleres Hnos. Barriopedro Gil</span>
+      <a href="tel:+34918810266">918 810 266</a>
+    </div>
+  </footer>
+  <div class="contact-bar">
+    <a class="button" href="tel:+34918810266">Llamar al taller · 918 810 266</a>
+  </div>
+</body>
+</html>
