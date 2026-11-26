@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Clínica Dental Daniel Díez</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+html { scroll-padding-bottom:calc(5rem + env(safe-area-inset-bottom, 0px)) }
+body { margin:0; padding-bottom:calc(4.75rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width:min(68rem, calc(100% - 2rem)); margin-inline:auto }
+a { color:inherit; text-underline-offset:.22em }
+:focus-visible { outline:3px solid currentColor; outline-offset:4px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-family:var(--display); font-weight:var(--weight); line-height:1.05; letter-spacing:-.035em }
+h1 { font-size:clamp(2.5rem, 8.7vw, 5.25rem); overflow-wrap:anywhere }
+h1 span { display:block; color:var(--highlight) }
+h2 { font-size:clamp(1.95rem, 5vw, 3.2rem) }
+h3 { font-size:1.05rem; line-height:1.35 }
+.preview { background:var(--ribbon); padding:.42rem 0; text-align:center; font-size:.85rem }
+.preview .wrap { display:block }
+.site-header .wrap { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; column-gap:1.25rem; padding-block:.45rem }
+nav { display:flex; flex-wrap:wrap; column-gap:1rem }
+nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-size:.9rem; font-weight:650 }
+.hero { position:relative; isolation:isolate; overflow:hidden; background:var(--hero); color:var(--hero-ink); padding-block:clamp(2.4rem, 6vw, 5.25rem) }
+.hero::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none }
+.hero .wrap { display:grid; align-items:end; gap:1.45rem }
+.intro { max-width:43ch; margin-top:.95rem; font-size:clamp(1.05rem, 2vw, 1.22rem) }
+.hero aside { border-top:1px solid var(--hero-line); padding-top:.95rem }
+.hero aside p { margin-bottom:.65rem; font-weight:700 }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border:1px solid transparent; border-radius:var(--radius); padding:.57rem .95rem; background:var(--accent); color:var(--on-accent); font-weight:700; text-align:center; text-decoration:none }
+.button:hover { text-decoration:underline }
+.button:focus-visible { outline-color:var(--ink) }
+.hero .button { background:var(--hero-ink); color:var(--hero) }
+.hero .button:focus-visible { outline-color:var(--hero-ink) }
+.section { padding-block:clamp(2rem, 5.5vw, 3.5rem) }
+.section + .section { border-top:1px solid var(--rule) }
+.services,.visit { display:grid; gap:.8rem; margin:1.15rem 0 0 }
+.services { list-style:none; padding:0 }
+.services li,.visit article { min-width:0; padding:clamp(1rem, 3vw, 1.45rem); border:1px solid var(--rule); border-radius:var(--radius); background:var(--card); overflow-wrap:anywhere }
+.services li { border-top:.2rem solid var(--accent) }
+.services li p,.visit article > :not(h3) { margin-top:.45rem }
+.service-note { margin-top:.9rem; font-weight:650 }
+.visit { max-width:45rem }
+address { font-style:normal }
+.contact { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:1rem }
+.contact a { display:inline-flex; min-height:2.75rem; align-items:center; overflow-wrap:anywhere; font-weight:650 }
+.contact-bar { position:fixed; z-index:1; inset:auto 0 0; display:flex; justify-content:center; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background:var(--paper); border-top:1px solid var(--rule) }
+.contact-bar .button { width:min(100%, 24rem) }
+@media (min-width:43rem) {
+  .hero .wrap { grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); gap:2rem }
+  .hero aside { border-top:0; border-left:1px solid var(--hero-line); padding:0 0 .18rem 1.35rem }
+  .services { grid-template-columns:repeat(var(--columns), minmax(0, 1fr)) }
+  .visit.with-hours { grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr); max-width:none }
+}
+:root {
+  --ink:#173a43; --paper:#f5fbfa; --ribbon:#e3f0ed; --rule:#c9e0dc;
+  --hero:#d7efea; --hero-ink:#123b43; --hero-line:#5d8b85; --highlight:#176353;
+  --accent:#146254; --on-accent:#fff; --card:#fff; --radius:1.5rem;
+  --display:system-ui,sans-serif; --weight:690; --columns:3;
+}
+.hero::before {
+  background:repeating-radial-gradient(ellipse at 93% 120%, #f0faf568 0 1px, transparent 2px 1.55rem);
+  mask-image:linear-gradient(90deg, transparent 30%, #000);
+}
+.services li { border-top-width:1px; border-bottom:.22rem solid #85bbae }
+</style>
+</head>
+<body>
+  <p class="preview"><span class="wrap">Propuesta de rediseño rápido — Vista previa privada preparada por Daniel</span></p>
+  <header class="site-header">
+    <div class="wrap">
+      <strong>Clínica Dental Daniel Díez</strong>
+      <nav aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#visita">Ubicación y contacto</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Clínica Dental <span>Daniel Díez</span></h1>
+          <p class="intro">Odontología general, implantología y ortodoncia infantil y para adultos en Alcalá de Henares.</p>
+        </div>
+        <aside aria-label="Contacto">
+          <p>Pide cita por teléfono</p>
+          <a class="button" href="tel:+34918881315">Llamar · 918 881 315</a>
+        </aside>
+      </div>
+    </div>
+    <section id="servicios" class="wrap section" aria-labelledby="services-title">
+      <h2 id="services-title">Tratamientos dentales</h2>
+      <ul class="services">
+        <li><h3>Odontología general</h3></li>
+        <li><h3>Implantología</h3></li>
+        <li><h3>Ortodoncia infantil y para adultos</h3></li>
+      </ul>
+    </section>
+    <section id="visita" class="wrap section" aria-labelledby="visit-title">
+      <h2 id="visit-title">Ubicación y contacto</h2>
+      <div class="visit">
+        <article>
+          <h3>Dirección</h3>
+          <address>Calle Mayor, 58 - 1.º D, 28801 Alcalá de Henares, Madrid</address>
+          <div class="contact">
+              <a href="tel:+34918881315">918 881 315</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="contact-bar">
+    <a class="button" href="tel:+34918881315">Pedir cita · 918 881 315</a>
+  </div>
+</body>
+</html>
