@@ -1,0 +1,596 @@
+[
+  {
+    "type": "WordBoundary",
+    "offset": 1000000,
+    "duration": 1953330,
+    "text": "The"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 3083330,
+    "duration": 9505420,
+    "text": "M25"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 12718750,
+    "duration": 1302080,
+    "text": "is"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 14151250,
+    "duration": 2083330,
+    "text": "one"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 16364580,
+    "duration": 1172080,
+    "text": "of"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 17666660,
+    "duration": 4036660,
+    "text": "Britain's"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 21833330,
+    "duration": 4817910,
+    "text": "busiest"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 26781250,
+    "duration": 7161660,
+    "text": "motorways"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 42947910,
+    "duration": 5729160,
+    "text": "Stretching"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 48807500,
+    "duration": 6901250,
+    "text": "approximately"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 55838750,
+    "duration": 15885409,
+    "text": "117 miles"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 71854160,
+    "duration": 3645830,
+    "text": "around"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 75630410,
+    "duration": 4166660,
+    "text": "London"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 81489580,
+    "duration": 781250,
+    "text": "it"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 82401250,
+    "duration": 3645830,
+    "text": "carries"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 86177080,
+    "duration": 3515830,
+    "text": "hundreds"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 89822910,
+    "duration": 911660,
+    "text": "of"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 90864580,
+    "duration": 5078330,
+    "text": "thousands"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 96072910,
+    "duration": 781250,
+    "text": "of"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 96984580,
+    "duration": 4947910,
+    "text": "vehicles"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 102062500,
+    "duration": 2213750,
+    "text": "every"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 104406250,
+    "duration": 4036660,
+    "text": "day"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 117427080,
+    "duration": 4036660,
+    "text": "Unlike"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 121593750,
+    "duration": 4947910,
+    "text": "traditional"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 126672080,
+    "duration": 6250000,
+    "text": "motorways"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 135005410,
+    "duration": 3906250,
+    "text": "sections"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 139041660,
+    "duration": 781250,
+    "text": "of"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 139953330,
+    "duration": 1432500,
+    "text": "the"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 141515830,
+    "duration": 9244580,
+    "text": "M25"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 150890830,
+    "duration": 2734580,
+    "text": "use"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 153755410,
+    "duration": 5599160,
+    "text": "variable"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 159484580,
+    "duration": 3385410,
+    "text": "speed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 163000000,
+    "duration": 5208330,
+    "text": "limits"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 177192910,
+    "duration": 6640830,
+    "text": "Electronic"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 183963750,
+    "duration": 4427080,
+    "text": "overhead"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 188520830,
+    "duration": 3906250,
+    "text": "signs"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 192557500,
+    "duration": 1562500,
+    "text": "can"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 194250000,
+    "duration": 3776250,
+    "text": "reduce"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 198156250,
+    "duration": 911660,
+    "text": "the"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 199197910,
+    "duration": 3645830,
+    "text": "speed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 202974160,
+    "duration": 2995000,
+    "text": "limit"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 206099160,
+    "duration": 1692910,
+    "text": "from"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 207922080,
+    "duration": 7552080,
+    "text": "70 miles"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 215604160,
+    "duration": 1822910,
+    "text": "per"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 217557500,
+    "duration": 1822910,
+    "text": "hour"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 219510410,
+    "duration": 1041660,
+    "text": "to"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 220682500,
+    "duration": 4687500,
+    "text": "60"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 227843750,
+    "duration": 4166660,
+    "text": "50"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 232922080,
+    "duration": 1822910,
+    "text": "or"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 234875000,
+    "duration": 3385410,
+    "text": "even"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 238390830,
+    "duration": 4687500,
+    "text": "40"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 244901250,
+    "duration": 5078330,
+    "text": "depending"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 250109580,
+    "duration": 1302080,
+    "text": "on"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 251541660,
+    "duration": 4036660,
+    "text": "traffic"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 255708330,
+    "duration": 7812500,
+    "text": "conditions"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 272505410,
+    "duration": 2474160,
+    "text": "When"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 275109580,
+    "duration": 4687500,
+    "text": "displayed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 279927080,
+    "duration": 5208330,
+    "text": "inside"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 285265830,
+    "duration": 390830,
+    "text": "a"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 285786660,
+    "duration": 2734580,
+    "text": "red"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 288651250,
+    "duration": 4817910,
+    "text": "circle"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 295812500,
+    "duration": 2604160,
+    "text": "these"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 298547080,
+    "duration": 3255410,
+    "text": "limits"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 301932500,
+    "duration": 781250,
+    "text": "are"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 302843750,
+    "duration": 4947910,
+    "text": "legally"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 307922080,
+    "duration": 7812500,
+    "text": "enforceable"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 324718750,
+    "duration": 5599160,
+    "text": "However"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 332010410,
+    "duration": 2213750,
+    "text": "some"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 334354160,
+    "duration": 4557500,
+    "text": "cameras"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 339041660,
+    "duration": 1692910,
+    "text": "can"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 340864580,
+    "duration": 3125000,
+    "text": "also"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 344120000,
+    "duration": 4687500,
+    "text": "enforce"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 348937500,
+    "duration": 911660,
+    "text": "the"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 349979160,
+    "duration": 4036660,
+    "text": "national"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 354145830,
+    "duration": 3515830,
+    "text": "speed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 357791660,
+    "duration": 3125000,
+    "text": "limit"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 361047080,
+    "duration": 2083330,
+    "text": "when"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 363260410,
+    "duration": 1822910,
+    "text": "no"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 365213750,
+    "duration": 4427080,
+    "text": "reduced"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 369770830,
+    "duration": 3125000,
+    "text": "limit"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 373026250,
+    "duration": 1041660,
+    "text": "is"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 374197910,
+    "duration": 6770830,
+    "text": "displayed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 389953330,
+    "duration": 3515830,
+    "text": "Getting"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 393599160,
+    "duration": 2995000,
+    "text": "caught"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 396724160,
+    "duration": 3776250,
+    "text": "speeding"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 400630410,
+    "duration": 1562500,
+    "text": "could"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 402322910,
+    "duration": 4036660,
+    "text": "result"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 406489580,
+    "duration": 1041660,
+    "text": "in"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 407661660,
+    "duration": 390830,
+    "text": "a"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 408182500,
+    "duration": 9635409,
+    "text": "£100"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 417947910,
+    "duration": 3255410,
+    "text": "fixed"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 421333330,
+    "duration": 4687500,
+    "text": "penalty"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 426151250,
+    "duration": 1432500,
+    "text": "and"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 427713750,
+    "duration": 2604160,
+    "text": "three"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 430447910,
+    "duration": 4036660,
+    "text": "points"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 434614580,
+    "duration": 1041660,
+    "text": "on"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 435786660,
+    "duration": 1692910,
+    "text": "your"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 437609580,
+    "duration": 4947910,
+    "text": "driving"
+  },
+  {
+    "type": "WordBoundary",
+    "offset": 442687500,
+    "duration": 6380410,
+    "text": "licence"
+  }
+]

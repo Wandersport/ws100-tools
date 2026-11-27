@@ -1,0 +1,33 @@
+{
+  "mp4Sha256": "fc4184b352aeabebb43477b469679090faa098613d18d6b66f271173f6213d88",
+  "completeAudioVideoDecode": true,
+  "voice": "en-GB-RyanNeural",
+  "rawEvents": 99,
+  "rawAudioSha256": "d1a5da9db4cae5b643b71ed5ca926a01f9d38cf86d6d10d725d028e0fdb0759a",
+  "voiceLoudness": {
+    "i": "-16.04",
+    "tp": "-1.50",
+    "lra": "2.50",
+    "thresh": "-26.22"
+  },
+  "encodedMixLoudness": {
+    "i": "-16.05",
+    "tp": "-1.56",
+    "lra": "2.50",
+    "thresh": "-26.44"
+  },
+  "scratch": {
+    "intervals": 166,
+    "activeSeconds": 21.5263125,
+    "relativeRmsDb": -26.000007209123495,
+    "nonStrokeSamplesIdentical": true
+  },
+  "frameSha256": {
+    "mid-draw-1.png": "65d61e2d811bd28a8bf614217f43c84b776ce6c3309e4271fe8b0a0ed53984ff",
+    "scene-1.png": "80233bcbc0ab9fae246c33ea22ab013c5ba61e095f72a830fea6cece48dba4be",
+    "scene-2.png": "bf64926f0652ce76bedce9a24513011a3f39fb44bedd0c2e1cf1337fbf88dc65",
+    "mid-draw-3.png": "6db4cb6cd77303ce88ae7968c9223d9e02830dc19bb7fda149d7144ce483849e",
+    "scene-3.png": "bf01d05592ec0e61c572fe046da06242c284ac84027fdf0ba6bc6f929034d86c",
+    "scene-4.png": "de9c37f0830ed31b7f002953df1478b780ae1ca7225167fa0cf37b5b047de4c2"
+  }
+}

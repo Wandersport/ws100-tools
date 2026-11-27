@@ -2,78 +2,34 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>DrawPilot AI — M25 Engine Quality Test (30s 1080p MP4)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The M25 · DrawPilot screening room</title>
 <style>
-:root{color-scheme:light;font:16px/1.55 system-ui,sans-serif;--paper:#faf8f3;--ink:#1a1d23;--navy:#103858;--rule:#d6d8d7;--muted:#4e5660;background:var(--paper);color:var(--ink)}
-*{box-sizing:border-box}body{margin:0}main{width:min(70rem,calc(100% - 2rem));margin:0 auto;padding:clamp(1.75rem,5vw,3.75rem) 0 3rem}
-p,h1,h2,h3{margin:0}.eyebrow{color:var(--navy);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-h1{max-width:16ch;margin-top:.45rem;font:clamp(2.4rem,6.5vw,5.15rem)/.98 Georgia,serif;letter-spacing:-.055em}
-.lede{max-width:63ch;color:var(--muted);margin-top:1rem}.player{margin-top:1.55rem}
-video{display:block;width:100%;aspect-ratio:16/9;border-radius:.6rem;background:#1a1d23;border:1px solid var(--rule)}
-.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.9rem}
-a{color:var(--navy);font-weight:650;text-underline-offset:.2em}.button{display:inline-flex;align-items:center;min-height:44px;padding:.5rem .9rem;border:1px solid var(--navy);border-radius:.35rem}
-.primary{background:var(--navy);color:white;text-decoration:none}.primary:hover{text-decoration:underline}
-:focus-visible{outline:3px solid #0079c1;outline-offset:3px}
-.note{margin-top:1rem;color:var(--muted);max-width:74ch;font-size:.92rem}
-details{margin-top:1.45rem;border-block:1px solid var(--rule)}
-summary{width:fit-content;cursor:pointer;padding:.8rem .1rem;font-weight:750;color:var(--navy)}
-.proof{padding:0 0 1rem}.files{display:flex;gap:.5rem 1rem;flex-wrap:wrap;margin:.6rem 0 0}.proof h2{font-size:1rem;margin:1rem 0 .3rem}
-pre{border:1px solid var(--rule);border-radius:.35rem;background:#fff;padding:.7rem .9rem;font: .85rem/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:17rem;overflow:auto;margin:0}
+:root{color-scheme:light;--paper:#f8f5ec;--ink:#213137;--blue:#135d88}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}main{max-width:72rem;margin:auto;padding:clamp(1.2rem,4vw,3.5rem)}header{border-bottom:3px solid var(--ink);padding-bottom:1.3rem;margin-bottom:1.6rem}h1,h2{font-family:Georgia,serif;line-height:1.09}h1{font-size:clamp(2.4rem,6.5vw,5.8rem);letter-spacing:-.047em;max-width:16ch;margin:.25em 0}h2{font-size:2rem;margin:2.4rem 0 1rem}header p{margin:.8rem 0 0}.rule{font-weight:700;color:var(--blue)}video,img{display:block;width:100%;height:auto}video{aspect-ratio:16/9;background:#223238}nav,.proof{display:flex;flex-wrap:wrap;gap:.65rem 1.6rem;margin:1rem 0}a{color:var(--blue);text-underline-offset:.21em}a:focus-visible,video:focus-visible,audio:focus-visible{outline:3px solid #b66b12;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.35rem}figure{margin:0}figure img{border:1px solid #cbc7b9}figcaption{margin:.4em 0}audio{display:block;width:min(100%,32rem)}footer{border-top:1px solid #aaa798;margin-top:2.5rem;padding-top:1rem}
 </style>
 </head>
-<body>
-<main>
-  <header>
-    <p class="eyebrow">DrawPilot AI · 30s 1080p MP4</p>
-    <h1>M25 Engine Quality Test</h1>
-    <p class="lede">A four-scene whiteboard test built from the supplied script: the London orbital, variable speed limits, cameras and the driving licence penalty.</p>
-  </header>
-  <section class="player" aria-label="Animation and download">
-    <video controls playsinline preload="metadata" poster="poster.jpg" aria-label="M25 whiteboard animation"><source src="m25-engine-test-1080p.mp4" type="video/mp4">Your browser does not support inline video. Use the MP4 download below.</video>
-    <div class="actions"><a class="button primary" href="m25-engine-test-1080p.mp4" download>Download MP4</a><a class="button" href="renderer.html">Open live SVG renderer</a></div>
-    <p class="note">Narration for this free test uses a British synthetic voice<span id="voice"></span>. The commissioned build integrates your official ElevenLabs API key with timestamp alignment.</p>
-  </section>
-  <details id="proof">
-    <summary>Proof of Automatic Generation</summary>
-    <div class="proof">
-      <p>The analyzer selects illustrations from the script. The same SVG renderer powers this preview and the frame-by-frame export.</p>
-      <div class="files"><a href="script.txt">Open exact input script</a><a href="storyboard.json">Open storyboard JSON</a><a href="timings.json">Open audio sync JSON</a><a href="renderer.html">Open live renderer</a></div>
-      <h2>Exact input script</h2><pre id="script" tabindex="0">Open the exact input script above.</pre>
-      <h2>Auto-generated storyboard</h2><pre id="storyboard" tabindex="0">Open the storyboard JSON above.</pre>
-      <h2>Audio sync timestamps</h2><pre id="timings" tabindex="0">Open the audio sync JSON above.</pre>
-    </div>
-  </details>
-</main>
-<script>
-'use strict';
-async function fetchLocal(path, json = false) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return json ? response.json() : response.text();
-}
-const timings = fetchLocal('timings.json', true).catch(() => null);
-timings.then(data => {
-  if (typeof data?.voice === 'string') document.getElementById('voice').textContent = ` (${data.voice})`;
-});
-const proof = document.getElementById('proof');
-proof.addEventListener('toggle', async function loadProof() {
-  if (!proof.open) return;
-  proof.removeEventListener('toggle', loadProof);
-  const entries = [
-    ['script', fetchLocal('script.txt')],
-    ['storyboard', fetchLocal('storyboard.json', true)],
-    ['timings', timings]
-  ];
-  await Promise.all(entries.map(async ([id, request]) => {
-    try {
-      const value = await request;
-      if (value !== null) document.getElementById(id).textContent = typeof value === 'string' ? value.trimEnd() : JSON.stringify(value, null, 2);
-    } catch { /* Direct file links remain available. */ }
-  }));
-});
-</script>
-</body>
-</html>
+<body><main>
+<header><div class="rule">DrawPilot / Engine test</div><h1>The M25</h1>
+<p>Britain’s busiest motorway, drawn in four scenes. <strong>45.833 seconds</strong> · 1080p · 30 fps</p></header>
+<video controls playsinline preload="metadata" poster="qa-frames/scene-1.png" src="m25-engine-test-1080p.mp4" aria-label="The M25, narrated motorway explainer"></video>
+<nav aria-label="Screening options"><a href="renderer.html">Open live renderer</a><a href="m25-engine-test-1080p.mp4" download>Download MP4</a><a href="script.txt">Read transcript</a></nav>
+<h2>Boards and pen strokes</h2>
+<div class="grid">
+<figure><a href="qa-frames/scene-1.png"><img loading="lazy" src="qa-frames/scene-1.png" width="1920" height="1080" alt="The M25 orbital"></a><figcaption>The M25 orbital</figcaption></figure>
+<figure><a href="qa-frames/scene-2.png"><img loading="lazy" src="qa-frames/scene-2.png" width="1920" height="1080" alt="Variable speed limits"></a><figcaption>Variable speed limits</figcaption></figure>
+<figure><a href="qa-frames/scene-3.png"><img loading="lazy" src="qa-frames/scene-3.png" width="1920" height="1080" alt="Blank-sign enforcement"></a><figcaption>Blank-sign enforcement</figcaption></figure>
+<figure><a href="qa-frames/scene-4.png"><img loading="lazy" src="qa-frames/scene-4.png" width="1920" height="1080" alt="Penalties for speeding"></a><figcaption>Penalties for speeding</figcaption></figure>
+<figure><a href="qa-frames/mid-draw-1.png"><img loading="lazy" src="qa-frames/mid-draw-1.png" width="1920" height="1080" alt="Mid-draw · orbital board"></a><figcaption>Mid-draw · orbital board</figcaption></figure>
+<figure><a href="qa-frames/mid-draw-3.png"><img loading="lazy" src="qa-frames/mid-draw-3.png" width="1920" height="1080" alt="Mid-draw · enforcement board"></a><figcaption>Mid-draw · enforcement board</figcaption></figure>
+</div>
+<h2>Voice and timing</h2>
+<p>Microsoft en-GB-RyanNeural, rendered with edge-tts at −4%. The original 45.816-second narration supplied 99 WordBoundary events. Listen to the original service audio below.</p>
+<audio controls preload="none" src="qa-frames/ryan-original.mp3" aria-label="Original Ryan Neural voice"></audio>
+<div class="proof"><a href="word-boundaries.json">Raw service events</a><a href="timings.json">Voice settings and mapped cues</a><a href="storyboard.json">Storyboard</a></div>
+<h2>Local QA evidence</h2>
+<div class="proof"><a href="qa-frames/manifest.json">Frame and timeline checks</a><a href="qa-frames/ffprobe.json">MP4 stream data</a><a href="qa-frames/media-proof.json">Decode, loudness and scratch measurements</a><a href="qa-frames/strokes.json">Active stroke intervals</a><a href="qa-frames/browser-check.txt">Browser checks</a></div>
+<footer>The same engine also rendered “The human heart pumps blood throughout the body.” <a href="heart-storyboard.json">Heart storyboard</a> · <a href="qa-frames/heart-check.txt">Renderer check</a></footer>
+</main></body></html>

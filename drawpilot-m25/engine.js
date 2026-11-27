@@ -4,7 +4,7 @@
   const SVG = "http://www.w3.org/2000/svg";
   const WIDTH = 1920;
   const HEIGHT = 1080;
-  const WIPE_SECONDS = 0.22;
+  const WIPE_SECONDS = 0.45;
   const HAND_SCALE = 0.55;
   const HAND_TIP = { x: 12, y: 18 };
   const SVG_NUMBER = "[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?";
@@ -14,8 +14,6 @@
   const board = document.getElementById("board");
   const paper = document.getElementById("paper");
   const sceneLayer = document.getElementById("scene-layer");
-  const wipeLayer = document.getElementById("wipe-layer");
-  const wipeWindow = document.getElementById("wipe-window");
   const pen = document.getElementById("pen");
   const bootstrap = window.__DRAW_PILOT_BOOTSTRAP__;
   document.documentElement.toggleAttribute("data-export", Boolean(bootstrap?.exportMode));
@@ -73,10 +71,7 @@
       const start = clamp(Number(cue.start), scene.start, scene.end);
       const end = clamp(Number(cue.end), start, scene.end);
       if (!Number.isFinite(start) || !Number.isFinite(end)) return [];
-      return tokens.map((word, index) => ({
-        word, start: mix(start, end, index / tokens.length),
-        end: mix(start, end, (index + 1) / tokens.length),
-      }));
+      return tokens.map(word => ({ word, start, end }));
     });
   }
 
@@ -239,7 +234,7 @@
     const label = labels[0];
     const node = label.matches("text, tspan") ? label : label.querySelector("text, tspan");
     if (!variants.length && !node) return null;
-    return { variants, node, group: label.closest("[data-unit]"), changes: speedChanges(tokens), current: null };
+    return { variants, node, group: label.closest("[data-unit]"), changes: speedChanges(tokens), current: undefined };
   }
 
   function prepareUnits(drawing, tokens, sceneIndex, speed) {
@@ -256,7 +251,7 @@
       const beat = group.closest("[data-beat]")?.getAttribute("data-beat");
       const normalizedBeat = words(beat || "").join(" ");
       const phrases = beat ? [beat, ...(beatAliases.get(normalizedBeat) || [])] : [];
-      const spokenSpeed = speed?.group === group ? speed.changes[0] : null;
+      const spokenSpeed = speed?.group === group && !drawing.querySelector('[data-beat="70"]') ? speed.changes[0] : null;
       const cue = phrases.map((phrase) => findPhrase(tokens, phrase)).find(Boolean)
         || (spokenSpeed ? { ...spokenSpeed.cue, index: tokens.indexOf(spokenSpeed.cue), lead: -0.17 } : null);
       const weight = Math.max(20, paths.reduce((sum, path) => sum + path.weight, 0));
@@ -317,7 +312,7 @@
   function scheduleScene(scene, units) {
     const tracks = [];
     const span = scene.end - scene.start;
-    const opening = scene.start + Math.min(0.14, span * 0.045);
+    const opening = scene.start + Math.min(scene.start ? 0.66 : 0.14, span * 0.18);
     const deadline = scene.end - Math.min(0.34, span * 0.13);
     const bands = unitBands(units);
     let cursor = opening;
@@ -327,7 +322,7 @@
       const reserve = Math.min(0.31, available / (countAfter + 1) * 0.52) * countAfter;
       const minimumEnd = cursor + Math.min(0.26, available / (countAfter + 1) * 0.65);
       const wanted = band.cue
-        ? band.cue.start + (band.cue.lead ?? Math.min(0.16, (band.cue.end - band.cue.start) * 0.35))
+        ? band.cue.start + (band.cue.lead ?? -0.065)
         : index === 0 ? scene.start + span * 0.79 : deadline;
       const end = clamp(wanted, minimumEnd, deadline - reserve);
       const weight = band.units.reduce((sum, unit) => sum + unit.weight, 0);
@@ -426,11 +421,16 @@
   function prepareScene(scene, index, markup) {
     const group = svg("g", { "data-scene": scene.id });
     const drawing = importDrawing(markup, `scene-${index}`);
-    const title = svg("text", { x: 96, y: 147, "font-size": 79, class: "board-title" });
+    const title = svg("text", { x: 100, y: 99, "font-size": 66, class: "board-title" });
     title.textContent = scene.title;
     group.append(drawing, title);
+    if (scene.asset === "orbital") group.append(svg("path", {d:"M102 123Q630 130 1180 120",fill:"none",stroke:"#17689a","stroke-width":6,"stroke-linecap":"round"}));
     sceneLayer.append(group);
     fitTitle(title);
+    if (scene.asset === "orbital") {
+      const end = 100 + title.getComputedTextLength();
+      group.lastChild.setAttribute("d", `M102 123Q${end/2} 130 ${end} 120`);
+    }
     const tokens = cueTokens(scene);
     const speed = prepareSpeed(drawing, tokens);
     const units = prepareUnits(drawing, tokens, index, speed);
@@ -515,13 +515,13 @@
       }
     }
     if (scene.speed?.changes.length) {
-      const change = scene.speed.changes.findLast(({ time: at }) => current >= at) || scene.speed.changes[0];
-      speed = change.value;
+      const change = scene.speed.changes.findLast(({ time: at }) => current >= at);
+      speed = change?.value ?? null;
       if (scene.speed.current !== speed) {
         for (const variant of scene.speed.variants) {
           variant.node.style.display = variant.value === speed ? variant.display : "none";
         }
-        if (!scene.speed.variants.length) scene.speed.node.textContent = speed;
+        if (!scene.speed.variants.length) scene.speed.node.textContent = speed ?? "";
         scene.speed.current = speed;
       }
     }
@@ -532,8 +532,6 @@
 
   let storyboard;
   let scenes;
-  let lastIndex = -1;
-  let lastWipe = false;
 
   function renderAtTime(seconds) {
     if (!scenes?.length) throw new Error("DrawPilot is still loading");
@@ -541,22 +539,17 @@
     const index = Math.max(0, scenes.findLastIndex(({ start }) => start <= time));
     const scene = scenes[index];
     const previous = scenes[index - 1];
-    const wipe = Boolean(previous && time < scene.start + WIPE_SECONDS);
-    if (index !== lastIndex || wipe !== lastWipe) {
-      const outgoing = wipeLayer.querySelector("[data-scene]");
-      if (outgoing && (!wipe || outgoing !== previous.group)) sceneLayer.append(outgoing);
-      if (wipe && previous.group.parentNode !== wipeLayer) wipeLayer.append(previous.group);
-      for (const candidate of scenes) {
-        candidate.group.style.display = candidate === scene || (wipe && candidate === previous) ? "" : "none";
-      }
-      visible(wipeLayer, wipe);
-      lastIndex = index;
-      lastWipe = wipe;
+    const elapsed = time - scene.start;
+    const wipe = Boolean(previous && elapsed < WIPE_SECONDS);
+    for (const candidate of scenes) {
+      candidate.group.style.display = candidate === scene || (wipe && candidate === previous) ? "" : "none";
     }
+    const slide = wipe ? ease(elapsed / WIPE_SECONDS) : 1;
+    const settle = previous && elapsed >= WIPE_SECONDS && elapsed < 0.63
+      ? -5 * Math.sin(Math.PI * (elapsed - WIPE_SECONDS) / 0.18) ** 2 : 0;
+    scene.group.setAttribute("transform", `translate(${WIDTH * (1 - slide) + settle} 0)`);
     if (wipe) {
-      const x = WIDTH * ease(clamp((time - scene.start) / WIPE_SECONDS, 0, 1));
-      wipeWindow.setAttribute("x", x);
-      wipeWindow.setAttribute("width", WIDTH - x);
+      previous.group.setAttribute("transform", `translate(${-WIDTH * slide} 0)`);
       drawScene(previous, previous.end, false);
     }
     const result = drawScene(scene, time, true);
@@ -643,7 +636,7 @@
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = scene.title;
-      button.addEventListener("click", () => seek(index ? Math.min(scene.start + WIPE_SECONDS, scene.end) : scene.start));
+      button.addEventListener("click", () => seek(index ? Math.min(scene.start + WIPE_SECONDS + 0.18, scene.end) : scene.start));
       sceneMenu.append(button);
       return button;
     });
@@ -729,7 +722,7 @@
     const voice = storyboard.voice;
     const voiceFile = typeof voice === "object" && voice ? voice.audio || voice.file || voice.src : voice;
     audio.src = typeof voiceFile === "string" && /^[\w./-]+\.(?:mp3|m4a|wav|ogg)$/i.test(voiceFile)
-      ? voiceFile : "narration.wav";
+      ? voiceFile : storyboard.previewAudio || "narration.wav";
     show(0);
   }
 

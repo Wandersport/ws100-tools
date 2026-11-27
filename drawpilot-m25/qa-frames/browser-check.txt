@@ -1,0 +1,3 @@
+1365×900: 16:9 board, 45.816s narration playback and pause, paused scrub, scene navigation, hand=1, no outgoing requests
+393×852: 16:9 board, 45.816s narration playback and pause, paused scrub, scene navigation, hand=0, no outgoing requests
+Showcase: local MP4 loaded and sought to 35s, all six full-resolution images decoded, 19 links resolved, noindex verified.

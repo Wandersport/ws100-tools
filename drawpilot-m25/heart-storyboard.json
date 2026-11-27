@@ -1,0 +1,51 @@
+{
+  "script": "The human heart pumps blood throughout the body.",
+  "entities": [
+    {
+      "text": "heart",
+      "type": "anatomy",
+      "charStart": 10,
+      "charEnd": 15,
+      "sceneId": "scene-1"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "asset": "heart",
+      "title": "The heart",
+      "assetPath": "library/heart.svg",
+      "charStart": 0,
+      "charEnd": 48,
+      "text": "The human heart pumps blood throughout the body.",
+      "start": 0,
+      "end": 2.621538461538462,
+      "cues": [
+        {
+          "text": "The human heart pumps blood throughout the body.",
+          "charStart": 0,
+          "charEnd": 48,
+          "start": 0,
+          "end": 2.621538461538462,
+          "granularity": "estimated sentence"
+        }
+      ]
+    }
+  ],
+  "duration": 2.621538461538462,
+  "source": "text estimate",
+  "timingMethod": "estimated from text",
+  "offsetUnit": "utf-16-code-unit",
+  "layout": {
+    "stage": {
+      "width": 1920,
+      "height": 1080
+    },
+    "illustration": {
+      "x": 96,
+      "y": 210,
+      "width": 1728,
+      "height": 790
+    }
+  }
+}

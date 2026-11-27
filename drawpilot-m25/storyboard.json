@@ -6,7 +6,9 @@
       "type": "road",
       "charStart": 4,
       "charEnd": 7,
-      "sceneId": "scene-1"
+      "sceneId": "scene-1",
+      "start": 0.308333,
+      "end": 1.258875
     },
     {
       "text": "Britain",
@@ -21,15 +23,17 @@
       "charStart": 72,
       "charEnd": 81,
       "sceneId": "scene-1",
-      "start": 3.290522,
-      "end": 4.537642
+      "start": 5.583875,
+      "end": 7.1724159
     },
     {
       "text": "London",
       "type": "place",
       "charStart": 89,
       "charEnd": 95,
-      "sceneId": "scene-1"
+      "sceneId": "scene-1",
+      "start": 7.563041,
+      "end": 7.979707
     },
     {
       "text": "vehicles every day",
@@ -37,38 +41,42 @@
       "charStart": 133,
       "charEnd": 151,
       "sceneId": "scene-1",
-      "start": 6.417687,
-      "end": 7.328254
+      "start": 9.698458,
+      "end": 10.844291
     },
     {
       "text": "M25",
       "type": "road",
       "charStart": 199,
       "charEnd": 202,
-      "sceneId": "scene-2"
+      "sceneId": "scene-2",
+      "start": 14.151583,
+      "end": 15.076041
     },
     {
       "text": "variable speed limits",
       "type": "speed_limit",
       "charStart": 207,
       "charEnd": 228,
-      "sceneId": "scene-2"
+      "sceneId": "scene-2",
+      "start": 15.375541,
+      "end": 16.820833
     },
     {
       "text": "Electronic overhead signs",
       "type": "sign",
       "charStart": 230,
       "charEnd": 255,
-      "sceneId": "scene-2"
+      "sceneId": "scene-2",
+      "start": 17.719291,
+      "end": 19.242708
     },
     {
       "text": "70",
       "type": "speed",
       "charStart": 288,
       "charEnd": 290,
-      "sceneId": "scene-2",
-      "start": 13.32449,
-      "end": 13.850567
+      "sceneId": "scene-2"
     },
     {
       "text": "60",
@@ -76,8 +84,8 @@
       "charStart": 309,
       "charEnd": 311,
       "sceneId": "scene-2",
-      "start": 14.743265,
-      "end": 15.254739
+      "start": 22.06825,
+      "end": 22.537
     },
     {
       "text": "50",
@@ -85,8 +93,8 @@
       "charStart": 313,
       "charEnd": 315,
       "sceneId": "scene-2",
-      "start": 15.254739,
-      "end": 15.727937
+      "start": 22.784375,
+      "end": 23.201041
     },
     {
       "text": "40",
@@ -94,22 +102,26 @@
       "charStart": 324,
       "charEnd": 326,
       "sceneId": "scene-2",
-      "start": 16.172245,
-      "end": 16.631655
+      "start": 23.839083,
+      "end": 24.307833
     },
     {
       "text": "traffic conditions",
       "type": "traffic",
       "charStart": 341,
       "charEnd": 359,
-      "sceneId": "scene-2"
+      "sceneId": "scene-2",
+      "start": 25.154166,
+      "end": 26.352083
     },
     {
       "text": "red circle",
       "type": "sign",
       "charStart": 385,
       "charEnd": 395,
-      "sceneId": "scene-2"
+      "sceneId": "scene-2",
+      "start": 28.578666,
+      "end": 29.346916
     },
     {
       "text": "legally enforceable",
@@ -117,15 +129,17 @@
       "charStart": 414,
       "charEnd": 433,
       "sceneId": "scene-2",
-      "start": 20.12576,
-      "end": 21.009478
+      "start": 30.284375,
+      "end": 31.573458
     },
     {
       "text": "cameras",
       "type": "enforcement",
       "charStart": 449,
       "charEnd": 456,
-      "sceneId": "scene-3"
+      "sceneId": "scene-3",
+      "start": 33.435416,
+      "end": 33.891166
     },
     {
       "text": "national speed limit",
@@ -133,15 +147,17 @@
       "charStart": 478,
       "charEnd": 498,
       "sceneId": "scene-3",
-      "start": 22.893515,
-      "end": 23.72966
+      "start": 34.997916,
+      "end": 36.091666
     },
     {
       "text": "reduced limit",
       "type": "speed_limit",
       "charStart": 507,
       "charEnd": 520,
-      "sceneId": "scene-3"
+      "sceneId": "scene-3",
+      "start": 36.521375,
+      "end": 37.289583
     },
     {
       "text": "£100",
@@ -149,15 +165,17 @@
       "charStart": 577,
       "charEnd": 581,
       "sceneId": "scene-4",
-      "start": 26.468934,
-      "end": 27.23873
+      "start": 40.81825,
+      "end": 41.7817909
     },
     {
       "text": "fixed penalty",
       "type": "penalty",
       "charStart": 582,
       "charEnd": 595,
-      "sceneId": "scene-4"
+      "sceneId": "scene-4",
+      "start": 41.794791,
+      "end": 42.602083
     },
     {
       "text": "three points",
@@ -165,267 +183,870 @@
       "charStart": 600,
       "charEnd": 612,
       "sceneId": "scene-4",
-      "start": 28.11805,
-      "end": 28.720136
+      "start": 42.771375,
+      "end": 43.448457
     },
     {
       "text": "driving licence",
       "type": "penalty",
       "charStart": 621,
       "charEnd": 636,
-      "sceneId": "scene-4"
+      "sceneId": "scene-4",
+      "start": 43.760958,
+      "end": 44.906791
     }
   ],
   "scenes": [
     {
       "id": "scene-1",
       "asset": "orbital",
-      "title": "Orbital roads",
+      "title": "THE M25: BRITAIN'S BUSIEST MOTORWAY",
       "assetPath": "library/orbital.svg",
       "charStart": 0,
       "charEnd": 152,
       "text": "The M25 is one of Britain's busiest motorways. Stretching approximately 117 miles around London, it carries hundreds of thousands of vehicles every day.",
       "start": 0,
-      "end": 7.328254,
+      "end": 11.742708,
       "cues": [
         {
-          "text": "The M25 is one of Britain's busiest motorways.",
-          "start": 0,
-          "end": 2.241814,
+          "text": "The",
+          "start": 0.1,
+          "end": 0.295333,
           "charStart": 0,
-          "charEnd": 46,
-          "granularity": "phrase"
+          "charEnd": 3,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "Stretching approximately",
-          "start": 2.241814,
-          "end": 3.290522,
+          "text": "M25",
+          "start": 0.308333,
+          "end": 1.258875,
+          "charStart": 4,
+          "charEnd": 7,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "is",
+          "start": 1.271875,
+          "end": 1.402083,
+          "charStart": 8,
+          "charEnd": 10,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "one",
+          "start": 1.415125,
+          "end": 1.623458,
+          "charStart": 11,
+          "charEnd": 14,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "of",
+          "start": 1.636458,
+          "end": 1.753666,
+          "charStart": 15,
+          "charEnd": 17,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "Britain's",
+          "start": 1.766666,
+          "end": 2.170332,
+          "charStart": 18,
+          "charEnd": 27,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "busiest",
+          "start": 2.183333,
+          "end": 2.665124,
+          "charStart": 28,
+          "charEnd": 35,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "motorways",
+          "start": 2.678125,
+          "end": 3.394291,
+          "charStart": 36,
+          "charEnd": 45,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "Stretching",
+          "start": 4.294791,
+          "end": 4.867707,
           "charStart": 47,
+          "charEnd": 57,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "approximately",
+          "start": 4.88075,
+          "end": 5.570875,
+          "charStart": 58,
           "charEnd": 71,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
           "text": "117 miles",
-          "start": 3.290522,
-          "end": 4.537642,
+          "start": 5.583875,
+          "end": 7.1724159,
           "charStart": 72,
           "charEnd": 81,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "around London, it carries hundreds of thousands of",
-          "start": 4.537642,
-          "end": 6.417687,
+          "text": "around",
+          "start": 7.185416,
+          "end": 7.549999,
           "charStart": 82,
-          "charEnd": 132,
-          "granularity": "phrase"
+          "charEnd": 88,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "vehicles every day",
-          "start": 6.417687,
-          "end": 7.328254,
+          "text": "London",
+          "start": 7.563041,
+          "end": 7.979707,
+          "charStart": 89,
+          "charEnd": 95,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "it",
+          "start": 8.148958,
+          "end": 8.227083,
+          "charStart": 97,
+          "charEnd": 99,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "carries",
+          "start": 8.240125,
+          "end": 8.604708,
+          "charStart": 100,
+          "charEnd": 107,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "hundreds",
+          "start": 8.617708,
+          "end": 8.969291,
+          "charStart": 108,
+          "charEnd": 116,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "of",
+          "start": 8.982291,
+          "end": 9.073457,
+          "charStart": 117,
+          "charEnd": 119,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "thousands",
+          "start": 9.086458,
+          "end": 9.594291,
+          "charStart": 120,
+          "charEnd": 129,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "of",
+          "start": 9.607291,
+          "end": 9.685416,
+          "charStart": 130,
+          "charEnd": 132,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "vehicles",
+          "start": 9.698458,
+          "end": 10.193249,
           "charStart": 133,
+          "charEnd": 141,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "every",
+          "start": 10.20625,
+          "end": 10.427625,
+          "charStart": 142,
+          "charEnd": 147,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "day",
+          "start": 10.440625,
+          "end": 10.844291,
+          "charStart": 148,
           "charEnd": 151,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         }
       ]
     },
     {
       "id": "scene-2",
       "asset": "gantry",
-      "title": "Variable speed limits",
+      "title": "VARIABLE SPEED LIMITS",
       "assetPath": "library/gantry.svg",
       "charStart": 153,
       "charEnd": 434,
       "text": "Unlike traditional motorways, sections of the M25 use variable speed limits. Electronic overhead signs can reduce the speed limit from 70 miles per hour to 60, 50 or even 40, depending on traffic conditions. When displayed inside a red circle, these limits are legally enforceable.",
-      "start": 7.328254,
-      "end": 21.009478,
+      "start": 11.742708,
+      "end": 32.471875,
       "cues": [
         {
-          "text": "Unlike traditional motorways, sections of the M25 use variable speed limits.",
-          "start": 7.328254,
-          "end": 10.925986,
+          "text": "Unlike",
+          "start": 11.742708,
+          "end": 12.146374,
           "charStart": 153,
-          "charEnd": 229,
-          "granularity": "phrase"
+          "charEnd": 159,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "Electronic overhead signs can reduce the speed limit from",
-          "start": 10.925986,
-          "end": 13.32449,
+          "text": "traditional",
+          "start": 12.159375,
+          "end": 12.654166,
+          "charStart": 160,
+          "charEnd": 171,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "motorways",
+          "start": 12.667208,
+          "end": 13.292208,
+          "charStart": 172,
+          "charEnd": 181,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "sections",
+          "start": 13.500541,
+          "end": 13.891166,
+          "charStart": 183,
+          "charEnd": 191,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "of",
+          "start": 13.904166,
+          "end": 13.982291,
+          "charStart": 192,
+          "charEnd": 194,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "the",
+          "start": 13.995333,
+          "end": 14.138583,
+          "charStart": 195,
+          "charEnd": 198,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "M25",
+          "start": 14.151583,
+          "end": 15.076041,
+          "charStart": 199,
+          "charEnd": 202,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "use",
+          "start": 15.089083,
+          "end": 15.362541,
+          "charStart": 203,
+          "charEnd": 206,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "variable",
+          "start": 15.375541,
+          "end": 15.935457,
+          "charStart": 207,
+          "charEnd": 215,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "speed",
+          "start": 15.948458,
+          "end": 16.286999,
+          "charStart": 216,
+          "charEnd": 221,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "limits",
+          "start": 16.3,
+          "end": 16.820833,
+          "charStart": 222,
+          "charEnd": 228,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "Electronic",
+          "start": 17.719291,
+          "end": 18.383374,
           "charStart": 230,
+          "charEnd": 240,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "overhead",
+          "start": 18.396375,
+          "end": 18.839083,
+          "charStart": 241,
+          "charEnd": 249,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "signs",
+          "start": 18.852083,
+          "end": 19.242708,
+          "charStart": 250,
+          "charEnd": 255,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "can",
+          "start": 19.25575,
+          "end": 19.412,
+          "charStart": 256,
+          "charEnd": 259,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "reduce",
+          "start": 19.425,
+          "end": 19.802625,
+          "charStart": 260,
+          "charEnd": 266,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "the",
+          "start": 19.815625,
+          "end": 19.906791,
+          "charStart": 267,
+          "charEnd": 270,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "speed",
+          "start": 19.919791,
+          "end": 20.284374,
+          "charStart": 271,
+          "charEnd": 276,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "limit",
+          "start": 20.297416,
+          "end": 20.596916,
+          "charStart": 277,
+          "charEnd": 282,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "from",
+          "start": 20.609916,
+          "end": 20.779207,
+          "charStart": 283,
           "charEnd": 287,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "70",
-          "start": 13.32449,
-          "end": 13.850567,
+          "text": "70 miles",
+          "start": 20.792208,
+          "end": 21.547416,
           "charStart": 288,
-          "charEnd": 290,
-          "granularity": "phrase"
+          "charEnd": 296,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "miles per hour to",
-          "start": 13.850567,
-          "end": 14.743265,
-          "charStart": 291,
+          "text": "per",
+          "start": 21.560416,
+          "end": 21.742707,
+          "charStart": 297,
+          "charEnd": 300,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "hour",
+          "start": 21.75575,
+          "end": 21.938041,
+          "charStart": 301,
+          "charEnd": 305,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "to",
+          "start": 21.951041,
+          "end": 22.055207,
+          "charStart": 306,
           "charEnd": 308,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
           "text": "60",
-          "start": 14.743265,
-          "end": 15.254739,
+          "start": 22.06825,
+          "end": 22.537,
           "charStart": 309,
           "charEnd": 311,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
           "text": "50",
-          "start": 15.254739,
-          "end": 15.727937,
+          "start": 22.784375,
+          "end": 23.201041,
           "charStart": 313,
           "charEnd": 315,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "or even",
-          "start": 15.727937,
-          "end": 16.172245,
+          "text": "or",
+          "start": 23.292208,
+          "end": 23.474499,
           "charStart": 316,
+          "charEnd": 318,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "even",
+          "start": 23.4875,
+          "end": 23.826041,
+          "charStart": 319,
           "charEnd": 323,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
           "text": "40",
-          "start": 16.172245,
-          "end": 16.631655,
+          "start": 23.839083,
+          "end": 24.307833,
           "charStart": 324,
           "charEnd": 326,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "depending on traffic conditions.",
-          "start": 16.631655,
-          "end": 17.947664,
+          "text": "depending",
+          "start": 24.490125,
+          "end": 24.997958,
           "charStart": 328,
-          "charEnd": 360,
-          "granularity": "phrase"
+          "charEnd": 337,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "When displayed inside a red circle, these limits are",
-          "start": 17.947664,
-          "end": 20.12576,
+          "text": "on",
+          "start": 25.010958,
+          "end": 25.141166,
+          "charStart": 338,
+          "charEnd": 340,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "traffic",
+          "start": 25.154166,
+          "end": 25.557832,
+          "charStart": 341,
+          "charEnd": 348,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "conditions",
+          "start": 25.570833,
+          "end": 26.352083,
+          "charStart": 349,
+          "charEnd": 359,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "When",
+          "start": 27.250541,
+          "end": 27.497957,
           "charStart": 361,
-          "charEnd": 413,
-          "granularity": "phrase"
+          "charEnd": 365,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "legally enforceable",
-          "start": 20.12576,
-          "end": 21.009478,
+          "text": "displayed",
+          "start": 27.510958,
+          "end": 27.979708,
+          "charStart": 366,
+          "charEnd": 375,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "inside",
+          "start": 27.992708,
+          "end": 28.513541,
+          "charStart": 376,
+          "charEnd": 382,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "a",
+          "start": 28.526583,
+          "end": 28.565666,
+          "charStart": 383,
+          "charEnd": 384,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "red",
+          "start": 28.578666,
+          "end": 28.852124,
+          "charStart": 385,
+          "charEnd": 388,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "circle",
+          "start": 28.865125,
+          "end": 29.346916,
+          "charStart": 389,
+          "charEnd": 395,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "these",
+          "start": 29.58125,
+          "end": 29.841666,
+          "charStart": 397,
+          "charEnd": 402,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "limits",
+          "start": 29.854708,
+          "end": 30.180249,
+          "charStart": 403,
+          "charEnd": 409,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "are",
+          "start": 30.19325,
+          "end": 30.271375,
+          "charStart": 410,
+          "charEnd": 413,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "legally",
+          "start": 30.284375,
+          "end": 30.779166,
           "charStart": 414,
+          "charEnd": 421,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "enforceable",
+          "start": 30.792208,
+          "end": 31.573458,
+          "charStart": 422,
           "charEnd": 433,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         }
       ]
     },
     {
       "id": "scene-3",
       "asset": "camera",
-      "title": "Camera enforcement",
+      "title": "CAMERAS ENFORCE BLANK SIGNS TOO.",
       "assetPath": "library/camera.svg",
       "charStart": 435,
       "charEnd": 534,
       "text": "However, some cameras can also enforce the national speed limit when no reduced limit is displayed.",
-      "start": 21.009478,
-      "end": 25.106122,
+      "start": 32.471875,
+      "end": 38.995333,
       "cues": [
         {
-          "text": "However, some cameras can also enforce the",
-          "start": 21.009478,
-          "end": 22.893515,
+          "text": "However",
+          "start": 32.471875,
+          "end": 33.031791,
           "charStart": 435,
+          "charEnd": 442,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "some",
+          "start": 33.201041,
+          "end": 33.422416,
+          "charStart": 444,
+          "charEnd": 448,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "cameras",
+          "start": 33.435416,
+          "end": 33.891166,
+          "charStart": 449,
+          "charEnd": 456,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "can",
+          "start": 33.904166,
+          "end": 34.073457,
+          "charStart": 457,
+          "charEnd": 460,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "also",
+          "start": 34.086458,
+          "end": 34.398958,
+          "charStart": 461,
+          "charEnd": 465,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "enforce",
+          "start": 34.412,
+          "end": 34.88075,
+          "charStart": 466,
+          "charEnd": 473,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "the",
+          "start": 34.89375,
+          "end": 34.984916,
+          "charStart": 474,
           "charEnd": 477,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "national speed limit",
-          "start": 22.893515,
-          "end": 23.72966,
+          "text": "national",
+          "start": 34.997916,
+          "end": 35.401582,
           "charStart": 478,
-          "charEnd": 498,
-          "granularity": "phrase"
+          "charEnd": 486,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "when no reduced limit is displayed.",
-          "start": 23.72966,
-          "end": 25.106122,
+          "text": "speed",
+          "start": 35.414583,
+          "end": 35.766166,
+          "charStart": 487,
+          "charEnd": 492,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "limit",
+          "start": 35.779166,
+          "end": 36.091666,
+          "charStart": 493,
+          "charEnd": 498,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "when",
+          "start": 36.104708,
+          "end": 36.313041,
           "charStart": 499,
-          "charEnd": 534,
-          "granularity": "phrase"
+          "charEnd": 503,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "no",
+          "start": 36.326041,
+          "end": 36.508332,
+          "charStart": 504,
+          "charEnd": 506,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "reduced",
+          "start": 36.521375,
+          "end": 36.964083,
+          "charStart": 507,
+          "charEnd": 514,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "limit",
+          "start": 36.977083,
+          "end": 37.289583,
+          "charStart": 515,
+          "charEnd": 520,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "is",
+          "start": 37.302625,
+          "end": 37.406791,
+          "charStart": 521,
+          "charEnd": 523,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "displayed",
+          "start": 37.419791,
+          "end": 38.096874,
+          "charStart": 524,
+          "charEnd": 533,
+          "granularity": "WordBoundary"
         }
       ]
     },
     {
       "id": "scene-4",
       "asset": "licence",
-      "title": "Driving penalties",
+      "title": "PENALTIES FOR SPEEDING.",
       "assetPath": "library/licence.svg",
       "charStart": 535,
       "charEnd": 637,
       "text": "Getting caught speeding could result in a £100 fixed penalty and three points on your driving licence.",
-      "start": 25.106122,
-      "end": 29.662358,
+      "start": 38.995333,
+      "end": 45.816,
       "cues": [
         {
-          "text": "Getting caught speeding could result in a",
-          "start": 25.106122,
-          "end": 26.468934,
+          "text": "Getting",
+          "start": 38.995333,
+          "end": 39.346916,
           "charStart": 535,
+          "charEnd": 542,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "caught",
+          "start": 39.359916,
+          "end": 39.659416,
+          "charStart": 543,
+          "charEnd": 549,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "speeding",
+          "start": 39.672416,
+          "end": 40.050041,
+          "charStart": 550,
+          "charEnd": 558,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "could",
+          "start": 40.063041,
+          "end": 40.219291,
+          "charStart": 559,
+          "charEnd": 564,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "result",
+          "start": 40.232291,
+          "end": 40.635957,
+          "charStart": 565,
+          "charEnd": 571,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "in",
+          "start": 40.648958,
+          "end": 40.753124,
+          "charStart": 572,
+          "charEnd": 574,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "a",
+          "start": 40.766166,
+          "end": 40.805249,
+          "charStart": 575,
           "charEnd": 576,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
           "text": "£100",
-          "start": 26.468934,
-          "end": 27.23873,
+          "start": 40.81825,
+          "end": 41.7817909,
           "charStart": 577,
           "charEnd": 581,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "fixed penalty and",
-          "start": 27.23873,
-          "end": 28.11805,
+          "text": "fixed",
+          "start": 41.794791,
+          "end": 42.120332,
           "charStart": 582,
+          "charEnd": 587,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "penalty",
+          "start": 42.133333,
+          "end": 42.602083,
+          "charStart": 588,
+          "charEnd": 595,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "and",
+          "start": 42.615125,
+          "end": 42.758375,
+          "charStart": 596,
           "charEnd": 599,
-          "granularity": "phrase"
+          "granularity": "WordBoundary"
         },
         {
-          "text": "three points",
-          "start": 28.11805,
-          "end": 28.720136,
+          "text": "three",
+          "start": 42.771375,
+          "end": 43.031791,
           "charStart": 600,
-          "charEnd": 612,
-          "granularity": "phrase"
+          "charEnd": 605,
+          "granularity": "WordBoundary"
         },
         {
-          "text": "on your driving licence.",
-          "start": 28.720136,
-          "end": 29.662358,
+          "text": "points",
+          "start": 43.044791,
+          "end": 43.448457,
+          "charStart": 606,
+          "charEnd": 612,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "on",
+          "start": 43.461458,
+          "end": 43.565624,
           "charStart": 613,
-          "charEnd": 637,
-          "granularity": "phrase"
+          "charEnd": 615,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "your",
+          "start": 43.578666,
+          "end": 43.747957,
+          "charStart": 616,
+          "charEnd": 620,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "driving",
+          "start": 43.760958,
+          "end": 44.255749,
+          "charStart": 621,
+          "charEnd": 628,
+          "granularity": "WordBoundary"
+        },
+        {
+          "text": "licence",
+          "start": 44.26875,
+          "end": 44.906791,
+          "charStart": 629,
+          "charEnd": 636,
+          "granularity": "WordBoundary"
         }
       ]
     }
   ],
-  "duration": 29.662358,
-  "voice": "Daniel",
-  "source": "macOS say",
-  "timingMethod": "measured PCM phrase and sentence slices",
+  "duration": 45.816,
+  "previewAudio": "mixed.wav",
+  "voice": "en-GB-RyanNeural",
+  "source": "edge-tts",
+  "timingMethod": "Original Edge WordBoundary events",
   "offsetUnit": "utf-16-code-unit",
   "layout": {
     "stage": {

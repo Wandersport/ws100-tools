@@ -54,15 +54,10 @@
       <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Animated whiteboard">
         <defs>
           <pattern id="paper" width="307" height="251" patternUnits="userSpaceOnUse"></pattern>
-          <clipPath id="wipe-clip"><rect id="wipe-window" x="0" width="0" height="1080"></rect></clipPath>
         </defs>
         <rect width="1920" height="1080" fill="#FAF8F3"></rect>
         <rect width="1920" height="1080" fill="url(#paper)"></rect>
         <g id="scene-layer"></g>
-        <g id="wipe-layer" clip-path="url(#wipe-clip)" visibility="hidden">
-          <rect width="1920" height="1080" fill="#FAF8F3"></rect>
-          <rect width="1920" height="1080" fill="url(#paper)"></rect>
-        </g>
         <g id="pen" visibility="hidden" pointer-events="none" aria-hidden="true"></g>
       </svg>
     </div>

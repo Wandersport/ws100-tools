@@ -1,0 +1,315 @@
+{
+  "file": "m25-engine-test-1080p.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 1375,
+  "duration": 45.833333,
+  "bytes": 13300677,
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "audioCodec": "aac",
+  "audioRate": 48000,
+  "audioChannels": 2,
+  "audioDuration": 45.816,
+  "audioBitrate": 148832,
+  "faststart": true,
+  "fullDecode": true,
+  "timelineProbes": 242,
+  "repeatScreenshotSha256": "799073acaea60ddbfd2e4785dd80557b5e8b94f321efea245dcc2ab77efa9896",
+  "sources": {
+    "storyboard.json": "855864a8b8e831b1fc8c0e8011bce078cb821d6257e0eb9cb2825f09c467605c",
+    "narration.wav": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
+    "renderer.html": "d3102fc8893a59c3180faf541f6b26ac5c593fe99eade60b5720db9705b6c9e9",
+    "engine.js": "41f7fe70bcb3050d0447650f1f1ca0f56c9a9308e211e423efd1331981e4126e",
+    "library/orbital.svg": "4d52ab9a0298724afa3393e57699b25242e6d68f9a4677d57928fbe077158828",
+    "library/gantry.svg": "cc1a19261f971184ebc7ea27e292b8d40f1fe35f1e924b31d44f8a5e4d73cf6f",
+    "library/camera.svg": "419fe42d1ef07ceca28e7c931a18575ed8cdf5af5d2092a7890c6816066055a0",
+    "library/licence.svg": "36d11b7f674268c837c7b79c84af77365d25f1985a5c1aa59c3f3d6c448998da",
+    "library/hand.svg": "a49c838c579c3cb0e0f14506b3e081a921580d5294e92a8b537afcaa96890529"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "asset": "orbital",
+      "start": 0,
+      "end": 11.742708,
+      "completeAt": 9.633458000000001,
+      "units": 10,
+      "paths": 57,
+      "beats": [
+        {
+          "beat": "117 miles",
+          "cue": {
+            "start": 5.583875,
+            "end": 7.1724159,
+            "index": 10
+          },
+          "completeAt": 5.5188749999999995
+        },
+        {
+          "beat": "vehicles every day",
+          "cue": {
+            "start": 9.698458,
+            "end": 10.844291,
+            "index": 20
+          },
+          "completeAt": 9.633458000000001
+        }
+      ],
+      "speed": []
+    },
+    {
+      "id": "scene-2",
+      "asset": "gantry",
+      "start": 11.742708,
+      "end": 32.471875,
+      "completeAt": 30.219375,
+      "units": 9,
+      "paths": 44,
+      "beats": [
+        {
+          "beat": "70",
+          "cue": {
+            "start": 20.792208,
+            "end": 21.547416,
+            "index": 20
+          },
+          "completeAt": 20.727207999999997
+        },
+        {
+          "beat": "60",
+          "cue": {
+            "start": 22.06825,
+            "end": 22.537,
+            "index": 25
+          },
+          "completeAt": 22.003249999999998
+        },
+        {
+          "beat": "50",
+          "cue": {
+            "start": 22.784375,
+            "end": 23.201041,
+            "index": 26
+          },
+          "completeAt": 22.719375
+        },
+        {
+          "beat": "40",
+          "cue": {
+            "start": 23.839083,
+            "end": 24.307833,
+            "index": 29
+          },
+          "completeAt": 23.774082999999997
+        },
+        {
+          "beat": "legally enforceable",
+          "cue": {
+            "start": 30.284375,
+            "end": 31.573458,
+            "index": 43
+          },
+          "completeAt": 30.219375
+        }
+      ],
+      "speed": [
+        {
+          "value": 70,
+          "time": 20.792208
+        },
+        {
+          "value": 60,
+          "time": 22.06825
+        },
+        {
+          "value": 50,
+          "time": 22.784375
+        },
+        {
+          "value": 40,
+          "time": 23.839083
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "asset": "camera",
+      "start": 32.471875,
+      "end": 38.995333,
+      "completeAt": 36.261041,
+      "units": 6,
+      "paths": 30,
+      "beats": [
+        {
+          "beat": "national speed limit",
+          "cue": {
+            "start": 34.997916,
+            "end": 36.091666,
+            "index": 7
+          },
+          "completeAt": 34.932916
+        },
+        {
+          "beat": "no reduced limit",
+          "cue": {
+            "start": 36.326041,
+            "end": 37.289583,
+            "index": 11
+          },
+          "completeAt": 36.261041
+        }
+      ],
+      "speed": []
+    },
+    {
+      "id": "scene-4",
+      "asset": "licence",
+      "start": 38.995333,
+      "end": 45.816,
+      "completeAt": 45.476,
+      "units": 7,
+      "paths": 35,
+      "beats": [
+        {
+          "beat": "£100",
+          "cue": {
+            "start": 40.81825,
+            "end": 41.7817909,
+            "index": 7
+          },
+          "completeAt": 40.75325
+        },
+        {
+          "beat": "three points",
+          "cue": {
+            "start": 42.771375,
+            "end": 43.448457,
+            "index": 11
+          },
+          "completeAt": 42.706375
+        }
+      ],
+      "speed": []
+    }
+  ],
+  "frames": [
+    {
+      "name": "mid-draw-1.png",
+      "kind": "trace",
+      "frame": 164,
+      "time": 5.466666666666667,
+      "sceneId": "scene-1",
+      "completeAt": 9.633458000000001,
+      "completedUnits": 5,
+      "totalUnits": 10,
+      "completedPaths": 43,
+      "totalPaths": 57,
+      "active": {
+        "unit": 5,
+        "path": 0,
+        "length": 547.0970458984375,
+        "progress": 0.7792173782502241,
+        "x": 1668.232177734375,
+        "y": 613.7608032226562,
+        "beat": "117 miles"
+      },
+      "hand": {
+        "x": 1668.232177734375,
+        "y": 613.7608032226562,
+        "angle": -30.45866278684167,
+        "opacity": 1
+      },
+      "speed": null
+    },
+    {
+      "name": "scene-1.png",
+      "kind": "full",
+      "frame": 310,
+      "time": 10.333333333333334,
+      "sceneId": "scene-1",
+      "completeAt": 9.633458000000001,
+      "completedUnits": 10,
+      "totalUnits": 10,
+      "completedPaths": 57,
+      "totalPaths": 57,
+      "active": null,
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "scene-2.png",
+      "kind": "full",
+      "frame": 913,
+      "time": 30.433333333333334,
+      "sceneId": "scene-2",
+      "completeAt": 30.219375,
+      "completedUnits": 9,
+      "totalUnits": 9,
+      "completedPaths": 44,
+      "totalPaths": 44,
+      "active": null,
+      "hand": null,
+      "speed": 40
+    },
+    {
+      "name": "mid-draw-3.png",
+      "kind": "trace",
+      "frame": 1081,
+      "time": 36.03333333333333,
+      "sceneId": "scene-3",
+      "completeAt": 36.261041,
+      "completedUnits": 5,
+      "totalUnits": 6,
+      "completedPaths": 29,
+      "totalPaths": 30,
+      "active": {
+        "unit": 5,
+        "path": 0,
+        "length": 592.0234375,
+        "progress": 0.7115849789389704,
+        "x": 1612.2647705078125,
+        "y": 915.091796875,
+        "beat": "no reduced limit"
+      },
+      "hand": {
+        "x": 1612.2647705078125,
+        "y": 915.091796875,
+        "angle": -40.180935054764674,
+        "opacity": 1
+      },
+      "speed": null
+    },
+    {
+      "name": "scene-3.png",
+      "kind": "full",
+      "frame": 1146,
+      "time": 38.2,
+      "sceneId": "scene-3",
+      "completeAt": 36.261041,
+      "completedUnits": 6,
+      "totalUnits": 6,
+      "completedPaths": 30,
+      "totalPaths": 30,
+      "active": null,
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "scene-4.png",
+      "kind": "full",
+      "frame": 1371,
+      "time": 45.7,
+      "sceneId": "scene-4",
+      "completeAt": 45.476,
+      "completedUnits": 7,
+      "totalUnits": 7,
+      "completedPaths": 35,
+      "totalPaths": 35,
+      "active": null,
+      "hand": null,
+      "speed": null
+    }
+  ]
+}
