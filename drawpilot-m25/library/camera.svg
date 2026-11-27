@@ -1,10 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Blank matrix, camera and national speed limit" font-family="Arial,sans-serif"><g data-unit="" data-beat="" transform=""><g class="fill"><path d="M165 985 515 464 603 464 841 985Z" fill="#76828a"/></g><g class="outline"><path d="M165 985 515 464 603 464 841 985Z" fill="none" stroke="#25353b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M189 966 520 474M816 966 599 475" fill="none" stroke="#faf8f3" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M508 969 558 475" fill="none" stroke="#faf8f3" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="44 32"/></g></g><g data-unit="" data-beat="" transform=""><g class="fill"><path d="M179 801 178 302 216 296 220 801Z" fill="#a9b4ba"/><path d="M169 215 503 226 501 365 170 357Z" fill="#28343b"/><circle cx="206" cy="253.0" r="2" fill="#53626a"/><circle cx="206" cy="270.0" r="2" fill="#53626a"/><circle cx="206" cy="287.0" r="2" fill="#53626a"/><circle cx="206" cy="304.0" r="2" fill="#53626a"/><circle cx="206" cy="321.0" r="2" fill="#53626a"/><circle cx="223" cy="253.48" r="2" fill="#53626a"/><circle cx="223" cy="270.48" r="2" fill="#53626a"/><circle cx="223" cy="287.48" r="2" fill="#53626a"/><circle cx="223" cy="304.48" r="2" fill="#53626a"/><circle cx="223" cy="321.48" r="2" fill="#53626a"/><circle cx="240" cy="253.96" r="2" fill="#53626a"/><circle cx="240" cy="270.96" r="2" fill="#53626a"/><circle cx="240" cy="287.96" r="2" fill="#53626a"/><circle cx="240" cy="304.96" r="2" fill="#53626a"/><circle cx="240" cy="321.96" r="2" fill="#53626a"/><circle cx="257" cy="254.44" r="2" fill="#53626a"/><circle cx="257" cy="271.44" r="2" fill="#53626a"/><circle cx="257" cy="288.44" r="2" fill="#53626a"/><circle cx="257" cy="305.44" r="2" fill="#53626a"/><circle cx="257" cy="322.44" r="2" fill="#53626a"/><circle cx="274" cy="254.92" r="2" fill="#53626a"/><circle cx="274" cy="271.92" r="2" fill="#53626a"/><circle cx="274" cy="288.92" r="2" fill="#53626a"/><circle cx="274" cy="305.92" r="2" fill="#53626a"/><circle cx="274" cy="322.92" r="2" fill="#53626a"/><circle cx="291" cy="255.4" r="2" fill="#53626a"/><circle cx="291" cy="272.4" r="2" fill="#53626a"/><circle cx="291" cy="289.4" r="2" fill="#53626a"/><circle cx="291" cy="306.4" r="2" fill="#53626a"/><circle cx="291" cy="323.4" r="2" fill="#53626a"/><circle cx="308" cy="255.88" r="2" fill="#53626a"/><circle cx="308" cy="272.88" r="2" fill="#53626a"/><circle cx="308" cy="289.88" r="2" fill="#53626a"/><circle cx="308" cy="306.88" r="2" fill="#53626a"/><circle cx="308" cy="323.88" r="2" fill="#53626a"/><circle cx="325" cy="256.36" r="2" fill="#53626a"/><circle cx="325" cy="273.36" r="2" fill="#53626a"/><circle cx="325" cy="290.36" r="2" fill="#53626a"/><circle cx="325" cy="307.36" r="2" fill="#53626a"/><circle cx="325" cy="324.36" r="2" fill="#53626a"/><circle cx="342" cy="256.84" r="2" fill="#53626a"/><circle cx="342" cy="273.84" r="2" fill="#53626a"/><circle cx="342" cy="290.84" r="2" fill="#53626a"/><circle cx="342" cy="307.84" r="2" fill="#53626a"/><circle cx="342" cy="324.84" r="2" fill="#53626a"/><circle cx="359" cy="257.32" r="2" fill="#53626a"/><circle cx="359" cy="274.32" r="2" fill="#53626a"/><circle cx="359" cy="291.32" r="2" fill="#53626a"/><circle cx="359" cy="308.32" r="2" fill="#53626a"/><circle cx="359" cy="325.32" r="2" fill="#53626a"/><circle cx="376" cy="257.8" r="2" fill="#53626a"/><circle cx="376" cy="274.8" r="2" fill="#53626a"/><circle cx="376" cy="291.8" r="2" fill="#53626a"/><circle cx="376" cy="308.8" r="2" fill="#53626a"/><circle cx="376" cy="325.8" r="2" fill="#53626a"/><circle cx="393" cy="258.28" r="2" fill="#53626a"/><circle cx="393" cy="275.28" r="2" fill="#53626a"/><circle cx="393" cy="292.28" r="2" fill="#53626a"/><circle cx="393" cy="309.28" r="2" fill="#53626a"/><circle cx="393" cy="326.28" r="2" fill="#53626a"/><circle cx="410" cy="258.76" r="2" fill="#53626a"/><circle cx="410" cy="275.76" r="2" fill="#53626a"/><circle cx="410" cy="292.76" r="2" fill="#53626a"/><circle cx="410" cy="309.76" r="2" fill="#53626a"/><circle cx="410" cy="326.76" r="2" fill="#53626a"/><circle cx="427" cy="259.24" r="2" fill="#53626a"/><circle cx="427" cy="276.24" r="2" fill="#53626a"/><circle cx="427" cy="293.24" r="2" fill="#53626a"/><circle cx="427" cy="310.24" r="2" fill="#53626a"/><circle cx="427" cy="327.24" r="2" fill="#53626a"/><circle cx="444" cy="259.72" r="2" fill="#53626a"/><circle cx="444" cy="276.72" r="2" fill="#53626a"/><circle cx="444" cy="293.72" r="2" fill="#53626a"/><circle cx="444" cy="310.72" r="2" fill="#53626a"/><circle cx="444" cy="327.72" r="2" fill="#53626a"/><circle cx="461" cy="260.2" r="2" fill="#53626a"/><circle cx="461" cy="277.2" r="2" fill="#53626a"/><circle cx="461" cy="294.2" r="2" fill="#53626a"/><circle cx="461" cy="311.2" r="2" fill="#53626a"/><circle cx="461" cy="328.2" r="2" fill="#53626a"/><text x="234" y="409" font-size="30" font-weight="700" fill="#25353b" >NO LIMIT SHOWN</text></g><g class="outline"><path d="M179 801 178 302 216 296 220 801Z" fill="none" stroke="#25353b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M169 215 503 226 501 365 170 357Z" fill="none" stroke="#25353b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M187 235 484 244 483 343 188 337Z" fill="none" stroke="#89959a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform=""><g class="fill"><path d="M218 463 317 447 380 481 373 547 277 554 215 521Z" fill="#e9b642"/><path d="M282 492 380 481 373 547 277 554Z" fill="#f8d96f"/><path d="m307 497 32-4 13 9-34 5Z" fill="#645735"/><path d="M216 524h-10v13h28v-8" fill="#72818a"/><circle cx="327" cy="517" r="17" fill="#25353b"/><circle cx="327" cy="517" r="10" fill="#557487"/><circle cx="324" cy="513" r="4" fill="#d8f2f6"/><text x="117" y="855" font-size="24" font-weight="700" fill="#25353b" >HADECS3</text></g><g class="outline"><path d="M218 463 317 447 380 481 373 547 277 554 215 521Z" fill="none" stroke="#25353b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M218 463 282 492 380 481M282 492 277 554M236 487l28 12m-28 -3 25 11m-26 -2 23 10" fill="none" stroke="#25353b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M327 517 551 801M327 517 681 793" fill="none" stroke="#c89837" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="10 11"/></g></g><g data-unit="" transform="translate(534 742)"><g class="fill">
-<rect x="12" y="68" width="25" height="40" rx="7" fill="#25353b"/><rect x="127" y="68" width="25" height="40" rx="7" fill="#25353b"/>
-<path d="M6 75Q4 58 11 50l14-10 16-31Q73-1 123 9l17 32 14 9q8 11 4 36l-8 7-137-1Z" fill="#d49a5c"/>
-<path d="m29 41 16-27q36-9 74 0l15 27Z" fill="#506a78"/><path d="m41 36 10-17 34-3-20 20Z" fill="#849eaa"/>
-<path d="m12 56 35 5-3 10-32-6Zm140 0-34 5 3 10 31-6Z" fill="#fff5d6"/>
-<rect x="58" y="72" width="48" height="12" rx="2" fill="#fcf9ef"/></g>
-<g class="outline" fill="none" stroke="#25353b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-<path d="M6 75Q4 58 11 50l14-10 16-31Q73-1 123 9l17 32 14 9q8 11 4 36l-8 7-137-1Z"/><path d="m29 41 16-27q36-9 74 0l15 27Z"/>
-<path d="M18 92v12h17V94m94 0v10h17V92M19 80l27 3m74 0 26-3M54 61q28 4 55 0m-51 5h46"/>
-<path d="M13 57l30 5m79 0 29-5M23 43l-11 -4 -8 4 3 6m133 -6 11-4 8 4-3 6"/></g></g><g data-unit="" data-beat="national speed limit" transform=""><g class="fill"><path d="M1468 691V481h29v210Z" fill="#98a3a9"/><circle cx="1482" cy="347" r="133" fill="#fffdf6"/><defs><clipPath id="face"><circle cx="1482" cy="347" r="131"/></clipPath></defs><path clip-path="url(#face)" d="m1344 443 250 -250 38 40 -252 251Z" fill="#20262b"/></g><g class="outline"><path d="M1468 691V481h29v210Z" fill="none" stroke="#25353b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><circle cx="1482" cy="347" r="133" stroke="#25353b" stroke-width="5" fill="none"/></g></g><g data-unit="" data-beat="no reduced limit" transform=""><g class="fill"><text x="1482" y="773" font-size="78" font-weight="700" fill="#25353b" text-anchor="middle">70 MPH</text><text x="1482" y="837" font-size="54" font-weight="700" fill="#25353b" text-anchor="middle">NATIONAL LIMIT</text><text x="1482" y="899" font-size="47" font-weight="700" fill="#D62828" text-anchor="middle">STILL ENFORCED</text></g><g class="outline"><path d="M1191 914Q1474 918 1783 913" fill="none" stroke="#D62828" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="A gantry camera detects a car in the left lane below a blank matrix sign" data-hand-multiplier="1.45" font-family="Arial,sans-serif" fill="#25353b" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="aggregate" width="57" height="39" patternUnits="userSpaceOnUse">
+      <path d="M4 5l5-1m20 19h3m13-16h2" stroke="#35454b" stroke-width="1.6" opacity=".36"/>
+      <path d="M13 30l5-1m24 7h3" stroke="#d7d7ca" stroke-width="1.5" opacity=".4"/>
+    </pattern>
+    <pattern id="grass" width="61" height="38" patternUnits="userSpaceOnUse">
+      <path d="M4 28l6 2 4-5m26-14 7 2 5-3" fill="none" stroke="#798a74" stroke-width="1.6" opacity=".62"/>
+    </pattern>
+    <pattern id="matrix" width="15" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.8" fill="#515e63"/>
+    </pattern>
+  </defs>
+  <!-- Rolling verge and the flared approach to the gantry. -->
+  <g data-unit="">
+    <g class="fill">
+      <path d="M85 614Q163 568 254 585T448 581Q524 557 661 575T909 574Q1003 558 1084 589L1098 952Q638 980 81 953Z" fill="#e9ebde"/>
+      <path d="M85 650Q217 600 349 610T625 591Q844 579 1087 609L1098 952Q638 980 81 953Z" fill="#d9dfcc"/>
+      <path d="M85 650Q217 600 349 610T625 591Q844 579 1087 609L1098 952Q638 980 81 953Z" fill="url(#grass)"/>
+      <path d="M92 958Q233 759 518 584L703 584Q911 723 1080 954Q576 966 92 958Z" fill="#68747b"/>
+      <path d="M92 958Q233 759 518 584H552Q310 752 184 959Z" fill="#536068"/>
+      <path d="M825 958Q761 762 676 584H703Q911 723 1080 954Z" fill="#78838a"/>
+      <path d="M92 958Q233 759 518 584L703 584Q911 723 1080 954Q576 966 92 958Z" fill="url(#aggregate)"/>
+      <path d="M85 949Q234 743 514 583L518 584Q233 759 92 958Zm618-365 5-2Q926 721 1091 949l-11 5Q911 723 703 584Z" fill="#c8c9be"/>
+    </g>
+    <g class="outline" fill="none">
+      <path d="M83 953Q580 971 1098 952" stroke="#536154" stroke-width="3.5"/>
+      <path d="M92 958Q233 759 518 584M703 584Q911 723 1080 954" stroke="#334147" stroke-width="3.5"/>
+      <path d="M119 950Q248 763 526 586M696 586Q898 733 1056 948" stroke="#faf8ef" stroke-width="4"/>
+      <path d="M582 941l6-80m3-33 4-55m2-24 3-40m1-19 2-26m1-13 2-20m1-9 1-13m1-7v-9" stroke="#faf8ef" stroke-width="6"/>
+      <path d="M87 613q90-49 167-28t163-1m374-6q80 12 150-7t141 17" stroke="#a4af9a" stroke-width="2"/>
+    </g>
+  </g>
+  <!-- Corrugated safety rails taper toward the far end. -->
+  <g data-unit="">
+    <g class="fill" fill="#879699" stroke="#435457" stroke-width="2">
+      <path d="M95 883v38l8-9v-37Zm86-97v30l6-6v-30Zm98-91v21l5-4v-21Zm91-67v17l4-3v-16Z"/>
+      <path d="M1057 841v42l-8-10v-42Zm-76-86v29l-6-6v-29Zm-76-70v24l-5-6v-23Zm-86-65v17l-4-3v-16Z"/>
+      <path d="M91 878Q250 684 502 580v5Q256 697 91 898Z" fill="#c3ccca"/>
+      <path d="M725 582Q913 660 1079 857v19Q913 673 725 587Z" fill="#c3ccca"/>
+    </g>
+    <g class="outline" fill="none" stroke="#536367" stroke-width="2.6">
+      <path d="M91 878Q250 684 502 580M91 890Q256 692 502 584"/>
+      <path d="M725 582Q913 660 1079 857M725 586Q918 671 1079 868"/>
+    </g>
+  </g>
+  <!-- Bolted column on a concrete plinth and triangulated cantilever. -->
+  <g data-unit="">
+    <g class="fill" stroke="#34444a" stroke-width="3">
+      <path d="M122 704l70-5 29 11-75 7Z" fill="#d5d5c9"/>
+      <path d="M122 704l24 13 75-7v13l-75 8-24-12Z" fill="#a8ada4"/>
+      <path d="M141 702V293l24-7 17 8v408l-17 6Z" fill="#b4bfc0"/>
+      <path d="M165 292l17 2v408l-17 6Z" fill="#839499"/>
+      <path d="M165 294l569 17v14l-569-15Zm0 59 569-28v12l-569 33Z" fill="#afbcbd"/>
+      <path d="M175 314l57 34 53-33 55 27 55-25 49 20 52-17 49 12 45-10 42 7 47-4" fill="none" stroke-width="6"/>
+      <path d="M134 697l37-3 23 8-38 6Z" fill="#68787c"/>
+    </g>
+    <g class="outline" fill="none" stroke="#34444a" stroke-width="3">
+      <path d="M141 699V293l24-7 17 8M147 318v368" />
+      <path d="M165 294l569 17v26l-569 33"/>
+      <path d="M123 705l23 12 74-7m-73 11v7"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M250 268l351 7-1 128-351-7Z" fill="#abb7b9"/>
+      <path d="M257 276l335 7-1 111-335-6Z" fill="#263238"/>
+      <path d="M270 288l308 6v87l-308-6Z" fill="url(#matrix)"/>
+      <path d="M227 421h397v49H227Z" fill="#f2ecdb"/>
+      <text x="425" y="454" text-anchor="middle" font-size="26" font-weight="700">NO REDUCED LIMIT SHOWN</text>
+    </g>
+    <g class="outline" fill="none" stroke="#34444a">
+      <path d="M250 268l351 7-1 128-351-7Z" stroke-width="4"/>
+      <path d="M257 276l335 7-1 111-335-6Z" stroke-width="2.5"/>
+      <path d="M422 401v16" stroke-width="2"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill" stroke="#334147" stroke-width="3.5">
+      <path d="M718 319v24l-13 12 8 8 21-16v-27Z" fill="#91a0a4"/>
+      <path d="M666 352l63-27 41 24-60 31Z" fill="#ffe294"/>
+      <path d="M710 380l60-31-1 35-60 32Z" fill="#dca72f"/>
+      <path d="M666 352l44 28-1 36-44-28Z" fill="#f3c849"/>
+      <path d="M677 363l24 15-1 24-24-16Z" fill="#495257"/>
+      <ellipse cx="688" cy="382" rx="7" ry="9" fill="#1f313b"/>
+      <circle cx="686" cy="379" r="2" fill="#c2e5ec" stroke="none"/>
+    </g>
+    <g class="outline" fill="none" stroke="#34444a">
+      <path d="M666 352l63-27 41 24-1 35-60 32-44-28Z" stroke-width="3.5"/>
+      <path d="M721 390l33-17m-33 24 33-17" stroke-width="2"/>
+      <path d="M750 327l29-43h174" stroke-width="2"/>
+    </g>
+    <text class="fill" x="785" y="269" font-weight="700" font-size="32">HADECS3</text>
+  </g>
+  <!-- Front elevation. Both contact patches share the same road ordinate. -->
+  <g data-unit="" transform="translate(323 759)">
+    <g class="fill" stroke="#28383e" stroke-width="3">
+      <ellipse cx="89" cy="131" rx="104" ry="10" fill="#505b60" stroke="none"/>
+      <rect x="9" y="88" width="25" height="44" rx="7" fill="#30383c"/>
+      <rect x="145" y="88" width="25" height="44" rx="7" fill="#30383c"/>
+      <path d="M1 69l13-11 14-39q5-14 20-15 42-6 84 0 13 1 19 15l14 39 13 11v39l-8 9H9l-8-9Z" fill="#91bfcb"/>
+      <path d="M28 51l11-28q2-7 12-8 36-5 76 0 8 1 11 8l12 28q-61-6-122 0Z" fill="#dcecf0"/>
+      <path d="M41 45l30-24m-14 24 28-23" fill="none" stroke="white"/>
+      <path d="M3 62l-13-4v-9q11-3 21 4m165 9 13-4v-9q-12-3-22 4" fill="#779eaa"/>
+      <path d="M9 73l39 6-6 12-31-4Zm160 0-39 6 6 12 31-4Z" fill="#faf4d9"/>
+      <path d="M48 86h83l-11 15H59Z" fill="#445157"/>
+      <rect x="68" y="103" width="43" height="10" rx="2" fill="#faf8ee" stroke-width="1.5"/>
+    </g>
+    <g class="outline" fill="none" stroke="#28383e" stroke-width="3">
+      <path d="M1 69l13-11 14-39q5-14 20-15 42-6 84 0 13 1 19 15l14 39 13 11v39l-8 9H9l-8-9Z"/>
+      <path d="M13 60q74-14 151 0M39 69q47-5 98 0" stroke-width="2"/>
+      <path d="M10 117v10q0 5 5 5h14q5 0 5-5v-10m111 0v10q0 5 5 5h14q6 0 6-5v-10"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="outline" fill="none" stroke="#e5a12d" stroke-width="4" stroke-dasharray="11 10">
+      <path d="M688 382L370 810"/>
+      <path d="M688 382L478 828"/>
+    </g>
+  </g>
+  <!-- Roadside national limit sign on its own patch of verge. -->
+  <g data-unit="" data-beat="national speed limit">
+    <g class="fill">
+      <path d="M1222 600q90-23 171-16t156-3q124-12 246 20l-46 12q-250 13-527-6Z" fill="#d9dfcc"/>
+      <path d="M1222 600q90-23 171-16t156-3q124-12 246 20l-46 12q-250 13-527-6Z" fill="url(#grass)"/>
+      <ellipse cx="1525" cy="602" rx="49" ry="6" fill="#aab6a2"/>
+      <rect x="1497" y="395" width="22" height="207" rx="2" fill="#a6b2b6"/>
+      <path d="M1510 415h9v187h-9Z" fill="#829398"/>
+      <circle cx="1508" cy="325" r="131" fill="#aeb9ba"/>
+      <circle cx="1507" cy="322" r="125" fill="#fffef9"/>
+      <path d="M1386.6 355.3l154-153.7a125 125 0 0 1 87 87l-154 153.7a125 125 0 0 1-87-87Z" fill="#253137"/>
+    </g>
+    <g class="outline" fill="none" stroke="#34444a">
+      <circle cx="1508" cy="325" r="131" stroke-width="4"/>
+      <circle cx="1507" cy="322" r="125" stroke-width="2"/>
+      <path d="M1497 456v146h22V456" stroke-width="3"/>
+      <path d="M1223 606q132 13 267 3m42 0q136 7 259-7m-314-2-9-10m12 11 1-8m50 9 7-10" stroke="#79896f" stroke-width="2"/>
+    </g>
+  </g>
+  <g data-unit="" data-beat="no reduced limit" text-anchor="middle">
+    <g class="fill">
+      <rect x="1222" y="650" width="574" height="303" rx="18" fill="#eff0e5"/>
+      <text x="1509" y="766" font-size="91" font-weight="700">70 MPH</text>
+      <text x="1509" y="824" font-size="35" font-weight="700" letter-spacing="3">NATIONAL LIMIT</text>
+      <text x="1509" y="910" font-size="43" font-weight="700" fill="#b3352f">STILL ENFORCED</text>
+    </g>
+    <g class="outline" fill="none">
+      <rect x="1222" y="650" width="574" height="303" rx="18" stroke="#798778" stroke-width="3"/>
+      <path d="M1264 852q243 2 490-1" stroke="#b2b9a7" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

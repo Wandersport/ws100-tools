@@ -1,5 +1,5 @@
 {
-  "mp4Sha256": "fc4184b352aeabebb43477b469679090faa098613d18d6b66f271173f6213d88",
+  "mp4Sha256": "5cb45638bb6a13f2f824f2dbb9edbd7ebbd33a0d80c5360d5a3c714d693c5551",
   "completeAudioVideoDecode": true,
   "voice": "en-GB-RyanNeural",
   "rawEvents": 99,
@@ -12,22 +12,22 @@
   },
   "encodedMixLoudness": {
     "i": "-16.05",
-    "tp": "-1.56",
+    "tp": "-1.50",
     "lra": "2.50",
     "thresh": "-26.44"
   },
   "scratch": {
-    "intervals": 166,
-    "activeSeconds": 21.5263125,
-    "relativeRmsDb": -26.000007209123495,
+    "intervals": 183,
+    "activeSeconds": 21.854479166666668,
+    "relativeRmsDb": -25.999967948396694,
     "nonStrokeSamplesIdentical": true
   },
   "frameSha256": {
-    "mid-draw-1.png": "65d61e2d811bd28a8bf614217f43c84b776ce6c3309e4271fe8b0a0ed53984ff",
-    "scene-1.png": "80233bcbc0ab9fae246c33ea22ab013c5ba61e095f72a830fea6cece48dba4be",
+    "mid-draw-1.png": "79c1cfaa369562785bf589f47d9041fb140420356639ec451d2b83c544462835",
+    "scene-1.png": "b56d18d1210feb4708f3b092ab609028c1f62a2e44f51734d460eef3d632f1ea",
     "scene-2.png": "bf64926f0652ce76bedce9a24513011a3f39fb44bedd0c2e1cf1337fbf88dc65",
-    "mid-draw-3.png": "6db4cb6cd77303ce88ae7968c9223d9e02830dc19bb7fda149d7144ce483849e",
-    "scene-3.png": "bf01d05592ec0e61c572fe046da06242c284ac84027fdf0ba6bc6f929034d86c",
-    "scene-4.png": "de9c37f0830ed31b7f002953df1478b780ae1ca7225167fa0cf37b5b047de4c2"
+    "mid-draw-3.png": "74f1e55ef31deeaa23afdad19fbe29e6c78ed488bee0cf443c648d79ba42bea5",
+    "scene-3.png": "0195fea2c0c9662a8ed3156d25c2085f68f9b199da5c2ef238359e81cd5b4e62",
+    "scene-4.png": "76036ab96940cacc5e156536fc938e9a58fff8b7aa60caf9343c75018a61bf36"
   }
 }

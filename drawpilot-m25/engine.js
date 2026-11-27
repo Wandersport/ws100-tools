@@ -437,22 +437,23 @@
     const tracks = scheduleScene(scene, units);
     const motion = prepareMotion(drawing, units);
     group.style.display = "none";
-    return { ...scene, group, units, tracks, speed, motion, completeAt: units.at(-1)?.end ?? scene.start };
+    const handScale = HAND_SCALE * Number(drawing.dataset.handMultiplier || 1);
+    return { ...scene, group, units, tracks, speed, motion, handScale, completeAt: units.at(-1)?.end ?? scene.start };
   }
 
-  function positionHand(point, opacity) {
+  function positionHand(point, opacity, scale) {
     visible(pen, handEnabled && opacity > 0);
     if (!handEnabled || opacity <= 0) return null;
     const right = clamp((point.x - 1450) / 310, 0, 1);
     const bottom = clamp((point.y - 800) / 180, 0, 1);
     const angle = -6 - 31 * ease(right) - 25 * ease(bottom);
     pen.setAttribute("transform",
-      `translate(${point.x} ${point.y}) rotate(${angle}) scale(${HAND_SCALE}) translate(${-HAND_TIP.x} ${-HAND_TIP.y})`);
+      `translate(${point.x} ${point.y}) rotate(${angle}) scale(${scale}) translate(${-HAND_TIP.x} ${-HAND_TIP.y})`);
     pen.setAttribute("opacity", opacity);
     return { x: point.x, y: point.y, angle, opacity };
   }
 
-  function handDuring(tracks, time) {
+  function handDuring(tracks, time, scale) {
     const nextIndex = tracks.findIndex(({ path }) => path.start > time);
     const next = tracks[nextIndex]?.path;
     const prior = tracks[nextIndex === -1 ? tracks.length - 1 : nextIndex - 1]?.path;
@@ -463,20 +464,20 @@
         const outgoing = fraction < 0.5;
         const point = outgoing ? prior.to : next.from;
         const amount = ease(outgoing ? 2 * fraction : 2 * (1 - fraction));
-        return positionHand({ x: point.x + amount * 45, y: point.y + amount * 17 }, 1 - amount);
+        return positionHand({ x: point.x + amount * 45, y: point.y + amount * 17 }, 1 - amount, scale);
       }
       const amount = ease(fraction);
       const lift = Math.sin(fraction * Math.PI) * Math.min(13, travel * 0.18);
       return positionHand({ x: mix(prior.to.x, next.from.x, amount),
-        y: mix(prior.to.y, next.from.y, amount) - lift }, 1);
+        y: mix(prior.to.y, next.from.y, amount) - lift }, 1, scale);
     }
     if (prior && time - prior.end < 0.19) {
       const amount = ease(clamp((time - prior.end) / 0.19, 0, 1));
-      return positionHand({ x: prior.to.x + amount * 95, y: prior.to.y + amount * 37 }, 1 - amount);
+      return positionHand({ x: prior.to.x + amount * 95, y: prior.to.y + amount * 37 }, 1 - amount, scale);
     }
     if (next && next.start - time < 0.13) {
       const amount = ease(clamp((next.start - time) / 0.13, 0, 1));
-      return positionHand({ x: next.from.x + amount * 67, y: next.from.y + amount * 23 }, 1 - amount);
+      return positionHand({ x: next.from.x + amount * 67, y: next.from.y + amount * 23 }, 1 - amount, scale);
     }
     visible(pen, false);
     return null;
@@ -526,7 +527,7 @@
       }
     }
     for (const update of scene.motion) update(current);
-    const hand = showHand ? active ? positionHand(active, 1) : handDuring(scene.tracks, current) : null;
+    const hand = showHand ? active ? positionHand(active, 1, scene.handScale) : handDuring(scene.tracks, current, scene.handScale) : null;
     return { active, completedUnits, completedPaths, speed, hand };
   }
 

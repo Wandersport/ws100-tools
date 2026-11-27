@@ -754,7 +754,7 @@
     {
       "id": "scene-3",
       "asset": "camera",
-      "title": "CAMERAS ENFORCE BLANK SIGNS TOO.",
+      "title": "CAMERAS ENFORCE BLANK SIGNS TOO",
       "assetPath": "library/camera.svg",
       "charStart": 435,
       "charEnd": 534,
@@ -895,7 +895,7 @@
     {
       "id": "scene-4",
       "asset": "licence",
-      "title": "PENALTIES FOR SPEEDING.",
+      "title": "PENALTIES FOR SPEEDING",
       "assetPath": "library/licence.svg",
       "charStart": 535,
       "charEnd": 637,
