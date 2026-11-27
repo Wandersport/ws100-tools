@@ -51,6 +51,11 @@ th:nth-last-child(-n+2) { width: 19%; }
 td { white-space: pre-wrap; }
 tr:nth-child(even) td { background: #fafcf9; }
 footer { margin: 1.2rem .2rem; font-size: .9rem; }
+
+#mapping { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem 1rem; margin:1rem 0 }
+#mapping[hidden] { display:none }
+select { display:block; width:100%; min-width:0; max-width:100%; margin:.2rem 0 .5rem; padding:.55rem; font:inherit; color:inherit; background:white; border:1px solid #8fa398; border-radius:.35rem }
+#mapping label { min-width:0 }
 </style>
 </head>
 <body>
@@ -67,14 +72,14 @@ footer { margin: 1.2rem .2rem; font-size: .9rem; }
 <p class="hint" id="roster-limit">Free limit: 15 bookings, excluding the CSV header. <a id="limit-upgrade" href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Upgrade for more · $19</a></p>
 <label for="roster">Roster CSV</label>
 <textarea id="roster" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" aria-describedby="roster-limit" placeholder="crew_id,booking_id,project,start,end"></textarea>
-<div class="actions"><button type="button" id="check">Check overlaps</button><button type="button" id="demo">Load example</button></div>
+<div id="mapping" aria-label="Roster column mapping" hidden></div><label for="zone">Project time zone for local timestamps</label><select id="zone"></select><div class="actions"><button type="button" id="check">Check overlaps</button><button type="button" id="demo">Load example</button></div>
 <label for="file">Open a local CSV file</label>
 <input id="file" type="file" accept=".csv,text/csv,text/plain">
 <details><summary>CSV format and limits</summary>
 <ul>
-<li>Include <code>crew_id,booking_id,project,start,end</code> in any order. Extra named columns are ignored. Every row must have the same number of cells.</li>
+<li>Paste a comma- or semicolon-delimited export. Review the five column choices. Extra columns are ignored.</li>
 <li>Use a unique booking ID per crew member. Crew, booking and project cannot be blank. Wrap fields containing commas or line breaks in double quotes; double a quote inside a quoted field.</li>
-<li>Give every timestamp a date, time and UTC offset, e.g. <code>2026-11-25T09:30Z</code> or <code>2026-11-25T10:30:00+01:00</code>. Seconds are optional; fractional seconds are not supported. End must be later than start.</li>
+<li>Use local dates and times such as <code>2026-11-25 09:30</code> in the project time zone, or include an explicit offset such as <code>2026-11-25T09:30:00+01:00</code>. For repeated clock times supply the intended offset. Correct skipped clock times against the schedule.</li>
 <li>Use a UTF-8 CSV file up to 1 MiB.</li>
 </ul></details>
 </section>
@@ -104,49 +109,132 @@ footer { margin: 1.2rem .2rem; font-size: .9rem; }
     'A,B03,Doors,2026-11-25T10:30Z,2026-11-25T11:00Z'].join('\n');
   const fail = message => { throw new Error(message); };
 
-  // Yield one logical CSV record at a time, including newlines inside quoted cells.
-  function* records(source) {
-    let i = source.charCodeAt(0) === 0xfeff ? 1 : 0, number = 1;
-    while (i < source.length) {
-      const row = [];
-      for (;;) {
-        let value;
-        if (source[i] === '"') {
-          const start = ++i;
-          for (;;) {
-            const quote = source.indexOf('"', i);
-            if (quote < 0) fail(`CSV record ${number}: quoted cell is not closed.`);
-            i = quote + 1;
-            if (source[i] !== '"') {
-              value = source.slice(start, quote).replace(/""/g, '"');
-              break;
-            }
-            i++;
-          }
-          if (i < source.length && ![',', '\r', '\n'].includes(source[i]))
-            fail(`CSV record ${number}: unexpected text after a closing quote.`);
-        } else {
-          const start = i;
-          while (i < source.length && source[i] !== ',' && source[i] !== '\n' && source[i] !== '\r') {
-            if (source[i] === '"') fail(`CSV record ${number}: unexpected quote in an unquoted cell.`);
-            i++;
-          }
-          value = source.slice(start, i);
-        }
-        row.push(value);
-        if (source[i] === ',') { i++; continue; }
-        if (source[i] === '\r') i++;
-        if (source[i] === '\n') i++;
-        break;
-      }
-      yield row;
-      number++;
-    }
-  }
 
+  const fields = [
+    ['crew_id','Crew ID','crew id|crew|crew member|employee id|employee|worker|person|resource|staff name|staff id|name'],
+    ['booking_id','Booking ID','booking id|booking|shift id|assignment id|job number|booking number'],
+    ['project','Project','project|project name|production|job|job name|event|show'],
+    ['start','Start','start|start time|shift start|start date time|begin|from|call time'],
+    ['end','End','end|end time|shift end|end date time|finish|to|wrap time']
+  ];
+
+// Detect the separator outside quoted header cells. Excel may declare it on line one.
+function readCSV(text) {
+  if (text.length > 1048576 || new TextEncoder().encode(text).length > 1048576)
+    throw Error('CSV exceeds the 1 MiB limit.');
+  let source = text.trimStart();
+  const directive = /^sep=([,;])[ \t]*(?:\r\n|\r|\n)/i.exec(source);
+  if (directive) source = source.slice(directive[0].length).trimStart();
+  let delimiter = directive?.[1];
+  if (!delimiter) {
+    let quoted = false, commas = 0, semis = 0;
+    for (const ch of source) {
+      if (ch === '"') quoted = !quoted;
+      if (quoted) continue;
+      if (ch === '\n' || ch === '\r') break;
+      if (ch === ',') commas++;
+      if (ch === ';') semis++;
+    }
+    delimiter = semis > commas ? ';' : ',';
+  }
+  const rows = [];
+  let cells = [], value = '', quoted = false, closed = false;
+  for (let i = 0; i <= source.length; i++) {
+    const ch = source[i];
+    if (quoted) {
+      if (ch === undefined) throw Error('Close the quoted field in CSV record ' + (rows.length + 1) + '.');
+      if (ch !== '"') value += ch;
+      else if (source[i+1] === '"') { value += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (ch === delimiter || ch === '\r' || ch === '\n' || ch === undefined) {
+      const blank = !cells.length && !value.trim() && !closed;
+      cells.push(value.trim());
+      if (ch !== delimiter) {
+        if (!blank) rows.push(cells);
+        if (rows.length > 16) throw rowLimitExceeded;
+        cells = [];
+        if (ch === '\r' && source[i+1] === '\n') i++;
+      } else if (cells.length >= 512) throw Error('Use at most 512 CSV columns.');
+      value = ''; closed = false;
+    } else if (closed) {
+      if (ch !== ' ' && ch !== '\t') throw Error('Unexpected text after a closing quote.');
+    } else if (ch === '"') {
+      if (value.trim()) throw Error('Double any quote inside a quoted field.');
+      value = ''; quoted = true;
+    } else value += ch;
+  }
+  return rows;
+}
+const normalize = name => name.normalize('NFKD').toLowerCase().replace(/#/g,'number').replace(/[^a-z0-9]/g,'');
+let headerKey;
+function showMapping(header) {
+  const key = JSON.stringify(header);
+  if (key === headerKey) return;
+  headerKey = key;
+  const box = document.getElementById('mapping');
+  box.replaceChildren();
+  box.hidden = !header.length;
+  if (!header.length) return;
+  const normalized = header.map(normalize);
+  for (const [field, label, aliases] of fields) {
+    const select = document.createElement('select');
+    select.id = 'map-' + field;
+    select.add(new Option('Choose column', ''));
+    header.forEach((text, i) => select.add(new Option((i+1) + '. ' + (text || '(unnamed)'), i)));
+    for (const alias of aliases.split('|')) {
+      const idx = normalized.indexOf(normalize(alias));
+      if (idx >= 0 && normalized.lastIndexOf(normalize(alias)) === idx) { select.value = String(idx); break; }
+    }
+    const wrap = document.createElement('label');
+    wrap.append(label, select);
+    box.append(wrap);
+  }
+}
+function mapped(field) {
+  const value = document.getElementById('map-' + field)?.value;
+  return value ? Number(value) : -1;
+}
+function mappingFor(rows, required) {
+  const header = rows[0] || [];
+  showMapping(header);
+  if (rows.length < 2) throw Error('Add a header and at least one data row.');
+  const used = new Set();
+  for (const [field, label] of fields) {
+    const idx = mapped(field);
+    if (idx < 0 && required.includes(field)) throw Error('Choose a column for ' + label + '.');
+    if (idx < 0) continue;
+    if (used.has(idx)) throw Error('Choose a different column for each field.');
+    used.add(idx);
+  }
+  rows.slice(1).forEach((row,i) => {
+    if (row.length !== header.length) throw Error('CSV record ' + (i+2) + ' has ' + row.length + ' cells. Expected ' + header.length + '.');
+  });
+}
+
+  const zone = el('zone'), localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  for (const name of [...new Set(['UTC',localZone,...Intl.supportedValuesOf('timeZone')])].sort())
+    zone.add(new Option(name,name));
+  zone.value = localZone;
+  let formatter;
+  function zoneOffset(instant) {
+    const parts = Object.fromEntries(formatter.formatToParts(instant).map(p => [p.type,p.value]));
+    const date = new Date(0);
+    date.setUTCFullYear(+parts.year,+parts.month-1,+parts.day);
+    date.setUTCHours(+parts.hour,+parts.minute,+parts.second,0);
+    return date.getTime() - instant;
+  }
+  function resolveLocal(wall,label) {
+    // Test the offsets on either side of a transition against the actual clock.
+    const day = 86400000;
+    const offsets = new Set([zoneOffset(wall-day*2),zoneOffset(wall),zoneOffset(wall+day*2)]);
+    const matches = [...offsets].map(offset => wall-offset).filter(t => t+zoneOffset(t) === wall);
+    if (!matches.length) fail(`${label}: nonexistent local time in ${zone.value}. Check the scheduled time.`);
+    if (matches.length > 1) fail(`${label}: ambiguous local time in ${zone.value}. Supply the intended UTC offset.`);
+    return matches[0];
+  }
   function timestamp(text, label) {
-    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?(Z|([+-])(\d{2}):(\d{2}))$/.exec(text);
-    if (!m) fail(`${label}: use YYYY-MM-DDTHH:MM[:SS] followed by Z or ±HH:MM.`);
+    const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(Z|([+-])(\d{2}):(\d{2}))?$/.exec(text);
+    if (!m) fail(`${label}: use YYYY-MM-DD HH:MM with optional seconds and optional Z or ±HH:MM.`);
     const year = +m[1], month = +m[2], day = +m[3], h = +m[4], min = +m[5], sec = +(m[6] || 0);
     const offH = +(m[9] || 0), offM = +(m[10] || 0);
     if (year < 1 || month < 1 || month > 12 || day < 1 || day > 31 || h > 23 || min > 59 || sec > 59)
@@ -157,27 +245,17 @@ footer { margin: 1.2rem .2rem; font-size: .9rem; }
     if (date.getUTCDate() !== day) fail(`${label}: invalid day for this month.`);
     date.setUTCHours(h, min, sec, 0);
     const offset = (m[8] === '-' ? -1 : 1) * (offH * 60 + offM);
-    date.setTime(date.getTime() - offset * 60000);
+    date.setTime(m[7] ? date.getTime() - offset * 60000 : resolveLocal(date.getTime(),label));
     if (date.getUTCFullYear() < 1 || date.getUTCFullYear() > 9999) fail(`${label}: UTC date is outside years 0001–9999.`);
     return date.getTime();
   }
 
   function readRoster(source) {
-    if (source.length > byteLimit || new TextEncoder().encode(source).length > byteLimit)
-      fail('Input exceeds 1 MiB of UTF-8 CSV. Split the roster by crew.');
-    const iterator = records(source);
-    const header = iterator.next().value;
-    if (!header) fail('Paste roster CSV or choose a file first.');
-    if (header.some(h => !h.trim())) fail('CSV header contains a missing column name.');
-    if (new Set(header).size !== header.length) fail('Duplicate CSV header. Use each column name only once.');
-    const columns = required.map(h => header.indexOf(h));
-    const missing = required.filter((_, i) => columns[i] < 0);
-    if (missing.length) fail(`Missing required header: ${missing.join(', ')}.`);
-    const rows = [];
-    for (const row of iterator) {
-      if (rows.length === rowLimit) throw rowLimitExceeded;
-      rows.push(row);
-    }
+    const parsed = readCSV(source);
+    mappingFor(parsed, required);
+    const header = parsed[0], rows = parsed.slice(1);
+    const columns = required.map(mapped);
+    formatter = new Intl.DateTimeFormat('en-GB',{timeZone:zone.value,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
     const crews = new Map();
     for (const [index, row] of rows.entries()) {
       const label = `CSV record ${index + 2}`;
@@ -263,8 +341,12 @@ footer { margin: 1.2rem .2rem; font-size: .9rem; }
   roster.addEventListener('input', () => {
     revision++;
     file.value = '';
+    try { showMapping(readCSV(roster.value)[0] || []); } catch { showMapping([]); }
     clear();
     message('idle', 'Roster changed. Check overlaps to update the report.');
+  });
+  for (const control of [zone,el('mapping')]) control.addEventListener('change', () => {
+    clear(); message('idle','Settings changed. Check overlaps to update the report.');
   });
   el('check').addEventListener('click', () => { revision++; check(roster.value); });
   el('demo').addEventListener('click', () => {
@@ -277,6 +359,7 @@ footer { margin: 1.2rem .2rem; font-size: .9rem; }
     const current = ++revision, chosen = file.files[0];
     clear();
     roster.value = '';
+    showMapping([]);
     if (!chosen) { message('idle', 'No file selected.'); return; }
     if (chosen.size > byteLimit) { message('error', 'Cannot open file: exceeds 1 MiB. Split the roster by crew.'); return; }
     message('idle', 'Reading local file…');

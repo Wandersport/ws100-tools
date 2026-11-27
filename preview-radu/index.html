@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Radu &amp; Alex Fontanería, Gas y Calefacción · Vista previa privada</title>
+<style>
+:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper) }
+* { box-sizing:border-box }
+body { margin:0; padding-bottom:calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+html { scroll-padding-bottom:5.5rem }
+.wrap { width:min(70rem,calc(100% - 2.5rem)); margin-inline:auto }
+.site-header { background:var(--paper) }
+.site-header .wrap { min-height:4rem; display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; justify-content:space-between; align-items:center; padding-block:.65rem }
+.site-header strong { font-size:1.05rem }
+nav { display:flex; flex-wrap:wrap; gap:.25rem 1rem }
+nav a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650 }
+a { color:inherit; text-underline-offset:.22em }
+:focus-visible { outline:3px solid var(--focus); outline-offset:4px }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font-family:Georgia,serif; font-weight:500; line-height:1.04; letter-spacing:-.045em }
+h1 { max-width:15ch; font-size:clamp(2.75rem,7.7vw,5.5rem); overflow-wrap:anywhere }
+h2 { font-size:clamp(2.25rem,5vw,3.75rem) }
+.hero { color:var(--hero-text); background:var(--hero); padding:clamp(2.65rem,6vw,5.5rem) 0 }
+.hero .wrap { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:2rem; align-items:end }
+.hero .intro { max-width:42ch; margin-top:1rem; font-size:clamp(1rem,2vw,1.25rem) }
+.hero aside { position:relative; isolation:isolate; overflow:hidden; padding:1.45rem }
+
+.preview { background:#f4e7c5; color:#3f2d16; padding:.5rem 0; font-size:.82rem }
+section.block { padding-block:clamp(2rem,6vw,4rem) }
+#servicios { border-bottom:1px solid var(--line) }
+#servicios ul { list-style:none; padding:0; margin:1.5rem 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem }
+#servicios li { padding:1.1rem; border:1px solid var(--line); background:var(--card) }
+#servicios h3 { font-size:1.12rem }
+#servicios li p { margin-top:.35rem }
+.visit { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.25rem }
+.visit article { min-width:0; background:var(--card); border-radius:.55rem; padding:clamp(1rem,4vw,1.65rem); overflow-wrap:anywhere }
+.visit h3 { margin-bottom:.8rem }
+.visit dl { margin:0 }
+.visit dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.15rem 1rem; border-bottom:1px solid var(--line); padding:.45rem 0 }
+.visit dl div:last-child { border-bottom:0 }
+.visit dd { margin:0 }
+address { font-style:normal; margin-bottom:.8rem }
+.button { display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem; border:1px solid transparent; border-radius:.35rem; padding:.5rem .9rem; background:var(--action); color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer }
+.hero .button { background:var(--accent); color:var(--accent-text) }
+.contact-bar { position:fixed; z-index:1; inset:auto 0 0; display:flex; justify-content:center; padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background:var(--paper); border-top:1px solid var(--line) }
+.contact-bar .button { background:var(--action); text-align:center }
+@media(max-width:42rem) {
+  .hero .wrap,.visit { grid-template-columns:1fr }
+  #servicios ul { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+.site-header { border-bottom:1px solid var(--line) }
+.area { margin-bottom:.8rem; font-size:.84rem; font-weight:700; letter-spacing:.035em }
+.hero-actions,.contact-links { display:flex; flex-wrap:wrap; gap:.55rem }
+.hero-actions { margin-top:1.25rem }
+.hero .button.secondary { background:transparent; border-color:currentColor; color:var(--hero-text) }
+.feature { display:block; font-size:clamp(1.9rem,5vw,3.35rem); line-height:1.08; font-weight:750; letter-spacing:-.035em }
+.feature-detail { margin-top:.45rem; font-weight:650 }
+.proof { margin-top:.8rem; font-size:.9rem }
+.motif { position:absolute; z-index:-1; display:block; color:inherit; opacity:.23; pointer-events:none }
+.motif::before,.motif::after { content:""; position:absolute }
+.contact-links { margin-top:.75rem }
+.contact-links a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650 }
+.contact-bar .wrap { display:flex; justify-content:center; gap:.45rem; width:min(100%,35rem) }
+.contact-bar .button { flex:1; font-size:.9rem; padding-inline:.5rem }
+.contact-bar .button.secondary { color:var(--action); background:var(--paper); border-color:var(--action) }
+@media(max-width:32rem) {
+  .site-header .wrap { column-gap:.6rem }
+  .site-header nav { gap:.85rem }
+  .site-header nav a { font-size:.9rem }
+  .hero .wrap { gap:1.25rem }
+  #servicios ul { grid-template-columns:1fr }
+}
+:root { --ink:#102b3b; --paper:#f1f8f7; --card:#e2f0ed; --line:#abc9c6; --hero:#103643; --hero-text:#f3fffb; --accent:#a5edda; --accent-text:#103643; --action:#13574f; --focus:#d27536 }
+h1,h2 { font-family:system-ui,sans-serif; font-weight:780; letter-spacing:-.055em }
+.hero aside { background:linear-gradient(135deg,#214b57,#163943); border-radius:1.25rem }
+.motif { border:3px solid currentColor; border-left:0; border-bottom:0; border-radius:0 2.6rem 0 0; width:82%; height:70%; inset:1rem 0 auto auto }
+.motif::before { inset:1rem 1rem -1rem 1rem; border:inherit; border-radius:inherit }
+.motif::after { inset:2rem 2rem -2rem 2rem; border:inherit; border-radius:inherit }
+#servicios li { border-left:3px solid var(--action) }
+</style>
+</head>
+<body>
+<p id="preview-note" class="preview"><span class="wrap" style="display:block">Propuesta de rediseño rápido — Vista previa privada preparada por Daniel</span></p>
+<header class="site-header">
+  <div class="wrap">
+    <strong>Radu &amp; Alex Fontanería, Gas y Calefacción</strong>
+    <nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#visita">Contacto y ubicación</a></nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="area">Torrejón de Ardoz · Madrid</p>
+        <h1>Fontanería, gas y calefacción</h1>
+        <p class="intro">Reparaciones e instalaciones en Torrejón de Ardoz. Pide presupuesto sin compromiso.</p>
+        <div class="hero-actions">
+          <a class="button" href="tel:+34658190615">Llamar al 658 190 615</a>
+<a class="button secondary" href="https://wa.me/34658190615">WhatsApp</a>
+        </div>
+      </div>
+      <aside aria-label="Información destacada">
+        <span class="motif" aria-hidden="true"></span>
+        <strong class="feature">24 h</strong>
+        <p class="feature-detail">Urgencias de fontanería</p>
+        <p class="proof">4,8 estrellas (45 opiniones)</p>
+      </aside>
+    </div>
+  </div>
+  <section id="servicios" class="wrap block" aria-labelledby="services-title">
+    <h2 id="services-title">Servicios</h2>
+    <ul id="services-list">
+      <li><h3>Fugas de agua</h3><p>Localización y reparación de fugas.</p></li>
+<li><h3>Calderas y radiadores</h3><p>Trabajos en calderas, radiadores e instalaciones de calefacción.</p></li>
+<li><h3>Cambio de bañera</h3><p>Sustitución de la bañera por un plato de ducha.</p></li>
+<li><h3>Certificados de gas</h3><p>Consulta por el certificado de tu instalación.</p></li>
+<li><h3>Ascendentes y bajantes</h3><p>Trabajos en conducciones verticales de agua y desagüe.</p></li>
+<li><h3>Reformas de baño</h3><p>Reforma tu baño y adapta sus instalaciones.</p></li>
+    </ul>
+  </section>
+  <section id="visita" class="wrap block" aria-labelledby="visit-title">
+    <h2 id="visit-title">Contacto y ubicación</h2>
+    <div class="visit">
+      <article>
+        <h3>Urgencias y presupuestos</h3>
+        
+        <p>Atención de urgencias 24 horas. Para otros trabajos, consulta disponibilidad y pide presupuesto sin compromiso.</p>
+      </article>
+      <article>
+        <h3>Ubicación y contacto</h3>
+        <address>C/ Chinchón, 1, 1A, 28850 Torrejón de Ardoz, Madrid</address>
+        <div class="contact-links">
+          <a href="tel:+34658190615">Llamar al 658 190 615</a>
+<a href="https://wa.me/34658190615">WhatsApp</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<div class="contact-bar" role="region" aria-label="Contacto directo">
+  <div class="wrap">
+    <a class="button" href="tel:+34658190615">Llamar al 658 190 615</a>
+<a class="button secondary" href="https://wa.me/34658190615">WhatsApp</a>
+  </div>
+</div>
+</body>
+</html>

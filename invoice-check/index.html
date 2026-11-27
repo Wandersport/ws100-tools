@@ -58,6 +58,11 @@ li { margin-top:6px; overflow-wrap:anywhere }
 footer { border-top:1px solid var(--line); margin:26px auto; padding-top:13px; color:var(--dim); font-size:.78rem }
 @media(max-width:780px) { .workspace { grid-template-columns:1fr } .intro { padding-top:22px } }
 @media(max-width:450px) { .fields { grid-template-columns:1fr } header { padding:14px 0 } }
+
+#mapping { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem 1rem; margin:1rem 0 }
+#mapping[hidden] { display:none }
+select { display:block; width:100%; min-width:0; max-width:100%; margin:.2rem 0 .5rem; padding:.55rem; font:inherit; color:inherit; background:white; border:1px solid #8fa398; border-radius:.35rem }
+#mapping label { min-width:0 }
 </style>
 </head>
 <body>
@@ -67,12 +72,12 @@ footer { border-top:1px solid var(--line); margin:26px auto; padding-top:13px; c
 <div class="offers"><a class="upgrade" href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Get Invoice Check · $29</a><a href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">Spreadsheet reconciliation service · $149</a></div></section>
 <div class="workspace">
 <section class="card" aria-labelledby="entry"><p class="eyebrow">01 / Source figures</p><h2 id="entry">Enter the invoice</h2>
-<label for="lines">Invoice lines (CSV)</label><p id="lines-hint" class="hint">Free limit: 15 line items, excluding the CSV header. <a id="limit-upgrade" href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Upgrade for more · $29</a></p>
+<label for="file">Choose or drop a CSV file here</label><input id="file" type="file" accept=".csv,text/csv,text/plain"><label for="lines">Or paste invoice lines</label><p id="lines-hint" class="hint">Free limit: 15 line items, excluding the CSV header. <a id="limit-upgrade" href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Upgrade for more · $29</a></p>
 <textarea id="lines" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="lines-hint" placeholder="line_id,quantity,unit_price,line_total"></textarea>
-<div class="fields"><div><label for="tax">Tax amount</label><input id="tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 0.00"></div><div><label for="total">Stated invoice total</label><input id="total" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 575.96"></div></div>
-<p class="hint" id="money-hint">Use amounts, not percentages. Enter 0 for no tax.</p>
+<div id="mapping" aria-label="Invoice column mapping" hidden></div><div class="fields"><div><label for="tax">Tax amount</label><input id="tax" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 0.00"></div><div><label for="total">Stated invoice total</label><input id="total" type="text" inputmode="decimal" autocomplete="off" aria-describedby="money-hint" placeholder="e.g. 575.96"></div></div>
+<p class="hint" id="money-hint">Mapped tax and total apply to the whole invoice. Supply each once or repeat the same amount. For unmapped columns, enter the amounts above. Enter 0 for no tax.</p>
 <div class="actions"><button type="button" id="check">Check invoice</button><button type="button" id="demo">Load demo</button></div>
-<details><summary>CSV format &amp; limits</summary><p class="how">Use this header in order: <code>line_id,quantity,unit_price,line_total</code>. Quote fields containing commas or newlines; double embedded quotes. Give each line a unique ID and a positive whole-number quantity. Amounts must be nonnegative, with a decimal point if needed and at most two decimal places. Omit currency signs and thousands separators. Limit: 1 MiB of UTF-8 CSV and 1,024 characters per number.</p></details>
+<details><summary>CSV format &amp; limits</summary><p class="how">Use one invoice per check. Invoice IDs may repeat. With a line_id column, each line ID must be unique. Quantities are positive whole numbers. Prices accept 1,234.56 or 1.234,56, grouped spaces and currency symbols. A separator followed by three digits denotes thousands. Use UTF-8 CSV up to 1 MiB.</p></details>
 </section>
 <section class="card results" aria-labelledby="review"><p class="eyebrow">02 / Arithmetic review</p><h2 id="review">Check results</h2>
 <p id="status" role="status" aria-live="polite" aria-atomic="true" data-state="idle">Ready for an invoice.</p>
@@ -86,9 +91,16 @@ footer { border-top:1px solid var(--line); margin:26px auto; padding-top:13px; c
 const byId = id => document.getElementById(id);
 const lines = byId('lines'), tax = byId('tax'), total = byId('total');
 const statusBox = byId('status'), outcome = byId('invoice-outcome'), findings = byId('findings');
-const expectedHeader = ['line_id', 'quantity', 'unit_price', 'line_total'];
-const maxBytes = 1024 * 1024, maxRows = 15, maxNumber = 1024;
-const rowLimitExceeded = Symbol();
+
+const fields = [
+  ['id','Invoice ID / line ID','invoice id|invoice number|invoice no|inv no|inv number|invoice|doc number|txn number|num|reference|line id'],
+  ['qty','Qty','qty|quantity|item quantity|item qty|line quantity|sales item line detail qty'],
+  ['unit','Unit Price','unit price|unit amount|rate|item rate|price|sales price|unit cost|sales item line detail unit price'],
+  ['line','Line Total','line total|line amount|amount|item amount|net amount|extended price|extended amount'],
+  ['tax','Tax','invoice tax|total tax|tax total|tax amount|tax|sales tax|VAT amount|VAT'],
+  ['total','Invoice Total','invoice total|total amount|grand total|total amt|total|gross total']
+];
+const maxNumber = 1024, maxRows = 15, rowLimitExceeded = Symbol();
 function displayState(node, state, text) { node.dataset.state = state; node.textContent = text; }
 function clearReview() {
   for (const id of ['subtotal','expected','stated']) byId(id).textContent = '—';
@@ -102,46 +114,111 @@ function reset() {
   displayState(outcome, 'stale', 'No current comparison.');
   displayState(statusBox, 'stale', 'Inputs changed — check the invoice again.');
 }
-for (const field of [lines,tax,total]) field.addEventListener('input', reset);
-// Read one logical CSV record at a time. Reject excess columns or rows before
-// allocating arrays for the rest of the paste. Track physical lines for repair.
-function* records(source) {
-  let cells = [], field = '', quoted = false, closed = false, line = 1, start = 1, count = 0;
-  let i = source.charCodeAt(0) === 0xfeff ? 1 : 0;
-  for (; i <= source.length; i++) {
-    const end = i === source.length, ch = source[i];
-    const newline = ch === '\r' || ch === '\n';
-    if (quoted) {
-      if (end) throw Error(`Row starting at CSV line ${start}: close the quoted field.`);
-      if (ch === '"') {
-        if (source[i+1] === '"') { field += '"'; i++; } else { quoted = false; closed = true; }
-      } else if (newline) {
-        field += '\n'; if (ch === '\r' && source[i+1] === '\n') i++; line++;
-      } else field += ch;
-      continue;
+
+// Detect the separator outside quoted header cells. Excel may declare it on line one.
+function readCSV(text) {
+  if (text.length > 1048576 || new TextEncoder().encode(text).length > 1048576)
+    throw Error('CSV exceeds the 1 MiB limit.');
+  let source = text.trimStart();
+  const directive = /^sep=([,;])[ \t]*(?:\r\n|\r|\n)/i.exec(source);
+  if (directive) source = source.slice(directive[0].length).trimStart();
+  let delimiter = directive?.[1];
+  if (!delimiter) {
+    let quoted = false, commas = 0, semis = 0;
+    for (const ch of source) {
+      if (ch === '"') quoted = !quoted;
+      if (quoted) continue;
+      if (ch === '\n' || ch === '\r') break;
+      if (ch === ',') commas++;
+      if (ch === ';') semis++;
     }
-    if (end || newline || ch === ',') {
-      if (end && !cells.length && !field && !closed) break;
-      cells.push(field); field = ''; closed = false;
-      if (ch === ',') {
-        if (cells.length === 4) throw Error(`Row starting at CSV line ${start}: expected 4 columns. Remove extra columns or quote a comma within a field.`);
-      } else {
-        if (++count > maxRows + 1) throw rowLimitExceeded;
-        yield { cells, start }; cells = [];
+    delimiter = semis > commas ? ';' : ',';
+  }
+  const rows = [];
+  let cells = [], value = '', quoted = false, closed = false;
+  for (let i = 0; i <= source.length; i++) {
+    const ch = source[i];
+    if (quoted) {
+      if (ch === undefined) throw Error('Close the quoted field in CSV record ' + (rows.length + 1) + '.');
+      if (ch !== '"') value += ch;
+      else if (source[i+1] === '"') { value += '"'; i++; }
+      else { quoted = false; closed = true; }
+    } else if (ch === delimiter || ch === '\r' || ch === '\n' || ch === undefined) {
+      const blank = !cells.length && !value.trim() && !closed;
+      cells.push(value.trim());
+      if (ch !== delimiter) {
+        if (!blank) rows.push(cells);
+        if (rows.length > 16) throw rowLimitExceeded;
+        cells = [];
         if (ch === '\r' && source[i+1] === '\n') i++;
-        start = ++line;
-      }
-    } else if (closed) throw Error(`Row starting at CSV line ${start}: only a comma or a line ending may follow a closing quote.`);
-    else if (ch === '"') {
-      if (field !== '') throw Error(`Row starting at CSV line ${start}: quotes must enclose an entire field; double any quote inside it.`);
-      quoted = true;
-    } else field += ch;
+      } else if (cells.length >= 512) throw Error('Use at most 512 CSV columns.');
+      value = ''; closed = false;
+    } else if (closed) {
+      if (ch !== ' ' && ch !== '\t') throw Error('Unexpected text after a closing quote.');
+    } else if (ch === '"') {
+      if (value.trim()) throw Error('Double any quote inside a quoted field.');
+      value = ''; quoted = true;
+    } else value += ch;
+  }
+  return rows;
+}
+const normalize = name => name.normalize('NFKD').toLowerCase().replace(/#/g,'number').replace(/[^a-z0-9]/g,'');
+let headerKey;
+function showMapping(header) {
+  const key = JSON.stringify(header);
+  if (key === headerKey) return;
+  headerKey = key;
+  const box = document.getElementById('mapping');
+  box.replaceChildren();
+  box.hidden = !header.length;
+  if (!header.length) return;
+  const normalized = header.map(normalize);
+  for (const [field, label, aliases] of fields) {
+    const select = document.createElement('select');
+    select.id = 'map-' + field;
+    select.add(new Option('Choose column', ''));
+    header.forEach((text, i) => select.add(new Option((i+1) + '. ' + (text || '(unnamed)'), i)));
+    for (const alias of aliases.split('|')) {
+      const idx = normalized.indexOf(normalize(alias));
+      if (idx >= 0 && normalized.lastIndexOf(normalize(alias)) === idx) { select.value = String(idx); break; }
+    }
+    const wrap = document.createElement('label');
+    wrap.append(label, select);
+    box.append(wrap);
   }
 }
-function cents(value) {
-  if (value.length > maxNumber || !/^\d+(?:\.\d{1,2})?$/.test(value)) return null;
-  const [whole, frac = ''] = value.split('.');
-  return BigInt(whole) * 100n + BigInt(frac.padEnd(2,'0'));
+function mapped(field) {
+  const value = document.getElementById('map-' + field)?.value;
+  return value ? Number(value) : -1;
+}
+function mappingFor(rows, required) {
+  const header = rows[0] || [];
+  showMapping(header);
+  if (rows.length < 2) throw Error('Add a header and at least one data row.');
+  const used = new Set();
+  for (const [field, label] of fields) {
+    const idx = mapped(field);
+    if (idx < 0 && required.includes(field)) throw Error('Choose a column for ' + label + '.');
+    if (idx < 0) continue;
+    if (used.has(idx)) throw Error('Choose a different column for each field.');
+    used.add(idx);
+  }
+  rows.slice(1).forEach((row,i) => {
+    if (row.length !== header.length) throw Error('CSV record ' + (i+2) + ' has ' + row.length + ' cells. Expected ' + header.length + '.');
+  });
+}
+
+function cents(raw) {
+  if (raw.length > maxNumber) return null;
+  let value = raw.trim().replace(/^[€£$]\s*|\s*[€£$]$/g,'');
+  const amount = /^(.*?)(?:([.,])(\d{1,2}))?$/.exec(value);
+  if (!amount) return null;
+  const [,whole,decimal,fraction = ''] = amount;
+  if (!/^\d+$/.test(whole)) {
+    const grouped = /^\d{1,3}([., \u00a0\u202f])\d{3}(?:\1\d{3})*$/.exec(whole);
+    if (!grouped || grouped[1] === decimal) return null;
+  }
+  return BigInt(whole.replace(/\D/g,'')) * 100n + BigInt(fraction.padEnd(2,'0'));
 }
 function money(amount) { return `${amount / 100n}.${String(amount % 100n).padStart(2,'0')}`; }
 function compare(stated, expected) {
@@ -152,29 +229,30 @@ function checkInvoice() {
   const notes = document.createDocumentFragment();
   function note(text) { const item = document.createElement('li'); item.textContent = text; notes.append(item); }
   for (const field of [lines,tax,total]) field.removeAttribute('aria-invalid');
-  let dataOK = true, rowCount = 0, headerSeen = false, lineErrors = 0, subtotal = 0n;
+  let dataOK = true, rowCount = 0, lineErrors = 0, subtotal = 0n;
   function csvError(text) { dataOK = false; lines.setAttribute('aria-invalid','true'); note(text); }
   const seen = new Map();
-  const source = lines.value;
-  if (source.length > maxBytes || new TextEncoder().encode(source).byteLength > maxBytes) {
-    csvError('CSV exceeds 1 MiB. Reduce the paste to one invoice within the size limit.');
-  } else {
-    try {
-      for (const {cells, start} of records(source)) {
-        if (!headerSeen) {
-          headerSeen = true;
-          if (cells.length !== 4 || cells.some((v,i) => v.trim() !== expectedHeader[i])) {
-            csvError(`Header: use exactly ${expectedHeader.join(',')} in that order.`); break;
-          }
-          continue;
-        }
+  let rows = [];
+  try {
+      rows = readCSV(lines.value);
+      mappingFor(rows, ['id','qty','unit','line']);
+      const header = rows[0];
+      const lineId = header.findIndex(h => normalize(h) === 'lineid');
+      const legacy = mapped('id') === lineId;
+      let invoiceId;
+      for (const [index,cells] of rows.slice(1).entries()) {
+        const start = index + 2;
         rowCount++;
-        if (cells.length !== 4) { csvError(`Row at CSV line ${start}: expected 4 columns, found ${cells.length}. Supply an ID, quantity, unit price and stated line total.`); continue; }
-        const [id,q,u,t] = cells.map(s => s.trim());
-        const label = `Row at CSV line ${start}${id ? ` (${id.length > 64 ? id.slice(0,64) + '…' : id})` : ''}`;
-        if (!id) csvError(`${label}: enter a unique line_id.`);
-        else if (seen.has(id)) csvError(`${label}: duplicate line_id, also used on CSV line ${seen.get(id)}. Assign distinct IDs or remove the repeated row.`);
-        else seen.set(id,start);
+        const [id,q,u,t] = ['id','qty','unit','line'].map(field => cells[mapped(field)]);
+        const label = `CSV record ${start}${id ? ` (${id.length > 64 ? id.slice(0,64) + '…' : id})` : ''}`;
+        if (!id) csvError(`${label}: missing ID.`);
+        if (!legacy && invoiceId && invoiceId !== id) csvError(`${label}: check one invoice ID at a time.`);
+        invoiceId = id;
+        if (lineId >= 0) {
+          const key = cells[lineId];
+          if (!key || seen.has(key)) csvError(`${label}: missing or duplicate line_id.`);
+          seen.set(key,start);
+        }
         const qty = q.length <= maxNumber && /^\d+$/.test(q) ? BigInt(q) : null;
         const unit = cents(u), statedLine = cents(t);
         if (qty === null || qty === 0n) csvError(`${label}: quantity must be a positive whole number (at most ${maxNumber} digits).`);
@@ -200,9 +278,16 @@ function checkInvoice() {
       }
       csvError(err.message);
     }
-    if (dataOK && !rowCount) csvError(headerSeen ? 'No data rows. Add at least one invoice line below the header.' : `CSV is missing. Start with ${expectedHeader.join(',')} and add at least one invoice line.`);
-  }
   function amountInput(input,name) {
+    const col = mapped(input.id);
+    if (col >= 0 && rows.length) {
+      const values = rows.slice(1).map(row => row[col]).filter(Boolean).map(cents);
+      if (!values.length || values[0] === null || values.some(v => v !== values[0])) {
+        note(name + ': mapped column must contain one consistent invoice-level amount.');
+        return null;
+      }
+      return values[0];
+    }
     const raw = input.value;
     const amount = raw.length > maxNumber ? null : cents(raw.trim());
     if (amount === null) { input.setAttribute('aria-invalid','true'); note(`${name}: enter a nonnegative amount with at most two decimal places (at most ${maxNumber} characters).`); }
@@ -226,10 +311,55 @@ function checkInvoice() {
   else if (lineErrors || invoiceMismatch) displayState(statusBox,'mismatch',`Mismatch — ${[lineErrors ? `${lineErrors} line ${lineErrors === 1 ? 'calculation differs' : 'calculations differ'}` : '', invoiceMismatch ? 'invoice total differs' : ''].filter(Boolean).join('; ')}.`);
   else displayState(statusBox,'pass',`Pass — ${rowCount} ${rowCount === 1 ? 'line' : 'lines'} checked; line calculations and invoice total match.`);
 }
-byId('check').addEventListener('click',checkInvoice);
+
+let revision = 0;
+function syncAmounts() {
+  for (const input of [tax,total]) {
+    input.disabled = mapped(input.id) >= 0;
+    input.placeholder = input.disabled ? 'From mapped CSV column' : 'Enter amount';
+    if (input.disabled) input.value = '';
+  }
+}
+function refresh() {
+  reset();
+  try { showMapping(readCSV(lines.value)[0] || []); }
+  catch { showMapping([]); }
+  syncAmounts();
+}
+lines.addEventListener('input', () => { revision++; byId('file').value = ''; refresh(); });
+byId('mapping').addEventListener('change', () => { syncAmounts(); reset(); });
+for (const input of [tax,total]) input.addEventListener('input',reset);
+byId('check').addEventListener('click',() => { revision++; checkInvoice(); });
 byId('demo').addEventListener('click',() => {
+  revision++;
+  byId('file').value = '';
   lines.value = 'line_id,quantity,unit_price,line_total\nA,2,125.00,250.00\nB,4,56.50,226.00';
-  tax.value = '99.96'; total.value = '585.96'; checkInvoice();
+  refresh(); tax.value = '99.96'; total.value = '585.96'; checkInvoice();
+});
+async function openFile(file) {
+  if (!file) return;
+  const current = ++revision;
+  lines.value = tax.value = total.value = '';
+  refresh();
+  try {
+    if (file.size > 1048576) throw Error('CSV exceeds the 1 MiB limit.');
+    const buffer = await file.arrayBuffer();
+    if (current !== revision) return;
+    lines.value = new TextDecoder('utf-8',{fatal:true}).decode(buffer);
+    refresh();
+    checkInvoice();
+  } catch (error) {
+    if (current === revision) displayState(statusBox,'indeterminate','Cannot open this UTF-8 CSV. ' + error.message);
+  }
+}
+byId('file').addEventListener('change',event => openFile(event.target.files[0]));
+const entry = byId('entry').closest('section');
+entry.addEventListener('dragover',event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault(); });
+entry.addEventListener('drop',event => {
+  if (!event.dataTransfer.files.length) return;
+  event.preventDefault();
+  byId('file').value = '';
+  openFile(event.dataTransfer.files[0]);
 });
 </script>
 </body>
