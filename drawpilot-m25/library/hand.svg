@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 190" role="img" aria-label="Illustrated hand gripping a dark drawing marker">
+  <defs>
+    <linearGradient id="hand-base" x1="0" y1="0" x2=".76" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#F7CCA1"/><stop offset=".48" stop-color="#E6A675"/><stop offset="1" stop-color="#BE7756"/>
+    </linearGradient>
+    <linearGradient id="hand-finger" x1=".25" y1="0" x2=".56" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FAD4AA"/><stop offset=".64" stop-color="#E6A175"/><stop offset="1" stop-color="#CD8D66"/>
+    </linearGradient>
+    <linearGradient id="hand-marker" x1=".1" y1="0" x2=".72" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#68727A"/><stop offset=".45" stop-color="#34404A"/><stop offset="1" stop-color="#1A1D23"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#292126" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M265 132c-22 1-38-10-54-25-10-9-27-27-40-38-13-10-30-12-47-15l-48-9c-9-2-17 2-19 10-2 7 2 13 10 18l26 15c-2 13 3 27 12 37 17 20 40 21 70 27 30 5 46 19 69 27l27 4 3-49Z" fill="url(#hand-base)" stroke-width="2.7"/>
+    <path d="M96 105c9 17 18 24 39 30 13 4 30 3 43 6 37 7 56 30 93 32l-1 10c-41 2-58-26-99-32-41-6-68-9-75-46Z" fill="#A86148" stroke="none" opacity=".56"/>
+    <path d="M170 74c18 15 32 33 50 46 16 11 31 17 46 17" fill="none" stroke="#F8CCA0" stroke-width="3" opacity=".64"/>
+    <path d="M92 84c-13-9-17-16-14-23 3-8 12-10 20-6l33 17c9 6 12 14 8 20-5 7-14 8-22 3Z" fill="url(#hand-finger)" stroke-width="2.3"/>
+    <path d="M89 89c-11-1-18 5-17 14 2 10 14 15 28 18l17 4c10 1 17-4 17-11 0-6-5-11-14-14Z" fill="url(#hand-finger)" stroke-width="2.4"/>
+    <path d="M76 105c-3 6 0 12 6 16 8 5 20 8 30 10 9 0 16-3 17-8" fill="none" stroke-width="2.1"/>
+    <path d="M82 100c3-4 8-5 13-3l10 4-2 9c-8 0-15-2-20-6Z" fill="#F2C1A3" stroke="#9C6556" stroke-width="1.15"/>
+    <path d="M83 116c5 4 10 5 16 6m-2-8 12 4m-1-27c4 0 8 2 11 5" fill="none" stroke="#9B604E" stroke-width="1.25"/>
+    <path d="M12 18l12 4 14 12-5 8-15-12Z" fill="#22252C" stroke="#1A1D23" stroke-width="1.6"/>
+    <path d="M24 23l12 2 18 10-12 20-18-18-4-7Z" fill="#777D7D" stroke="#1A1D23" stroke-width="2.1"/>
+    <path d="M43 32l16 4 123 67c4 3 5 6 3 11l-3 5c-3 4-7 5-11 3L47 58l-14-13Z" fill="url(#hand-marker)" stroke="#1A1D23" stroke-width="2.5"/>
+    <path d="M43 37l12 5 122 66m-136-57 10 5m105 43 10 6" fill="none" stroke="#91A0A6" stroke-width="1.45" opacity=".8"/>
+    <path d="M54 35c-1 9-5 16-13 19m19-16c-1 9-5 16-12 20m127 43c-1 7-4 13-10 17" fill="none" stroke="#141921" stroke-width="1.8"/>
+    <path d="M156 76c-14-10-24-23-36-33-11-9-23-12-36-14-10-1-22 1-27 8-5 6-4 13 1 17 7 6 19 4 31 4 7 7 15 12 20 17 7 8 15 16 28 26" fill="url(#hand-finger)" stroke-width="2.55"/>
+    <path d="M55 42c3 6 10 9 19 9l8-1c2-3 1-10-2-14-7-3-16-1-21 2Z" fill="#F3C5AD" stroke="#A16A59" stroke-width="1.2"/>
+    <path d="M59 42c4-3 10-4 15-3m22 1c8 3 17 7 23 14m3 3 12 13" fill="none" stroke="#FFDFB9" stroke-width="2.1"/>
+    <path d="M83 50c3 0 8 1 10 3m11-3c2 1 4 3 5 5m31 31c0 5 2 9 5 12" fill="none" stroke="#995E4F" stroke-width="1.35"/>
+    <path d="M180 127c-13-2-26-6-38-14-12-8-20-11-33-13-11-2-20-4-27-10-7-6-7-15-1-20 6-6 15-6 23-3 9 3 13 6 23 7 15 1 29 2 42 14 11 10 20 23 31 31" fill="url(#hand-finger)" stroke-width="2.65"/>
+    <path d="M81 73c6-5 14-4 20-2l9 4c1 4-1 10-4 12-10-1-18-2-23-7Z" fill="#F6C7AD" stroke="#A16A59" stroke-width="1.2"/>
+    <path d="M87 74c4-2 9-1 13 1m14 3c9 4 18 4 26 5 11 1 21 8 28 15m27 29c8 6 15 10 24 13" fill="none" stroke="#FFDCB5" stroke-width="2.1" opacity=".86"/>
+    <path d="M125 88c6 1 10 3 14 5m8 6c4 4 9 8 15 10m26 14c5 1 12 5 18 9m-81-5c8 3 13 5 24 6m54 12c11 4 18 11 28 15" fill="none" stroke="#9B604E" stroke-width="1.35"/>
+    <path d="M155 110l5 6m2-4 5 7m2-4 5 7m27 25 5 7m1-5 6 8m1-4 6 8m15 3 5 6m1-4 5 6" fill="none" stroke="#995D47" stroke-width="1" opacity=".63"/>
+  </g>
+</svg>

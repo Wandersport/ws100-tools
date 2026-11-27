@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Anatomical heart ink illustration with arteries, veins and a pulse line">
+  <style>svg:root{background:#FAF8F3}</style>
+  <defs>
+    <linearGradient id="heart-wall" x1="0" y1=".15" x2="1" y2=".95">
+      <stop stop-color="#F1B096"/><stop offset=".48" stop-color="#D87569"/><stop offset="1" stop-color="#A64851"/>
+    </linearGradient>
+    <linearGradient id="heart-aorta" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#F5BB9F"/><stop offset=".52" stop-color="#E68E7D"/><stop offset="1" stop-color="#AC565A"/>
+    </linearGradient>
+  </defs>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M431 660c-33-148 100-279 271-292 106-8 176 16 272-7 185-44 350 26 406 196 53 160-29 315-206 350-128 25-204-16-309-11-202 10-391-37-434-236Z" fill="#F3E8DF"/>
+      <path d="M583 854c140 33 268 13 368 7 123-8 191 22 303-13-75 66-163 52-271 57-116 5-287 26-400-51Z" fill="#EDE1D3"/>
+      <g fill="none" stroke="#BA9B90" stroke-width="2" opacity=".57">
+        <path d="M468 681c18 56 45 97 87 127m15 10c26 15 54 25 86 32m551-470c67 18 123 62 152 113m5 13c10 20 16 39 19 58m-662-175c-54-3-117 10-167 40m-61 58c15-15 31-28 48-38"/>
+        <path d="M479 715l-12 10m22 10-13 12m25 8-12 13m24 8-12 12m25 5-14 13m24 4-12 13m24 2-11 12m27-4-10 13m25-5-9 12m26-6-9 13m26-8-8 12m27-7-6 12m25-11-4 12"/>
+      </g>
+    </g>
+    <g class="outline" fill="none" stroke="#A4867C" stroke-linecap="round">
+      <path d="M585 412c-53 24-100 72-124 124" stroke-width="2.2" opacity=".68"/>
+      <path d="M446 614c-5 54 14 108 41 152" stroke-width="2.2" opacity=".68"/>
+      <path d="M1248 397c62 26 107 73 129 129" stroke-width="2.2" opacity=".68"/>
+      <path d="M1364 735c-27 59-76 104-135 133" stroke-width="2.2" opacity=".68"/>
+      <path d="M541 812c27 22 58 37 96 47" stroke-width="1.7" opacity=".72"/>
+      <path d="M1033 922c61 5 127 1 175-20" stroke-width="1.7" opacity=".72"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M668 590c-14-70-32-120-72-158-10-10-7-31 6-41 16-12 39-10 53 1 71 57 104 133 122 209Z" fill="#8DA7B5"/>
+      <path d="M683 553c7-96-12-169-71-244-13-17-10-39 7-52 18-14 43-12 57 6 63 80 93 163 84 248l-28 72Z" fill="#91AAB8"/>
+      <path d="M650 260c48 57 84 140 86 211l-12 90 36-50c9-85-17-160-84-248-7-9-16-12-26-3Z" fill="#647F96"/>
+      <path d="M606 295c7 19 68 2 73-21-4-22-38-26-59-13-15 9-18 21-14 34Z" fill="#B1CAD1"/>
+      <path d="M618 288c11 6 33-3 45-12 0-7-10-8-21-4-12 4-21 9-24 16Z" fill="#4B637B"/>
+      <path d="M727 471c-20-64-10-114 29-150 29-26 68-38 112-30l7-44c3-14 18-21 31-16 15 6 20 17 17 30l-8 45 28 13 16-48c6-15 24-18 37-10 15 8 17 18 11 32l-18 48 22 20 27-39c9-13 26-11 38-1 11 10 13 22 3 35l-32 46c35 68 20 135-35 178l-61-43c45-35 54-86 30-123-21-33-59-48-99-43-40 6-58 53-41 94l-20 64Z" fill="url(#heart-aorta)"/>
+      <path d="M750 369c26-28 55-34 79-36 81-8 183 29 208 123 13 51-12 94-47 119l25 15c55-43 70-110 35-178-42-77-138-119-206-121-40-1-82 17-107 51Z" fill="#BD6566" opacity=".66"/>
+      <path d="M761 371c37-28 87-24 135-8 37 12 70 35 90 61m-229-74c13-16 36-26 53-28m72-67 16 2m72 21 16 6m60 47 15 6" fill="none" stroke="#F6C3A5" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g class="outline" fill="none" stroke="#1A1D23" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M669 590c-15-70-33-120-73-158-10-10-7-31 6-41 16-12 39-10 53 1 71 57 104 133 122 209" stroke-width="4.4"/>
+      <path d="M683 553c7-96-12-169-71-244-13-17-10-39 7-52 18-14 43-12 57 6 63 80 93 163 84 248" stroke-width="5.1"/>
+      <path d="M607 294c13 15 58-2 70-24" stroke-width="2.8"/>
+      <path d="M660 312c17 21 30 53 38 81" stroke-width="2.8"/>
+      <path d="M600 421c12 4 33-5 41-15" stroke-width="2.8"/>
+      <path d="M727 471c-20-64-10-114 29-150 29-26 68-38 112-30l7-44c3-14 18-21 31-16 15 6 20 17 17 30l-8 45 28 13 16-48c6-15 24-18 37-10 15 8 17 18 11 32l-18 48 22 20 27-39c9-13 26-11 38-1 11 10 13 22 3 35l-32 46c35 68 20 135-35 178l-61-43c45-35 54-86 30-123-21-33-59-48-99-43-40 6-58 53-41 94l-20 64" stroke-width="5.7"/>
+      <path d="M871 253c13 9 32 13 47 12" stroke-width="2.5"/>
+      <path d="M956 277c8 12 24 16 42 17" stroke-width="2.5"/>
+      <path d="M1037 332c8 14 22 19 38 22" stroke-width="2.5"/>
+      <path d="M862 292c20 1 37 6 51 14" stroke-width="2.5"/>
+      <path d="M942 319c21 7 35 14 47 22" stroke-width="2.5"/>
+      <path d="M1010 360c16 13 26 29 36 51" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M791 540c-8-46 19-88 68-103 70-20 134 35 180 17 27-10 47-32 70-53 13-12 33-10 44 3 9 12 8 30-4 41-34 35-68 68-114 75-56 9-97-24-136-20-27 3-33 25-29 49Z" fill="#9FABBC"/>
+      <path d="M809 525c8-40 37-62 71-65 61-6 110 42 169 26 29-8 61-33 86-52-30 36-59 65-100 75-51 12-108-28-144-20-20 5-30 28-25 53Z" fill="#687C98"/>
+      <path d="M1108 402c5 17 23 33 41 40 10-9 13-26 4-38-10-13-33-14-45-2Z" fill="#C9D3D9"/>
+      <path d="M1120 404c2 9 14 20 25 24 7-6 5-14 0-20-7-7-19-9-25-4Z" fill="#596F86"/>
+      <path d="M780 501c-41 5-73 21-92 54-27 44-23 98-2 145 22 50 65 89 122 119 100 53 186 78 276 122 38 19 80 12 109-20 36-38 23-107 15-147-14-78-39-158-78-209-40-54-93-73-142-54-25 9-48 26-77 26-40 1-71-45-131-36Z" fill="url(#heart-wall)"/>
+      <path d="M685 601c-10 55 13 121 62 164 58 51 133 69 194 91 97 37 156 90 216 65 34-14 49-54 48-105 14 39 12 77-12 105-29 32-71 39-109 20-90-44-176-69-276-122-57-30-100-69-122-119-17-38-20-72-1-99Z" fill="#994B55" opacity=".54"/>
+      <path d="M707 569c37-40 86-53 125-33 32 15 62 52 101 49 31-2 56-36 96-35 43 1 74 26 92 60-57-42-97-33-136-10-51 30-98 30-150-8-42-31-89-23-128-23Z" fill="#F1B191" opacity=".65"/>
+      <path d="M903 546c32 43 71 68 114 87 34 15 59 51 82 82 33 43 59 77 71 132-33-92-89-116-111-150-21-33-46-46-79-54-48-11-83-42-104-74Z" fill="#F0B58B" opacity=".72"/>
+      <g fill="none" stroke="#80454C" stroke-width="2.1" stroke-linecap="round" opacity=".63">
+        <path d="M708 628c-4 30 9 59 27 84m-16-84c-2 25 9 46 23 67m-13-64c1 22 8 36 19 51m-17 45c14 22 31 38 58 55m-45-61c13 18 29 33 52 48m24 26c37 24 83 36 133 57m-125-68c28 17 58 26 80 32m108 65c37 15 74 32 104 25m-76-25c24 10 42 15 63 16m30-6c25-13 33-33 34-58m-23 46c13-14 18-29 18-44m-13-23c-13-45-24-87-42-118m29 97c-8-29-21-67-36-92"/>
+        <path d="M720 577l17-10m-14 18 25-12m-10 14 26-12m312 33 20 13m-17-5 27 17m-15-1 23 15m-7 3 21 18m-227 145 20 7m-8-8 24 8"/>
+      </g>
+    </g>
+    <g class="outline" fill="none" stroke="#1A1D23" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M791 524c-2-40 24-74 68-87 70-20 134 35 180 17 27-10 47-32 70-53 13-12 33-10 44 3 9 12 8 30-4 41-34 35-68 68-114 75-56 9-97-24-136-20-22 3-30 16-30 31" stroke-width="4.6"/>
+      <path d="M1109 403c4 19 24 35 40 39" stroke-width="2.6"/>
+      <path d="M829 465c20-17 45-24 71-18" stroke-width="2.6"/>
+      <path d="M1043 484c17-6 37-18 58-38" stroke-width="2.6"/>
+      <path d="M780 501c-41 5-73 21-92 54-27 44-23 98-2 145 22 50 65 89 122 119 100 53 186 78 276 122 38 19 80 12 109-20 36-38 23-107 15-147-14-78-39-158-78-209-40-54-93-73-142-54-25 9-48 26-77 26-40 1-71-45-131-36Z" stroke-width="6.6"/>
+      <path d="M705 609c4-20 16-38 38-51" stroke-width="2.8" opacity=".77"/>
+      <path d="M766 548c53-16 85 8 113 34" stroke-width="2.8" opacity=".77"/>
+      <path d="M982 557c26-14 50-23 74-18" stroke-width="2.8" opacity=".77"/>
+      <path d="M1123 589c20 24 35 57 42 91" stroke-width="2.8" opacity=".77"/>
+      <path d="M710 672c7 31 21 56 49 84" stroke-width="2.8" opacity=".77"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M885 547c25 36 65 66 108 81 54 18 74 47 103 89 24 35 51 67 67 113-20-43-57-79-80-111-25-34-51-64-91-72-51-10-96-47-119-93Z" fill="#A63847"/>
+      <path d="M839 579c8 19 15 37 17 48l-7 35c-28 18-42 41-43 72-11-34 7-65 31-83l5-26-12-42Z" fill="#80576D" opacity=".79"/>
+    </g>
+    <g class="outline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M885 548c25 36 65 65 108 80 54 18 74 47 103 89 24 35 51 67 67 113" stroke="#722F40" stroke-width="4.8"/>
+      <path d="M925 591c-10 28-13 57-3 84 8 19 3 38-5 61" stroke="#842F43" stroke-width="3.2"/>
+      <path d="M944 608c16-19 37-28 61-31" stroke="#842F43" stroke-width="3.2"/>
+      <path d="M1022 643c-13 22-11 49 4 73 13 21 10 41 0 63" stroke="#842F43" stroke-width="3.2"/>
+      <path d="M1066 679c19 3 44 17 57 38" stroke="#842F43" stroke-width="3.2"/>
+      <path d="M1134 768c-13 12-13 30-10 48" stroke="#842F43" stroke-width="3.2"/>
+      <path d="M839 579c8 19 15 37 17 48l-7 35c-28 18-42 41-43 72" stroke="#795269" stroke-width="2.5"/>
+      <path d="M844 662c14 10 29 15 46 14" stroke="#795269" stroke-width="2.5"/>
+      <path d="M924 676c-10 4-18 10-24 17" stroke="#795269" stroke-width="2.5"/>
+      <path d="M1024 716c-11-3-20-4-29-2" stroke="#795269" stroke-width="2.5"/>
+      <path d="M1123 717c7 10 14 15 25 17" stroke="#795269" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g data-unit="">
+    <g class="fill">
+      <path d="M1248 651h507v32h-507Z" fill="#F0D7CF" opacity=".5"/>
+      <circle cx="1748" cy="668" r="7" fill="#D62828"/>
+      <circle cx="195" cy="582" r="6" fill="#7C9BAC"/>
+    </g>
+    <g class="outline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1252 668h97l25-14 20 23 39-96 30 149 30-73 22 11h228" stroke="#C54E54" stroke-width="5.2"/>
+      <path d="M1287 712h66" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M1577 712h101" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M1623 725h31" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M197 582h161l39 39h75" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M207 639h58" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M225 652h74" stroke="#718D9D" stroke-width="2.5" opacity=".78"/>
+      <path d="M233 569l12-12" stroke="#718D9D" stroke-width="1.7" opacity=".65"/>
+      <path d="M249 569l12-12" stroke="#718D9D" stroke-width="1.7" opacity=".65"/>
+      <path d="M265 569l12-12" stroke="#718D9D" stroke-width="1.7" opacity=".65"/>
+      <path d="M281 569l12-12" stroke="#718D9D" stroke-width="1.7" opacity=".65"/>
+    </g>
+  </g>
+</svg>

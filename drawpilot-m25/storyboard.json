@@ -1,0 +1,442 @@
+{
+  "script": "The M25 is one of Britain's busiest motorways. Stretching approximately 117 miles around London, it carries hundreds of thousands of vehicles every day. Unlike traditional motorways, sections of the M25 use variable speed limits. Electronic overhead signs can reduce the speed limit from 70 miles per hour to 60, 50 or even 40, depending on traffic conditions. When displayed inside a red circle, these limits are legally enforceable. However, some cameras can also enforce the national speed limit when no reduced limit is displayed. Getting caught speeding could result in a £100 fixed penalty and three points on your driving licence.",
+  "entities": [
+    {
+      "text": "M25",
+      "type": "road",
+      "charStart": 4,
+      "charEnd": 7,
+      "sceneId": "scene-1"
+    },
+    {
+      "text": "Britain",
+      "type": "place",
+      "charStart": 18,
+      "charEnd": 25,
+      "sceneId": "scene-1"
+    },
+    {
+      "text": "117 miles",
+      "type": "distance",
+      "charStart": 72,
+      "charEnd": 81,
+      "sceneId": "scene-1",
+      "start": 3.290522,
+      "end": 4.537642
+    },
+    {
+      "text": "London",
+      "type": "place",
+      "charStart": 89,
+      "charEnd": 95,
+      "sceneId": "scene-1"
+    },
+    {
+      "text": "vehicles every day",
+      "type": "traffic",
+      "charStart": 133,
+      "charEnd": 151,
+      "sceneId": "scene-1",
+      "start": 6.417687,
+      "end": 7.328254
+    },
+    {
+      "text": "M25",
+      "type": "road",
+      "charStart": 199,
+      "charEnd": 202,
+      "sceneId": "scene-2"
+    },
+    {
+      "text": "variable speed limits",
+      "type": "speed_limit",
+      "charStart": 207,
+      "charEnd": 228,
+      "sceneId": "scene-2"
+    },
+    {
+      "text": "Electronic overhead signs",
+      "type": "sign",
+      "charStart": 230,
+      "charEnd": 255,
+      "sceneId": "scene-2"
+    },
+    {
+      "text": "70",
+      "type": "speed",
+      "charStart": 288,
+      "charEnd": 290,
+      "sceneId": "scene-2",
+      "start": 13.32449,
+      "end": 13.850567
+    },
+    {
+      "text": "60",
+      "type": "speed",
+      "charStart": 309,
+      "charEnd": 311,
+      "sceneId": "scene-2",
+      "start": 14.743265,
+      "end": 15.254739
+    },
+    {
+      "text": "50",
+      "type": "speed",
+      "charStart": 313,
+      "charEnd": 315,
+      "sceneId": "scene-2",
+      "start": 15.254739,
+      "end": 15.727937
+    },
+    {
+      "text": "40",
+      "type": "speed",
+      "charStart": 324,
+      "charEnd": 326,
+      "sceneId": "scene-2",
+      "start": 16.172245,
+      "end": 16.631655
+    },
+    {
+      "text": "traffic conditions",
+      "type": "traffic",
+      "charStart": 341,
+      "charEnd": 359,
+      "sceneId": "scene-2"
+    },
+    {
+      "text": "red circle",
+      "type": "sign",
+      "charStart": 385,
+      "charEnd": 395,
+      "sceneId": "scene-2"
+    },
+    {
+      "text": "legally enforceable",
+      "type": "enforcement",
+      "charStart": 414,
+      "charEnd": 433,
+      "sceneId": "scene-2",
+      "start": 20.12576,
+      "end": 21.009478
+    },
+    {
+      "text": "cameras",
+      "type": "enforcement",
+      "charStart": 449,
+      "charEnd": 456,
+      "sceneId": "scene-3"
+    },
+    {
+      "text": "national speed limit",
+      "type": "speed_limit",
+      "charStart": 478,
+      "charEnd": 498,
+      "sceneId": "scene-3",
+      "start": 22.893515,
+      "end": 23.72966
+    },
+    {
+      "text": "reduced limit",
+      "type": "speed_limit",
+      "charStart": 507,
+      "charEnd": 520,
+      "sceneId": "scene-3"
+    },
+    {
+      "text": "£100",
+      "type": "currency",
+      "charStart": 577,
+      "charEnd": 581,
+      "sceneId": "scene-4",
+      "start": 26.468934,
+      "end": 27.23873
+    },
+    {
+      "text": "fixed penalty",
+      "type": "penalty",
+      "charStart": 582,
+      "charEnd": 595,
+      "sceneId": "scene-4"
+    },
+    {
+      "text": "three points",
+      "type": "points",
+      "charStart": 600,
+      "charEnd": 612,
+      "sceneId": "scene-4",
+      "start": 28.11805,
+      "end": 28.720136
+    },
+    {
+      "text": "driving licence",
+      "type": "penalty",
+      "charStart": 621,
+      "charEnd": 636,
+      "sceneId": "scene-4"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "asset": "orbital",
+      "title": "Orbital roads",
+      "assetPath": "library/orbital.svg",
+      "charStart": 0,
+      "charEnd": 152,
+      "text": "The M25 is one of Britain's busiest motorways. Stretching approximately 117 miles around London, it carries hundreds of thousands of vehicles every day.",
+      "start": 0,
+      "end": 7.328254,
+      "cues": [
+        {
+          "text": "The M25 is one of Britain's busiest motorways.",
+          "start": 0,
+          "end": 2.241814,
+          "charStart": 0,
+          "charEnd": 46,
+          "granularity": "phrase"
+        },
+        {
+          "text": "Stretching approximately",
+          "start": 2.241814,
+          "end": 3.290522,
+          "charStart": 47,
+          "charEnd": 71,
+          "granularity": "phrase"
+        },
+        {
+          "text": "117 miles",
+          "start": 3.290522,
+          "end": 4.537642,
+          "charStart": 72,
+          "charEnd": 81,
+          "granularity": "phrase"
+        },
+        {
+          "text": "around London, it carries hundreds of thousands of",
+          "start": 4.537642,
+          "end": 6.417687,
+          "charStart": 82,
+          "charEnd": 132,
+          "granularity": "phrase"
+        },
+        {
+          "text": "vehicles every day",
+          "start": 6.417687,
+          "end": 7.328254,
+          "charStart": 133,
+          "charEnd": 151,
+          "granularity": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "asset": "gantry",
+      "title": "Variable speed limits",
+      "assetPath": "library/gantry.svg",
+      "charStart": 153,
+      "charEnd": 434,
+      "text": "Unlike traditional motorways, sections of the M25 use variable speed limits. Electronic overhead signs can reduce the speed limit from 70 miles per hour to 60, 50 or even 40, depending on traffic conditions. When displayed inside a red circle, these limits are legally enforceable.",
+      "start": 7.328254,
+      "end": 21.009478,
+      "cues": [
+        {
+          "text": "Unlike traditional motorways, sections of the M25 use variable speed limits.",
+          "start": 7.328254,
+          "end": 10.925986,
+          "charStart": 153,
+          "charEnd": 229,
+          "granularity": "phrase"
+        },
+        {
+          "text": "Electronic overhead signs can reduce the speed limit from",
+          "start": 10.925986,
+          "end": 13.32449,
+          "charStart": 230,
+          "charEnd": 287,
+          "granularity": "phrase"
+        },
+        {
+          "text": "70",
+          "start": 13.32449,
+          "end": 13.850567,
+          "charStart": 288,
+          "charEnd": 290,
+          "granularity": "phrase"
+        },
+        {
+          "text": "miles per hour to",
+          "start": 13.850567,
+          "end": 14.743265,
+          "charStart": 291,
+          "charEnd": 308,
+          "granularity": "phrase"
+        },
+        {
+          "text": "60",
+          "start": 14.743265,
+          "end": 15.254739,
+          "charStart": 309,
+          "charEnd": 311,
+          "granularity": "phrase"
+        },
+        {
+          "text": "50",
+          "start": 15.254739,
+          "end": 15.727937,
+          "charStart": 313,
+          "charEnd": 315,
+          "granularity": "phrase"
+        },
+        {
+          "text": "or even",
+          "start": 15.727937,
+          "end": 16.172245,
+          "charStart": 316,
+          "charEnd": 323,
+          "granularity": "phrase"
+        },
+        {
+          "text": "40",
+          "start": 16.172245,
+          "end": 16.631655,
+          "charStart": 324,
+          "charEnd": 326,
+          "granularity": "phrase"
+        },
+        {
+          "text": "depending on traffic conditions.",
+          "start": 16.631655,
+          "end": 17.947664,
+          "charStart": 328,
+          "charEnd": 360,
+          "granularity": "phrase"
+        },
+        {
+          "text": "When displayed inside a red circle, these limits are",
+          "start": 17.947664,
+          "end": 20.12576,
+          "charStart": 361,
+          "charEnd": 413,
+          "granularity": "phrase"
+        },
+        {
+          "text": "legally enforceable",
+          "start": 20.12576,
+          "end": 21.009478,
+          "charStart": 414,
+          "charEnd": 433,
+          "granularity": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "asset": "camera",
+      "title": "Camera enforcement",
+      "assetPath": "library/camera.svg",
+      "charStart": 435,
+      "charEnd": 534,
+      "text": "However, some cameras can also enforce the national speed limit when no reduced limit is displayed.",
+      "start": 21.009478,
+      "end": 25.106122,
+      "cues": [
+        {
+          "text": "However, some cameras can also enforce the",
+          "start": 21.009478,
+          "end": 22.893515,
+          "charStart": 435,
+          "charEnd": 477,
+          "granularity": "phrase"
+        },
+        {
+          "text": "national speed limit",
+          "start": 22.893515,
+          "end": 23.72966,
+          "charStart": 478,
+          "charEnd": 498,
+          "granularity": "phrase"
+        },
+        {
+          "text": "when no reduced limit is displayed.",
+          "start": 23.72966,
+          "end": 25.106122,
+          "charStart": 499,
+          "charEnd": 534,
+          "granularity": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "asset": "licence",
+      "title": "Driving penalties",
+      "assetPath": "library/licence.svg",
+      "charStart": 535,
+      "charEnd": 637,
+      "text": "Getting caught speeding could result in a £100 fixed penalty and three points on your driving licence.",
+      "start": 25.106122,
+      "end": 29.662358,
+      "cues": [
+        {
+          "text": "Getting caught speeding could result in a",
+          "start": 25.106122,
+          "end": 26.468934,
+          "charStart": 535,
+          "charEnd": 576,
+          "granularity": "phrase"
+        },
+        {
+          "text": "£100",
+          "start": 26.468934,
+          "end": 27.23873,
+          "charStart": 577,
+          "charEnd": 581,
+          "granularity": "phrase"
+        },
+        {
+          "text": "fixed penalty and",
+          "start": 27.23873,
+          "end": 28.11805,
+          "charStart": 582,
+          "charEnd": 599,
+          "granularity": "phrase"
+        },
+        {
+          "text": "three points",
+          "start": 28.11805,
+          "end": 28.720136,
+          "charStart": 600,
+          "charEnd": 612,
+          "granularity": "phrase"
+        },
+        {
+          "text": "on your driving licence.",
+          "start": 28.720136,
+          "end": 29.662358,
+          "charStart": 613,
+          "charEnd": 637,
+          "granularity": "phrase"
+        }
+      ]
+    }
+  ],
+  "duration": 29.662358,
+  "voice": "Daniel",
+  "source": "macOS say",
+  "timingMethod": "measured PCM phrase and sentence slices",
+  "offsetUnit": "utf-16-code-unit",
+  "layout": {
+    "stage": {
+      "width": 1920,
+      "height": 1080
+    },
+    "illustration": {
+      "x": 96,
+      "y": 210,
+      "width": 1728,
+      "height": 790
+    }
+  }
+}
