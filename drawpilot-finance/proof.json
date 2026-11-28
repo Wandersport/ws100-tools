@@ -1,0 +1,295 @@
+{
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "30/1",
+        "duration": "49.300000",
+        "nb_frames": "1479"
+      },
+      {
+        "codec_name": "aac",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "duration": "49.296000",
+        "nb_frames": "2312"
+      }
+    ],
+    "format": {
+      "duration": "49.300000"
+    }
+  },
+  "fullDecode": "FFmpeg -xerror, exit 0",
+  "sha256": "9da618563251dd5e20f5e95a493702dfc64caf6ca1448bb372f67f7f8a9b1eb6",
+  "sourceSha256": "6e7a4cbd87fb94d6ca894c0e8a195e9d4ba4173bf1266f176c7cdecaf04ddf45",
+  "unchangedTranscript": true,
+  "engine": "HyperFrames 0.9.104 / GSAP 3.15.1; native H.264 stream copied into final MP4",
+  "tts": {
+    "voice": "en-GB-RyanNeural",
+    "rate": "-4%",
+    "naturalSeconds": 49.296,
+    "actualWordBoundaryEvents": 98,
+    "sentenceCount": 6,
+    "timingCaveat": "Some Edge events cover phrases, including both weekly rates. Drawing cue offsets are editorial."
+  },
+  "projection": "Supplied rounded scenario. \u00a3241.30 \u00d7 1.039 = \u00a3250.7107; displayed \u00a3250.70 is quoted from the transcript.",
+  "values": [
+    {
+      "source": "2.5 per cent",
+      "character": 168,
+      "event": 25,
+      "offsetMs": 10766.166
+    },
+    {
+      "source": "3.9 per cent",
+      "character": 193,
+      "event": 29,
+      "offsetMs": 12862.5
+    },
+    {
+      "source": "\u00a3241.30",
+      "character": 284,
+      "event": 43,
+      "offsetMs": 18096.875
+    },
+    {
+      "source": "\u00a3250.70",
+      "character": 295,
+      "event": 43,
+      "offsetMs": 18096.875
+    },
+    {
+      "source": "2027",
+      "character": 321,
+      "event": 47,
+      "offsetMs": 23721.875
+    },
+    {
+      "source": "\u00a39.40",
+      "character": 348,
+      "event": 51,
+      "offsetMs": 27016.166
+    },
+    {
+      "source": "\u00a3489",
+      "character": 376,
+      "event": 56,
+      "offsetMs": 29958.875
+    }
+  ],
+  "annual": "\u00a39.40 \u00d7 52 = \u00a3488.80, rounded to \u00a3489",
+  "artworkExceptions": {
+    "1.": "Number one",
+    "\u00a31": "UK coin denomination explicitly requested in art brief"
+  },
+  "audio": {
+    "voiceLUFS": -16.0,
+    "decodedFinalLUFS": -16.01,
+    "scratch": "active seconds 47.17658333333333 relative dB -26.0 outside peak 0.0"
+  },
+  "decodeFrames": {
+    "mid-1": 167,
+    "scene-1": 358,
+    "mid-2": 662,
+    "scene-2": 1004,
+    "mid-3": 1225,
+    "scene-3": 1478
+  },
+  "audit": {
+    "mid": [
+      {
+        "frame": 167,
+        "region": "calendar"
+      },
+      {
+        "frame": 662,
+        "region": "new"
+      },
+      {
+        "frame": 1225,
+        "region": "link"
+      }
+    ],
+    "bounds": [
+      {
+        "x": 99.93976593017578,
+        "y": 89.92660522460938,
+        "width": 1665.19140625,
+        "height": 901.2012939453125,
+        "top": 89.92660522460938,
+        "right": 1765.1311721801758,
+        "bottom": 991.1278991699219,
+        "left": 99.93976593017578
+      },
+      {
+        "x": 109.9541244506836,
+        "y": 89.9756851196289,
+        "width": 1657.009521484375,
+        "height": 891.048095703125,
+        "top": 89.9756851196289,
+        "right": 1766.9636459350586,
+        "bottom": 981.0237808227539,
+        "left": 109.9541244506836
+      },
+      {
+        "x": 107.99393463134766,
+        "y": 89.99679565429688,
+        "width": 1615.931640625,
+        "height": 885.00634765625,
+        "top": 89.99679565429688,
+        "right": 1723.9255752563477,
+        "bottom": 975.0031433105469,
+        "left": 107.99393463134766
+      }
+    ],
+    "overlaps": [],
+    "max": 1,
+    "clipCount": 32,
+    "maskMatches": true,
+    "letters": {
+      "frame": 1,
+      "region": "heading",
+      "glyphLength": 26.81024932861328,
+      "dashOffset": 13.5164
+    },
+    "sequential": true
+  },
+  "strokeIntervals": 807,
+  "pixelMask": {
+    "outside": 0,
+    "missing": 0,
+    "solid": 1074664,
+    "worstAlpha": 0,
+    "brushes": 378,
+    "method": "Chrome raster comparison of each completed clipped brush group to its exact independent outline silhouette, in local drawing coordinates. Counted painted pixels where silhouette alpha was zero and fully opaque silhouette pixels with brush alpha below 250."
+  },
+  "slidesSeconds": 0.45,
+  "decodedHeadlineStart": [
+    {
+      "frame": 0,
+      "darkPixels": 0,
+      "bounds": null
+    },
+    {
+      "frame": 1,
+      "darkPixels": 440,
+      "bounds": [
+        112,
+        89,
+        140,
+        115
+      ]
+    },
+    {
+      "frame": 2,
+      "darkPixels": 834,
+      "bounds": [
+        112,
+        89,
+        140,
+        159
+      ]
+    },
+    {
+      "frame": 3,
+      "darkPixels": 1010,
+      "bounds": [
+        112,
+        89,
+        141,
+        160
+      ]
+    }
+  ],
+  "inputs": {
+    "analyzer.mjs": "7beb8206654e31e15e6640ce709c616ff69bf277b94dcdce5529bddc0023d4f4",
+    "storyboard.json": "1714287a29ca164718f0fe33ea81e8d855e58cb1b9e147fae5ac9c705503dab7",
+    "timings.json": "78ceca4c7587925479dc4ae1caf3214c6fb2462a4e14e05edfa1434a84742011",
+    "work/ryan.mp3": "0dd76f8aa38f3e99bc2829880e0226f4dbb56c1f4fea0cb641c470030c27f512",
+    "composition/mix.wav": "fab1b97481bb6894ddc18dc4021c287723c777539b2fc6f545f162a9d65ee947"
+  },
+  "sourceAlignment": "All six complete source sentences reconstructed consecutively from all 98 Edge boundary texts after punctuation and case normalization. Edge offsets and durations are in milliseconds.",
+  "weeklyDifference": "\u00a3250.70 \u2212 \u00a3241.30 = \u00a39.40",
+  "beats": [
+    {
+      "start": 0,
+      "end": 12.367708,
+      "sentences": 2
+    },
+    {
+      "start": 12.367708,
+      "end": 33.891166,
+      "sentences": 2
+    },
+    {
+      "start": 33.891166,
+      "end": 49.296,
+      "sentences": 2
+    }
+  ],
+  "sourceGeometry": {
+    "text": "Hand-authored centreline SVG glyph paths, including currency and punctuation. Sequential dash offsets.",
+    "brushWidthsLocalPx": [
+      18,
+      32
+    ],
+    "paint": "Angled overlapping round-ended paths clipped by matching outline geometry.",
+    "tripleLock": "Three equally tall candidate pillars. The crown points to the rule text."
+  },
+  "chrome": {
+    "localFile": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "firstSample": {
+      "mediaTime": 0,
+      "presented": 1
+    },
+    "lastSample": {
+      "mediaTime": 0.466667,
+      "presented": 15
+    },
+    "ended": true,
+    "error": null,
+    "download": true
+  },
+  "visualReview": {
+    "frames": "All six supplied PNGs inspected from the final decode.",
+    "scene1": "Equal-height pillars, neutral crown rule, calendar and padlock.",
+    "scene2": "Rate label clear of arrowhead. Weekly bars share a baseline and heights proportional to source amounts to the nearest pixel.",
+    "scene3": "Sweeping connector traces from the home towards the DWP letter, with arrowhead strokes scheduled separately.",
+    "hand": "No hand in the composition or reviewed frames.",
+    "overlap": "Zero intersecting label bounding boxes. Reviewed label and illustration clearances on the six decoded frames.",
+    "midframeUnits": [
+      {
+        "frame": 167,
+        "region": "calendar"
+      },
+      {
+        "frame": 662,
+        "region": "new"
+      },
+      {
+        "frame": 1225,
+        "region": "link"
+      }
+    ]
+  },
+  "concurrencyMethod": "Nonoverlap of every authored stroke interval, plus active-stroke count at each of 1479 frame timestamps. Camera and slide motion excluded from drawing activity.",
+  "scratchReference": "RMS relative to concurrent normalized voice; gated to pen and paint intervals before final mix mastering.",
+  "files": {
+    "mid-1.png": "e9474646b0c293ace54b3983de064bc8d26a21a357c490426e06b31b54dbc472",
+    "mid-2.png": "d947be353a8251c00d652591dfc5ea95580a1618d940a4a38a1f23c48f7f8007",
+    "mid-3.png": "93f3e83889443c160d46e433f778b66b829e27d50fb1f9612dd15a918e29e075",
+    "scene-1.png": "d6f11ebf687ab0e03999cc1ce6ef5833cff98341ad1ebfd4cce23c50fe44286f",
+    "scene-2.png": "dc7fcacc21516fb3adbecc07da6d382232260128ceb111967564d67df805dca9",
+    "scene-3.png": "40e531e0d604289c8340f836999891e194b7480b43e10e476ff098800933e4b4"
+  }
+}
