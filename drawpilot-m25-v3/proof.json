@@ -1,0 +1,234 @@
+{
+  "version": 3,
+  "renderer": {
+    "@hyperframes/core": "0.9.104",
+    "hyperframes": "0.9.104",
+    "gsap": "3.15.1",
+    "puppeteer-core": "25.19.0"
+  },
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "frames": 1375,
+    "fps": 30,
+    "durationSeconds": 45.833333,
+    "video": "H.264 yuv420p",
+    "audio": "AAC 48 kHz stereo",
+    "integratedLUFS": -16.01,
+    "truePeakDBTP": -1.5,
+    "fullDecode": true
+  },
+  "sha256": "f8be18de864207b74c0a514958bdb98409a2a876dc3aad766a56a60153a4ec21",
+  "reference": {
+    "upstreamCommit": "4ea027eb2887d032589ad89a00cef06b0597167a",
+    "officialReplacement": "docs/catalog/components/yt-camera-move.mdx",
+    "guide": "docs/guides/gsap-animation.mdx"
+  },
+  "narration": {
+    "voice": "en-GB-RyanNeural",
+    "exactWordTimestamps": 99,
+    "originalWavSha256": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
+    "boundariesSha256": "13bcfeb7eea53c0cb1e70816f489609d915541c5726628b62cc0698c3b763ffb",
+    "scratchDbVsGatedVoice": -26.0,
+    "outsideGateChangedSamples": 0,
+    "decodedAudioCorrelation": 0.999911
+  },
+  "pacing": {
+    "orbital": {
+      "activePercent": 89.665,
+      "decodedActivePercent": 89.381
+    },
+    "gantry": {
+      "activePercent": 89.673,
+      "decodedActivePercent": 89.673
+    },
+    "camera": {
+      "activePercent": 88.757,
+      "decodedActivePercent": 88.757
+    },
+    "licence": {
+      "activePercent": 89.756,
+      "decodedActivePercent": 86.668
+    }
+  },
+  "pacingMethod": "Union of trace, fill and writing intervals divided by scene duration. Decoded activity intersects these intervals with adjacent 960x540 luma frames having at least three pixels changing by 9 levels, excluding slides.",
+  "geometry": {
+    "leftFoot": {
+      "kerbMinPx": 240,
+      "guardrailMinPx": 186,
+      "vergeEdgeMinPx": 17
+    },
+    "rightFoot": {
+      "kerbMinPx": 240,
+      "guardrailMinPx": 186,
+      "vergeEdgeMinPx": 17
+    },
+    "blue": {
+      "dashMinPx": 91,
+      "laneCentreErrorAtBasePx": 1.69
+    },
+    "orange": {
+      "dashMinPx": 60,
+      "laneCentreErrorAtBasePx": 1.25
+    },
+    "arrowTrussMinPx": 74,
+    "method": "1080p board pixels. Inflate each DOM footprint by 4 px. At the deepest inflated y use perpendicular distance to the kerb line minus 4 px and the outer rail envelope x=586-(y-550)-8, reflected at x=706. Both bounds decrease monotonically across the whole footprint. Inflate entire car bounds including shadow and the continuous divider by 4 px each. Arrow uses lowest truss edge and minimum y of all B\u00e9zier controls and arrowhead, with 8 px combined stroke allowance."
+  },
+  "colourMasks": {
+    "mid-1 river": {
+      "testedPixels": 10454,
+      "outsidePixels": 0
+    },
+    "mid-1 highlighter": {
+      "testedPixels": 77968,
+      "outsidePixels": 0
+    },
+    "scene-1 river": {
+      "testedPixels": 15228,
+      "outsidePixels": 0
+    },
+    "scene-1 highlighter": {
+      "testedPixels": 61208,
+      "outsidePixels": 0
+    },
+    "mid-4 card": {
+      "testedPixels": 152668,
+      "outsidePixels": 0
+    },
+    "scene-4 card": {
+      "testedPixels": 309816,
+      "outsidePixels": 0
+    }
+  },
+  "maskMethod": "Compare decoded signature colours in the river, highlighter and card regions with the transformed SVG clip silhouette at the exact frame. Allow nonzero mask coverage at antialiased edges, no dilation. Permanent ancestor clips also apply between samples.",
+  "motion": {
+    "carToOuterWhiteStripeMinPx": [
+      4,
+      5
+    ],
+    "permanentClipUses": [
+      1,
+      2,
+      3
+    ],
+    "cardExactSilhouette": true,
+    "slideMaxErrorPx": [
+      6.53051051813236e-06,
+      6.53051051813236e-06,
+      6.53051051813236e-06
+    ],
+    "cameraAtSettle": [
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)",
+      "matrix(1, 0, 0, 1, 0, 0)"
+    ],
+    "minHeadlineMargin": 22.474998474121094,
+    "outlineCount": 192,
+    "minWidth": 5.5,
+    "maxWidth": 7.5,
+    "roundJoins": true,
+    "headlineFonts": [
+      {
+        "familyName": "Marker Felt",
+        "postScriptName": "MarkerFelt-Wide",
+        "isCustomFont": false,
+        "glyphCount": 35
+      }
+    ],
+    "decodedOuterMarginPx": {
+      "minimumAtQuarterResolution": 24,
+      "nonSlideFramesChecked": 1335,
+      "threshold": "luma <235"
+    },
+    "carStripeMethod": "Sample each transformed fill and outline perimeter at spacing <=0.5 local px, including both tyres and the shadow. Use perpendicular distance to the outer white stripe, subtracting 8 px for combined strokes and 1 px for sampling."
+  },
+  "player": {
+    "advanced": 0.214925,
+    "seek": 42.25,
+    "width": 1920,
+    "height": 1080,
+    "duration": 45.833333,
+    "controls": true,
+    "decoded": 103,
+    "download": true,
+    "loadedImages": 8
+  },
+  "seekChecks": [
+    {
+      "seconds": 5.47,
+      "pixelIdentical": true
+    },
+    {
+      "seconds": 23.98,
+      "pixelIdentical": true
+    },
+    {
+      "seconds": 35.7,
+      "pixelIdentical": true
+    },
+    {
+      "seconds": 42.24,
+      "pixelIdentical": true
+    }
+  ],
+  "reviewFrames": [
+    {
+      "file": "qa-frames/mid-1.png",
+      "frame": 164,
+      "seconds": 5.466667,
+      "sha256": "34610964d31be6a3e03089b150c753ae5d2633e08989bc48aa4872f28198bbc4",
+      "observation": "The Thames is filling beneath the landmark outlines."
+    },
+    {
+      "file": "qa-frames/scene-1.png",
+      "frame": 342,
+      "seconds": 11.4,
+      "sha256": "9682b3f8b65e9899746c929c16160f0d6d9bc9df44c25f071d8f3ee2fb700574",
+      "observation": "Four landmarks, three cars, blue motorway sign and yellow mileage caption."
+    },
+    {
+      "file": "qa-frames/mid-2.png",
+      "frame": 652,
+      "seconds": 21.733333,
+      "sha256": "ade1924d74c4beecf17776e8c3f0b994d60a40ca9d35596847c4d407a41d5010",
+      "observation": "Blue and orange cars are on separate lanes beneath the illuminated 70."
+    },
+    {
+      "file": "qa-frames/scene-2.png",
+      "frame": 964,
+      "seconds": 32.133333,
+      "sha256": "cccdf43e840d0685bd65afa57230493e9b5319e8257777c334cf6662aabe6770",
+      "observation": "Both verge footings and the arrow to the illuminated 40 are visible."
+    },
+    {
+      "file": "qa-frames/mid-3.png",
+      "frame": 1071,
+      "seconds": 35.7,
+      "sha256": "6c68502a74bbc6caa5d3b8dcc0a47da8ebb3bbd87e652c4abca6a73e58329029",
+      "observation": "Left-lane green car, camera rays and national limit sign are visible during the sweep."
+    },
+    {
+      "file": "qa-frames/scene-3.png",
+      "frame": 1166,
+      "seconds": 38.866667,
+      "sha256": "afb9bcea3d9a046814a6ef0652249903c6966b323f3a90b4211732535718b5d6",
+      "observation": "Lens rays reach the car, and the caption clears the leg and rail."
+    },
+    {
+      "file": "qa-frames/mid-4.png",
+      "frame": 1267,
+      "seconds": 42.233333,
+      "sha256": "db81f0ec3519a4590512803850327461a1e46824851ecb6dff1e893d25db2a8d",
+      "observation": "The stock sweep stops at the curved card boundary."
+    },
+    {
+      "file": "qa-frames/scene-4.png",
+      "frame": 1372,
+      "seconds": 45.733333,
+      "sha256": "5fdfb4b52105624cd12539132c7f9abfdc4777f499adf9dc772a47039ab2f87c",
+      "observation": "Both red penalties and the gavel above its base are visible."
+    }
+  ],
+  "frameMethod": "FFmpeg select by zero-based decoded frame number. Visually inspected all eight scaled images."
+}
