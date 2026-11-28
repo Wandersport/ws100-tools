@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-hand-multiplier="1.45" viewBox="0 0 1920 1080" role="img" aria-label="London and the M25 orbital motorway" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive"><defs><clipPath id="river-clip"><path d="M162 619c42-158 237-255 464-268 240-14 455 53 555 178 104 132 27 264-134 333-171 72-437 75-621 22-172-50-295-142-264-265Z" /></clipPath></defs><g transform="translate(-4 45) scale(.9)"><g data-unit="" data-trace="0.12 2.95">
+    <g class="fill">
+      <path d="M118 643C125 464 268 345 478 309c183-32 392-19 547 55 140 67 224 166 224 286-1 150-140 256-355 289-203 32-412 8-563-53-135-54-219-140-213-243Z" fill="#F2F8FE" />
+      <path d="M192 612c87-152 285-224 500-220 253 4 441 81 486 240-4-92-82-184-178-224-194-89-497-107-668-7-88 49-133 136-140 211Z" fill="#DBEAFE" opacity=".7" />
+      <path d="M215 764c126 87 315 122 512 132 188 9 330-31 440-115-58 85-179 129-296 144-254 36-520-17-656-161Z" fill="#DBEAFE" opacity=".8" />
+      <g fill="none" stroke="#817C6C" stroke-width="2" opacity=".40">
+        <path d="M121 687c155-106 307-156 470-225s297-69 438-102M213 840c126-72 219-75 342-83s178-86 284-156 217-102 364-111M370 911c76-82 124-105 187-169s27-156 115-259 95-126 110-161M610 945c33-119 69-186 138-251s175-87 311-88l177-6" />
+        <path d="M293 430c87 54 155 69 224 83s121 32 153 76M275 840c43-61 83-159 97-231s33-126 76-180M1119 823c-45-71-75-118-77-199s9-138-41-206M998 906c-115-59-243-28-324-65M197 582c189 88 401 87 551 83s280 21 450 70" />
+        <path d="M265 682l53 23 31-14 67 5m522-213 32-27 49 6m21 334 46-20 73 11m-587 94 39-46 49-11m-340-37 39-31 43 7" />
+      </g>
+      <path d="M809 303c208 24 421 131 438 312 13 136-91 240-241 292-186 64-454 54-631-7-166-57-261-149-256-258" fill="none" stroke="#0F172A" stroke-width="4.4" stroke-linecap="round" />
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M119 642c6-134 106-237 232-291 127-55 300-66 458-48" stroke-width="6.1" />
+      <path d="M112 627c12-122 92-203 175-253" stroke-width="4.07" opacity=".55" />
+      <path d="M965 911c100-24 174-69 217-112" stroke-width="4.24" opacity=".55" />
+      <path d="M278 866c39 23 73 36 108 47" stroke-width="3.9" opacity=".55" />
+    </g>
+  </g>
+  <g clip-path="url(#river-clip)"><g data-unit="" data-trace="0.6 4.8">
+    <g class="fill">
+      <path d="M148 739c66-61 105-76 171-65 43 7 74 32 119 26 57-8 78-49 138-35s48 76 112 81c68 5 85-67 141-59 50 7 38 51 92 57 48 5 79-35 106-57 59-48 89-8 118-28 38-27 67-42 89-36l1 19c-25-2-48 13-78 36-38 27-70-11-117 26-31 24-66 69-121 63-66-7-61-49-95-55-44-8-68 66-139 58-78-8-71-70-115-80-47-11-71 26-128 32-54 6-92-27-127-31-64-9-99 10-153 63Z" fill="#0EA5E9" />
+      <g fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".9">
+        <path d="M310 683c31 6 45 16 72 23m85 1 20-8m154 39c15 12 33 16 47 16m176-43 12 16m203-58 18 1m-882 42 22-12" />
+        <path d="M831 697c13 2 19 6 22 10m103 46 21-9m-431-70 19-2" />
+      </g>
+      <path d="M163 754c54-53 89-72 153-63 35 4 73 37 127 31 57-6 81-43 128-32 44 10 37 72 115 80 71 8 95-66 139-58 34 6 29 48 95 55 55 6 90-39 121-63 47-37 79 1 117-26 30-23 53-38 78-36" fill="none" stroke="#316F86" stroke-linecap="round" stroke-width="2.7" />
+    </g>
+    <g class="outline" fill="none" stroke="#316F86" stroke-linecap="round" stroke-width="2.7" stroke-linejoin="round">
+      <path d="M148 739c66-61 105-76 171-65 43 7 74 32 119 26 57-8 78-49 138-35s48 76 112 81c68 5 85-67 141-59 50 7 38 51 92 57 48 5 79-35 106-57 59-48 89-8 118-28 38-27 67-42 89-36" stroke-width="3.9" />
+    </g>
+  </g>
+  </g><g data-unit="" data-trace="0.8 5.8">
+    <g class="fill">
+      <path d="M322 652v-51h23v-21h40v30h25v42Zm87 0v-37h20V512l12-1v-31l13-30 8-35 7 35 13 30v32h11v103h27v37Z" fill="#F59E0B" />
+      <path d="M499 651v-52h30v-17h55v17h27v-13h41v-20h42v20h26v65ZM936 651v-71h56v71m-9 0v-44h40v44" fill="#D98464" />
+      <path d="M817 652l48-152 13-38 29 190Z" fill="#2563EB"/><path d="M864 510l13-47 4 188h-34Z" fill="#60A5FA" />
+      <path d="M722 651v-54c5-22 20-33 37-33 18 0 33 14 38 33v55" fill="#14B8A6" />
+      <path d="M330 624h67m113 0h196" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M449 531c0-10 5-16 12-16 8 0 13 6 13 16s-5 16-13 16c-7 0-12-6-12-16Z" fill="#FFFFFF" />
+      <path d="M605 650h40v-16c0-14-9-20-20-20s-20 6-20 20Z" fill="#F2F8FE" />
+      <g fill="none" stroke="#0F172A" stroke-width="1.7" opacity=".55">
+        <path d="M351 595v12m15-12v12m-21 27v9m13-9v9m16-9v9m34-6v9m15-9v9m83-9v9m14-9v9m19-9v9m16-9v9m15-9v9m16-9v9m66-10v12m14-12v12m14-12v12m14-12v12m33-19v19m12-19v19m11-19v19m11-19v19m11-19v19m168-43v9m13-9v9m13-9v9m-26 15v9m13-9v9m13-9v9" />
+        <path d="M845 620l49-18m-52 28 53-16m-59 28 61-16m-39-56 29-12m-23-7 19-8" />
+      </g>
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M305 653c164-3 518 0 735-1" stroke-width="6.1" />
+      <path d="M322 650v-49h23v-21h40v30h25" stroke-width="6.27" />
+      <path d="M410 651v-36h19V512h12v-32l13-30 8-35 7 35 13 30v32h11v103h27" stroke-width="6.44" />
+      <path d="M499 650v-51h30v-17h55v17h27v-13h41v-20h42v20h26v64" stroke-width="6.1" />
+      <path d="M426 552h69" stroke-width="4.07" />
+      <path d="M429 559h65" stroke-width="4.24" />
+      <path d="M442 481h39" stroke-width="3.9" />
+      <path d="M444 490h35" stroke-width="4.07" />
+      <path d="M439 504h44" stroke-width="4.24" />
+      <path d="M461 467v10" stroke-width="3.9" />
+      <path d="M448 571v43" stroke-width="4.07" />
+      <path d="M462 571v43" stroke-width="4.24" />
+      <path d="M475 571v43" stroke-width="3.9" />
+      <path d="M438 622h46" stroke-width="4.07" />
+      <path d="M438 631h46" stroke-width="4.24" />
+      <path d="M449 531c0-10 5-16 12-16 8 0 13 6 13 16s-5 16-13 16c-7 0-12-6-12-16Z" stroke-width="3.9" />
+      <path d="M461 521v10l6 3" stroke-width="4.07" />
+      <path d="M722 650v-53c5-22 20-33 37-33 18 0 33 14 38 33v54" stroke-width="4.24" />
+      <path d="M722 598h75" stroke-width="3.9" />
+      <path d="M728 589h62" stroke-width="4.07" />
+      <path d="M760 566v24" stroke-width="4.24" />
+      <path d="M735 577l9 13" stroke-width="3.9" />
+      <path d="M784 578l-8 12" stroke-width="4.07" />
+      <path d="M816 651l49-151 12-38 30 190" stroke-width="6.44" />
+      <path d="M879 471l2 174" stroke-width="6.1" />
+      <path d="M847 562l39-12" stroke-width="6.27" />
+      <path d="M828 619l67-28" stroke-width="6.44" />
+      <path d="M936 650v-70h56v26h31v45" stroke-width="6.1" />
+      <path d="M938 587h53" stroke-width="6.27" />
+      <path d="M982 651v-47h9" stroke-width="6.44" />
+      <path d="M535 607h44" stroke-width="3.9" />
+      <path d="M641 595h62" stroke-width="4.07" />
+      <path d="M605 650v-16c0-14 9-20 20-20s20 6 20 20v16" stroke-width="4.24" />
+    </g>
+  </g>
+  <g data-unit="" data-trace="0.18 7.8">
+    <g class="fill">
+      <path data-motion-route="" d="M162 619c42-158 237-255 464-268 240-14 455 53 555 178 104 132 27 264-134 333-171 72-437 75-621 22-172-50-295-142-264-265Z" fill="none" stroke="#0066CC" stroke-width="20" />
+      <path d="M162 619c42-158 237-255 464-268 240-14 455 53 555 178 104 132 27 264-134 333-171 72-437 75-621 22-172-50-295-142-264-265Z" fill="none" stroke="#E8F5FA" stroke-width="2" stroke-dasharray="13 18" opacity=".8" />
+      <path d="M171 621c42-152 233-249 456-260 234-13 445 50 546 174 98 125 27 252-130 318-165 69-431 74-614 21-162-47-285-134-258-253Z" fill="none" stroke="#0F172A" stroke-width="3" opacity=".83" />
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M153 617c42-164 241-263 472-276 244-14 463 54 564 182 109 137 29 276-138 348-174 74-443 76-628 22-181-52-303-150-270-276Z" stroke-width="3.9" />
+    </g>
+  </g>
+  </g><g data-unit="" data-beat="" transform="" data-trace="0.2 2.0"><g class="fill"><rect x="1320" y="251" width="388" height="164" rx="21" fill="#0066CC" /><text x="1514" y="366" font-size="90" font-weight="700" fill="white" text-anchor="middle">M25</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><rect x="1320" y="251" width="388" height="164" rx="21" fill="none" stroke="#0F172A" stroke-width="3.9" /><rect x="1332" y="263" width="364" height="140" rx="13" fill="none" stroke="white" stroke-width="6.27" /><path d="M1323 359Q1193 425 1098.85 521.05m10 -20 -10 20 23 -2" fill="none" stroke="#0F172A" stroke-width="6.44" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="117 miles" transform="" data-trace="2.1 4.65"><g class="fill"><path d="M1228 499Q1490 489 1802 497L1794 636Q1512 628 1229 640Z" fill="#FACC15" /><text x="1260" y="564" font-size="69" font-weight="700" fill="#0F172A" data-write-cue="117 miles">117 MILES</text><text x="1263" y="611" font-size="34" font-weight="700" fill="#0F172A" data-write-cue="around London">Around London</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M1242 619Q1510 609 1789 616" fill="none" stroke="#C7A33B" stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform="translate(1258 713) scale(1)" data-trace="4.5 6.6"><g class="fill"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="#EF4444" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="#DAF1F5" /><circle cx="24" cy="39" r="10" fill="#0F172A" /><circle cx="24" cy="39" r="4" fill="#BBC5C7" /><circle cx="96" cy="39" r="10" fill="#0F172A" /><circle cx="96" cy="39" r="4" fill="#BBC5C7" /></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="none" stroke="#0F172A" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="none" stroke="#0F172A" stroke-width="4.07" stroke-linejoin="round" stroke-linecap="round" /><path d="M43 33h35" fill="none" stroke="#0F172A" stroke-width="4.24" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform="translate(1435 713) scale(1)" data-trace="5.3 7.5"><g class="fill"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="#10B981" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="#DAF1F5" /><circle cx="24" cy="39" r="10" fill="#0F172A" /><circle cx="24" cy="39" r="4" fill="#BBC5C7" /><circle cx="96" cy="39" r="10" fill="#0F172A" /><circle cx="96" cy="39" r="4" fill="#BBC5C7" /></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="none" stroke="#0F172A" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="none" stroke="#0F172A" stroke-width="4.07" stroke-linejoin="round" stroke-linecap="round" /><path d="M43 33h35" fill="none" stroke="#0F172A" stroke-width="4.24" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform="translate(1612 713) scale(1)" data-trace="6.5 8.5"><g class="fill"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="#2563EB" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="#DAF1F5" /><circle cx="24" cy="39" r="10" fill="#0F172A" /><circle cx="24" cy="39" r="4" fill="#BBC5C7" /><circle cx="96" cy="39" r="10" fill="#0F172A" /><circle cx="96" cy="39" r="4" fill="#BBC5C7" /></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M2 35 9 20 25 17 43 2 78 2 96 17 116 23 120 37 118 41H3Z" fill="none" stroke="#0F172A" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M30 17 46 6H60V17ZM65 6H77L90 17H65Z" fill="none" stroke="#0F172A" stroke-width="4.07" stroke-linejoin="round" stroke-linecap="round" /><path d="M43 33h35" fill="none" stroke="#0F172A" stroke-width="4.24" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="vehicles every day" transform="" data-trace="6.9 9.15"><g class="fill"><text x="1254" y="861" font-size="46" font-weight="700" fill="#0F172A" data-write-cue="hundreds">100,000s OF VEHICLES</text><text x="1254" y="926" font-size="58" font-weight="700" fill="#0066CC" data-write-cue="every day">EVERY DAY</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M1258 943q237 3 480 -4" fill="none" stroke="#0066CC" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /></g></g></svg>

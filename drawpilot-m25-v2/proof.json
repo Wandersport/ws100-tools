@@ -1,0 +1,1277 @@
+{
+  "video": {
+    "file": "m25-engine-test-v2-1080p.mp4",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "frameCount": 1375,
+    "duration": 45.833333,
+    "bytes": 4136878,
+    "videoCodec": "h264",
+    "pixelFormat": "yuv420p",
+    "audioCodec": "aac",
+    "audioRate": 48000,
+    "audioChannels": 2,
+    "audioDuration": 45.816,
+    "audioBitrate": 153406,
+    "faststart": true,
+    "fullDecode": true,
+    "timelineProbes": 236,
+    "repeatScreenshotSha256": "45538653d43b3fef0594cd43c86ecf003d1d465a33e67a9d58d0de4751a42f33",
+    "sources": {
+      "storyboard.json": "e1a2eb09ea3d34b232b37bf1a3954c92a31625633fe34416ef1ec55da8502d42",
+      "narration.wav": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
+      "renderer.html": "ac020cdc1246ee78068b92bcfe97b7b080f5d1acef176251eb7fc20aae7a4191",
+      "lettering.js": "5d8bdc0207df4bcbc0bc035279c7626f4f71c469d2dc7836d0e917d41ed1ac4c",
+      "engine.js": "b0ea64a47c45b0b958ab7ed734b589daa125d4ab68231fa19ee536e215c0d899",
+      "library/orbital.svg": "8faced0bd67230c94c783a60a238e03f459a9f86a416e75ee8ac46267f47da1e",
+      "library/gantry.svg": "52b64f2833644c267fa76b3dd0151cae3cbe9425364225cdf763edefebf31dd0",
+      "library/camera.svg": "432229f411432cc4e54522b3cab669e311e2fc4a8218eb50238d3d20fb91c6e8",
+      "library/licence.svg": "ed4b0723e061fdcdcf06fa70d464ea6dea6a19067b3016edbdfca077cb847e99",
+      "library/hand.svg": "a49c838c579c3cb0e0f14506b3e081a921580d5294e92a8b537afcaa96890529"
+    },
+    "scenes": [
+      {
+        "id": "scene-1",
+        "asset": "orbital",
+        "title": "THE M25: BRITAIN'S BUSIEST MOTORWAY",
+        "start": 0,
+        "end": 11.742708,
+        "completeAt": 10.849107142857143,
+        "speed": []
+      },
+      {
+        "id": "scene-2",
+        "asset": "gantry",
+        "title": "VARIABLE SPEED LIMITS",
+        "start": 11.742708,
+        "end": 32.471875,
+        "completeAt": 31.64151785714286,
+        "speed": [
+          {
+            "value": 70,
+            "time": 20.792208
+          },
+          {
+            "value": 60,
+            "time": 22.06825
+          },
+          {
+            "value": 50,
+            "time": 22.784375
+          },
+          {
+            "value": 40,
+            "time": 23.839083
+          }
+        ]
+      },
+      {
+        "id": "scene-3",
+        "asset": "camera",
+        "title": "CAMERAS ENFORCE BLANK SIGNS TOO",
+        "start": 32.471875,
+        "end": 38.995333,
+        "completeAt": 38.721875,
+        "speed": []
+      },
+      {
+        "id": "scene-4",
+        "asset": "licence",
+        "title": "PENALTIES FOR SPEEDING",
+        "start": 38.995333,
+        "end": 45.816,
+        "completeAt": 45.577276655000006,
+        "speed": []
+      }
+    ],
+    "frames": [
+      {
+        "name": "mid-1.png",
+        "frame": 159,
+        "time": 5.3,
+        "sceneId": "scene-1",
+        "completeAt": 10.849107142857143,
+        "completedUnits": 3,
+        "totalUnits": 11,
+        "completedPaths": 34,
+        "totalPaths": 58,
+        "active": {
+          "unit": 6,
+          "path": 0,
+          "length": 275.6889953613281,
+          "progress": 0.5644635082703076,
+          "x": 1374.9898681640625,
+          "y": 754,
+          "beat": ""
+        },
+        "hand": null,
+        "speed": null
+      },
+      {
+        "name": "scene-1.png",
+        "frame": 350,
+        "time": 11.666666666666666,
+        "sceneId": "scene-1",
+        "completeAt": 10.849107142857143,
+        "completedUnits": 11,
+        "totalUnits": 11,
+        "completedPaths": 58,
+        "totalPaths": 58,
+        "active": null,
+        "hand": null,
+        "speed": null
+      },
+      {
+        "name": "mid-2.png",
+        "frame": 632,
+        "time": 21.066666666666666,
+        "sceneId": "scene-2",
+        "completeAt": 31.64151785714286,
+        "completedUnits": 3,
+        "totalUnits": 10,
+        "completedPaths": 27,
+        "totalPaths": 44,
+        "active": {
+          "unit": 6,
+          "path": 0,
+          "length": 75,
+          "progress": 0.8841144297479965,
+          "x": 666.30859375,
+          "y": 215,
+          "beat": "50"
+        },
+        "hand": null,
+        "speed": 70
+      },
+      {
+        "name": "scene-2.png",
+        "frame": 972,
+        "time": 32.4,
+        "sceneId": "scene-2",
+        "completeAt": 31.64151785714286,
+        "completedUnits": 10,
+        "totalUnits": 10,
+        "completedPaths": 44,
+        "totalPaths": 44,
+        "active": null,
+        "hand": null,
+        "speed": 40
+      },
+      {
+        "name": "mid-3.png",
+        "frame": 1062,
+        "time": 35.4,
+        "sceneId": "scene-3",
+        "completeAt": 38.721875,
+        "completedUnits": 3,
+        "totalUnits": 11,
+        "completedPaths": 42,
+        "totalPaths": 48,
+        "active": {
+          "unit": 8,
+          "path": 1,
+          "length": 490.0094909667969,
+          "progress": 0.9428669186367327,
+          "x": 1726.006103515625,
+          "y": 851.3224487304688,
+          "beat": "no reduced limit"
+        },
+        "hand": null,
+        "speed": null
+      },
+      {
+        "name": "scene-3.png",
+        "frame": 1167,
+        "time": 38.9,
+        "sceneId": "scene-3",
+        "completeAt": 38.721875,
+        "completedUnits": 11,
+        "totalUnits": 11,
+        "completedPaths": 48,
+        "totalPaths": 48,
+        "active": null,
+        "hand": null,
+        "speed": null
+      },
+      {
+        "name": "mid-4.png",
+        "frame": 1262,
+        "time": 42.06666666666667,
+        "sceneId": "scene-4",
+        "completeAt": 45.577276655000006,
+        "completedUnits": 1,
+        "totalUnits": 8,
+        "completedPaths": 18,
+        "totalPaths": 35,
+        "active": {
+          "unit": 6,
+          "path": 1,
+          "length": 630,
+          "progress": 0.42333421913646974,
+          "x": 1536.022705078125,
+          "y": 980.2403564453125,
+          "beat": ""
+        },
+        "hand": null,
+        "speed": null
+      },
+      {
+        "name": "scene-4.png",
+        "frame": 1372,
+        "time": 45.733333333333334,
+        "sceneId": "scene-4",
+        "completeAt": 45.577276655000006,
+        "completedUnits": 8,
+        "totalUnits": 8,
+        "completedPaths": 35,
+        "totalPaths": 35,
+        "active": null,
+        "hand": null,
+        "speed": null
+      }
+    ]
+  },
+  "sha256": "ac4ee8c595b20dd2beeebe3984977fab69847c27c118d2596c3389dc7649f545",
+  "rawBoundaries": 99,
+  "voiceSha256": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
+  "boundariesSha256": "13bcfeb7eea53c0cb1e70816f489609d915541c5726628b62cc0698c3b763ffb",
+  "scratch": {
+    "relativeToConcurrentVoiceRmsDb": -26.00002106585284,
+    "outsideGateChangedSamples": 0,
+    "activeSeconds": 40.89183333333333
+  },
+  "scenes": [
+    {
+      "asset": "orbital",
+      "start": 0,
+      "end": 11.742708,
+      "duration": 11.742708,
+      "unionIntervals": [
+        [
+          0.1,
+          10.04627942857143
+        ],
+        [
+          10.20625,
+          10.849107142857143
+        ]
+      ],
+      "activeSeconds": 10.589136571428572,
+      "idleSeconds": 1.1535714285714285,
+      "activePercent": 90.17627425827646,
+      "idlePercent": 9.823725741723532,
+      "decodedChangingPercent": 89.6085460420365,
+      "v1ActivePercent": 56.950624031837634,
+      "v1BoardPxPerSecond": {
+        "count": 57,
+        "minimum": 518.1670049541701,
+        "p10": 865.7640164442232,
+        "median": 1513.707448835427,
+        "p90": 2972.0919047465363,
+        "maximum": 3717.804094646051
+      },
+      "parentBoardPxPerSecond": {
+        "count": 58,
+        "minimum": 227.99999999999855,
+        "p10": 227.99999999999966,
+        "median": 228.0,
+        "p90": 228.00000000000242,
+        "maximum": 592.8314887152777
+      },
+      "splitOutlines": [
+        {
+          "unit": 0,
+          "path": 0,
+          "parentPxPerSecond": 272.8929478468829,
+          "tipPxPerSecond": [
+            228.00000000000003,
+            227.99999999999997
+          ]
+        },
+        {
+          "unit": 1,
+          "path": 0,
+          "parentPxPerSecond": 261.812737105512,
+          "tipPxPerSecond": [
+            227.99999999999997,
+            227.99999999999994
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 0,
+          "parentPxPerSecond": 319.9740511465895,
+          "tipPxPerSecond": [
+            228.0,
+            228.0
+          ]
+        },
+        {
+          "unit": 4,
+          "path": 0,
+          "parentPxPerSecond": 592.8314887152777,
+          "tipPxPerSecond": [
+            228.0,
+            228.0,
+            228.0
+          ]
+        },
+        {
+          "unit": 4,
+          "path": 1,
+          "parentPxPerSecond": 547.3082139756945,
+          "tipPxPerSecond": [
+            228.00000000000003,
+            228.0,
+            228.0
+          ]
+        },
+        {
+          "unit": 10,
+          "path": 0,
+          "parentPxPerSecond": 497.504052734375,
+          "tipPxPerSecond": [
+            248.75201749818206,
+            248.7520206230453
+          ]
+        }
+      ],
+      "boardPxPerSecond": {
+        "count": 66,
+        "minimum": 227.99999999999855,
+        "p10": 227.99999999999966,
+        "median": 228.0,
+        "p90": 228.00000000000023,
+        "maximum": 248.7520206230453
+      },
+      "in180to260": 66,
+      "matchedStrokeSlowdown": {
+        "count": 57,
+        "minimum": 2.2726623024305463,
+        "p10": 3.7972105984395994,
+        "median": 6.556946763580956,
+        "p90": 12.087330056973185,
+        "maximum": 14.424362407987966
+      },
+      "matchedIn2p5to3p5": 4,
+      "fillSeconds": {
+        "count": 9,
+        "minimum": 0.8865643985454845,
+        "p10": 0.8865643985454854,
+        "median": 1.0114641338159904,
+        "p90": 1.2688850518725028,
+        "maximum": 1.5049322304607013
+      },
+      "fillSweepLocalPxPerSecond": {
+        "count": 9,
+        "minimum": 157.91295051965395,
+        "p10": 157.91295051965395,
+        "median": 480.42030422769915,
+        "p90": 1080.8421238554574,
+        "maximum": 1097.4190412587932
+      },
+      "textCharactersPerSecond": {
+        "count": 6,
+        "minimum": 13.999999999999991,
+        "p10": 13.999999999999991,
+        "median": 13.999999999999996,
+        "p90": 14.0,
+        "maximum": 14.00000000000001
+      },
+      "labelCues": [
+        {
+          "label": "M25",
+          "start": 3.1368321917607234,
+          "end": 3.3511179060464378,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "117 MILES",
+          "start": 5.583875,
+          "end": 6.226732142857143,
+          "cueStart": 5.583875,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "Around London",
+          "start": 7.185416,
+          "end": 8.113987428571429,
+          "cueStart": 7.185416,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "100,000s OF VEHICLES",
+          "start": 8.617708,
+          "end": 10.04627942857143,
+          "cueStart": 8.617708,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "EVERY DAY",
+          "start": 10.20625,
+          "end": 10.849107142857143,
+          "cueStart": 10.20625,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "THE M25: BRITAIN'S BUSIEST MOTORWAY",
+          "start": 0.1,
+          "end": 2.6,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        }
+      ],
+      "speedChanges": []
+    },
+    {
+      "asset": "gantry",
+      "start": 11.742708,
+      "end": 32.471875,
+      "duration": 20.729166999999997,
+      "unionIntervals": [
+        [
+          12.202708000000001,
+          25.291637715276277
+        ],
+        [
+          25.797916005403216,
+          29.742708
+        ],
+        [
+          30.284375,
+          31.64151785714286
+        ]
+      ],
+      "activeSeconds": 18.390864567015917,
+      "idleSeconds": 2.3383024329840794,
+      "activePercent": 88.71974723835223,
+      "idlePercent": 11.28025276164778,
+      "decodedChangingPercent": 87.68324703965703,
+      "v1ActivePercent": 49.42550696269273,
+      "v1BoardPxPerSecond": {
+        "count": 44,
+        "minimum": 333.20487918048036,
+        "p10": 543.0821928447782,
+        "median": 1330.672147576393,
+        "p90": 2163.1615352155486,
+        "maximum": 2748.4916064669846
+      },
+      "parentBoardPxPerSecond": {
+        "count": 44,
+        "minimum": 227.9999999999932,
+        "p10": 227.99999999999812,
+        "median": 228.0,
+        "p90": 228.0000000000009,
+        "maximum": 338.5854896014227
+      },
+      "splitOutlines": [
+        {
+          "unit": 0,
+          "path": 1,
+          "parentPxPerSecond": 301.5994383689976,
+          "tipPxPerSecond": [
+            228.00000000000003,
+            228.0
+          ]
+        },
+        {
+          "unit": 1,
+          "path": 4,
+          "parentPxPerSecond": 338.5854896014227,
+          "tipPxPerSecond": [
+            227.99999999999994,
+            227.99999999999997
+          ]
+        }
+      ],
+      "boardPxPerSecond": {
+        "count": 46,
+        "minimum": 227.9999999999932,
+        "p10": 227.99999999999812,
+        "median": 228.0,
+        "p90": 228.00000000000048,
+        "maximum": 229.7553464388632
+      },
+      "in180to260": 46,
+      "matchedStrokeSlowdown": {
+        "count": 44,
+        "minimum": 1.4614249086863267,
+        "p10": 2.3819394423016496,
+        "median": 5.836281349019277,
+        "p90": 8.197538054143871,
+        "maximum": 11.547635989514022
+      },
+      "matchedIn2p5to3p5": 1,
+      "fillSeconds": {
+        "count": 4,
+        "minimum": 1.187100670843968,
+        "p10": 1.187100670843968,
+        "median": 1.2372033597154442,
+        "p90": 1.6000000000000014,
+        "maximum": 1.6000000000000014
+      },
+      "fillSweepLocalPxPerSecond": {
+        "count": 4,
+        "minimum": 225.76012850659555,
+        "p10": 225.76012850659555,
+        "median": 606.828773814221,
+        "p90": 1357.0226078189123,
+        "maximum": 1357.0226078189123
+      },
+      "textCharactersPerSecond": {
+        "count": 11,
+        "minimum": 13.999999999999991,
+        "p10": 13.999999999999995,
+        "median": 14.00000000000005,
+        "p90": 14.00000000000005,
+        "maximum": 14.00000000000005
+      },
+      "labelCues": [
+        {
+          "label": "70",
+          "start": 20.792208,
+          "end": 20.93506514285714,
+          "cueStart": 20.792208,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "60",
+          "start": 22.06825,
+          "end": 22.21110714285714,
+          "cueStart": 22.06825,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "50",
+          "start": 22.784375,
+          "end": 22.927232142857143,
+          "cueStart": 22.784375,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "40",
+          "start": 23.839083,
+          "end": 23.98194014285714,
+          "cueStart": 23.839083,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "70",
+          "start": 20.792208,
+          "end": 20.93506514285714,
+          "cueStart": 20.792208,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "60",
+          "start": 22.06825,
+          "end": 22.21110714285714,
+          "cueStart": 22.06825,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "50",
+          "start": 22.784375,
+          "end": 22.927232142857143,
+          "cueStart": 22.784375,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "40",
+          "start": 23.839083,
+          "end": 23.98194014285714,
+          "cueStart": 23.839083,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "RED CIRCLE =",
+          "start": 28.578666,
+          "end": 29.435808857142856,
+          "cueStart": 28.578666,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "LEGALLY ENFORCEABLE",
+          "start": 30.284375,
+          "end": 31.64151785714286,
+          "cueStart": 30.284375,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "VARIABLE SPEED LIMITS",
+          "start": 12.202708000000001,
+          "end": 13.702708000000001,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        }
+      ],
+      "speedChanges": [
+        {
+          "value": 70,
+          "time": 20.792208
+        },
+        {
+          "value": 60,
+          "time": 22.06825
+        },
+        {
+          "value": 50,
+          "time": 22.784375
+        },
+        {
+          "value": 40,
+          "time": 23.839083
+        }
+      ]
+    },
+    {
+      "asset": "camera",
+      "start": 32.471875,
+      "end": 38.995333,
+      "duration": 6.523458000000005,
+      "unionIntervals": [
+        [
+          32.931875,
+          38.721875
+        ]
+      ],
+      "activeSeconds": 5.789999999999999,
+      "idleSeconds": 0.7334580000000059,
+      "activePercent": 88.75660730857767,
+      "idlePercent": 11.243392691422327,
+      "decodedChangingPercent": 86.09942763485253,
+      "v1ActivePercent": 44.34029509454665,
+      "v1BoardPxPerSecond": {
+        "count": 47,
+        "minimum": 1446.6159556524544,
+        "p10": 2274.812676407103,
+        "median": 11206.284427137089,
+        "p90": 16652.454092048676,
+        "maximum": 18269.90179319097
+      },
+      "parentBoardPxPerSecond": {
+        "count": 48,
+        "minimum": 227.99999999999005,
+        "p10": 227.99999999999807,
+        "median": 228.00000000000023,
+        "p90": 405.9708196466614,
+        "maximum": 700.1498090542426
+      },
+      "splitOutlines": [
+        {
+          "unit": 0,
+          "path": 0,
+          "parentPxPerSecond": 567.164893123691,
+          "tipPxPerSecond": [
+            227.9999999999998,
+            228.00000000000003,
+            228.00000000000003
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 1,
+          "parentPxPerSecond": 318.8115807218926,
+          "tipPxPerSecond": [
+            228.00000000000026,
+            228.0000000000004
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 2,
+          "parentPxPerSecond": 296.62284637962654,
+          "tipPxPerSecond": [
+            227.99999999999966,
+            228.0000000000003
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 3,
+          "parentPxPerSecond": 307.0182587181391,
+          "tipPxPerSecond": [
+            227.9999999999996,
+            228.00000000000048
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 4,
+          "parentPxPerSecond": 286.35328921525854,
+          "tipPxPerSecond": [
+            228.00000000000006,
+            228.00000000000037
+          ]
+        },
+        {
+          "unit": 2,
+          "path": 2,
+          "parentPxPerSecond": 471.7449234564766,
+          "tipPxPerSecond": [
+            235.76871479523055,
+            235.77487082159226
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 0,
+          "parentPxPerSecond": 435.5215454101557,
+          "tipPxPerSecond": [
+            228.00000000000034,
+            228.00000000000009
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 1,
+          "parentPxPerSecond": 405.9708196466614,
+          "tipPxPerSecond": [
+            228.00000000000014,
+            228.00000000000037
+          ]
+        },
+        {
+          "unit": 4,
+          "path": 0,
+          "parentPxPerSecond": 274.3139539446156,
+          "tipPxPerSecond": [
+            228.0,
+            228.00000000000009
+          ]
+        },
+        {
+          "unit": 5,
+          "path": 0,
+          "parentPxPerSecond": 385.5168129081147,
+          "tipPxPerSecond": [
+            227.9999999999994,
+            227.99999999999946
+          ]
+        },
+        {
+          "unit": 7,
+          "path": 0,
+          "parentPxPerSecond": 419.7778507154828,
+          "tipPxPerSecond": [
+            228.0,
+            228.00000000000028
+          ]
+        },
+        {
+          "unit": 7,
+          "path": 1,
+          "parentPxPerSecond": 400.55143395248854,
+          "tipPxPerSecond": [
+            227.9999999999999,
+            228.00000000000037
+          ]
+        },
+        {
+          "unit": 8,
+          "path": 0,
+          "parentPxPerSecond": 700.1498090542426,
+          "tipPxPerSecond": [
+            233.45586629411207,
+            233.45582760361265,
+            233.52843647244555
+          ]
+        }
+      ],
+      "boardPxPerSecond": {
+        "count": 63,
+        "minimum": 227.99999999999005,
+        "p10": 227.99999999999818,
+        "median": 228.00000000000006,
+        "p90": 233.45582760361265,
+        "maximum": 246.23508998325877
+      },
+      "in180to260": 63,
+      "matchedStrokeSlowdown": {
+        "count": 47,
+        "minimum": 2.9377871126645387,
+        "p10": 9.977248580732793,
+        "median": 40.683557275469454,
+        "p90": 58.09176577348447,
+        "maximum": 75.61329894549915
+      },
+      "matchedIn2p5to3p5": 1,
+      "fillSeconds": {
+        "count": 8,
+        "minimum": 0.9167960915198705,
+        "p10": 0.966906604766848,
+        "median": 1.1874731628711395,
+        "p90": 1.2773660267316345,
+        "maximum": 1.5803719898370616
+      },
+      "fillSweepLocalPxPerSecond": {
+        "count": 8,
+        "minimum": 138.52589597045355,
+        "p10": 237.8719918408876,
+        "median": 476.0756622525761,
+        "p90": 657.4401512311808,
+        "maximum": 861.0612371954024
+      },
+      "textCharactersPerSecond": {
+        "count": 6,
+        "minimum": 13.999999999999934,
+        "p10": 13.999999999999934,
+        "median": 14.0,
+        "p90": 14.0,
+        "maximum": 14.000000000000018
+      },
+      "labelCues": [
+        {
+          "label": "NO REDUCED LIMIT SHOWN",
+          "start": 36.326041,
+          "end": 37.897469571428566,
+          "cueStart": 36.326041,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "HADECS3",
+          "start": 33.435416,
+          "end": 33.935416,
+          "cueStart": 33.435416,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "70 MPH",
+          "start": 34.997916,
+          "end": 35.42648742857143,
+          "cueStart": 34.997916,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "NATIONAL LIMIT",
+          "start": 34.997916,
+          "end": 35.997916,
+          "cueStart": 34.997916,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "STILL ENFORCED",
+          "start": 36.326041,
+          "end": 37.326041,
+          "cueStart": 36.326041,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "CAMERAS ENFORCE BLANK SIGNS TOO",
+          "start": 32.931875,
+          "end": 35.14616071428571,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        }
+      ],
+      "speedChanges": []
+    },
+    {
+      "asset": "licence",
+      "start": 38.995333,
+      "end": 45.816,
+      "duration": 6.820667,
+      "unionIntervals": [
+        [
+          39.455333,
+          45.577276655000006
+        ]
+      ],
+      "activeSeconds": 6.121943655000003,
+      "idleSeconds": 0.6987233449999977,
+      "activePercent": 89.75579155235114,
+      "idlePercent": 10.24420844764885,
+      "decodedChangingPercent": 84.12657686801992,
+      "v1ActivePercent": 68.34300349757275,
+      "v1BoardPxPerSecond": {
+        "count": 35,
+        "minimum": 360.05430064118366,
+        "p10": 922.1151645647712,
+        "median": 5022.295635162166,
+        "p90": 15024.520783055452,
+        "maximum": 78466.92540692266
+      },
+      "parentBoardPxPerSecond": {
+        "count": 35,
+        "minimum": 227.99999999997183,
+        "p10": 227.99999999999352,
+        "median": 228.0000000000002,
+        "p90": 650.5929304719804,
+        "maximum": 1491.6489928733276
+      },
+      "splitOutlines": [
+        {
+          "unit": 0,
+          "path": 0,
+          "parentPxPerSecond": 1291.5415949436879,
+          "tipPxPerSecond": [
+            258.3074561397683,
+            258.30751295926706,
+            258.307490454272,
+            258.3083681728583,
+            258.3074742161189
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 1,
+          "parentPxPerSecond": 650.5929304719804,
+          "tipPxPerSecond": [
+            228.00000000000009,
+            227.99999999999997,
+            228.0000000000003
+          ]
+        },
+        {
+          "unit": 0,
+          "path": 3,
+          "parentPxPerSecond": 378.3955622529225,
+          "tipPxPerSecond": [
+            228.00000000000034,
+            227.9999999999999
+          ]
+        },
+        {
+          "unit": 1,
+          "path": 0,
+          "parentPxPerSecond": 374.8657428603178,
+          "tipPxPerSecond": [
+            227.9999999999997,
+            228.0
+          ]
+        },
+        {
+          "unit": 2,
+          "path": 0,
+          "parentPxPerSecond": 274.6666716492703,
+          "tipPxPerSecond": [
+            228.0000000000006,
+            227.99999999999974
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 0,
+          "parentPxPerSecond": 1491.6489928733276,
+          "tipPxPerSecond": [
+            248.60817441707155,
+            248.6082119512487,
+            248.46557372626629,
+            248.6031401726768,
+            248.60821791490358,
+            248.46693001327978
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 1,
+          "parentPxPerSecond": 269.64740316376384,
+          "tipPxPerSecond": [
+            228.00000000000088,
+            227.9999999999994
+          ]
+        },
+        {
+          "unit": 3,
+          "path": 4,
+          "parentPxPerSecond": 355.7460639312971,
+          "tipPxPerSecond": [
+            227.99999999999926,
+            227.9999999999994
+          ]
+        },
+        {
+          "unit": 4,
+          "path": 0,
+          "parentPxPerSecond": 721.0555073080044,
+          "tipPxPerSecond": [
+            240.35178743503647,
+            240.28047978714847,
+            240.28354853878574
+          ]
+        }
+      ],
+      "boardPxPerSecond": {
+        "count": 53,
+        "minimum": 227.99999999997183,
+        "p10": 227.99999999999696,
+        "median": 228.0000000000002,
+        "p90": 248.60821791490358,
+        "maximum": 258.3083681728583
+      },
+      "in180to260": 53,
+      "matchedStrokeSlowdown": {
+        "count": 35,
+        "minimum": 1.5791855291280434,
+        "p10": 3.011469127310236,
+        "median": 20.837477982615138,
+        "p90": 43.912296551916285,
+        "maximum": 285.68054848357906
+      },
+      "matchedIn2p5to3p5": 2,
+      "fillSeconds": {
+        "count": 6,
+        "minimum": 0.9481143100445095,
+        "p10": 0.9481143100445095,
+        "median": 1.183846223395161,
+        "p90": 1.3398703120304987,
+        "maximum": 1.6000000000000014
+      },
+      "fillSweepLocalPxPerSecond": {
+        "count": 6,
+        "minimum": 209.59262424791635,
+        "p10": 209.59262424791635,
+        "median": 436.1624399351564,
+        "p90": 595.6249999999994,
+        "maximum": 665.9404253647147
+      },
+      "textCharactersPerSecond": {
+        "count": 15,
+        "minimum": 13.999999999999702,
+        "p10": 13.999999999999963,
+        "median": 14.0,
+        "p90": 14.00000000000005,
+        "maximum": 14.00000000000005
+      },
+      "labelCues": [
+        {
+          "label": "DRIVING LICENCE",
+          "start": 42.89533300000001,
+          "end": 43.96676157142858,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "UNITED KINGDOM",
+          "start": 43.055333000000005,
+          "end": 44.055333000000005,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "UK",
+          "start": 43.21533300000001,
+          "end": 43.358190142857154,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "1. SMITH",
+          "start": 43.21724459586635,
+          "end": 43.78867316729492,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "2. ALEX",
+          "start": 43.377244595866344,
+          "end": 43.877244595866344,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "3. 14.05.1991",
+          "start": 43.53724459586635,
+          "end": 44.46581602443778,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "4a. 01.03.2022",
+          "start": 43.697244595866344,
+          "end": 44.697244595866344,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "4b. 01.03.2032",
+          "start": 43.85724459586635,
+          "end": 44.85724459586635,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "5. SMITH915149AA9IJ",
+          "start": 44.017244595866345,
+          "end": 45.3743874530092,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "ENDORSED",
+          "start": 44.05467146352192,
+          "end": 44.62610003495049,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        },
+        {
+          "label": "\u00a3100",
+          "start": 40.81825,
+          "end": 41.103964285714284,
+          "cueStart": 40.81825,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "FIXED PENALTY",
+          "start": 41.794791,
+          "end": 42.72336242857143,
+          "cueStart": 41.794791,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "3 PENALTY POINTS",
+          "start": 42.771375,
+          "end": 43.914232142857145,
+          "cueStart": 42.771375,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "On your driving licence",
+          "start": 43.461458,
+          "end": 45.104315142857146,
+          "cueStart": 43.461458,
+          "cueOffsetSeconds": 0.0
+        },
+        {
+          "label": "PENALTIES FOR SPEEDING",
+          "start": 39.455333,
+          "end": 41.02676157142857,
+          "cueStart": null,
+          "cueOffsetSeconds": null
+        }
+      ],
+      "speedChanges": []
+    }
+  ],
+  "methods": {
+    "union": "Merge every positive-duration path dash, colour clip and writing clip interval. No gaps counted.",
+    "decoded": "Count only scheduled intervals intersecting adjacent decoded frames with \u22653 half-resolution luma pixels changing by \u22659. Discard the slide/settle. Compression can change individual pixels.",
+    "speed": "Per visible tip, transformed arc length divided by its actual drawing interval. Parent-outline throughput is reported separately. Timing curve 0.76*t + 0.24*smoothstep(t); instantaneous path fraction velocity is 0.76\u20131.12 times the mean. Nonuniform transforms use sampled board arc length.",
+    "slowdown": "Parent-outline duration ratio V2/V1, matched by scene, asset unit, path order and verified board length. New headline and badge underlines excluded.",
+    "typography": "Local Marker Felt bold; runtime includes baked label artwork for unavailable Marker Felt. No system font distributed. Gantry matrix digits are original rounded paths.",
+    "exceptions": "Multiple tips can paint one outline at once. V1 slowdown ratios refer to whole matched outlines. The 180\u2013260 target refers to mean speed per tip, unweighted."
+  },
+  "encodedMixAdtsSha256": "e8321643a4835b937364bb34160132527dc056fd2eec762bb33c7274a8c722ad",
+  "encoder": {
+    "codec": "libx264",
+    "crf": 21,
+    "preset": "superfast",
+    "faststart": true
+  },
+  "fonts": {
+    "localFamily": "Marker Felt",
+    "fixedCaptionPngs": 34,
+    "glyphTables": 0,
+    "distributedFontFiles": []
+  },
+  "cueRegression": {
+    "previousV2TimelineSha256": "31022d2ca1f05e12b2e27eecf9774fa0688b1330f571d454b2adae536bbe83e8",
+    "timelineSha256": "97240d4a34ac29e7f599f1c51be85651062379c4abf20a56e650949dc7a5a367",
+    "exactMatches": {
+      "pathWindows": 185,
+      "existingEffectWindows": 59,
+      "speedCues": 4
+    }
+  },
+  "releaseChrome": [
+    "Verified live mask placement and painted length on 73 tips across 30 split outlines at 25%, 50% and 75%.",
+    "1365\u00d7900: 16:9 board, 45.816s narration playback and pause, paused scrub, scene navigation, hand=0, no outgoing requests",
+    "Verified live mask placement and painted length on 73 tips across 30 split outlines at 25%, 50% and 75%.",
+    "393\u00d7852: 16:9 board, 45.816s narration playback and pause, paused scrub, scene navigation, hand=1, no outgoing requests",
+    "Screening room request schemes [ 'file:', 'data:' ]",
+    "Showcase: local MP4 loaded and sought to 35s, all eight full-resolution images decoded, 18 links resolved, noindex verified."
+  ],
+  "heart": {
+    "script": "The human heart pumps blood throughout the body.",
+    "analyzerMatched": true,
+    "renderer": {
+      "assets": [
+        "heart"
+      ],
+      "probesInBothDirections": 52,
+      "sameTimeCaptureSha256": "0729a2cc11efe92d8018d3f13bdc027503d24b502596042ffcd74ef4da4c566a",
+      "remoteRequests": [],
+      "completed": [
+        {
+          "name": "scene-1.png",
+          "frame": 76,
+          "time": 2.533333333333333,
+          "sceneId": "scene-1",
+          "completeAt": 2.5297846153846155,
+          "completedUnits": 6,
+          "totalUnits": 6,
+          "completedPaths": 50,
+          "totalPaths": 50,
+          "active": null,
+          "hand": null,
+          "speed": null
+        }
+      ]
+    }
+  },
+  "visualReview": {
+    "source": "Eight frames extracted from the final encoded MP4, reviewed together and scene-4.png inspected at full resolution.",
+    "findings": "No hand, unintended label collisions or frame-edge clipping observed. Partially drawn shapes and lettering in midpoint images are intentional.",
+    "frames": [
+      {
+        "name": "mid-1.png",
+        "frame": 159,
+        "time": 5.3,
+        "sha256": "08614b64fa93eeb2ae25a5cb5cec8b3d69b5a0d86702ba56b62c8924f7f00b06",
+        "observation": "The river fill crosses the outlined skyline. The yellow panel is partly filled and the M25 sign is complete."
+      },
+      {
+        "name": "scene-1.png",
+        "frame": 350,
+        "time": 11.666666666666666,
+        "sha256": "486c25ee8c6d34eb5f1070a97696bea1b53e061c2b67a791549a0f4c3c02da24",
+        "observation": "The ring road surrounds the skyline. Both distance and traffic panels are readable."
+      },
+      {
+        "name": "mid-2.png",
+        "frame": 632,
+        "time": 21.066666666666666,
+        "sha256": "b9c9413b5f6b8d6c81aac5305474bf1e1b9b6e73fe1ee105557fcce9a5fdb4a3",
+        "observation": "The gantry shows 70 while the next speed ring is partly outlined."
+      },
+      {
+        "name": "scene-2.png",
+        "frame": 972,
+        "time": 32.4,
+        "sha256": "ec5b05e39c902a7fffd23e9e799f972667c5d8ed1a610bce07ce65b90eabc7e6",
+        "observation": "The four speed rings read 70, 60, 50 and 40. The gantry shows 40 and the enforcement note is legible."
+      },
+      {
+        "name": "mid-3.png",
+        "frame": 1062,
+        "time": 35.4,
+        "sha256": "736150659d3a76ad8f0c87c36ad6eb4a216efc4213214563427d93c3efff3161",
+        "observation": "The camera, radar rays and green car are visible while the sign and road are partly filled."
+      },
+      {
+        "name": "scene-3.png",
+        "frame": 1167,
+        "time": 38.9,
+        "sha256": "fe17d895c7877cfac931440d21dc40c536a316bc1ad0de11dd654d0af9018575",
+        "observation": "The blank matrix, camera label, national sign and 70 MPH enforcement panel are clear."
+      },
+      {
+        "name": "mid-4.png",
+        "frame": 1262,
+        "time": 42.06666666666667,
+        "sha256": "f08acb638c00cdc4752302bd1ef0923c32993dee305059ca476491f17a76ada0",
+        "observation": "Blue and pink stock advances beneath the flag and portrait outline. The upper penalty caption is partly written."
+      },
+      {
+        "name": "scene-4.png",
+        "frame": 1372,
+        "time": 45.733333333333334,
+        "sha256": "5c5b7c3de87ca7f7be5b3d59b464e659354b4df8e03cc5069dfbc3b6fb731b34",
+        "observation": "All six fictional fields are legible in bold marker lettering beside the portrait. The identifier clears the rotated ENDORSED stamp. Both penalty panels and the UK and UNITED KINGDOM labels are legible."
+      }
+    ],
+    "movieSha256": "ac4ee8c595b20dd2beeebe3984977fab69847c27c118d2596c3389dc7649f545"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>DrawPilot Preview</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.4 system-ui, sans-serif; color: #182e32; background: #e8e5dc; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; }
+    .player { max-width: 1400px; margin: 0 auto; padding: clamp(10px, 2.4vw, 30px); }
+    .stage { width: 100%; aspect-ratio: 16 / 9; background: #FBFCFE; overflow: hidden; }
+    #board { display: block; width: 100%; height: 100%; }
+    .board-title {
+      fill: #0F172A;
+      font-family: "Marker Felt", "Chalkboard SE", "Segoe Print", "Comic Sans MS", cursive;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 9px 15px; align-items: center; padding-top: 14px; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 2px solid #247d68; outline-offset: 3px; }
+    #play { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #1c3739; color: #fff; }
+    #play:disabled { opacity: .45; cursor: default; }
+    #play svg { width: 19px; height: 19px; fill: currentColor; }
+    #play[data-playing="true"] .play-icon, #play[data-playing="false"] .pause-icon, #play:not([data-playing]) .pause-icon { display: none; }
+    #scrub { width: 100%; min-width: 0; min-height: 34px; margin: 0; accent-color: #216756; cursor: pointer; touch-action: pan-y; }
+    #scrub::-webkit-slider-runnable-track { background: linear-gradient(to right, #216756 var(--position, 0%), #c6cbc0 var(--position, 0%)); height: 5px; border-radius: 4px; }
+    #scrub::-webkit-slider-thumb { appearance: none; margin-top: -5px; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #216756; background: #FBFCFE; }
+    #scrub { appearance: none; background: transparent; }
+    #time-readout { white-space: nowrap; font-size: .82rem; font-variant-numeric: tabular-nums; }
+    #scene-menu { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+    #scene-menu button { min-height: 40px; padding: 6px 12px; border: 1px solid #b6c0b7; border-radius: 6px; background: #f7f5ee; font-size: .86rem; text-align: left; }
+    #scene-menu button[aria-current] { border-color: #276955; background: #dcebdc; }
+    #status { grid-column: 1 / -1; margin: 0; color: #743e28; font-size: .9rem; }
+    #status:empty { display: none; }
+    html[data-export] body, html[data-export] .stage { width: 1920px; height: 1080px; overflow: hidden; }
+    html[data-export] .player { max-width: none; margin: 0; padding: 0; }
+    html[data-export] .controls, html[data-export] #narration { display: none; }
+    @media (max-width: 650px) {
+      .controls { gap: 8px 10px; padding-top: 9px; }
+      #scene-menu { flex-wrap: nowrap; overflow-x: auto; padding: 3px 3px 5px; }
+      #scene-menu button { flex: 0 0 auto; min-height: 44px; }
+    }
+  </style>
+  <script src="offline.js" defer></script>
+  <script src="lettering.js" defer></script>
+  <script src="engine.js" defer></script>
+</head>
+<body>
+  <main class="player">
+    <div class="stage">
+      <svg id="board" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="Animated whiteboard">
+        <defs>
+          <pattern id="paper" width="307" height="251" patternUnits="userSpaceOnUse"></pattern>
+        </defs>
+        <rect width="1920" height="1080" fill="#FBFCFE"></rect>
+        <rect width="1920" height="1080" fill="url(#paper)"></rect>
+        <g id="scene-layer"></g>
+        <g id="pen" visibility="hidden" pointer-events="none" aria-hidden="true"></g>
+      </svg>
+    </div>
+    <div class="controls" aria-label="Whiteboard playback">
+      <button id="play" type="button" aria-label="Play narration" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play-icon" d="M7 4.5 20 12 7 19.5Z"></path>
+          <path class="pause-icon" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+        </svg>
+      </button>
+      <input id="scrub" type="range" min="0" max="1" step="any" value="0" aria-label="Playback position" disabled>
+      <span id="time-readout">0:00</span>
+      <nav id="scene-menu" aria-label="Scenes"></nav>
+      <p id="status" role="status"></p>
+    </div>
+    <audio id="narration" preload="metadata"></audio>
+  </main>
+</body>
+</html>

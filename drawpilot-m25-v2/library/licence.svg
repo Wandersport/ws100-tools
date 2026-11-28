@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-hand-multiplier="1.45" viewBox="0 0 1920 1080" role="img" aria-label="Illustrative photocard and speeding penalties" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive"><defs>
+    <linearGradient id="licence-stock" x2="1" y2="1">
+      <stop stop-color="#CCDFFF" /><stop offset=".39" stop-color="#FFE6F1" /><stop offset=".76" stop-color="#F7BCD9" /><stop offset="1" stop-color="#CECEFA" />
+    </linearGradient>
+  </defs><g transform="translate(-14 27) scale(.92)"><g data-unit="" data-trace="0.47 2.42">
+    <g class="fill">
+      <path d="M130 796c93 16 337 25 576 29 140 2 264 10 355 27-90 21-265 34-506 27-209-6-392-36-425-83Z" fill="#FBCFE8" />
+      <path d="M152 362c0-28 24-47 54-48l772 6c33 1 54 20 54 48v438c0 26-22 49-52 49l-770-6c-32 0-54-22-54-50Z" fill="#F472B6" />
+      <path d="M141 346c0-30 24-51 54-52l771 6c34 1 55 21 55 50v431c0 30-23 53-54 53l-771-6c-31 0-53-22-53-50Z" fill="url(#licence-stock)" />
+      <path d="M161 360c0-28 19-44 45-43l727 5c-92 39-139 75-218 87-164 25-299-47-446-3-46 14-72 35-110 59Z" fill="#60A5FA" opacity=".78" />
+      <path d="M170 738c144-10 238-71 310-106 139-66 252-90 386-76 63 6 95 20 130 35v205l-24 12-775-5-24-15Z" fill="#FBCFE8" opacity=".7" />
+      <g fill="none" stroke="#9D6294" stroke-width="1.6" opacity=".38">
+        <path d="M166 408c173-106 264-3 429 7 172 10 247-73 399-69M167 418c165-105 263 0 426 10 171 11 249-74 402-70M163 431c165-103 260-3 426 11 171 15 257-77 407-70M162 444c162-93 263-4 423 11 173 17 260-77 414-69" />
+        <path d="M166 756c150 3 220-28 336-90 116-62 280-113 497-77m-834 179c157 5 234-35 339-90 134-70 268-104 495-77m-835 179c157 7 242-35 344-89 132-70 265-103 492-78m-829 179c162 4 251-43 343-88 137-68 269-103 486-79m-792 178c142-8 202-43 314-93 132-59 260-100 478-72" />
+        <path d="M874 476c-36-14-37-49 2-65 40-16 95 5 94 34-2 33-43 49-87 44-46-6-59-38-20-62 37-24 102-9 112 18 12 34-38 64-97 58-54-6-70-46-29-78 37-29 114-20 134 12 24 38-28 78-98 78-62 1-96-48-56-87" />
+      </g>
+      <path d="M189 339h120v67H189Z" fill="#2563EB" />
+      <path d="M196 345l105 54m1-54-105 54" fill="none" stroke="#FFFFFF" stroke-width="12" />
+      <path d="M196 345l105 54m1-54-105 54" fill="none" stroke="#B64662" stroke-width="4" />
+      <path d="M188 374h122m-60-35v67" fill="none" stroke="#FFFFFF" stroke-width="17" />
+      <path d="M188 374h122m-60-35v67" fill="none" stroke="#BE3F56" stroke-width="8" />
+      <text x="343" y="370" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive" font-size="34" font-weight="700" letter-spacing="1.4" fill="#283A59">DRIVING LICENCE</text>
+      <text x="345" y="400" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive" font-size="17" font-weight="700" letter-spacing="2" fill="#593D58">UNITED KINGDOM</text>
+      <text x="969" y="376" text-anchor="end" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive" font-weight="700" font-size="29" fill="#2563EB">UK</text>
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 346c0-30 24-51 54-52l771 6c34 1 55 21 55 50v431c0 30-23 53-54 53l-771-6c-31 0-53-22-53-50Z" stroke-width="6.1" />
+      <path d="M1021 337c9 10 11 20 11 31v438c0 26-22 49-52 49l-770-6c-23 0-38-11-49-26" stroke-width="6.27" />
+      <path d="M189 339h120v67H189Z" stroke="#314063" stroke-width="4.24" />
+      <path d="M178 424c233 5 556 6 802 5" stroke="#735573" stroke-width="3.9" opacity=".79" />
+      <path d="M170 781v-70" stroke="#735573" stroke-width="4.07" opacity=".79" />
+      <path d="M1017 796l-22 23" stroke="#735573" stroke-width="4.24" opacity=".79" />
+    </g>
+  </g>
+  <g data-unit="" data-trace="0.6 3.15">
+    <g class="fill">
+      <path d="M191 455l239 1-1 283-236-3Z" fill="#C8D2DA" />
+      <path d="M194 460l233 1v151c-53 18-168 25-233-20Z" fill="#DEE4E6" />
+      <path d="M199 729c7-32 30-54 61-67l49-18 48 13c32 10 57 35 66 73Z" fill="#596B80" />
+      <path d="M283 661l7-51 52-1 7 54-37 43Z" fill="#B68170" />
+      <path d="M257 559c0-34 25-59 60-60 38 0 59 25 58 60l-6 51c-7 27-27 50-53 49-27 0-46-20-54-49Z" fill="#CD9B84" />
+      <path d="M344 511c21 19 19 72 15 100-3 20-15 38-30 45 27-5 40-27 44-49l3-50c1-21-11-39-32-46Z" fill="#B47E6C" />
+      <path d="M248 566c-6-9-9-25-6-40 4-25 27-45 56-47 16-11 38-10 58 4 21 13 29 39 25 66l-8 19-15-18-4-24c-37 16-61 12-80 3-4 15-10 28-18 42Z" fill="#3B3442" />
+      <path d="M250 529c8-23 29-39 54-42m-50 56c11-4 18-13 23-26m7-9c13 9 38 12 59 4m6-17c13 9 23 19 25 33" stroke="#786173" stroke-width="2.6" stroke-linecap="round" fill="none" />
+      <path d="M288 665l24 41 34-42 28 10-24 45-38-13-34 12-22-45Z" fill="#E5E2DF" />
+      <path d="M286 626c11 12 24 18 37 13m-49-49c3 7 4 11 5 15m60 15 8-7" fill="none" stroke="#A56D61" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M449 461v281" fill="none" stroke="#976B91" stroke-width="2" opacity=".65" />
+      <text x="473" y="474" font-size="29" font-weight="700" fill="#202A48">1. SMITH</text>
+      <text x="473" y="511" font-size="29" font-weight="700" fill="#202A48">2. ALEX</text>
+      <text x="473" y="548" font-size="29" font-weight="700" fill="#202A48">3. 14.05.1991</text>
+      <text x="473" y="585" font-size="29" font-weight="700" fill="#202A48">4a. 01.03.2022</text>
+      <text x="473" y="622" font-size="29" font-weight="700" fill="#202A48">4b. 01.03.2032</text>
+      <text x="473" y="659" font-size="29" font-weight="700" fill="#202A48">5. SMITH915149AA9IJ</text>
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M191 455l239 1-1 283-236-3Z" stroke="#6B697B" stroke-width="3.9" />
+      <path d="M199 729c7-32 30-54 61-67l24-9" stroke-width="6.27" />
+      <path d="M350 654l7 3c32 10 57 35 66 73" stroke-width="6.44" />
+      <path d="M256 565l6 45c8 29 27 49 54 49 26 1 46-22 53-49l6-47" stroke-width="3.9" />
+      <path d="M290 650l-3 14 25 42 35-42-2-15" stroke-width="4.07" />
+      <path d="M248 566c-6-9-9-25-6-40 4-25 27-45 56-47 16-11 38-10 58 4 21 13 29 39 25 66l-8 19-15-18-4-24c-37 16-61 12-80 3-4 15-10 28-18 42Z" stroke-width="6.44" />
+      <path d="M274 570c6-3 13-3 20 0" stroke-width="3.9" />
+      <path d="M330 570c6-4 13-4 20-1" stroke-width="4.07" />
+      <path d="M288 580v3" stroke-width="4.24" />
+      <path d="M337 579v3" stroke-width="3.9" />
+      <path d="M313 582l-6 17 7 3" stroke-width="4.07" />
+      <path d="M300 618c8 4 16 4 25-1" stroke-width="4.24" />
+    </g>
+  </g>
+  <g data-unit="" data-beat="" transform="rotate(-10 684 732)" data-trace="2.2 4.27"><g class="fill"><text x="552" y="747" font-size="39" font-weight="700" fill="#DC2626">ENDORSED</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M541 706h253v56H541Z" fill="none" stroke="#E11D48" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /></g></g></g><g data-unit="" data-beat="£100" transform="" data-trace="0.48 1.79"><g class="fill"><path d="M1044 228Q1390 223 1805 229l-2 217q-359 5 -758 0Z" fill="#FFE4E6" /><text x="1087" y="331" font-size="80" font-weight="700" fill="#DC2626" data-write-cue="£100">£100</text><text x="1091" y="393" font-size="40" font-weight="700" fill="#0F172A" data-write-cue="fixed penalty">FIXED PENALTY</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M1044 228Q1390 223 1805 229l-2 217q-359 5 -758 0Z" fill="none" stroke="#E11D48" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M1671 276l60 100h-120Z" fill="none" stroke="#E11D48" stroke-width="7.57" stroke-linejoin="round" stroke-linecap="round" /><path d="M1671 309v32m0 12v2" fill="none" stroke="#E11D48" stroke-width="7.74" stroke-linejoin="round" stroke-linecap="round" /><path d="M1090 414q235 2 466 -3" fill="none" stroke="#E11D48" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="three points" transform="" data-trace="0.7 3.41"><g class="fill"><path d="M1044 511Q1390 506 1805 512l-2 217q-359 5 -758 0Z" fill="#FFE4E6" /><text x="1087" y="614" font-size="65" font-weight="700" fill="#DC2626" data-write-cue="three points">3 PENALTY POINTS</text><text x="1091" y="676" font-size="40" font-weight="700" fill="#0F172A" data-write-cue="on your driving licence">On your driving licence</text></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M1044 511Q1390 506 1805 512l-2 217q-359 5 -758 0Z" fill="none" stroke="#E11D48" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform="" data-trace="1.3 4.75"><g class="fill"><path d="M1364 1000Q1462 979 1585 998l14 22q-91 30 -251 4Z" fill="#B45309" /></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M1364 1000Q1462 979 1585 998l14 22q-91 30 -251 4Z" fill="none" stroke="#0F172A" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M1355 1012q116 23 238 -4" fill="none" stroke="#764328" stroke-width="4.07" stroke-linejoin="round" stroke-linecap="round" /></g></g><g data-unit="" data-beat="" transform="translate(1510 895) rotate(70)" data-trace="1.65 5.58"><g class="fill"><path d="M-18 37h37l-3 80 8 165q-20 18 -44 0l8-163Z" fill="#B45309" /><path d="M-99 -56h35v9h117v-9h36v109H53v-9H-64v9h-35Z" fill="#D97706" /><path d="M-61 -40h13v78h-13ZM39 -40h12v78H39Z" fill="#FBBF24" /></g><g class="outline" stroke-linecap="round" stroke-linejoin="round"><path d="M-18 37h37l-3 80 8 165q-20 18 -44 0l8-163Z" fill="none" stroke="#0F172A" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round" /><path d="M-99 -56h35v9h117v-9h36v109H53v-9H-64v9h-35Z" fill="none" stroke="#0F172A" stroke-width="6.27" stroke-linejoin="round" stroke-linecap="round" /><path d="M-66 -47v91m117 -91v91M-87 -44v84m163 -84v84M-47 -31q37 7 77 -1M-8 125l-3 128" fill="none" stroke="#895236" stroke-width="4.24" stroke-linejoin="round" stroke-linecap="round" /></g></g></svg>

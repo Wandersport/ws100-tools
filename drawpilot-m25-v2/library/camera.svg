@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-label="A gantry camera detects a car in the left lane below a blank matrix sign" data-hand-multiplier="1.45" font-family="'Marker Felt', 'Chalkboard SE', 'Segoe Print', cursive" fill="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <pattern id="aggregate" width="57" height="39" patternUnits="userSpaceOnUse">
+      <path d="M4 5l5-1m20 19h3m13-16h2" stroke="#35454B" stroke-width="1.6" opacity=".36" />
+      <path d="M13 30l5-1m24 7h3" stroke="#D7D7CA" stroke-width="1.5" opacity=".4" />
+    </pattern>
+    <pattern id="grass" width="61" height="38" patternUnits="userSpaceOnUse">
+      <path d="M4 28l6 2 4-5m26-14 7 2 5-3" fill="none" stroke="#798A74" stroke-width="1.6" opacity=".62" />
+    </pattern>
+    <pattern id="matrix" width="15" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="1.8" fill="#515E63" />
+    </pattern>
+  </defs>
+  
+  <g data-unit="" data-trace="0.46 2.25">
+    <g class="fill">
+      <path d="M85 614Q163 568 254 585T448 581Q524 557 661 575T909 574Q1003 558 1084 589L1098 952Q638 980 81 953Z" fill="#FBFCFE" />
+      <path d="M85 650Q217 600 349 610T625 591Q844 579 1087 609L1098 952Q638 980 81 953Z" fill="#D1FAE5" />
+      <path d="M85 650Q217 600 349 610T625 591Q844 579 1087 609L1098 952Q638 980 81 953Z" fill="url(#grass)" />
+      <path d="M92 958Q233 759 518 584L703 584Q911 723 1080 954Q576 966 92 958Z" fill="#374151" />
+      <path d="M92 958Q233 759 518 584H552Q310 752 184 959Z" fill="#1F2937" />
+      <path d="M825 958Q761 762 676 584H703Q911 723 1080 954Z" fill="#475569" />
+      <path d="M92 958Q233 759 518 584L703 584Q911 723 1080 954Q576 966 92 958Z" fill="url(#aggregate)" />
+      <path d="M85 949Q234 743 514 583L518 584Q233 759 92 958Zm618-365 5-2Q926 721 1091 949l-11 5Q911 723 703 584Z" fill="#C8C9BE" />
+    </g>
+    <g class="outline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M83 953Q580 971 1098 952" stroke="#536154" stroke-width="6.1" />
+      <path d="M92 958Q233 759 518 584M703 584Q911 723 1080 954" stroke="#334147" stroke-width="6.27" />
+      <path d="M119 950Q248 763 526 586M696 586Q898 733 1056 948" stroke="#FAF8EF" stroke-width="6.44" />
+      <path d="M582 941l6-80m3-33 4-55m2-24 3-40m1-19 2-26m1-13 2-20m1-9 1-13m1-7v-9" stroke="#FAF8EF" stroke-width="6.1" />
+      <path d="M87 613q90-49 167-28t163-1m374-6q80 12 150-7t141 17" stroke="#A4AF9A" stroke-width="4.07" />
+    </g>
+  </g>
+  
+  <g data-unit="" data-trace="0.5 2.6">
+    <g class="fill" fill="#879699" stroke="#435457" stroke-width="2">
+      <path d="M95 883v38l8-9v-37Zm86-97v30l6-6v-30Zm98-91v21l5-4v-21Zm91-67v17l4-3v-16Z" />
+      <path d="M1057 841v42l-8-10v-42Zm-76-86v29l-6-6v-29Zm-76-70v24l-5-6v-23Zm-86-65v17l-4-3v-16Z" />
+      <path d="M91 878Q250 684 502 580v5Q256 697 91 898Z" fill="#C3CCCA" />
+      <path d="M725 582Q913 660 1079 857v19Q913 673 725 587Z" fill="#C3CCCA" />
+    </g>
+    <g class="outline" fill="none" stroke="#536367" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M91 878Q250 684 502 580M91 890Q256 692 502 584" stroke-width="3.9" />
+      <path d="M725 582Q913 660 1079 857M725 586Q918 671 1079 868" stroke-width="4.07" />
+    </g>
+  </g>
+  
+  <g data-unit="" data-trace="0.48 2.95">
+    <g class="fill" stroke="#0F172A" stroke-width="3">
+      <path d="M122 704l70-5 29 11-75 7Z" fill="#D5D5C9" />
+      <path d="M122 704l24 13 75-7v13l-75 8-24-12Z" fill="#A8ADA4" />
+      <path d="M141 702V293l24-7 17 8v408l-17 6Z" fill="#B4BFC0" />
+      <path d="M165 292l17 2v408l-17 6Z" fill="#839499" />
+      <path d="M165 294l569 17v14l-569-15Zm0 59 569-28v12l-569 33Z" fill="#AFBCBD" />
+      <path d="M175 314l57 34 53-33 55 27 55-25 49 20 52-17 49 12 45-10 42 7 47-4" fill="none" stroke-width="6" />
+      <path d="M134 697l37-3 23 8-38 6Z" fill="#68787C" />
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M141 699V293l24-7 17 8M147 318v368" stroke-width="3.9" />
+      <path d="M165 294l569 17v26l-569 33" stroke-width="4.07" />
+      <path d="M123 705l23 12 74-7m-73 11v7" stroke-width="4.24" />
+    </g>
+  </g>
+  <g data-unit="" data-trace="0.5 2.7">
+    <g class="fill">
+      <path d="M250 268l351 7-1 128-351-7Z" fill="#ABB7B9" />
+      <path d="M257 276l335 7-1 111-335-6Z" fill="#111827" />
+      <path d="M270 288l308 6v87l-308-6Z" fill="url(#matrix)" />
+      <path d="M227 421h397v49H227Z" fill="#FFFFFF" />
+      <text x="425" y="454" text-anchor="middle" font-size="26" font-weight="700" data-write-cue="no reduced limit">NO REDUCED LIMIT SHOWN</text>
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M250 268l351 7-1 128-351-7Z" stroke-width="6.1" />
+      <path d="M257 276l335 7-1 111-335-6Z" stroke-width="4.07" />
+      <path d="M422 401v16" stroke-width="4.24" />
+    </g>
+  </g>
+  <g data-unit="" data-trace="0.5 1.62">
+    <g class="fill" stroke="#334147" stroke-width="3.5">
+      <path d="M718 319v24l-13 12 8 8 21-16v-27Z" fill="#91A0A4" />
+      <path d="M666 352l63-27 41 24-60 31Z" fill="#FFD000" />
+      <path d="M710 380l60-31-1 35-60 32Z" fill="#F59E0B" />
+      <path d="M666 352l44 28-1 36-44-28Z" fill="#FFD000" />
+      <path d="M677 363l24 15-1 24-24-16Z" fill="#495257" />
+      <ellipse cx="688" cy="382" rx="7" ry="9" fill="#06B6D4" />
+      <circle cx="686" cy="379" r="2" fill="#CFFAFE" stroke="none" />
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M666 352l63-27 41 24-1 35-60 32-44-28Z" stroke-width="6.1" />
+      <path d="M721 390l33-17m-33 24 33-17" stroke-width="4.07" />
+      <path d="M750 327l29-43h174" stroke-width="4.24" />
+    </g>
+    <text class="fill" x="785" y="269" font-weight="700" font-size="32" data-write-cue="cameras">HADECS3</text>
+  </g>
+  
+  <g data-unit="" transform="translate(323 759)" data-trace=".48 1.82">
+    <g class="fill" stroke="#28383E" stroke-width="3">
+      <ellipse cx="89" cy="131" rx="104" ry="10" fill="#505B60" stroke="none" />
+      <rect x="9" y="88" width="25" height="44" rx="7" fill="#30383C" />
+      <rect x="145" y="88" width="25" height="44" rx="7" fill="#30383C" />
+      <path d="M1 69l13-11 14-39q5-14 20-15 42-6 84 0 13 1 19 15l14 39 13 11v39l-8 9H9l-8-9Z" fill="#10B981" />
+      <path d="M28 51l11-28q2-7 12-8 36-5 76 0 8 1 11 8l12 28q-61-6-122 0Z" fill="#DCECF0" />
+      <path d="M41 45l30-24m-14 24 28-23" fill="none" stroke="white" />
+      <path d="M3 62l-13-4v-9q11-3 21 4m165 9 13-4v-9q-12-3-22 4" fill="#059669" />
+      <path d="M9 73l39 6-6 12-31-4Zm160 0-39 6 6 12 31-4Z" fill="#FAF4D9" />
+      <path d="M48 86h83l-11 15H59Z" fill="#445157" />
+      <rect x="68" y="103" width="43" height="10" rx="2" fill="#FAF8EE" stroke-width="1.5" />
+    </g>
+    <g class="outline" fill="none" stroke="#28383E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 69l13-11 14-39q5-14 20-15 42-6 84 0 13 1 19 15l14 39 13 11v39l-8 9H9l-8-9Z" stroke-width="3.9" />
+      <path d="M13 60q74-14 151 0M39 69q47-5 98 0" stroke-width="4.07" />
+      <path d="M10 117v10q0 5 5 5h14q5 0 5-5v-10m111 0v10q0 5 5 5h14q6 0 6-5v-10" stroke-width="4.24" />
+    </g>
+  </g>
+  <g data-unit="" data-trace="1.65 4.15">
+    <g class="outline" fill="none" stroke="#F97316" stroke-width="4" stroke-dasharray="11 10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M688 382L370 810" stroke-width="7.4" />
+      <path d="M688 382L478 828" stroke-width="7.57" stroke="#EF4444" />
+    </g>
+  </g>
+  
+  <g data-unit="" data-beat="national speed limit" data-trace="0.52 2.48">
+    <g class="fill">
+      <path d="M1222 600q90-23 171-16t156-3q124-12 246 20l-46 12q-250 13-527-6Z" fill="#D1FAE5" />
+      <path d="M1222 600q90-23 171-16t156-3q124-12 246 20l-46 12q-250 13-527-6Z" fill="url(#grass)" />
+      <ellipse cx="1525" cy="602" rx="49" ry="6" fill="#AAB6A2" />
+      <rect x="1497" y="395" width="22" height="207" rx="2" fill="#A6B2B6" />
+      <path d="M1510 415h9v187h-9Z" fill="#829398" />
+      <circle cx="1508" cy="325" r="131" fill="#AEB9BA" />
+      <circle cx="1507" cy="322" r="125" fill="#FFFEF9" />
+      <path d="M1386.6 355.3l154-153.7a125 125 0 0 1 87 87l-154 153.7a125 125 0 0 1-87-87Z" fill="#253137" />
+    </g>
+    <g class="outline" fill="none" stroke="#0F172A" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="1508" cy="325" r="131" stroke-width="6.1" />
+      <circle cx="1507" cy="322" r="125" stroke-width="4.07" />
+      <path d="M1497 456v146h22V456" stroke-width="4.24" />
+      <path d="M1223 606q132 13 267 3m42 0q136 7 259-7m-314-2-9-10m12 11 1-8m50 9 7-10" stroke="#79896F" stroke-width="3.9" />
+    </g>
+  </g>
+  <g data-unit="" data-beat="no reduced limit" text-anchor="middle" data-trace="0.62 3.08">
+    <g class="fill">
+      <rect x="1222" y="650" width="574" height="303" rx="18" fill="#FFF1F2" />
+      <text x="1509" y="766" font-size="91" font-weight="700" data-write-cue="national speed limit">70 MPH</text>
+      <text x="1509" y="824" font-size="35" font-weight="700" letter-spacing="3" data-write-cue="national speed limit">NATIONAL LIMIT</text>
+      <text x="1509" y="910" font-size="43" font-weight="700" fill="#DC2626" data-write-cue="no reduced limit">STILL ENFORCED</text>
+    </g>
+    <g class="outline" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1222" y="650" width="574" height="303" rx="18" stroke="#798778" stroke-width="3.9" />
+      <path d="M1264 852q243 2 490-1" stroke="#B2B9A7" stroke-width="4.07" />
+    </g>
+  </g>
+<g data-unit="" data-trace="4.58 6.25"><g class="outline"><path d="M1340 925q145 4 338 -2" fill="none" stroke="#DC2626" stroke-width="7" /></g></g></svg>

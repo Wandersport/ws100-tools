@@ -1,0 +1,233 @@
+{
+  "file": "m25-engine-test-v2-1080p.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "frameCount": 1375,
+  "duration": 45.833333,
+  "bytes": 4136878,
+  "videoCodec": "h264",
+  "pixelFormat": "yuv420p",
+  "audioCodec": "aac",
+  "audioRate": 48000,
+  "audioChannels": 2,
+  "audioDuration": 45.816,
+  "audioBitrate": 153406,
+  "faststart": true,
+  "fullDecode": true,
+  "timelineProbes": 236,
+  "repeatScreenshotSha256": "45538653d43b3fef0594cd43c86ecf003d1d465a33e67a9d58d0de4751a42f33",
+  "sources": {
+    "storyboard.json": "e1a2eb09ea3d34b232b37bf1a3954c92a31625633fe34416ef1ec55da8502d42",
+    "narration.wav": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
+    "renderer.html": "ac020cdc1246ee78068b92bcfe97b7b080f5d1acef176251eb7fc20aae7a4191",
+    "lettering.js": "5d8bdc0207df4bcbc0bc035279c7626f4f71c469d2dc7836d0e917d41ed1ac4c",
+    "engine.js": "b0ea64a47c45b0b958ab7ed734b589daa125d4ab68231fa19ee536e215c0d899",
+    "library/orbital.svg": "8faced0bd67230c94c783a60a238e03f459a9f86a416e75ee8ac46267f47da1e",
+    "library/gantry.svg": "52b64f2833644c267fa76b3dd0151cae3cbe9425364225cdf763edefebf31dd0",
+    "library/camera.svg": "432229f411432cc4e54522b3cab669e311e2fc4a8218eb50238d3d20fb91c6e8",
+    "library/licence.svg": "ed4b0723e061fdcdcf06fa70d464ea6dea6a19067b3016edbdfca077cb847e99",
+    "library/hand.svg": "a49c838c579c3cb0e0f14506b3e081a921580d5294e92a8b537afcaa96890529"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "asset": "orbital",
+      "title": "THE M25: BRITAIN'S BUSIEST MOTORWAY",
+      "start": 0,
+      "end": 11.742708,
+      "completeAt": 10.849107142857143,
+      "speed": []
+    },
+    {
+      "id": "scene-2",
+      "asset": "gantry",
+      "title": "VARIABLE SPEED LIMITS",
+      "start": 11.742708,
+      "end": 32.471875,
+      "completeAt": 31.64151785714286,
+      "speed": [
+        {
+          "value": 70,
+          "time": 20.792208
+        },
+        {
+          "value": 60,
+          "time": 22.06825
+        },
+        {
+          "value": 50,
+          "time": 22.784375
+        },
+        {
+          "value": 40,
+          "time": 23.839083
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "asset": "camera",
+      "title": "CAMERAS ENFORCE BLANK SIGNS TOO",
+      "start": 32.471875,
+      "end": 38.995333,
+      "completeAt": 38.721875,
+      "speed": []
+    },
+    {
+      "id": "scene-4",
+      "asset": "licence",
+      "title": "PENALTIES FOR SPEEDING",
+      "start": 38.995333,
+      "end": 45.816,
+      "completeAt": 45.577276655000006,
+      "speed": []
+    }
+  ],
+  "frames": [
+    {
+      "name": "mid-1.png",
+      "frame": 159,
+      "time": 5.3,
+      "sceneId": "scene-1",
+      "completeAt": 10.849107142857143,
+      "completedUnits": 3,
+      "totalUnits": 11,
+      "completedPaths": 34,
+      "totalPaths": 58,
+      "active": {
+        "unit": 6,
+        "path": 0,
+        "length": 275.6889953613281,
+        "progress": 0.5644635082703076,
+        "x": 1374.9898681640625,
+        "y": 754,
+        "beat": ""
+      },
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "scene-1.png",
+      "frame": 350,
+      "time": 11.666666666666666,
+      "sceneId": "scene-1",
+      "completeAt": 10.849107142857143,
+      "completedUnits": 11,
+      "totalUnits": 11,
+      "completedPaths": 58,
+      "totalPaths": 58,
+      "active": null,
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "mid-2.png",
+      "frame": 632,
+      "time": 21.066666666666666,
+      "sceneId": "scene-2",
+      "completeAt": 31.64151785714286,
+      "completedUnits": 3,
+      "totalUnits": 10,
+      "completedPaths": 27,
+      "totalPaths": 44,
+      "active": {
+        "unit": 6,
+        "path": 0,
+        "length": 75,
+        "progress": 0.8841144297479965,
+        "x": 666.30859375,
+        "y": 215,
+        "beat": "50"
+      },
+      "hand": null,
+      "speed": 70
+    },
+    {
+      "name": "scene-2.png",
+      "frame": 972,
+      "time": 32.4,
+      "sceneId": "scene-2",
+      "completeAt": 31.64151785714286,
+      "completedUnits": 10,
+      "totalUnits": 10,
+      "completedPaths": 44,
+      "totalPaths": 44,
+      "active": null,
+      "hand": null,
+      "speed": 40
+    },
+    {
+      "name": "mid-3.png",
+      "frame": 1062,
+      "time": 35.4,
+      "sceneId": "scene-3",
+      "completeAt": 38.721875,
+      "completedUnits": 3,
+      "totalUnits": 11,
+      "completedPaths": 42,
+      "totalPaths": 48,
+      "active": {
+        "unit": 8,
+        "path": 1,
+        "length": 490.0094909667969,
+        "progress": 0.9428669186367327,
+        "x": 1726.006103515625,
+        "y": 851.3224487304688,
+        "beat": "no reduced limit"
+      },
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "scene-3.png",
+      "frame": 1167,
+      "time": 38.9,
+      "sceneId": "scene-3",
+      "completeAt": 38.721875,
+      "completedUnits": 11,
+      "totalUnits": 11,
+      "completedPaths": 48,
+      "totalPaths": 48,
+      "active": null,
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "mid-4.png",
+      "frame": 1262,
+      "time": 42.06666666666667,
+      "sceneId": "scene-4",
+      "completeAt": 45.577276655000006,
+      "completedUnits": 1,
+      "totalUnits": 8,
+      "completedPaths": 18,
+      "totalPaths": 35,
+      "active": {
+        "unit": 6,
+        "path": 1,
+        "length": 630,
+        "progress": 0.42333421913646974,
+        "x": 1536.022705078125,
+        "y": 980.2403564453125,
+        "beat": ""
+      },
+      "hand": null,
+      "speed": null
+    },
+    {
+      "name": "scene-4.png",
+      "frame": 1372,
+      "time": 45.733333333333334,
+      "sceneId": "scene-4",
+      "completeAt": 45.577276655000006,
+      "completedUnits": 8,
+      "totalUnits": 8,
+      "completedPaths": 35,
+      "totalPaths": 35,
+      "active": null,
+      "hand": null,
+      "speed": null
+    }
+  ]
+}
