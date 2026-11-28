@@ -26,7 +26,7 @@
     }
   },
   "fullDecode": "FFmpeg -xerror, exit 0",
-  "sha256": "3ac72c1c099ef5406291497e655b90d507e45cbb2a3ef98ba372d744ae148ff3",
+  "sha256": "6f9c2d373aa942f942f85266285e07e3a3cbe509d6f35e427d56e9bc54bc3a2b",
   "sourceSha256": "6e7a4cbd87fb94d6ca894c0e8a195e9d4ba4173bf1266f176c7cdecaf04ddf45",
   "unchangedTranscript": true,
   "engine": "HyperFrames 0.9.104 / GSAP 3.15.1; native H.264 stream copied into final MP4",
@@ -209,17 +209,17 @@
       {
         "x": 97.08000183105469,
         "y": 90,
-        "width": 1470.7567138671875,
+        "width": 1466.4591064453125,
         "height": 855,
         "top": 90,
-        "right": 1567.8367156982422,
+        "right": 1563.5391082763672,
         "bottom": 945,
         "left": 97.08000183105469
       }
     ],
     "overlaps": [],
     "max": 1,
-    "clipCount": 32,
+    "clipCount": 31,
     "maskMatches": true,
     "letters": {
       "frame": 1,
@@ -229,13 +229,13 @@
     },
     "sequential": true
   },
-  "strokeIntervals": 772,
+  "strokeIntervals": 758,
   "pixelMask": {
     "outside": 0,
     "missing": 0,
-    "solid": 845753,
+    "solid": 787106,
     "worstAlpha": 0,
-    "brushes": 334,
+    "brushes": 313,
     "method": "Chrome raster comparison of each completed clipped brush group to its exact independent outline silhouette, in local drawing coordinates. Counted painted pixels where silhouette alpha was zero and fully opaque silhouette pixels with brush alpha below 250."
   },
   "slidesSeconds": 0.45,
@@ -282,7 +282,7 @@
     "timings.json": "78ceca4c7587925479dc4ae1caf3214c6fb2462a4e14e05edfa1434a84742011",
     "work/ryan.mp3": "0dd76f8aa38f3e99bc2829880e0226f4dbb56c1f4fea0cb641c470030c27f512",
     "composition/mix.wav": "69d3895168dbeb02207bf4670f19ed552c2de5035556d49779d0ec9206318cbf",
-    "composition/art.js": "44642ca27bf972b997e02655745261301f2651612361459ca4ea7ad7fcbe4c56",
+    "composition/art.js": "7ded1c2b82d6e4c738ba09ff19666f60bd417ee76d8d72ace5b7b2fcc8b58b17",
     "composition/engine.js": "b61bbbbcaea34b5f4ce30e5642c7fb0ee5a51c89013c14cb3e59588e9b3892ac",
     "composition/glyphs.js": "275d063b5c13a0cc7557055dc79c42d739021f0958c8ccb909fe75362ec6fea9"
   },
@@ -453,15 +453,15 @@
       "seconds": 0.45,
       "firstFrame": 1466,
       "lastFrame": 1478,
-      "worstMeanLumaDifference240x135": 0.0008950617283950618
+      "worstMeanLumaDifference240x135": 0.0011728395061728395
     }
   ],
   "files": {
     "mid-1.png": "17ad77a772ab1a33ee0e28e817c0d960cf8396c28f15007f476e8da92bae8ff8",
     "mid-2.png": "934f8df56a26a50c1385f5e6c3a9e272de37c0efcf6b53ddef1caa327c821786",
-    "mid-3.png": "0436b32ce12471b5989b04836c207540a77b44a368f047dfb345f7ee028b0510",
+    "mid-3.png": "f2297db496368bdaeade56d731f1113e9439cb69ca373a9044ec22ad709bb589",
     "scene-1.png": "662f0bcf753e9e641f0c4aa1986556a28dea934dee1b24a6217a92e5a8c75fba",
     "scene-2.png": "d1e904361a57bdcb69417e2139da54d6a210f83e62adbbe95a84eedde0201c16",
-    "scene-3.png": "54d1087d0bb5f31f52e0abddceba48d2e38de40cf74e0f3c45878cf7eeb3350e"
+    "scene-3.png": "f6025dc459e5cf92813311dc1ecd51d96f1f0fa21a834812b211d9fd7349b4fb"
   }
 }
