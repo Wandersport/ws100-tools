@@ -14,11 +14,11 @@
     "durationSeconds": 45.833333,
     "video": "H.264 yuv420p",
     "audio": "AAC 48 kHz stereo",
-    "integratedLUFS": -16.01,
-    "truePeakDBTP": -1.5,
+    "integratedLUFS": -16.05,
+    "truePeakDBTP": -2.0,
     "fullDecode": true
   },
-  "sha256": "f8be18de864207b74c0a514958bdb98409a2a876dc3aad766a56a60153a4ec21",
+  "sha256": "2911a691705e79c21168e85af664cd73550d88efdab5cfc686a95cab3a25a95e",
   "reference": {
     "upstreamCommit": "4ea027eb2887d032589ad89a00cef06b0597167a",
     "officialReplacement": "docs/catalog/components/yt-camera-move.mdx",
@@ -28,10 +28,7 @@
     "voice": "en-GB-RyanNeural",
     "exactWordTimestamps": 99,
     "originalWavSha256": "94cc7144993b9e693d162b136ada313f50899f9caedc0a9d58008f1be32d7bdd",
-    "boundariesSha256": "13bcfeb7eea53c0cb1e70816f489609d915541c5726628b62cc0698c3b763ffb",
-    "scratchDbVsGatedVoice": -26.0,
-    "outsideGateChangedSamples": 0,
-    "decodedAudioCorrelation": 0.999911
+    "boundariesSha256": "13bcfeb7eea53c0cb1e70816f489609d915541c5726628b62cc0698c3b763ffb"
   },
   "pacing": {
     "orbital": {
@@ -143,17 +140,6 @@
     },
     "carStripeMethod": "Sample each transformed fill and outline perimeter at spacing <=0.5 local px, including both tyres and the shadow. Use perpendicular distance to the outer white stripe, subtracting 8 px for combined strokes and 1 px for sampling."
   },
-  "player": {
-    "advanced": 0.214925,
-    "seek": 42.25,
-    "width": 1920,
-    "height": 1080,
-    "duration": 45.833333,
-    "controls": true,
-    "decoded": 103,
-    "download": true,
-    "loadedImages": 8
-  },
   "seekChecks": [
     {
       "seconds": 5.47,
@@ -230,5 +216,106 @@
       "observation": "Both red penalties and the gavel above its base are visible."
     }
   ],
-  "frameMethod": "FFmpeg select by zero-based decoded frame number. Visually inspected all eight scaled images."
+  "frameMethod": "FFmpeg select by zero-based decoded frame number. Visually inspected all eight scaled images.",
+  "videoCopy": {
+    "originalFileSha256": "f8be18de864207b74c0a514958bdb98409a2a876dc3aad766a56a60153a4ec21",
+    "matchedFrames": 1375,
+    "frameMD5ManifestSha256": "408f9137548894180c311f8c738d77ff7ad6c24d6308c475f522fff064635a0c",
+    "identicalVideoPacketHashesAndTiming": true
+  },
+  "audioQA": {
+    "integratedLUFS": -16.05,
+    "truePeakDBTP": -2.0,
+    "fullDecode": true,
+    "pauseWindows": [
+      {
+        "after": "motorways",
+        "before": "Stretching",
+        "previousWordEnd": 3.394291,
+        "nextWordStart": 4.294791,
+        "startSeconds": 3.6194166666666665,
+        "endSeconds": 4.0696666666666665,
+        "samplesPerChannel": 21612,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "day",
+        "before": "Unlike",
+        "previousWordEnd": 10.844291,
+        "nextWordStart": 11.742708,
+        "startSeconds": 11.068895833333332,
+        "endSeconds": 11.518104166666667,
+        "samplesPerChannel": 21562,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "limits",
+        "before": "Electronic",
+        "previousWordEnd": 16.820833,
+        "nextWordStart": 17.719291,
+        "startSeconds": 17.0454375,
+        "endSeconds": 17.494666666666667,
+        "samplesPerChannel": 21563,
+        "linearRMS": 3.912070417859233e-05,
+        "rmsDBFS": -88.152
+      },
+      {
+        "after": "conditions",
+        "before": "When",
+        "previousWordEnd": 26.352083,
+        "nextWordStart": 27.250541,
+        "startSeconds": 26.5766875,
+        "endSeconds": 27.025916666666667,
+        "samplesPerChannel": 21563,
+        "linearRMS": 2.405746310902086e-09,
+        "rmsDBFS": -172.375
+      },
+      {
+        "after": "enforceable",
+        "before": "However",
+        "previousWordEnd": 31.573458,
+        "nextWordStart": 32.471875,
+        "startSeconds": 31.7980625,
+        "endSeconds": 32.24727083333333,
+        "samplesPerChannel": 21562,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "displayed",
+        "before": "Getting",
+        "previousWordEnd": 38.096874,
+        "nextWordStart": 38.995333,
+        "startSeconds": 38.32147916666667,
+        "endSeconds": 38.77070833333333,
+        "samplesPerChannel": 21563,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      }
+    ],
+    "worstPauseRmsDBFS": -88.152,
+    "method": "Middle half of every internal sentence gap from original word boundaries. RMS over all decoded float samples in both channels. -Infinity denotes digital zero."
+  },
+  "audioSource": "Original Ryan narration WAV, loudness mastered and encoded to stereo AAC.",
+  "player": {
+    "localFile": true,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "firstSample": {
+      "mediaTime": 0,
+      "presented": 1
+    },
+    "lastSample": {
+      "mediaTime": 0.466667,
+      "presented": 15
+    },
+    "ended": true,
+    "error": null,
+    "download": true
+  },
+  "visualEvidence": "Visual review, geometry, pacing and seek checks carried forward from V3 after verifying every decoded frame and every video packet against the original."
 }

@@ -26,7 +26,7 @@
     }
   },
   "fullDecode": "FFmpeg -xerror, exit 0",
-  "sha256": "9da618563251dd5e20f5e95a493702dfc64caf6ca1448bb372f67f7f8a9b1eb6",
+  "sha256": "3ac72c1c099ef5406291497e655b90d507e45cbb2a3ef98ba372d744ae148ff3",
   "sourceSha256": "6e7a4cbd87fb94d6ca894c0e8a195e9d4ba4173bf1266f176c7cdecaf04ddf45",
   "unchangedTranscript": true,
   "engine": "HyperFrames 0.9.104 / GSAP 3.15.1; native H.264 stream copied into final MP4",
@@ -89,63 +89,132 @@
     "\u00a31": "UK coin denomination explicitly requested in art brief"
   },
   "audio": {
-    "voiceLUFS": -16.0,
-    "decodedFinalLUFS": -16.01,
-    "scratch": "active seconds 47.17658333333333 relative dB -26.0 outside peak 0.0"
+    "integratedLUFS": -16.08,
+    "truePeakDBTP": -2.0,
+    "fullDecode": true,
+    "pauseWindows": [
+      {
+        "after": "increase",
+        "before": "Under",
+        "boundaryAlignmentSeconds": 0.1,
+        "previousWordEnd": 2.4958739999999997,
+        "nextWordStart": 3.396375,
+        "startSeconds": 2.821,
+        "endSeconds": 3.27125,
+        "samplesPerChannel": 21612,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "2.5 per cent.",
+        "before": "Based",
+        "boundaryAlignmentSeconds": 0.1,
+        "previousWordEnd": 12.2245,
+        "nextWordStart": 12.367708,
+        "startSeconds": 12.3388125,
+        "endSeconds": 12.453395833333333,
+        "samplesPerChannel": 5500,
+        "linearRMS": 0.00035709569943627,
+        "rmsDBFS": -68.944
+      },
+      {
+        "after": "April 2027",
+        "before": "That's",
+        "boundaryAlignmentSeconds": 0.1,
+        "previousWordEnd": 25.219291000000002,
+        "nextWordStart": 26.117708,
+        "startSeconds": 25.543895833333334,
+        "endSeconds": 25.993104166666665,
+        "samplesPerChannel": 21562,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "year",
+        "before": "For",
+        "boundaryAlignmentSeconds": 0.1,
+        "previousWordEnd": 32.99275,
+        "nextWordStart": 33.891166,
+        "startSeconds": 33.31735416666667,
+        "endSeconds": 33.7665625,
+        "samplesPerChannel": 21562,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      },
+      {
+        "after": "difference",
+        "before": "Make",
+        "boundaryAlignmentSeconds": 0.1,
+        "previousWordEnd": 41.326041,
+        "nextWordStart": 42.2245,
+        "startSeconds": 41.650645833333336,
+        "endSeconds": 42.099875,
+        "samplesPerChannel": 21563,
+        "linearRMS": 0.0,
+        "rmsDBFS": "-Infinity"
+      }
+    ],
+    "worstPauseRmsDBFS": -68.944,
+    "method": "Middle half of every internal sentence gap from word boundaries, or middle 80% for a gap below 200 ms. RMS over all decoded float samples in both channels. -Infinity denotes digital zero.",
+    "source": "Original en-GB-RyanNeural narration only.",
+    "boundaryAlignmentNote": "For pause measurement only, a fixed 100 ms offset accounts for the boundary-to-waveform delay visible at the onset of Based. Original timings and narration were preserved."
   },
   "decodeFrames": {
-    "mid-1": 167,
-    "scene-1": 358,
+    "mid-1": 223,
+    "scene-1": 356,
     "mid-2": 662,
-    "scene-2": 1004,
-    "mid-3": 1225,
+    "scene-2": 1001,
+    "mid-3": 1285,
     "scene-3": 1478
   },
   "audit": {
     "mid": [
       {
-        "frame": 167,
-        "region": "calendar"
+        "frame": 223,
+        "region": "inflation",
+        "activeStrokes": 1
       },
       {
         "frame": 662,
-        "region": "new"
+        "region": "new",
+        "activeStrokes": 1
       },
       {
-        "frame": 1225,
-        "region": "link"
+        "frame": 1285,
+        "region": "letter",
+        "activeStrokes": 1
       }
     ],
     "bounds": [
       {
-        "x": 99.93976593017578,
-        "y": 89.92660522460938,
-        "width": 1665.19140625,
-        "height": 901.2012939453125,
-        "top": 89.92660522460938,
-        "right": 1765.1311721801758,
-        "bottom": 991.1278991699219,
-        "left": 99.93976593017578
+        "x": 109.08000183105469,
+        "y": 90,
+        "width": 1701.840087890625,
+        "height": 841.1912841796875,
+        "top": 90,
+        "right": 1810.9200897216797,
+        "bottom": 931.1912841796875,
+        "left": 109.08000183105469
       },
       {
-        "x": 109.9541244506836,
-        "y": 89.9756851196289,
-        "width": 1657.009521484375,
-        "height": 891.048095703125,
-        "top": 89.9756851196289,
-        "right": 1766.9636459350586,
-        "bottom": 981.0237808227539,
-        "left": 109.9541244506836
+        "x": 110,
+        "y": 90,
+        "width": 1637.800048828125,
+        "height": 735.6943969726562,
+        "top": 90,
+        "right": 1747.800048828125,
+        "bottom": 825.6943969726562,
+        "left": 110
       },
       {
-        "x": 107.99393463134766,
-        "y": 89.99679565429688,
-        "width": 1615.931640625,
-        "height": 885.00634765625,
-        "top": 89.99679565429688,
-        "right": 1723.9255752563477,
-        "bottom": 975.0031433105469,
-        "left": 107.99393463134766
+        "x": 97.08000183105469,
+        "y": 90,
+        "width": 1470.7567138671875,
+        "height": 855,
+        "top": 90,
+        "right": 1567.8367156982422,
+        "bottom": 945,
+        "left": 97.08000183105469
       }
     ],
     "overlaps": [],
@@ -156,17 +225,17 @@
       "frame": 1,
       "region": "heading",
       "glyphLength": 26.81024932861328,
-      "dashOffset": 13.5164
+      "dashOffset": 11.1498
     },
     "sequential": true
   },
-  "strokeIntervals": 807,
+  "strokeIntervals": 772,
   "pixelMask": {
     "outside": 0,
     "missing": 0,
-    "solid": 1074664,
+    "solid": 845753,
     "worstAlpha": 0,
-    "brushes": 378,
+    "brushes": 334,
     "method": "Chrome raster comparison of each completed clipped brush group to its exact independent outline silhouette, in local drawing coordinates. Counted painted pixels where silhouette alpha was zero and fully opaque silhouette pixels with brush alpha below 250."
   },
   "slidesSeconds": 0.45,
@@ -178,41 +247,44 @@
     },
     {
       "frame": 1,
-      "darkPixels": 440,
+      "darkPixels": 739,
       "bounds": [
-        112,
-        89,
-        140,
-        115
+        110,
+        87,
+        142,
+        124
       ]
     },
     {
       "frame": 2,
-      "darkPixels": 834,
+      "darkPixels": 1428,
       "bounds": [
-        112,
-        89,
-        140,
-        159
+        110,
+        87,
+        142,
+        161
       ]
     },
     {
       "frame": 3,
-      "darkPixels": 1010,
+      "darkPixels": 1595,
       "bounds": [
-        112,
-        89,
-        141,
-        160
+        110,
+        87,
+        155,
+        161
       ]
     }
   ],
   "inputs": {
-    "analyzer.mjs": "7beb8206654e31e15e6640ce709c616ff69bf277b94dcdce5529bddc0023d4f4",
-    "storyboard.json": "1714287a29ca164718f0fe33ea81e8d855e58cb1b9e147fae5ac9c705503dab7",
+    "analyzer.mjs": "1bcd505bc9587d4e046965bf370c2bb8380598dcdd60fd244a490164e69e92fa",
+    "storyboard.json": "a16856d639a4542e289adf2e012923d2c176665b29634827a78fb8d2e4581be6",
     "timings.json": "78ceca4c7587925479dc4ae1caf3214c6fb2462a4e14e05edfa1434a84742011",
     "work/ryan.mp3": "0dd76f8aa38f3e99bc2829880e0226f4dbb56c1f4fea0cb641c470030c27f512",
-    "composition/mix.wav": "fab1b97481bb6894ddc18dc4021c287723c777539b2fc6f545f162a9d65ee947"
+    "composition/mix.wav": "69d3895168dbeb02207bf4670f19ed552c2de5035556d49779d0ec9206318cbf",
+    "composition/art.js": "44642ca27bf972b997e02655745261301f2651612361459ca4ea7ad7fcbe4c56",
+    "composition/engine.js": "b61bbbbcaea34b5f4ce30e5642c7fb0ee5a51c89013c14cb3e59588e9b3892ac",
+    "composition/glyphs.js": "275d063b5c13a0cc7557055dc79c42d739021f0958c8ccb909fe75362ec6fea9"
   },
   "sourceAlignment": "All six complete source sentences reconstructed consecutively from all 98 Edge boundary texts after punctuation and case normalization. Edge offsets and durations are in milliseconds.",
   "weeklyDifference": "\u00a3250.70 \u2212 \u00a3241.30 = \u00a39.40",
@@ -240,7 +312,13 @@
       32
     ],
     "paint": "Angled overlapping round-ended paths clipped by matching outline geometry.",
-    "tripleLock": "Three equally tall candidate pillars. The crown points to the rule text."
+    "tripleLock": "Three separate candidate cards with price tag, briefcase and floor symbols.",
+    "headlineAndKeyFigureStroke": {
+      "previous": 2.75,
+      "current": 3.85,
+      "units": "local glyph coordinates",
+      "linecap": "round"
+    }
   },
   "chrome": {
     "localFile": true,
@@ -262,34 +340,128 @@
   },
   "visualReview": {
     "frames": "All six supplied PNGs inspected from the final decode.",
-    "scene1": "Equal-height pillars, neutral crown rule, calendar and padlock.",
-    "scene2": "Rate label clear of arrowhead. Weekly bars share a baseline and heights proportional to source amounts to the nearest pixel.",
-    "scene3": "Sweeping connector traces from the home towards the DWP letter, with arrowhead strokes scheduled separately.",
-    "hand": "No hand in the composition or reviewed frames.",
+    "scene1": "Separate cards for inflation, earnings growth and the 2.5% floor.",
+    "scene2": "Weekly rates connected by a modest increase arrow. Coin stack and note accompany weekly and annual gains.",
+    "scene3": "A pensioner reads the DWP letter beside a house and three household cost symbols.",
+    "hand": "No drawing-hand overlay.",
     "overlap": "Zero intersecting label bounding boxes. Reviewed label and illustration clearances on the six decoded frames.",
     "midframeUnits": [
       {
-        "frame": 167,
-        "region": "calendar"
+        "frame": 223,
+        "region": "inflation",
+        "activeStrokes": 1
       },
       {
         "frame": 662,
-        "region": "new"
+        "region": "new",
+        "activeStrokes": 1
       },
       {
-        "frame": 1225,
-        "region": "link"
+        "frame": 1285,
+        "region": "letter",
+        "activeStrokes": 1
       }
     ]
   },
   "concurrencyMethod": "Nonoverlap of every authored stroke interval, plus active-stroke count at each of 1479 frame timestamps. Camera and slide motion excluded from drawing activity.",
-  "scratchReference": "RMS relative to concurrent normalized voice; gated to pen and paint intervals before final mix mastering.",
+  "holds": [
+    {
+      "scene": 1,
+      "after": "heading",
+      "start": 2.296375,
+      "end": 2.746375,
+      "seconds": 0.45,
+      "firstFrame": 69,
+      "lastFrame": 82,
+      "worstMeanLumaDifference240x135": 0.0
+    },
+    {
+      "scene": 1,
+      "after": "rule",
+      "start": 11.467708000000002,
+      "end": 11.917708000000001,
+      "seconds": 0.45,
+      "firstFrame": 345,
+      "lastFrame": 357,
+      "worstMeanLumaDifference240x135": 0.0010185185185185184
+    },
+    {
+      "scene": 2,
+      "after": "heading",
+      "start": 13.962499999999995,
+      "end": 14.412500000000001,
+      "seconds": 0.45,
+      "firstFrame": 419,
+      "lastFrame": 432,
+      "worstMeanLumaDifference240x135": 0.00015432098765432098
+    },
+    {
+      "scene": 2,
+      "after": "new",
+      "start": 22.971875,
+      "end": 23.421875,
+      "seconds": 0.45,
+      "firstFrame": 690,
+      "lastFrame": 702,
+      "worstMeanLumaDifference240x135": 0.0
+    },
+    {
+      "scene": 2,
+      "after": "weekly",
+      "start": 29.528875,
+      "end": 29.978875,
+      "seconds": 0.45,
+      "firstFrame": 886,
+      "lastFrame": 899,
+      "worstMeanLumaDifference240x135": 0.0
+    },
+    {
+      "scene": 2,
+      "after": "yearly",
+      "start": 32.99116599999999,
+      "end": 33.441165999999996,
+      "seconds": 0.45,
+      "firstFrame": 990,
+      "lastFrame": 1003,
+      "worstMeanLumaDifference240x135": 0.00040123456790123454
+    },
+    {
+      "scene": 3,
+      "after": "heading",
+      "start": 34.603249999999996,
+      "end": 35.05325,
+      "seconds": 0.45,
+      "firstFrame": 1039,
+      "lastFrame": 1051,
+      "worstMeanLumaDifference240x135": 0.0
+    },
+    {
+      "scene": 3,
+      "after": "energy",
+      "start": 40.307083,
+      "end": 40.757083,
+      "seconds": 0.45,
+      "firstFrame": 1210,
+      "lastFrame": 1222,
+      "worstMeanLumaDifference240x135": 9.259259259259259e-05
+    },
+    {
+      "scene": 3,
+      "after": "check",
+      "start": 48.846,
+      "end": 49.296,
+      "seconds": 0.45,
+      "firstFrame": 1466,
+      "lastFrame": 1478,
+      "worstMeanLumaDifference240x135": 0.0008950617283950618
+    }
+  ],
   "files": {
-    "mid-1.png": "e9474646b0c293ace54b3983de064bc8d26a21a357c490426e06b31b54dbc472",
-    "mid-2.png": "d947be353a8251c00d652591dfc5ea95580a1618d940a4a38a1f23c48f7f8007",
-    "mid-3.png": "93f3e83889443c160d46e433f778b66b829e27d50fb1f9612dd15a918e29e075",
-    "scene-1.png": "d6f11ebf687ab0e03999cc1ce6ef5833cff98341ad1ebfd4cce23c50fe44286f",
-    "scene-2.png": "dc7fcacc21516fb3adbecc07da6d382232260128ceb111967564d67df805dca9",
-    "scene-3.png": "40e531e0d604289c8340f836999891e194b7480b43e10e476ff098800933e4b4"
+    "mid-1.png": "17ad77a772ab1a33ee0e28e817c0d960cf8396c28f15007f476e8da92bae8ff8",
+    "mid-2.png": "934f8df56a26a50c1385f5e6c3a9e272de37c0efcf6b53ddef1caa327c821786",
+    "mid-3.png": "0436b32ce12471b5989b04836c207540a77b44a368f047dfb345f7ee028b0510",
+    "scene-1.png": "662f0bcf753e9e641f0c4aa1986556a28dea934dee1b24a6217a92e5a8c75fba",
+    "scene-2.png": "d1e904361a57bdcb69417e2139da54d6a210f83e62adbbe95a84eedde0201c16",
+    "scene-3.png": "54d1087d0bb5f31f52e0abddceba48d2e38de40cf74e0f3c45878cf7eeb3350e"
   }
 }
