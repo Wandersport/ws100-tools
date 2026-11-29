@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>Claro de Bosque · Vista previa</title>
+<style>
+:root {
+  --paper: #f6f2e6;
+  --ink: #26392c;
+  --hero: #203e30;
+  --hero-ink: #fff8e9;
+  --hero-line: #a6b69b;
+  --accent: #ead2a4;
+  --accent-ink: #2b3529;
+  --card: #eeead8;
+  --line: #d3cbb3;
+  --detail: #52663a;
+  --action: #31543c;
+  --heading: Georgia, serif;
+  --weight: 500;
+  --radius: .85rem;
+  --hero-art: radial-gradient(ellipse at 98% 12%, #566542, transparent 65%);
+}
+:root {
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width: min(65rem, calc(100% - 2rem)); margin-inline: auto }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2 { font-family: var(--heading); font-weight: var(--weight); line-height: 1.02; letter-spacing: -.04em }
+h1 { max-width: 16ch; font-size: clamp(2.6rem, 9vw, 5.75rem); overflow-wrap: break-word }
+h2 { font-size: clamp(2rem, 5vw, 3.3rem) }
+h3 { font-size: 1.06rem }
+.preview { background: var(--accent); color: var(--accent-ink); padding: .45rem 1rem; text-align: center; font-size: .84rem; font-weight: 700 }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: .3rem }
+.site-header strong { padding-block: .25rem; font-size: .92rem }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.15rem }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 650 }
+.hero { color: var(--hero-ink); background: var(--hero-art), var(--hero); padding-block: clamp(2.75rem, 8vw, 6rem) }
+.hero .wrap { display: grid; gap: 1.6rem; align-items: end }
+.intro { max-width: 43ch; margin-top: 1rem; font-size: clamp(1.05rem, 2.3vw, 1.3rem) }
+.hero aside { border-top: 1px solid var(--hero-line); padding-top: 1rem }
+.hero aside p + p { margin-top: .65rem }
+.hero aside p:first-child { color: var(--accent); font-weight: 750 }
+.hero .button { margin-top: 1.15rem }
+.block { padding-block: clamp(2.3rem, 6vw, 4.25rem) }
+#servicios { border-bottom: 1px solid var(--line) }
+.services { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; column-gap: 2rem }
+.services li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; border-bottom: 1px solid var(--line); padding: .9rem 0; font-weight: 650 }
+.price { color: var(--detail); font-variant-numeric: tabular-nums; white-space: nowrap }
+.visit { display: grid; gap: .85rem; margin-top: 1.15rem }
+.visit article { min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--detail); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.45rem); overflow-wrap: anywhere }
+.visit h3 { margin-bottom: .65rem }
+.visit dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .7rem; padding-block: .45rem; border-bottom: 1px solid var(--line) }
+.visit dl div:last-child { border-bottom: 0 }
+dt { font-weight: 650 }
+dd { font-variant-numeric: tabular-nums }
+address { font-style: normal }
+address + address { margin-top: .65rem }
+.contacts { list-style: none; margin: 0; padding: 0 }
+.contacts a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 650 }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .55rem 1.15rem; border: 1px solid transparent; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-weight: 750; text-decoration: none; text-align: center }
+.button:hover { text-decoration: underline }
+.button:focus-visible { outline-color: var(--hero-ink) }
+.contact-bar { position: fixed; z-index: 1; inset: auto 0 0; display: flex; justify-content: center; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line) }
+.contact-bar .button { width: min(100%, 25rem); color: #fff; background: var(--action) }
+.contact-bar .button:focus-visible { outline-color: var(--ink) }
+@media (min-width: 44rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 2.5rem }
+  .hero aside { border-top: 0; border-left: 1px solid var(--hero-line); padding: 0 0 0 1.3rem }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .visit { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) }
+}
+</style>
+</head>
+<body>
+<p class="preview">Vista previa de prueba — preparada por Daniel</p>
+<header class="site-header">
+<div class="wrap">
+<strong>Claro de Bosque</strong>
+<nav aria-label="Navegación principal"><a href="#servicios">Actividades</a><a href="#visita">Ubicación y contacto</a></nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<div class="wrap">
+<div>
+<h1>Claro de Bosque</h1>
+<p class="intro">Una alternativa educativa al aire libre para aprender y jugar en la naturaleza de los 3 a los 6 años.</p>
+</div>
+<aside>
+<a class="button" href="https://wa.me/34676691707">Pedir información por WhatsApp</a>
+</aside>
+</div>
+</div>
+<section id="servicios" class="wrap block" aria-labelledby="services-title">
+<h2 id="services-title">Actividades</h2>
+<ul class="services">
+<li>Aprendizaje y juego en la naturaleza de 3 a 6 años</li>
+<li>Talleres familiares de 2 a 6 años con huerto, orientación, música y expresión artística</li>
+<li>Campamento de verano</li>
+</ul>
+</section>
+<section id="visita" class="wrap block" aria-labelledby="visit-title">
+<h2 id="visit-title">Ubicación y contacto</h2>
+<div class="visit">
+<article>
+<h3>Ubicación</h3>
+<address>Alcalá de Henares, Madrid</address>
+</article>
+<article>
+<h3>Contacto</h3>
+<ul class="contacts">
+<li><a href="tel:+34676691707">+34 676 69 17 07</a></li>
+</ul>
+</article>
+</div>
+</section>
+</main>
+<div class="contact-bar">
+<a class="button" href="https://wa.me/34676691707">Pedir información por WhatsApp</a>
+</div>
+</body>
+</html>

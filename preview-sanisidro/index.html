@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>Peluquería San Isidro · Vista previa</title>
+<style>
+:root {
+  --paper: #f7efe2;
+  --ink: #30231c;
+  --hero: #281b16;
+  --hero-ink: #fff5e6;
+  --hero-line: #9d7964;
+  --accent: #efca87;
+  --accent-ink: #281b16;
+  --card: #efe1cd;
+  --line: #dac6aa;
+  --detail: #805522;
+  --action: #654124;
+  --heading: Georgia, serif;
+  --weight: 500;
+  --radius: .35rem;
+  --hero-art: radial-gradient(ellipse at 100% 0%, #694327, transparent 62%);
+}
+:root {
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)) }
+.wrap { width: min(65rem, calc(100% - 2rem)); margin-inline: auto }
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+h1, h2, h3, p, dl, dd { margin: 0 }
+h1, h2 { font-family: var(--heading); font-weight: var(--weight); line-height: 1.02; letter-spacing: -.04em }
+h1 { max-width: 16ch; font-size: clamp(2.6rem, 9vw, 5.75rem); overflow-wrap: break-word }
+h2 { font-size: clamp(2rem, 5vw, 3.3rem) }
+h3 { font-size: 1.06rem }
+.preview { background: var(--accent); color: var(--accent-ink); padding: .45rem 1rem; text-align: center; font-size: .84rem; font-weight: 700 }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; padding-block: .3rem }
+.site-header strong { padding-block: .25rem; font-size: .92rem }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.15rem }
+nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .9rem; font-weight: 650 }
+.hero { color: var(--hero-ink); background: var(--hero-art), var(--hero); padding-block: clamp(2.75rem, 8vw, 6rem) }
+.hero .wrap { display: grid; gap: 1.6rem; align-items: end }
+.intro { max-width: 43ch; margin-top: 1rem; font-size: clamp(1.05rem, 2.3vw, 1.3rem) }
+.hero aside { border-top: 1px solid var(--hero-line); padding-top: 1rem }
+.hero aside p + p { margin-top: .65rem }
+.hero aside p:first-child { color: var(--accent); font-weight: 750 }
+.hero .button { margin-top: 1.15rem }
+.block { padding-block: clamp(2.3rem, 6vw, 4.25rem) }
+#servicios { border-bottom: 1px solid var(--line) }
+.services { list-style: none; padding: 0; margin: 1.1rem 0 0; display: grid; column-gap: 2rem }
+.services li { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; border-bottom: 1px solid var(--line); padding: .9rem 0; font-weight: 650 }
+.price { color: var(--detail); font-variant-numeric: tabular-nums; white-space: nowrap }
+.visit { display: grid; gap: .85rem; margin-top: 1.15rem }
+.visit article { min-width: 0; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--detail); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.45rem); overflow-wrap: anywhere }
+.visit h3 { margin-bottom: .65rem }
+.visit dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem .7rem; padding-block: .45rem; border-bottom: 1px solid var(--line) }
+.visit dl div:last-child { border-bottom: 0 }
+dt { font-weight: 650 }
+dd { font-variant-numeric: tabular-nums }
+address { font-style: normal }
+address + address { margin-top: .65rem }
+.contacts { list-style: none; margin: 0; padding: 0 }
+.contacts a { display: inline-flex; min-height: 2.75rem; align-items: center; font-weight: 650 }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .55rem 1.15rem; border: 1px solid transparent; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-weight: 750; text-decoration: none; text-align: center }
+.button:hover { text-decoration: underline }
+.button:focus-visible { outline-color: var(--hero-ink) }
+.contact-bar { position: fixed; z-index: 1; inset: auto 0 0; display: flex; justify-content: center; padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--line) }
+.contact-bar .button { width: min(100%, 25rem); color: #fff; background: var(--action) }
+.contact-bar .button:focus-visible { outline-color: var(--ink) }
+@media (min-width: 44rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 2.5rem }
+  .hero aside { border-top: 0; border-left: 1px solid var(--hero-line); padding: 0 0 0 1.3rem }
+  .services { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .visit { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)) }
+}
+</style>
+</head>
+<body>
+<p class="preview">Vista previa de prueba — preparada por Daniel</p>
+<header class="site-header">
+<div class="wrap">
+<strong>Peluquería San Isidro</strong>
+<nav aria-label="Navegación principal"><a href="#servicios">Servicios y precios</a><a href="#visita">Horario, ubicación y contacto</a></nav>
+</div>
+</header>
+<main>
+<div class="hero">
+<div class="wrap">
+<div>
+<h1>Peluquería San Isidro</h1>
+<p class="intro">Cortes y afeitados en Alcalá de Henares.</p>
+</div>
+<aside>
+<p>5,0 estrellas en Google (105 opiniones)</p>
+<a class="button" href="https://wa.me/34603196784">Pedir cita por WhatsApp</a>
+</aside>
+</div>
+</div>
+<section id="servicios" class="wrap block" aria-labelledby="services-title">
+<h2 id="services-title">Servicios y precios</h2>
+<ul class="services">
+<li><span>Degradado a navaja</span><span class="price">11 €</span></li>
+<li><span>Corte especial</span><span class="price">10 €</span></li>
+<li><span>Corte niño / jubilado</span><span class="price">8 €</span></li>
+<li><span>Afeitado de barba a navaja</span><span class="price">6 €</span></li>
+<li><span>Arreglo de barba a máquina</span><span class="price">3 €</span></li>
+<li><span>Lavar cabeza</span><span class="price">2 €</span></li>
+</ul>
+</section>
+<section id="visita" class="wrap block" aria-labelledby="visit-title">
+<h2 id="visit-title">Horario, ubicación y contacto</h2>
+<div class="visit">
+<article>
+<h3>Horario</h3>
+<dl>
+<div><dt>Lunes a viernes</dt><dd>09:30–14:00 y 16:00–21:00</dd></div>
+<div><dt>Sábado</dt><dd>09:30–20:00</dd></div>
+<div><dt>Domingo</dt><dd>Cerrado</dd></div>
+</dl>
+</article>
+<article>
+<h3>Ubicación</h3>
+<address>C/ de Núñez de Balboa, 5, 28807 Alcalá de Henares, Madrid</address>
+</article>
+<article>
+<h3>Contacto</h3>
+<ul class="contacts">
+<li><a href="tel:+34603196784">+34 603 19 67 84</a></li>
+</ul>
+</article>
+</div>
+</section>
+</main>
+<div class="contact-bar">
+<a class="button" href="https://wa.me/34603196784">Pedir cita por WhatsApp</a>
+</div>
+</body>
+</html>
