@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+4:"static/chunks/854-38777823b4be17f0.js"
+5:"static/chunks/127-24b2c403b4627eee.js"
+6:"static/chunks/867-dc49fd0c149d977e.js"
+7:"static/chunks/app/page-e7fadeaae36614ac.js"
+8:I[1753,["854","$4","127","$5","867","$6","974","$7"],"MarketingPage"]
+c:"static/chunks/app/app/page-e2b788adaba33adb.js"
+d:I[3365,["854","$4","127","$5","466","$c"],"WorkspacePage"]
+e:I[484,[],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[484,[],"$11"]
+14:"MetadataBoundary"
+15:I[484,[],"$14"]
+17:I[7123,[],"default",1]
+:HL["/ws100-tools/pulse-demo/_next/static/css/ec7650a4cbc00fcb.css","style"]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Ld",null,{"screen":"Overview"}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+9:[["children",{"s":"app","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","app",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ws100-tools/pulse-demo/_next/static/css/ec7650a4cbc00fcb.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('pulse.theme')||'dark';d.dataset.accent=localStorage.getItem('pulse.accent')||'Lime'}catch{}"}}]}],["$","body",null,{"className":"font-sans antialiased","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L8",null,{"page":"404"}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"qLx_GGlUq5ZjDcjZtj7Oj"}
+a:C
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[6869,[],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"Overview · PulseMetrics AI"}],["$","meta","1",{"name":"description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","2",{"property":"og:title","content":"Overview · PulseMetrics AI"}],["$","meta","3",{"property":"og:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","4",{"property":"og:image","content":"https://wandersport.github.io/ws100-tools/pulse-demo/social.png"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"Overview · PulseMetrics AI"}],["$","meta","7",{"name":"twitter:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","8",{"name":"twitter:image","content":"https://wandersport.github.io/ws100-tools/pulse-demo/social.png"}],["$","link","9",{"rel":"icon","href":"/ws100-tools/pulse-demo/pulse.svg"}],["$","$L18","10",{}]]
