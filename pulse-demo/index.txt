@@ -1,22 +1,26 @@
 1:"$Sreact.fragment"
-2:I[4633,[],""]
-3:I[7053,[],""]
-4:"static/chunks/622-9c58fcb2ae368f48.js"
-5:"static/chunks/111-026d9f2330869662.js"
-6:"static/chunks/62-2bc6784b6be8beaf.js"
-7:"static/chunks/app/page-8f1768a2f88647cc.js"
-8:I[9103,["622","$4","111","$5","62","$6","974","$7"],"MarketingPage"]
-a:I[4844,[],"OutletBoundary"]
-b:"$Sreact.suspense"
-d:"ViewportBoundary"
-e:I[4844,[],"$d"]
-10:"MetadataBoundary"
-11:I[4844,[],"$10"]
-13:I[6699,[],"default",1]
-:HL["/ws100-tools/pulse-demo/_next/static/css/8d033296e26780bc.css","style"]
-9:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$L8",null,{"page":"Home"}],null,["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ws100-tools/pulse-demo/_next/static/css/8d033296e26780bc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('pulse.theme')||'dark';d.dataset.accent=localStorage.getItem('pulse.accent')||'Lime'}catch{}"}}]}],["$","body",null,{"className":"font-sans antialiased","children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L8",null,{"page":"404"}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[null,["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"CdjbzW6lNuodlm0HdTsh7"}
-f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-14:I[5773,[],"IconMark"]
-c:null
-12:[["$","title","0",{"children":"PulseMetrics AI — Revenue, decoded."}],["$","meta","1",{"name":"description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","2",{"property":"og:title","content":"PulseMetrics AI — Revenue, decoded."}],["$","meta","3",{"property":"og:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","4",{"property":"og:image","content":"http://localhost:3000/ws100-tools/pulse-demo/social.png"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"PulseMetrics AI — Revenue, decoded."}],["$","meta","7",{"name":"twitter:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","8",{"name":"twitter:image","content":"http://localhost:3000/ws100-tools/pulse-demo/social.png"}],["$","link","9",{"rel":"icon","href":"/ws100-tools/pulse-demo/pulse.svg"}],["$","$L14","10",{}]]
+2:"static/chunks/986-d6b6cff8bcf98a8c.js"
+3:"static/chunks/app/layout-3fac0426af7979e5.js"
+4:"DemoTourProvider"
+5:I[723,["986","$2","177","$3"],"$4"]
+6:I[7121,[],""]
+7:I[4581,[],""]
+8:"static/chunks/973-8d9eb42d9e5254e1.js"
+9:"static/chunks/127-1c407da955667c85.js"
+a:"static/chunks/867-3dacf82ae06d61cd.js"
+b:"static/chunks/app/page-d506bd2e52d60737.js"
+c:I[1753,["986","$2","973","$8","127","$9","867","$a","974","$b"],"MarketingPage"]
+e:I[484,[],"OutletBoundary"]
+f:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[484,[],"$11"]
+14:"MetadataBoundary"
+15:I[484,[],"$14"]
+17:I[7123,[],"default",1]
+:HL["/ws100-tools/pulse-demo/_next/static/css/7d73b736997dba40.css","style"]
+d:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lc",null,{"page":"Home"}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ws100-tools/pulse-demo/_next/static/css/7d73b736997dba40.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try{const d=document.documentElement;d.dataset.theme=localStorage.getItem('pulse.theme')||'dark';d.dataset.accent=localStorage.getItem('pulse.accent')||'Lime'}catch{}"}}]}],["$","body",null,{"className":"font-sans antialiased","children":["$","$L5",null,{"children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$Lc",null,{"page":"404"}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]}]]}]]}],"p":false,"v":null},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L12",null,{"children":"$L13"}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":"$L16"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$17",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"Pi49JbHm-DoRrf6aK4u4s"}
+13:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+18:I[6869,[],"IconMark"]
+10:null
+16:[["$","title","0",{"children":"PulseMetrics AI — Revenue, decoded."}],["$","meta","1",{"name":"description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","2",{"property":"og:title","content":"PulseMetrics AI — Revenue, decoded."}],["$","meta","3",{"property":"og:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","4",{"property":"og:image","content":"https://wandersport.github.io/ws100-tools/pulse-demo/social.png"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"PulseMetrics AI — Revenue, decoded."}],["$","meta","7",{"name":"twitter:description","content":"Explore revenue, customer retention and product usage in a working analytics workspace with interactive charts and sample AI briefs."}],["$","meta","8",{"name":"twitter:image","content":"https://wandersport.github.io/ws100-tools/pulse-demo/social.png"}],["$","link","9",{"rel":"icon","href":"/ws100-tools/pulse-demo/pulse.svg"}],["$","$L18","10",{}]]
