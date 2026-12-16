@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Clínica Dental Salcodent · Propuesta no oficial</title>
+  <style>
+
+:root{color-scheme:light;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 var(--sans)}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(calc(100% - 2rem),80rem);margin-inline:auto}
+.ribbon{background:var(--ink);color:var(--card);text-align:center;padding:.5rem 1rem;margin:0;font-size:.73rem;line-height:1.4;letter-spacing:.025em}
+header{border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:4.7rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.62rem;line-height:1.18}
+.brand strong,.brand small{display:block}
+.brand small{color:var(--quiet);margin-top:.25rem;font-size:.73rem}
+.mark{min-width:2.3rem;height:2.3rem;display:grid;place-items:center;border:1px solid var(--accent);font:700 .95rem var(--heading)}
+.nav-link{padding:.35rem 0;font-size:.82rem;font-weight:650;flex:none}
+.hero{display:grid;gap:1.75rem;align-items:center;padding-block:2.5rem 2rem}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem}
+h1,h2,h3,p,figure{margin-top:0}
+h1,h2{font-family:var(--heading);line-height:1.01}
+h1{font-size:clamp(2.85rem,6.4vw,5.4rem);letter-spacing:-.065em;margin-bottom:1.05rem}
+h1 em{display:block;font-weight:inherit}
+h2{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.05em;margin-bottom:.75rem}
+.intro{max-width:34ch;color:var(--quiet);font-size:clamp(1rem,1.65vw,1.25rem);margin-bottom:1.35rem}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:.75rem;min-height:2.9rem;border:1px solid transparent;border-radius:var(--radius);background:var(--button);color:var(--on);padding:.6rem 1rem;text-decoration:none;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
+.button:hover{box-shadow:inset 0 0 0 2px var(--on)}
+.hero-art{margin:0;overflow:hidden;background:var(--card)}
+.hero-art svg{display:block;width:100%;height:auto}
+.planner{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(1rem,3vw,2.4rem);display:grid;gap:1rem}
+.planner p{color:var(--quiet);margin-bottom:0}
+.form-area{min-width:0}
+fieldset{border:0;margin:0 0 .9rem;padding:0;min-inline-size:0}
+legend{font-weight:700;margin-bottom:.38rem;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.option{position:relative;max-width:100%;cursor:pointer}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.choice{display:flex;align-items:center;min-height:2.8rem;border:1px solid var(--rule);border-radius:2rem;padding:.38rem .8rem;font-size:.875rem;line-height:1.3}
+.option input:focus-visible+.choice{outline:3px solid var(--accent);outline-offset:2px}
+.option:hover .choice{border-color:var(--accent)}
+.option input:checked+.choice{background:var(--button);border-color:var(--button);color:var(--on)}
+.option input:checked+.choice::before{content:"✓";margin-right:.45rem}
+.result{border-top:1px solid var(--rule);padding-top:.85rem}
+#summary{font-size:.9rem}
+#brief{width:100%;min-height:5.25rem;margin:.75rem 0 0;resize:vertical;border:1px solid var(--rule);border-radius:var(--radius);padding:.55rem;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem;align-items:center}
+.actions:has([hidden]):not(:has(.button:not([hidden]))){margin-top:0}
+.secondary{background:transparent;color:var(--ink);border-color:var(--accent)}
+.secondary:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.services,.contact{padding-block:2.7rem}
+.services-grid{list-style:none;padding:0;margin:1.15rem 0 0;display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.service-item{background:var(--card);border-top:1px solid var(--rule);padding:1rem}
+.service-item h3,.contact h3{margin:0 0 .35rem;font-size:1rem;line-height:1.28}
+.service-item p,.service-note{color:var(--quiet);margin:0;font-size:.9rem}
+.service-note{margin-top:1rem}
+.contact{border-top:1px solid var(--rule)}
+.contact-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.contact-grid p,.contact-grid address{margin:0;font-style:normal;color:var(--quiet)}
+.contact-grid a{display:block;min-height:2rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-block:1.1rem;color:var(--quiet);font-size:.82rem}
+.call-bar{position:fixed;z-index:2;inset:auto 0 0;background:var(--ink);color:var(--on);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
+.call-bar a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;font-weight:700;text-decoration:none}
+.call-bar a:hover{text-decoration:underline}
+.call-bar a:focus-visible{outline-color:var(--on)}
+html{scroll-padding-bottom:6rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:48rem){
+ .wrap{width:min(calc(100% - 5rem),80rem)}
+ .hero{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(2rem,5vw,5rem);padding-block:3rem}
+ .planner{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:2rem}
+ .services,.contact{padding-block:3.3rem}
+}
+
+:root{--paper:#edf7f3;--ink:#103638;--quiet:#395b59;--accent:#0b5656;--rule:#bfd8d0;--card:#f9fdfa;--button:#0c5653;--on:#fff;--radius:1.55rem;--heading:Georgia,serif;
+        } .hero-art{border-radius:8rem 1.55rem 1.55rem 1.55rem} .mark{border-radius:50%} .hero h1 em{color:#14746c} .service-item{border-radius:1rem}
+  </style>
+</head>
+<body>
+  <p class="ribbon">Propuesta privada de captación y rediseño — preparada por Daniel</p>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">S</span>
+        <div><strong>Clínica Dental Salcodent</strong><small>Clínica dental en Getafe</small></div>
+      </div>
+      <a class="nav-link" href="#contacto">Contacto</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Getafe · Madrid</p>
+          <h1 id="hero-title">Cuidamos tu <em>sonrisa.</em></h1>
+          <p class="intro">Ortodoncia invisible, implantología y salud dental para toda la familia en Getafe.</p>
+          <a class="button" href="#consulta">Preparar mi consulta <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 640 500" role="img" aria-labelledby="art-title">
+            <title id="art-title">Ilustración abstracta de una sonrisa en blanco y turquesa</title>
+            <defs>
+          <linearGradient id="sea" x2="1" y2="1"><stop stop-color="#073e45"/><stop offset="1" stop-color="#14666a"/></linearGradient>
+          <radialGradient id="pearl" cx=".35" cy=".2" r=".9"><stop stop-color="#fffefa"/><stop offset=".62" stop-color="#d5efdf"/><stop offset="1" stop-color="#61aaa2"/></radialGradient>
+          <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b9e8d2" opacity=".32"/></pattern>
+        </defs>
+        <rect width="640" height="500" fill="url(#sea)"/>
+        <rect x="35" y="34" width="570" height="432" rx="8" fill="url(#dots)"/>
+        <g fill="none" stroke="#92ceb9" opacity=".46"><circle cx="320" cy="244" r="195"/><circle cx="320" cy="244" r="166"/><path d="M75 244H565M320 49V439" stroke-dasharray="3 7"/></g>
+        <path d="M130 262C167 184 234 126 321 126s156 57 193 136c-40 77-104 115-193 115s-151-38-191-115Z" fill="#0c333a" stroke="#6bbaaa" stroke-width="2"/>
+        <path d="M149 264c54-41 111-56 171-56s119 15 176 56c-42 63-103 91-176 91s-129-28-171-91Z" fill="url(#pearl)"/>
+        <path d="M160 264c53 17 106 23 160 23s109-6 164-23M207 243l5 63m49-79 4 99m55-104v109m59-104-5 99m55-83-6 63" fill="none" stroke="#52988f" stroke-width="2" opacity=".62"/>
+        <path d="M143 252q176-135 352 0M162 285q158 133 316 0" fill="none" stroke="#a1dcc4" stroke-width="2" opacity=".72"/>
+        <g fill="#e1fff0"><path d="M465 105q3 19 23 23-20 4-23 23-4-19-23-23 19-4 23-23Z"/><circle cx="523" cy="177" r="4"/><circle cx="115" cy="330" r="5"/></g>
+          </svg>
+        </figure>
+      </section>
+      <section class="planner" id="consulta" aria-labelledby="planner-title">
+        <div>
+          <h2 id="planner-title">Tu consulta dental</h2>
+          <p>Elige un motivo y la franja en la que prefieres que te contacten.</p>
+        </div>
+        <div class="form-area">
+            <fieldset>
+              <legend>Motivo de consulta</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="topic" value="Invisalign"><span class="choice">Invisalign</span></label>
+                <label class="option"><input type="radio" name="topic" value="Implantes 24h"><span class="choice">Implantes 24h</span></label>
+                <label class="option"><input type="radio" name="topic" value="Estética"><span class="choice">Estética</span></label>
+                <label class="option"><input type="radio" name="topic" value="Revisión"><span class="choice">Revisión</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Franja preferida</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="time" value="Mañana"><span class="choice">Mañana</span></label>
+                <label class="option"><input type="radio" name="time" value="Tarde"><span class="choice">Tarde</span></label>
+              </div>
+            </fieldset>
+            <div class="result">
+              <p id="summary" role="status">Tu selección aparecerá aquí.</p>
+              <div class="actions">
+                <a class="button" id="contact-action" data-whatsapp="https://wa.me/34661708546" hidden>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+        </div>
+      </section>
+      <section class="services" aria-labelledby="services-title">
+        <h2 id="services-title">Tratamientos dentales</h2>
+        <ul class="services-grid">
+          <li class="service-item"><h3>Ortodoncia Invisible Invisalign®</h3><p>Valoración de la alineación dental y opciones de tratamiento.</p></li>
+          <li class="service-item"><h3>Implantes de Carga Inmediata</h3><p>La opción de dientes en 24 h se valora según el caso.</p></li>
+          <li class="service-item"><h3>Estética Dental y Facial</h3><p>Valoración de tratamientos estéticos, incluido el ácido hialurónico.</p></li>
+          <li class="service-item"><h3>Periodoncia y Odontopediatría</h3><p>Cuidado de las encías y atención dental infantil.</p></li>
+          <li class="service-item"><h3>Financiación a medida</h3><p>Consulta las opciones disponibles con la clínica.</p></li>
+        </ul>
+        <p class="service-note">La indicación de cada tratamiento y los plazos dependen de la valoración clínica.</p>
+      </section>
+      <section class="contact" id="contacto" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contacto</h2>
+        <div class="contact-grid">
+          <div><h3>Dirección</h3><address>Avda. María Zambrano, 8, 28903 Getafe (Madrid)</address></div>
+          <div><h3>Horario</h3><p>Lun, Mié, Jue 09:30–13:30 y 16:00–20:00 · Mar 09:30–20:00 · Vie 09:30–14:00</p></div>
+          <div>
+            <h3>Consultas</h3>
+            <a href="tel:+34912493383">Fijo · 912 493 383</a>
+            <a href="https://wa.me/34661708546">WhatsApp · 661 708 546</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">Concepto no oficial de rediseño web preparado por Daniel.</div></footer>
+  <script>
+
+const contact = document.querySelector('#contact-action');
+const summary = document.querySelector('#summary');
+const brief = document.querySelector('#brief');
+const copy = document.querySelector('#copy-brief');
+const copyStatus = document.querySelector('#copy-status');
+
+function updateConsultation() {
+  const topic = document.querySelector('input[name="topic"]:checked')?.value;
+  const time = document.querySelector('input[name="time"]:checked')?.value;
+  const ready = Boolean(topic && time);
+
+  contact.hidden = !ready;
+  if (brief) {
+    brief.hidden = !ready;
+    copy.hidden = !ready;
+    copyStatus.textContent = '';
+  }
+  if (!ready) {
+    summary.textContent = topic
+      ? topic + ' · Elige una franja.'
+      : time
+        ? time + ' · Elige un motivo.'
+        : 'Tu selección aparecerá aquí.';
+    if (!brief) contact.removeAttribute('href');
+    return;
+  }
+
+  summary.textContent = topic + ' · ' + time;
+  if (brief) {
+    brief.value = 'Hola, llamo por esta consulta: ' + topic + '. Mi franja preferida es: ' + time + '.';
+  } else {
+    const message = 'Hola, me gustaría consultar sobre: ' + topic + '. Mi franja preferida es: ' + time + '. Gracias.';
+    contact.href = contact.dataset.whatsapp + '?text=' + encodeURIComponent(message);
+  }
+}
+
+document.querySelector('.form-area').addEventListener('change', updateConsultation);
+
+if (copy) {
+  copy.addEventListener('click', async () => {
+    const currentBrief = brief.value;
+    try {
+      await navigator.clipboard.writeText(currentBrief);
+    } catch {
+      brief.focus();
+      brief.select();
+      if (!document.execCommand('copy')) {
+        copyStatus.textContent = 'Texto seleccionado. Puedes copiarlo desde el menú de tu dispositivo.';
+        return;
+      }
+      copy.focus();
+    }
+    if (brief.value === currentBrief) copyStatus.textContent = 'Resumen copiado.';
+  });
+}
+updateConsultation();
+
+  </script>
+</body>
+</html>

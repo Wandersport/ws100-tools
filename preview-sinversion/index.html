@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>S. Inversión Inmobiliaria S.A. · Propuesta no oficial</title>
+  <style>
+
+:root{color-scheme:light;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 var(--sans)}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(calc(100% - 2rem),80rem);margin-inline:auto}
+.ribbon{background:var(--ink);color:var(--card);text-align:center;padding:.5rem 1rem;margin:0;font-size:.73rem;line-height:1.4;letter-spacing:.025em}
+header{border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:4.7rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.62rem;line-height:1.18}
+.brand strong,.brand small{display:block}
+.brand small{color:var(--quiet);margin-top:.25rem;font-size:.73rem}
+.mark{min-width:2.3rem;height:2.3rem;display:grid;place-items:center;border:1px solid var(--accent);font:700 .95rem var(--heading)}
+.nav-link{padding:.35rem 0;font-size:.82rem;font-weight:650;flex:none}
+.hero{display:grid;gap:1.75rem;align-items:center;padding-block:2.5rem 2rem}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem}
+h1,h2,h3,p,figure{margin-top:0}
+h1,h2{font-family:var(--heading);line-height:1.01}
+h1{font-size:clamp(2.85rem,6.4vw,5.4rem);letter-spacing:-.065em;margin-bottom:1.05rem}
+h1 em{display:block;font-weight:inherit}
+h2{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.05em;margin-bottom:.75rem}
+.intro{max-width:34ch;color:var(--quiet);font-size:clamp(1rem,1.65vw,1.25rem);margin-bottom:1.35rem}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:.75rem;min-height:2.9rem;border:1px solid transparent;border-radius:var(--radius);background:var(--button);color:var(--on);padding:.6rem 1rem;text-decoration:none;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
+.button:hover{box-shadow:inset 0 0 0 2px var(--on)}
+.hero-art{margin:0;overflow:hidden;background:var(--card)}
+.hero-art svg{display:block;width:100%;height:auto}
+.planner{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(1rem,3vw,2.4rem);display:grid;gap:1rem}
+.planner p{color:var(--quiet);margin-bottom:0}
+.form-area{min-width:0}
+fieldset{border:0;margin:0 0 .9rem;padding:0;min-inline-size:0}
+legend{font-weight:700;margin-bottom:.38rem;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.option{position:relative;max-width:100%;cursor:pointer}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.choice{display:flex;align-items:center;min-height:2.8rem;border:1px solid var(--rule);border-radius:2rem;padding:.38rem .8rem;font-size:.875rem;line-height:1.3}
+.option input:focus-visible+.choice{outline:3px solid var(--accent);outline-offset:2px}
+.option:hover .choice{border-color:var(--accent)}
+.option input:checked+.choice{background:var(--button);border-color:var(--button);color:var(--on)}
+.option input:checked+.choice::before{content:"✓";margin-right:.45rem}
+.result{border-top:1px solid var(--rule);padding-top:.85rem}
+#summary{font-size:.9rem}
+#brief{width:100%;min-height:5.25rem;margin:.75rem 0 0;resize:vertical;border:1px solid var(--rule);border-radius:var(--radius);padding:.55rem;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem;align-items:center}
+.actions:has([hidden]):not(:has(.button:not([hidden]))){margin-top:0}
+.secondary{background:transparent;color:var(--ink);border-color:var(--accent)}
+.secondary:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.services,.contact{padding-block:2.7rem}
+.services-grid{list-style:none;padding:0;margin:1.15rem 0 0;display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.service-item{background:var(--card);border-top:1px solid var(--rule);padding:1rem}
+.service-item h3,.contact h3{margin:0 0 .35rem;font-size:1rem;line-height:1.28}
+.service-item p,.service-note{color:var(--quiet);margin:0;font-size:.9rem}
+.service-note{margin-top:1rem}
+.contact{border-top:1px solid var(--rule)}
+.contact-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.contact-grid p,.contact-grid address{margin:0;font-style:normal;color:var(--quiet)}
+.contact-grid a{display:block;min-height:2rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-block:1.1rem;color:var(--quiet);font-size:.82rem}
+.call-bar{position:fixed;z-index:2;inset:auto 0 0;background:var(--ink);color:var(--on);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
+.call-bar a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;font-weight:700;text-decoration:none}
+.call-bar a:hover{text-decoration:underline}
+.call-bar a:focus-visible{outline-color:var(--on)}
+html{scroll-padding-bottom:6rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:48rem){
+ .wrap{width:min(calc(100% - 5rem),80rem)}
+ .hero{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(2rem,5vw,5rem);padding-block:3rem}
+ .planner{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:2rem}
+ .services,.contact{padding-block:3.3rem}
+}
+
+:root{--paper:#f7ecdf;--ink:#17333d;--quiet:#494f4d;--accent:#8d402c;--rule:#dbbfa6;--card:#fff8ee;--button:#193947;--on:#fff8eb;--radius:.55rem;--heading:Georgia,serif;
+        } .hero h1 em{color:#8d402c} .hero-art{border:3px solid #193947;border-radius:11rem 11rem 0 0} .mark{background:#193947;color:#fff4e5} body{padding-bottom:5.25rem}
+  </style>
+</head>
+<body>
+  <p class="ribbon">Propuesta privada de captación y rediseño — preparada por Daniel</p>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">SI</span>
+        <div><strong>S. Inversión Inmobiliaria S.A.</strong><small>Inmobiliaria en Madrid Norte</small></div>
+      </div>
+      <a class="nav-link" href="#contacto">Contacto</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Alcobendas · Madrid Norte</p>
+          <h1 id="hero-title">Tu próxima <em>vivienda.</em></h1>
+          <p class="intro">Venta y alquiler en Alcobendas, San Sebastián de los Reyes y Madrid Norte. Más de 35 años de experiencia en la zona.</p>
+          <a class="button" href="#consulta">Preparar mi llamada <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 640 500" role="img" aria-labelledby="art-title">
+            <title id="art-title">Ilustración de viviendas en ladrillo y vegetación en una plaza de Madrid Norte</title>
+            <defs>
+          <linearGradient id="evening" x2="0" y2="1"><stop stop-color="#132f3f"/><stop offset="1" stop-color="#41666b"/></linearGradient>
+          <pattern id="brick" width="18" height="10" patternUnits="userSpaceOnUse"><path d="M0 0h18m0 5H0m5-5v5m8 0v5" stroke="#fff0db" opacity=".27" stroke-width=".7"/></pattern>
+          <pattern id="pavers" width="32" height="14" patternUnits="userSpaceOnUse"><path d="M0 0h32M0 7h32M8 0v7m16 0v7" stroke="#f4daac" opacity=".24" stroke-width=".8"/></pattern>
+        </defs>
+        <rect width="640" height="500" fill="url(#evening)"/>
+        <circle cx="475" cy="144" r="77" fill="#edc586"/>
+        <path d="M0 288q78-51 163-36 90-20 164 3 66-15 154 1 98-30 159 0v117H0Z" fill="#284c55"/>
+        <path d="M13 350V225l143-82 148 83v124Z" fill="#d29573"/>
+        <path d="M9 235 156 147 310 234v-20l-154-88L9 214Z" fill="#f1c5a0"/>
+        <path d="M25 350V232l131-77 135 77v118Z" fill="url(#brick)"/>
+        <path d="M240 357V229h256v128Z" fill="#c17955"/>
+        <path d="M227 236V221l134-67 147 67v15Z" fill="#f0af7d"/>
+        <path d="M240 357V236h256v121Z" fill="url(#brick)"/>
+        <g fill="#234550" stroke="#f4cba3" stroke-width="2">
+          <path d="M137 212v-30h39v30ZM40 292v-41h32v41Zm61 0v-41h32v41Zm82 0v-41h32v41ZM135 355v-52a22 22 0 0 1 44 0v52Z"/>
+          <path d="M266 293v-41h34v41Zm58 0v-41h34v41Zm60 0v-41h34v41Zm57 0v-41h34v41ZM327 358v-31h38v31Zm54 0v-31h38v31Z"/>
+        </g>
+        <path d="M0 361q193-27 329-14t311 7v146H0Z" fill="#957c62"/>
+        <path d="M0 361q193-27 329-14t311 7v146H0Z" fill="url(#pavers)"/>
+        <path d="m261 500 93-151m-17 151 35-151m44 151-27-151" stroke="#e0b896" opacity=".6" fill="none"/>
+        <g fill="#254642"><path d="M494 372v-24c-45 10-63-31-45-56-8-21 7-42 28-47 7-26 35-33 52-12 22-2 42 17 37 40 29 31 11 67-47 73v26Z"/><path d="M63 384v-40c-43-3-55-39-29-58 2-27 34-32 45-18 25-2 47 29 27 52-3 15-16 21-27 23v41Z"/></g>
+        <path d="M506 380v-90m0 44-25-22m25 15 26-30M71 391v-94" stroke="#bd9b77" fill="none" stroke-width="3"/>
+        <path d="m522 112 11 6 12-6m11 18 8 4 8-4" stroke="#fce8bb" stroke-width="2" fill="none"/>
+          </svg>
+        </figure>
+      </section>
+      <section class="planner" id="consulta" aria-labelledby="planner-title">
+        <div>
+          <h2 id="planner-title">Antes de llamar</h2>
+          <p>Elige el motivo y tu disponibilidad para tener la consulta a mano cuando llames.</p>
+        </div>
+        <div class="form-area">
+            <fieldset>
+              <legend>Motivo de consulta</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="topic" value="Valorar mi propiedad"><span class="choice">Valorar mi propiedad</span></label>
+                <label class="option"><input type="radio" name="topic" value="Comprar vivienda"><span class="choice">Comprar vivienda</span></label>
+                <label class="option"><input type="radio" name="topic" value="Alquilar vivienda"><span class="choice">Alquilar vivienda</span></label>
+                <label class="option"><input type="radio" name="topic" value="VPO / VPP / VPPB"><span class="choice">VPO / VPP / VPPB</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Franja preferida</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="time" value="Mañana"><span class="choice">Mañana</span></label>
+                <label class="option"><input type="radio" name="time" value="Tarde"><span class="choice">Tarde</span></label>
+              </div>
+            </fieldset>
+            <div class="result">
+              <p id="summary" role="status">Tu selección aparecerá aquí.</p>
+              <textarea id="brief" aria-label="Resumen para la llamada" rows="2" readonly hidden></textarea>
+              <div class="actions">
+                <a class="button" id="contact-action" href="tel:+34916532622" hidden>Llamar al 916 532 622 <span aria-hidden="true">↗</span></a>
+                <button class="button secondary" id="copy-brief" type="button" hidden>Copiar resumen</button>
+              </div>
+              <p id="copy-status" role="status"></p>
+            </div>
+        </div>
+      </section>
+      <section class="services" aria-labelledby="services-title">
+        <h2 id="services-title">Servicios inmobiliarios</h2>
+        <ul class="services-grid">
+          <li class="service-item"><h3>Venta y Alquiler de Viviendas</h3><p>Alcobendas, San Sebastián de los Reyes y Madrid Norte.</p></li>
+          <li class="service-item"><h3>Asesoramiento VPO / VPP / VPPB</h3><p>Asesoramiento sobre vivienda protegida y descalificación gratuita.</p></li>
+          <li class="service-item"><h3>Valoración de Propiedades</h3><p>Consulta sobre la valoración de tu vivienda.</p></li>
+          <li class="service-item"><h3>Financiación</h3><p>Consulta las opciones de financiación para tu compra.</p></li>
+        </ul>
+      </section>
+      <section class="contact" id="contacto" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contacto</h2>
+        <div class="contact-grid">
+          <div><h3>Dirección</h3><address>Plaza del Pueblo, 8, 1º, 28100 Alcobendas (Madrid)</address></div>
+          <div><h3>Horario</h3><p>Lun–Vie 10:00–14:00 y 16:30–20:30 · Sáb 10:00–14:00</p></div>
+          <div>
+            <h3>Consultas</h3>
+            <a href="tel:+34916532622">Fijo · 916 532 622</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">Concepto no oficial de rediseño web preparado por Daniel.</div></footer>
+  <aside class="call-bar" aria-label="Contacto telefónico">
+    <a id="direct-call" href="tel:+34916532622"><span aria-hidden="true">↗</span> Llamar al 916 532 622</a>
+  </aside>
+  <script>
+
+const contact = document.querySelector('#contact-action');
+const summary = document.querySelector('#summary');
+const brief = document.querySelector('#brief');
+const copy = document.querySelector('#copy-brief');
+const copyStatus = document.querySelector('#copy-status');
+
+function updateConsultation() {
+  const topic = document.querySelector('input[name="topic"]:checked')?.value;
+  const time = document.querySelector('input[name="time"]:checked')?.value;
+  const ready = Boolean(topic && time);
+
+  contact.hidden = !ready;
+  if (brief) {
+    brief.hidden = !ready;
+    copy.hidden = !ready;
+    copyStatus.textContent = '';
+  }
+  if (!ready) {
+    summary.textContent = topic
+      ? topic + ' · Elige una franja.'
+      : time
+        ? time + ' · Elige un motivo.'
+        : 'Tu selección aparecerá aquí.';
+    if (!brief) contact.removeAttribute('href');
+    return;
+  }
+
+  summary.textContent = topic + ' · ' + time;
+  if (brief) {
+    brief.value = 'Hola, llamo por esta consulta: ' + topic + '. Mi franja preferida es: ' + time + '.';
+  } else {
+    const message = 'Hola, me gustaría consultar sobre: ' + topic + '. Mi franja preferida es: ' + time + '. Gracias.';
+    contact.href = contact.dataset.whatsapp + '?text=' + encodeURIComponent(message);
+  }
+}
+
+document.querySelector('.form-area').addEventListener('change', updateConsultation);
+
+if (copy) {
+  copy.addEventListener('click', async () => {
+    const currentBrief = brief.value;
+    try {
+      await navigator.clipboard.writeText(currentBrief);
+    } catch {
+      brief.focus();
+      brief.select();
+      if (!document.execCommand('copy')) {
+        copyStatus.textContent = 'Texto seleccionado. Puedes copiarlo desde el menú de tu dispositivo.';
+        return;
+      }
+      copy.focus();
+    }
+    if (brief.value === currentBrief) copyStatus.textContent = 'Resumen copiado.';
+  });
+}
+updateConsultation();
+
+  </script>
+</body>
+</html>

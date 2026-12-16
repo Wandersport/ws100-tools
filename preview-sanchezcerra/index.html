@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
+  <title>Estudio de Arquitectura Antonio Sánchez Cerra · Propuesta no oficial</title>
+  <style>
+
+:root{color-scheme:light;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.58 var(--sans)}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(calc(100% - 2rem),80rem);margin-inline:auto}
+.ribbon{background:var(--ink);color:var(--card);text-align:center;padding:.5rem 1rem;margin:0;font-size:.73rem;line-height:1.4;letter-spacing:.025em}
+header{border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:4.7rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.62rem;line-height:1.18}
+.brand strong,.brand small{display:block}
+.brand small{color:var(--quiet);margin-top:.25rem;font-size:.73rem}
+.mark{min-width:2.3rem;height:2.3rem;display:grid;place-items:center;border:1px solid var(--accent);font:700 .95rem var(--heading)}
+.nav-link{padding:.35rem 0;font-size:.82rem;font-weight:650;flex:none}
+.hero{display:grid;gap:1.75rem;align-items:center;padding-block:2.5rem 2rem}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem}
+h1,h2,h3,p,figure{margin-top:0}
+h1,h2{font-family:var(--heading);line-height:1.01}
+h1{font-size:clamp(2.85rem,6.4vw,5.4rem);letter-spacing:-.065em;margin-bottom:1.05rem}
+h1 em{display:block;font-weight:inherit}
+h2{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.05em;margin-bottom:.75rem}
+.intro{max-width:34ch;color:var(--quiet);font-size:clamp(1rem,1.65vw,1.25rem);margin-bottom:1.35rem}
+.button{display:inline-flex;justify-content:center;align-items:center;gap:.75rem;min-height:2.9rem;border:1px solid transparent;border-radius:var(--radius);background:var(--button);color:var(--on);padding:.6rem 1rem;text-decoration:none;font-weight:700;line-height:1.3;text-align:center;cursor:pointer}
+.button:hover{box-shadow:inset 0 0 0 2px var(--on)}
+.hero-art{margin:0;overflow:hidden;background:var(--card)}
+.hero-art svg{display:block;width:100%;height:auto}
+.planner{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:clamp(1rem,3vw,2.4rem);display:grid;gap:1rem}
+.planner p{color:var(--quiet);margin-bottom:0}
+.form-area{min-width:0}
+fieldset{border:0;margin:0 0 .9rem;padding:0;min-inline-size:0}
+legend{font-weight:700;margin-bottom:.38rem;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.option{position:relative;max-width:100%;cursor:pointer}
+.option input{position:absolute;width:1px;height:1px;opacity:0}
+.choice{display:flex;align-items:center;min-height:2.8rem;border:1px solid var(--rule);border-radius:2rem;padding:.38rem .8rem;font-size:.875rem;line-height:1.3}
+.option input:focus-visible+.choice{outline:3px solid var(--accent);outline-offset:2px}
+.option:hover .choice{border-color:var(--accent)}
+.option input:checked+.choice{background:var(--button);border-color:var(--button);color:var(--on)}
+.option input:checked+.choice::before{content:"✓";margin-right:.45rem}
+.result{border-top:1px solid var(--rule);padding-top:.85rem}
+#summary{font-size:.9rem}
+#brief{width:100%;min-height:5.25rem;margin:.75rem 0 0;resize:vertical;border:1px solid var(--rule);border-radius:var(--radius);padding:.55rem;background:var(--paper);color:var(--ink);font:inherit}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem;align-items:center}
+.actions:has([hidden]):not(:has(.button:not([hidden]))){margin-top:0}
+.secondary{background:transparent;color:var(--ink);border-color:var(--accent)}
+.secondary:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.services,.contact{padding-block:2.7rem}
+.services-grid{list-style:none;padding:0;margin:1.15rem 0 0;display:grid;gap:.65rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.service-item{background:var(--card);border-top:1px solid var(--rule);padding:1rem}
+.service-item h3,.contact h3{margin:0 0 .35rem;font-size:1rem;line-height:1.28}
+.service-item p,.service-note{color:var(--quiet);margin:0;font-size:.9rem}
+.service-note{margin-top:1rem}
+.contact{border-top:1px solid var(--rule)}
+.contact-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.contact-grid p,.contact-grid address{margin:0;font-style:normal;color:var(--quiet)}
+.contact-grid a{display:block;min-height:2rem;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding-block:1.1rem;color:var(--quiet);font-size:.82rem}
+.call-bar{position:fixed;z-index:2;inset:auto 0 0;background:var(--ink);color:var(--on);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
+.call-bar a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;font-weight:700;text-decoration:none}
+.call-bar a:hover{text-decoration:underline}
+.call-bar a:focus-visible{outline-color:var(--on)}
+html{scroll-padding-bottom:6rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(min-width:48rem){
+ .wrap{width:min(calc(100% - 5rem),80rem)}
+ .hero{grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(2rem,5vw,5rem);padding-block:3rem}
+ .planner{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:2rem}
+ .services,.contact{padding-block:3.3rem}
+}
+
+:root{--paper:#f0eee7;--ink:#222821;--quiet:#53564d;--accent:#82432e;--rule:#c9c5b8;--card:#f8f6ee;--button:#2e3830;--on:#fff;--radius:0;--heading:system-ui,sans-serif;
+        } .hero h1{font-weight:660;letter-spacing:-.06em} .hero h1 em{font-style:normal;color:#82432e} .hero-art{border:1px solid #a6a296} .brand strong{max-width:22ch} .choice{border-radius:0!important} .service-item{background:transparent}
+  </style>
+</head>
+<body>
+  <p class="ribbon">Propuesta privada de captación y rediseño — preparada por Daniel</p>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">AC</span>
+        <div><strong>Estudio de Arquitectura Antonio Sánchez Cerra</strong></div>
+      </div>
+      <a class="nav-link" href="#contacto">Contacto</a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Madrid · Arquitectura</p>
+          <h1 id="hero-title">Arquitectura <em>a medida.</em></h1>
+          <p class="intro">Obra nueva, reformas integrales y licencias. Cuéntanos qué quieres construir o transformar.</p>
+          <a class="button" href="#consulta">Preparar mi proyecto <span aria-hidden="true">↘</span></a>
+        </div>
+        <figure class="hero-art">
+          <svg viewBox="0 0 640 500" role="img" aria-labelledby="art-title">
+            <title id="art-title">Dibujo axonométrico de una vivienda con dos patios y celosía cerámica</title>
+            <defs>
+          <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0h25" fill="none" stroke="#b6b5ac" stroke-width=".8"/></pattern>
+          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#81786a" stroke-width=".7"/></pattern>
+        </defs>
+        <rect width="640" height="500" fill="#e4e0d5"/>
+        <rect x="24" y="24" width="592" height="452" fill="url(#grid)" stroke="#b4a998"/>
+        <path d="M47 322 323 155l267 130-274 164Z" fill="#c6bdab" stroke="#6a655b"/>
+        <path d="m93 321 228 112 238-145-227-112Z" fill="url(#hatch)" opacity=".72"/>
+        <g stroke="#373a36" stroke-width="1.7" stroke-linejoin="round">
+          <path d="M133 249 308 143l199 96-175 107Z" fill="#efe9d8"/>
+          <path d="M133 249v57l199 97v-57Z" fill="#bab1a0"/>
+          <path d="M332 346v57l175-108v-56Z" fill="#8f9083"/>
+          <path d="m164 233 133 65 100-60-133-65Z" fill="#f3eddb"/>
+          <path d="m197 236 72 35 54-33-72-35Z" fill="#7e8d75"/>
+          <path d="m322 163 156 76v-75L322 89 224 148v24l98 48v-57" fill="#f3ecdb"/>
+          <path d="m478 164 49-30v75l-49 30Z" fill="#a2a094"/>
+          <path d="m322 89 49-30 156 75-49 30Z" fill="#fbf4e3"/>
+          <path d="m224 148 98 48 32-19-98-48Z" fill="#dfb296"/>
+          <path d="M354 177v53l-32 20v-54Z" fill="#a86248"/>
+          <path d="m224 148 98 48v54l-98-48Z" fill="#b97155"/>
+          <path d="m360 327 123-75v37l-123 75Z" fill="#4a554f"/>
+          <path d="m394 306v37m34-58v37m30-56v37M156 260v57m30-42v57m31-42v57m31-42v57m31-42v57m30-42v57" fill="none"/>
+        </g>
+        <g stroke="#855742" fill="none" opacity=".85"><path d="M61 322v43l256 125m0-47v47m0-17 278-169m0-26v38M84 372l8-6m197 108 8-6m272-148 6-10" stroke-dasharray="4 4"/><path d="M67 98h72m-36-36v72"/><circle cx="103" cy="98" r="21"/></g>
+          </svg>
+        </figure>
+      </section>
+      <section class="planner" id="consulta" aria-labelledby="planner-title">
+        <div>
+          <h2 id="planner-title">Cuéntanos tu proyecto</h2>
+          <p>Selecciona el tipo de encargo y la franja en la que prefieres hablar.</p>
+        </div>
+        <div class="form-area">
+            <fieldset>
+              <legend>Motivo de consulta</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="topic" value="Obra nueva"><span class="choice">Obra nueva</span></label>
+                <label class="option"><input type="radio" name="topic" value="Reforma integral"><span class="choice">Reforma integral</span></label>
+                <label class="option"><input type="radio" name="topic" value="Licencia"><span class="choice">Licencia</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Franja preferida</legend>
+              <div class="choices">
+                <label class="option"><input type="radio" name="time" value="Mañana"><span class="choice">Mañana</span></label>
+                <label class="option"><input type="radio" name="time" value="Tarde"><span class="choice">Tarde</span></label>
+              </div>
+            </fieldset>
+            <div class="result">
+              <p id="summary" role="status">Tu selección aparecerá aquí.</p>
+              <div class="actions">
+                <a class="button" id="contact-action" data-whatsapp="https://wa.me/34616327054" hidden>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+        </div>
+      </section>
+      <section class="services" aria-labelledby="services-title">
+        <h2 id="services-title">Servicios del estudio</h2>
+        <ul class="services-grid">
+          <li class="service-item"><h3>Proyectos de Arquitectura</h3><p>Definición del proyecto arquitectónico.</p></li>
+          <li class="service-item"><h3>Obra Nueva y Chalets</h3><p>Proyectos para viviendas de nueva construcción.</p></li>
+          <li class="service-item"><h3>Reformas Integrales</h3><p>Reorganización y renovación de espacios existentes.</p></li>
+          <li class="service-item"><h3>Licencias y Dirección de Obra</h3><p>Documentación técnica y seguimiento de la ejecución.</p></li>
+        </ul>
+      </section>
+      <section class="contact" id="contacto" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contacto</h2>
+        <div class="contact-grid">
+          <div><h3>Dirección</h3><address>Av. Jura de Santa Gadea, 12, 28600 Madrid</address></div>
+          <div><h3>Horario</h3><p>Lun–Vie 09:00–20:00</p></div>
+          <div>
+            <h3>Consultas</h3>
+            <a href="tel:+34918196763">Fijo · 918 196 763</a>
+            <a href="https://wa.me/34616327054">WhatsApp · 616 327 054</a>
+            <a href="https://wa.me/34627983979">WhatsApp · 627 983 979</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">Concepto no oficial de rediseño web preparado por Daniel.</div></footer>
+  <script>
+
+const contact = document.querySelector('#contact-action');
+const summary = document.querySelector('#summary');
+const brief = document.querySelector('#brief');
+const copy = document.querySelector('#copy-brief');
+const copyStatus = document.querySelector('#copy-status');
+
+function updateConsultation() {
+  const topic = document.querySelector('input[name="topic"]:checked')?.value;
+  const time = document.querySelector('input[name="time"]:checked')?.value;
+  const ready = Boolean(topic && time);
+
+  contact.hidden = !ready;
+  if (brief) {
+    brief.hidden = !ready;
+    copy.hidden = !ready;
+    copyStatus.textContent = '';
+  }
+  if (!ready) {
+    summary.textContent = topic
+      ? topic + ' · Elige una franja.'
+      : time
+        ? time + ' · Elige un motivo.'
+        : 'Tu selección aparecerá aquí.';
+    if (!brief) contact.removeAttribute('href');
+    return;
+  }
+
+  summary.textContent = topic + ' · ' + time;
+  if (brief) {
+    brief.value = 'Hola, llamo por esta consulta: ' + topic + '. Mi franja preferida es: ' + time + '.';
+  } else {
+    const message = 'Hola, me gustaría consultar sobre: ' + topic + '. Mi franja preferida es: ' + time + '. Gracias.';
+    contact.href = contact.dataset.whatsapp + '?text=' + encodeURIComponent(message);
+  }
+}
+
+document.querySelector('.form-area').addEventListener('change', updateConsultation);
+
+if (copy) {
+  copy.addEventListener('click', async () => {
+    const currentBrief = brief.value;
+    try {
+      await navigator.clipboard.writeText(currentBrief);
+    } catch {
+      brief.focus();
+      brief.select();
+      if (!document.execCommand('copy')) {
+        copyStatus.textContent = 'Texto seleccionado. Puedes copiarlo desde el menú de tu dispositivo.';
+        return;
+      }
+      copy.focus();
+    }
+    if (brief.value === currentBrief) copyStatus.textContent = 'Resumen copiado.';
+  });
+}
+updateConsultation();
+
+  </script>
+</body>
+</html>
