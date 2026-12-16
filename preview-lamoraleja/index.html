@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f3eb">
+  <title>Dental Care La Moraleja | Propuesta privada</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ivory: #f7f3eb;
+      --paper: #fffcf6;
+      --navy: #101f30;
+      --muted: #4c565f;
+      --gold: #8b6631;
+      --champagne: #e6c997;
+      --line: #dcd0bf;
+      --serif: Georgia, 'Times New Roman', serif;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: var(--navy);
+      background: var(--ivory);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure { margin: 0; }
+    a { color: inherit; text-underline-offset: .23em; }
+    a:focus-visible, input:focus-visible + span {
+      outline: 2px solid #9a682e;
+      outline-offset: 4px;
+    }
+    .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
+    .ribbon {
+      padding: .55rem 1rem;
+      background: #eae1d2;
+      text-align: center;
+      color: #4f4538;
+      font-size: .75rem;
+    }
+    header .wrap {
+      min-height: 5.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: .75rem; }
+    .monogram {
+      width: 2.45rem;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid #a38250;
+      border-radius: 50%;
+      color: #6e512b;
+      font: 1rem var(--serif);
+    }
+    .brand-name { font: 1.15rem/1.15 var(--serif); }
+    .brand-name small { display: block; margin-top: .18rem; font: .67rem system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    .header-link { font-size: .83rem; font-weight: 650; white-space: nowrap; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.03fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+      padding-block: 2.5rem 3.25rem;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ''; width: 1.65rem; height: 1px; background: currentColor; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+    h1 { margin-top: .8rem; font-size: clamp(2.85rem, 5.6vw, 5.3rem); line-height: .99; letter-spacing: -.06em; }
+    h1 em { font-weight: inherit; color: var(--gold); }
+    .intro { margin-top: 1rem; color: var(--muted); max-width: 33rem; }
+    .booking { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.15rem; }
+    .booking h2 { font-size: 1.5rem; margin-bottom: .65rem; }
+    fieldset { min-width: 0; padding: 0; border: 0; margin: 0 0 .76rem; }
+    legend { padding: 0; margin-bottom: .34rem; font-size: .81rem; font-weight: 650; }
+    .choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; }
+    .choices.time { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choices label { position: relative; cursor: pointer; }
+    .choices input { position: absolute; width: 1px; height: 1px; padding: 0; margin: 0; opacity: 0; }
+    .choices span {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding: .35rem .15rem;
+      border: 1px solid #bba78d;
+      border-radius: .2rem;
+      background: var(--paper);
+      text-align: center;
+      font-size: clamp(.74rem, 1.1vw, .88rem);
+      font-weight: 550;
+    }
+    .choices input:checked + span { background: #ead9bc; border-color: #7c5929; box-shadow: inset 0 0 0 1px #7c5929; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1rem; margin-top: 1rem; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .65rem;
+      min-height: 2.9rem;
+      padding: .55rem 1rem;
+      border-radius: .2rem;
+      background: var(--navy);
+      color: #fff9eb;
+      font-size: .87rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .button[aria-disabled="true"] { background: #dfd6c9; color: #4e463c; cursor: default; }
+    .direct { font-size: .82rem; font-weight: 650; }
+    .button:hover[href] { background: #263d52; }
+    .help { margin-top: .55rem; min-height: 1.25em; font-size: .75rem; color: var(--muted); }
+    .art {
+      overflow: hidden;
+      aspect-ratio: 1 / 1.045;
+      background: #132337;
+      border-radius: 48% 48% .17rem .17rem / 22% 22% .17rem .17rem;
+    }
+    .art svg { display: block; width: 100%; height: 100%; }
+    .treatments { padding-block: 2.4rem 3.15rem; border-top: 1px solid var(--line); }
+    .treatments h2, footer h2 { font-size: clamp(1.95rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.035em; }
+    .treatments ul {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 0;
+      margin: 1.25rem 0 0;
+      list-style: none;
+    }
+    .treatments li { padding: .85rem 1.15rem; border-inline-start: 1px solid var(--line); }
+    .treatments h3 { font-size: clamp(1.08rem, 1.9vw, 1.48rem); line-height: 1.22; }
+    footer { padding-block: 2.5rem 1.4rem; background: var(--navy); color: #fbf3e5; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 3rem; }
+    .contact .eyebrow { color: var(--champagne); margin-bottom: .7rem; }
+    address { font-style: normal; font-size: .93rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .22rem 1rem; margin-top: .65rem; }
+    .contact-links a { display: inline-flex; align-items: center; min-height: 2rem; }
+    .concept { margin-top: 1.6rem; padding-top: .9rem; border-top: 1px solid #526071; color: #e1d6c6; font-size: .76rem; }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 2rem); }
+      header .wrap { min-height: 4.25rem; }
+      .hero { grid-template-columns: 1fr; gap: 1.65rem; padding-block: 1.65rem 2.25rem; }
+      .art { aspect-ratio: 1.2; }
+      .treatments ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .55rem; }
+      .treatments li { padding: .55rem .65rem; }
+      .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 360px) {
+      .brand { gap: .45rem; }
+      .brand-name { font-size: .95rem; }
+      .header-link { font-size: .75rem; }
+      .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <p class="ribbon">Propuesta privada de rescate web y captación — preparada por Daniel</p>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <span class="monogram" aria-hidden="true">DC</span>
+        <p class="brand-name">Dental Care <small>La Moraleja</small></p>
+      </div>
+      <a class="header-link" href="tel:+34916502662">916 502 662</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div>
+        <p class="eyebrow">Odontología en Alcobendas</p>
+        <h1 id="main-title">Dental Care<br><em>La Moraleja</em></h1>
+        <p class="intro">Elige el motivo de tu visita y la franja que prefieres para preparar tu consulta por WhatsApp.</p>
+        <form class="booking" aria-labelledby="booking-title">
+          <h2 id="booking-title">Solicita una cita</h2>
+          <fieldset>
+            <legend>Motivo de la visita</legend>
+            <div class="choices">
+              <label><input type="radio" name="motivo" value="Implantes"><span>Implantes</span></label>
+              <label><input type="radio" name="motivo" value="Ortodoncia"><span>Ortodoncia</span></label>
+              <label><input type="radio" name="motivo" value="Estética"><span>Estética</span></label>
+              <label><input type="radio" name="motivo" value="Revisión"><span>Revisión</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Franja preferida</legend>
+            <div class="choices time">
+              <label><input type="radio" name="franja" value="Mañana"><span>Mañana</span></label>
+              <label><input type="radio" name="franja" value="Tarde"><span>Tarde</span></label>
+            </div>
+          </fieldset>
+          <div class="actions">
+            <a class="button" id="booking-link" role="link" aria-disabled="true" aria-describedby="booking-help">Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+            <a class="direct" href="https://wa.me/34675655139">675 65 51 39</a>
+          </div>
+          <p class="help" id="booking-help">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
+        </form>
+      </div>
+
+      <figure class="art" aria-hidden="true">
+        <svg viewBox="0 0 600 628" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="room" cx=".49" cy=".35" r=".75">
+              <stop stop-color="#324b61"/>
+              <stop offset=".68" stop-color="#172a3d"/>
+              <stop offset="1" stop-color="#0b1826"/>
+            </radialGradient>
+            <linearGradient id="arch" x2="1" y2="1">
+              <stop stop-color="#111e2e"/>
+              <stop offset=".56" stop-color="#263b4e"/>
+              <stop offset="1" stop-color="#142637"/>
+            </linearGradient>
+            <linearGradient id="metal" x1="0" x2="1" y1="0" y2=".78">
+              <stop stop-color="#88673e"/>
+              <stop offset=".4" stop-color="#f6dbab"/>
+              <stop offset=".7" stop-color="#927049"/>
+              <stop offset="1" stop-color="#dabb86"/>
+            </linearGradient>
+            <linearGradient id="porcelain" x1="0" x2=".95" y1=".1" y2=".9">
+              <stop stop-color="#fff5df"/>
+              <stop offset=".32" stop-color="#e7d4b8"/>
+              <stop offset=".68" stop-color="#bd9e79"/>
+              <stop offset="1" stop-color="#6c5549"/>
+            </linearGradient>
+            <radialGradient id="glaze" cx=".28" cy=".12" r=".83">
+              <stop stop-color="#fffaf0" stop-opacity=".85"/>
+              <stop offset=".55" stop-color="#f8e9cb" stop-opacity=".25"/>
+              <stop offset="1" stop-color="#715043" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="plinth" x2="0" y2="1">
+              <stop stop-color="#75624e"/>
+              <stop offset="1" stop-color="#3d352f"/>
+            </linearGradient>
+            <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M1 1h.35m2 2h.5" stroke="#fff4dd" stroke-width=".6" opacity=".22"/>
+            </pattern>
+            <filter id="soft-shadow" x="-.25" y="-.45" width="1.5" height="1.9">
+              <feGaussianBlur stdDeviation="11"/>
+            </filter>
+            <path id="tooth" d="M300 190c-32-3-47-21-83-13-41 9-54 44-49 83 4 35 26 65 37 96 10 29 11 77 30 88 17 10 24-19 30-45 7-30 17-52 34-52 18 0 28 24 35 52 6 26 13 55 30 45 19-11 20-59 30-88 11-31 34-62 38-96 5-39-8-74-49-83-36-8-51 10-83 13Z"/>
+            <clipPath id="tooth-edge"><use href="#tooth"/></clipPath>
+          </defs>
+          <path fill="url(#room)" d="M0 0h600v628H0z"/>
+          <path fill="url(#grain)" d="M0 0h600v628H0z" opacity=".65"/>
+          <path d="M52 552V304C52 153 160 55 300 55s248 98 248 249v248" fill="none" stroke="#ae8857" opacity=".43"/>
+          <path d="M76 552V304C76 167 174 79 300 79s224 88 224 225v248" fill="none" stroke="url(#metal)" opacity=".8"/>
+          <path d="M111 537V305c0-112 83-191 189-191s189 79 189 191v232Z" fill="url(#arch)" stroke="#b99565" stroke-opacity=".44"/>
+          <path d="M128 535V307c0-103 74-176 172-176s172 73 172 176v228" fill="none" stroke="#e6c997" stroke-opacity=".2"/>
+          <path d="M300 105v47m-10-24h20m-10-10 5 10-5 10-5-10Z" fill="none" stroke="#e6c997" stroke-opacity=".75"/>
+          <path d="M0 542h600v86H0z" fill="#101d2a"/>
+          <path d="M0 542h600m-560 13h520m-500 27h480" stroke="#c1a477" stroke-opacity=".27"/>
+          <ellipse cx="300" cy="552" rx="191" ry="38" fill="#070e19" opacity=".85" filter="url(#soft-shadow)"/>
+          <path d="M111 499v43c0 25 85 43 189 43s189-18 189-43v-43Z" fill="url(#plinth)" stroke="#9e845f"/>
+          <path d="M112 534c20 22 107 34 188 34s168-12 188-34" fill="none" stroke="url(#metal)" opacity=".75"/>
+          <ellipse cx="300" cy="499" rx="189" ry="42" fill="#ae9573" stroke="url(#metal)"/>
+          <ellipse cx="300" cy="499" rx="173" ry="33" fill="none" stroke="#efcf9a" opacity=".55"/>
+          <ellipse cx="300" cy="493" rx="108" ry="19" fill="#4a3b33" opacity=".75" filter="url(#soft-shadow)"/>
+          <ellipse cx="300" cy="320" rx="155" ry="67" transform="rotate(-24 300 320)" fill="none" stroke="url(#metal)" stroke-opacity=".44"/>
+          <use href="#tooth" transform="translate(6 6)" fill="#101722" opacity=".75" filter="url(#soft-shadow)"/>
+          <use href="#tooth" fill="url(#porcelain)" stroke="#f1dab9" stroke-width="1.4"/>
+          <use href="#tooth" fill="url(#glaze)"/>
+          <g clip-path="url(#tooth-edge)" fill="none" stroke-linecap="round">
+            <path d="M176 253c25-26 48-36 71-32 19 3 28 16 52 16 29 0 37-21 72-21 16 0 32 7 50 21" stroke="#fff0d3" stroke-opacity=".56" stroke-width="2"/>
+            <path d="M205 198c30-13 51 9 81 13 38 6 50-16 78-15" stroke="#75543e" stroke-opacity=".39" stroke-width="2"/>
+            <path d="M199 282c15 35 36 42 40 95 3 27 3 47 10 56m143-150c-14 31-31 46-37 84-5 32-1 48-7 64" stroke="#fff4dd" stroke-opacity=".32" stroke-width="2"/>
+            <path d="M171 249c45-28 76 24 118 25 41 1 77-41 140-16m-252 22c54-21 70 27 112 26 48-2 69-37 127-24" stroke="#8f6c55" stroke-opacity=".18"/>
+            <path d="M160 170h282v289H160z" fill="url(#grain)"/>
+          </g>
+          <path d="M163 377c18 32 100 25 174-6 55-23 96-54 112-82" fill="none" stroke="url(#metal)" stroke-width="1.35" opacity=".86"/>
+          <circle cx="163" cy="377" r="2.7" fill="#efcf9d"/>
+          <circle cx="448" cy="290" r="2.7" fill="#efcf9d"/>
+          <path d="M78 510h23m398 0h23" stroke="#c8a576" opacity=".55"/>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="treatments wrap" aria-labelledby="treatments-title">
+      <h2 id="treatments-title">Tratamientos</h2>
+      <ul>
+        <li><h3>Implantología Oral y Cirugía</h3></li>
+        <li><h3>Ortodoncia Invisible y Tradicional</h3></li>
+        <li><h3>Estética Dental y Blanqueamiento Profesional</h3></li>
+        <li><h3>Periodoncia y Endodoncia</h3></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <p class="eyebrow">La Moraleja · Madrid</p>
+          <h2>Contacto y ubicación</h2>
+        </div>
+        <address>
+          Centro Comercial El Bulevar<br>
+          Paseo de Alcobendas, 10<br>
+          28109 La Moraleja, Alcobendas, Madrid
+          <div class="contact-links">
+            <a href="tel:+34916502662">916 502 662</a>
+            <a href="tel:+34916250311">916 250 311</a>
+            <a href="mailto:info@dentalcarelamoraleja.es">info@dentalcarelamoraleja.es</a>
+          </div>
+        </address>
+      </div>
+      <p class="concept">Concepto privado y no oficial para Dental Care La Moraleja.</p>
+    </div>
+  </footer>
+
+  <script>
+    const bookingForm = document.querySelector('.booking');
+    const bookingLink = document.querySelector('#booking-link');
+    const whatsappUrl = 'https://wa.me/34675655139';
+
+    function updateBookingLink() {
+      const fields = new FormData(bookingForm);
+      const treatment = fields.get('motivo');
+      const time = fields.get('franja');
+
+      if (!treatment || !time) {
+        bookingLink.removeAttribute('href');
+        bookingLink.setAttribute('aria-disabled', 'true');
+        return;
+      }
+
+      const message = 'Hola, Dental Care La Moraleja. Me gustaría pedir una cita. '
+        + 'Motivo: ' + treatment + '. Franja preferida: ' + time + '. Gracias.';
+      bookingLink.href = whatsappUrl + '?text=' + encodeURIComponent(message);
+      bookingLink.removeAttribute('aria-disabled');
+    }
+
+    bookingForm.addEventListener('change', updateBookingLink);
+    bookingForm.addEventListener('submit', event => event.preventDefault());
+    window.addEventListener('pageshow', updateBookingLink);
+    updateBookingLink();
+  </script>
+</body>
+</html>
