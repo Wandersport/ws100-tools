@@ -1,0 +1,43 @@
+1:"$Sreact.fragment"
+2:"static/chunks/422-27e7306be01cc071.js"
+3:"static/chunks/app/layout-87ea379babea3337.js"
+4:"ExperienceProvider"
+5:I[931,["422","$2","177","$3"],"$4"]
+6:I[7095,["422","$2","177","$3"],"Header"]
+7:I[931,["422","$2","177","$3"],"DemoTour"]
+8:I[7121,[],""]
+9:I[4581,[],""]
+a:"static/chunks/437-056ed4ce49e62d21.js"
+b:"static/chunks/app/specialists/page-d77cb8d68a2d22ec.js"
+c:I[8500,["422","$2","437","$a","755","$b"],""]
+d:I[209,["422","$2","437","$a","755","$b"],"default"]
+e:I[7095,["422","$2","177","$3"],"Wordmark"]
+15:I[8437,["422","$2","437","$a","755","$b"],"Image"]
+1d:"ViewportBoundary"
+1e:I[484,[],"$1d"]
+1f:"MetadataBoundary"
+20:I[484,[],"$1f"]
+21:"$Sreact.suspense"
+22:I[6869,[],"IconMark"]
+:HL["/ws100-tools/concierge-preview/_next/static/css/f40d4a672b9590e2.css","style"]
+10:X
+13:X
+13:C
+14:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"wrap inner-page","children":[["$","div",null,{"className":"page-intro","children":[["$","p",null,{"className":"eyebrow location","children":[["$","span",null,{"aria-hidden":true}]," The principals"]}],["$","h1",null,{"children":["Meet the ",["$","em",null,{"children":"specialists."}]]}],["$","p",null,{"className":"lead","children":"Two fictional principals lead the imagined practice. Portraits and qualifications are illustrative."}]]}],["$","div",null,{"className":"specialist-grid","children":[["$","article","elise",{"className":"specialist","children":[["$","figure",null,{"children":[["$","div",null,{"children":["$","$L15",null,{"src":"/ws100-tools/concierge-preview/art/elise.webp","alt":"Generated portrait of Dr Elise Keller","fill":true,"unoptimized":true,"sizes":"(max-width: 700px) 100vw, 50vw"}]}],["$","figcaption",null,{"children":["Zurich"," / Fictional portrait"]}]]}],["$","div",null,{"className":"specialist-copy","children":[["$","p",null,{"className":"eyebrow","children":"Principal, restorative dentistry"}],["$","h2",null,{"children":"Dr Elise Keller"}],["$","p",null,{"children":"Elise leads restorative planning in the Zurich practice. Her fictional profile focuses on explaining the options for worn or damaged teeth and giving patients time to consider them."}],["$","h3",null,{"className":"eyebrow","children":"Illustrative credentials"}],["$","ul",null,{"children":[["$","li","DMD",{"children":"DMD"}],["$","li","Postgraduate training in prosthodontics",{"children":"Postgraduate training in prosthodontics"}]]}]]}]]}],["$","article","arun",{"className":"specialist","children":[["$","figure",null,{"children":[["$","div",null,{"children":["$","$L15",null,{"src":"/ws100-tools/concierge-preview/art/arun.webp","alt":"Generated portrait of Dr Arun Mehta","fill":true,"unoptimized":true,"sizes":"(max-width: 700px) 100vw, 50vw"}]}],["$","figcaption",null,{"children":["London"," / Fictional portrait"]}]]}],["$","div",null,{"className":"specialist-copy","children":[["$","p",null,{"className":"eyebrow","children":"Principal, facial aesthetics"}],"$L16","$L17","$L18","$L19"]}]]}]]}],"$L1a"]}],null,"$L1b"]}],"p":"$@1c","v":null,"s":"$10"}}]]
+11:[["children",{"s":"specialists","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@12","v":"$13","s":"$10"},"c":"$Q14"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ws100-tools/concierge-preview/_next/static/css/f40d4a672b9590e2.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try {var t=localStorage.getItem('aurelia-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","$L5",null,{"children":[["$","$L6",null,{}],["$","$L7",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"wrap inner-page lost","children":[["$","p",null,{"className":"eyebrow location","children":[["$","span",null,{"aria-hidden":true}]," Page not found / 404"]}],["$","h1",null,{"children":["Somewhere ",["$","em",null,{"children":"else."}]]}],["$","p",null,{"className":"lead","children":"The page you’re looking for is unavailable."}],["$","$Lc",null,{"className":"button","href":"/","children":["Back to Aurelia ",["$","$Ld",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"size":17,"aria-hidden":true}]]}]]}],[]]}]}],["$","footer",null,{"className":"footer","children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"footer-main","children":[["$","div",null,{"children":[["$","$Le",null,{}],["$","p",null,{"children":["Private dentistry and aesthetics",["$","br",null,{}],"Conceived for Zurich and London."]}]]}],["$","nav",null,{"aria-label":"Footer","children":[["$","$Lc",null,{"href":"/treatments/","children":"Treatments"}],["$","$Lc",null,{"href":"/specialists/","children":"Specialists"}],["$","$Lc",null,{"href":"/book/","children":"Visit brief"}]]}],["$","div",null,{"className":"footer-note","children":[["$","p",null,{"className":"eyebrow","children":"Fictional practice"}],["$","p",null,{"children":"People, fees, reviews and outcomes are illustrative. This site provides no clinical services."}]]}]]}],["$","div",null,{"className":"footer-end","children":[["$","span",null,{"children":"Aurelia Private Dental & Aesthetics"}],["$","a",null,{"href":"#main","children":"Back to content ↑"}]]}]]}]}]]}]]}]]}]]}],"p":"$@f","v":null,"s":"$10"},"c":"$Q11"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$21",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Specialists | Aurelia"}],["$","meta","1",{"name":"description","content":"A fictional private practice in Zurich and London. Explore sample treatments, fees and a private consultation brief."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/ws100-tools/concierge-preview/icon.svg?e2f8cfe65db866ff","type":"image/svg+xml","sizes":"any"}],["$","$L22","4",{}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$10"}},"u":"$@24","b":"MQCSe4XgW36Xc7eDjmZeX"}
+25:I[484,[],"OutletBoundary"]
+16:["$","h2",null,{"children":"Dr Arun Mehta"}]
+17:["$","p",null,{"children":"Arun leads facial aesthetics consultations in the London practice. His fictional profile focuses on understanding a patient’s goals and discussing the available options before planning any care."}]
+18:["$","h3",null,{"className":"eyebrow","children":"Illustrative credentials"}]
+19:["$","ul",null,{"children":[["$","li","BDS",{"children":"BDS"}],["$","li","Postgraduate training in facial aesthetics",{"children":"Postgraduate training in facial aesthetics"}]]}]
+1a:["$","aside",null,{"className":"wide-cta","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":"First visit"}],["$","h2",null,{"children":"Plan your consultation."}]]}],["$","$Lc",null,{"className":"button","href":"/book/","children":["Prepare a brief ",["$","$Ld",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"size":17,"aria-hidden":true}]]}]]}]
+1b:["$","$L25",null,{"children":["$","$21",null,{"name":"Next.MetadataOutlet","children":"$@26"}]}]
+10:300
+26:null
+24:true
+10:C
+12:"$undefined"
+f:"$undefined"
+23:"$undefined"
+1c:"$undefined"

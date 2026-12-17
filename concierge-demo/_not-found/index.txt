@@ -1,0 +1,32 @@
+1:"$Sreact.fragment"
+2:"static/chunks/422-27e7306be01cc071.js"
+3:"static/chunks/app/layout-a56dde67e9e16ffa.js"
+4:"ExperienceProvider"
+5:I[931,["422","$2","177","$3"],"$4"]
+6:I[7095,["422","$2","177","$3"],"Header"]
+7:I[931,["422","$2","177","$3"],"DemoTour"]
+8:I[7121,[],""]
+9:I[4581,[],""]
+a:"static/chunks/437-66613214296393ff.js"
+b:"static/chunks/165-0b1141ef6ef4e709.js"
+c:"static/chunks/app/page-dd19d8447374ec4a.js"
+d:I[8500,["422","$2","437","$a","165","$b","974","$c"],""]
+e:I[209,["422","$2","437","$a","165","$b","974","$c"],"default"]
+f:I[7095,["422","$2","177","$3"],"Wordmark"]
+13:I[484,[],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[484,[],"$16"]
+19:"MetadataBoundary"
+1a:I[484,[],"$19"]
+1c:I[7123,[],"default",1]
+:HL["/ws100-tools/concierge-demo/_next/static/css/669a6a6d4923dacf.css","style"]
+11:X
+12:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"wrap inner-page lost","children":[["$","p",null,{"className":"eyebrow location","children":[["$","span",null,{"aria-hidden":true}]," Page not found / 404"]}],["$","h1",null,{"children":["Somewhere ",["$","em",null,{"children":"else."}]]}],["$","p",null,{"className":"lead","children":"The page you’re looking for is unavailable."}],["$","$Ld",null,{"className":"button","href":"/","children":["Back to Aurelia ",["$","$Le",null,{"ref":"$undefined","icon":"$0:t:t:d:r:props:children:1:props:children:1:props:children:1:props:children:2:props:children:props:notFound:0:props:children:3:props:children:1:props:icon","className":"$undefined","size":17,"aria-hidden":true}]]}]]}],null,["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+10:[["children",{"s":"_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$11"},"c":"$Q12"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/ws100-tools/concierge-demo/_next/static/css/669a6a6d4923dacf.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":["$","script",null,{"dangerouslySetInnerHTML":{"__html":"try {var t=localStorage.getItem('aurelia-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}"}}]}],["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","$L5",null,{"children":[["$","$L6",null,{}],["$","$L7",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"wrap inner-page lost","children":[["$","p",null,{"className":"eyebrow location","children":[["$","span",null,{"aria-hidden":true}]," Page not found / 404"]}],["$","h1",null,{"children":["Somewhere ",["$","em",null,{"children":"else."}]]}],["$","p",null,{"className":"lead","children":"The page you’re looking for is unavailable."}],["$","$Ld",null,{"className":"button","href":"/","children":["Back to Aurelia ",["$","$Le",null,{"ref":"$undefined","icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"className":"$undefined","size":17,"aria-hidden":true}]]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"footer","children":["$","div",null,{"className":"wrap","children":[["$","div",null,{"className":"footer-main","children":[["$","div",null,{"children":[["$","$Lf",null,{}],["$","p",null,{"children":["Private dentistry and aesthetics",["$","br",null,{}],"Conceived for Zurich and London."]}]]}],["$","nav",null,{"aria-label":"Footer","children":[["$","$Ld",null,{"href":"/treatments/","children":"Treatments"}],["$","$Ld",null,{"href":"/specialists/","children":"Specialists"}],["$","$Ld",null,{"href":"/book/","children":"Visit brief"}]]}],["$","div",null,{"className":"footer-note","children":[["$","p",null,{"className":"eyebrow","children":"Fictional practice"}],["$","p",null,{"children":"People, fees, reviews and outcomes are illustrative. This site provides no clinical services."}]]}]]}],["$","div",null,{"className":"footer-end","children":[["$","span",null,{"children":"Aurelia Private Dental & Aesthetics"}],["$","a",null,{"href":"#main","children":"Back to content ↑"}]]}]]}]}]]}]]}]]}]]}],"p":false,"v":null},"c":"$Q10"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"_XKnvdd8KLP-1V6Ec6s5C"}
+11:C
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[6869,[],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"Page not found | Aurelia"}],["$","meta","1",{"name":"description","content":"A fictional private practice in Zurich and London. Explore sample treatments, fees and a private consultation brief."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/ws100-tools/concierge-demo/icon.svg?e2f8cfe65db866ff","type":"image/svg+xml","sizes":"any"}],["$","$L1d","4",{}]]
