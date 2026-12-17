@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Choose a project and preview an editable WhatsApp or email draft.">
+  <title>Project enquiry · Lead Qualifier</title>
+  <style>
+    body { margin: 0; background: #f3f6ef; color: #182515; font: 16px/1.5 system-ui, sans-serif; }
+    .demo { max-inline-size: 1120px; margin: auto; padding: 28px clamp(16px, 5vw, 56px) 44px; }
+    .demo-brand { display: flex; align-items: center; gap: .65rem; font-size: .9rem; font-weight: 700; }
+    .demo-brand svg { background: #1e2d20; color: #d8f6aa; padding: 7px; border-radius: 9px; }
+    .demo-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 6vw, 84px); margin-block: 52px 32px; }
+    .demo-intro h1 { margin: 0; max-inline-size: 12ch; font-size: clamp(2.6rem, 5.7vw, 5rem); line-height: .99; letter-spacing: -.04em; font-weight: 680; }
+    .demo-intro p { margin: 1.2rem 0 0; max-inline-size: 32ch; color: #465644; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+    @media (max-width: 760px) {
+      .demo-layout { grid-template-columns: minmax(0, 1fr); margin-block-start: 28px; }
+      .demo-intro h1 { max-inline-size: 16ch; }
+      .demo-intro p { margin-block-start: .7rem; }
+    }
+  </style>
+  <!-- Widget stylesheet. All rules are scoped to the widget. -->
+  <style>
+    #lead-qualifier { overflow: hidden; min-inline-size: 0; border: 1px solid #dce4d8; border-radius: 24px; background: #fff; color: #182515; font: 16px/1.5 system-ui, sans-serif; box-shadow: 0 12px 42px #263c1910; }
+    #lead-qualifier * { box-sizing: border-box; }
+    #lead-qualifier h2, #lead-qualifier p { margin: 0; }
+    #lead-qualifier .wlq-header { background: #1e2d20; color: #fff; }
+    #lead-qualifier .wlq-header, #lead-qualifier .wlq-content { padding: clamp(18px, 4vw, 28px) clamp(18px, 4vw, 32px); }
+    #lead-qualifier .wlq-agency { margin-bottom: 6px; color: #d8f6aa; font-size: .875rem; font-weight: 650; overflow-wrap: anywhere; }
+    #lead-qualifier h2 { font-size: clamp(1.45rem, 3vw, 1.875rem); font-weight: 650; line-height: 1.2; letter-spacing: -.025em; }
+    #lead-qualifier fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+    #lead-qualifier legend { margin-bottom: 11px; padding: 0; font-size: .875rem; font-weight: 650; }
+    #lead-qualifier .wlq-options, #lead-qualifier .wlq-actions { display: grid; gap: 10px; }
+    #lead-qualifier .wlq-option { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid #dce4d8; border-radius: 12px; cursor: pointer; }
+    #lead-qualifier .wlq-option:hover { background: #f7faf4; }
+    #lead-qualifier .wlq-option:has(:checked) { border-color: #608c3b; background: #f1f8e9; }
+    #lead-qualifier .wlq-option input { margin: 3px 0 0; width: 16px; height: 16px; flex: none; accent-color: #426b21; }
+    #lead-qualifier .wlq-option:has(:focus-visible), #lead-qualifier .wlq-action:focus-visible { outline: 2px solid #426b21; outline-offset: 3px; }
+    #lead-qualifier .wlq-option strong, #lead-qualifier .wlq-option small { display: block; font-size: .875rem; overflow-wrap: anywhere; }
+    #lead-qualifier .wlq-option small { margin-top: 2px; color: #4c5c4b; }
+    #lead-qualifier .wlq-actions { margin-top: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+    #lead-qualifier .wlq-action { display: flex; min-block-size: 48px; align-items: center; justify-content: center; padding: 8px; border: 1px solid #c6d0c1; border-radius: 12px; background: white; color: #182515; cursor: pointer; font: 650 .875rem/1.3 system-ui, sans-serif; text-align: center; text-decoration: none; }
+    #lead-qualifier .wlq-action:first-child { border-color: #d8f6aa; background: #d8f6aa; }
+    #lead-qualifier .wlq-action:first-child:hover:not(:disabled) { background: #c8ee8c; }
+    #lead-qualifier .wlq-action:nth-child(2):hover:not(:disabled) { background: #f4f8ef; }
+    #lead-qualifier .wlq-action:disabled { opacity: .55; cursor: not-allowed; }
+    #lead-qualifier .wlq-note { margin-top: 12px; font-size: .75rem; color: #4c5c4b; }
+    #lead-qualifier .wlq-preview:not(:empty) { margin-top: 16px; padding: 14px; border: 1px solid #dce4d8; border-radius: 12px; background: #f7faf4; font-size: .875rem; overflow-wrap: anywhere; }
+    #lead-qualifier .wlq-preview p { margin-top: 8px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <div class="demo-brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M8 11h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      Lead Qualifier
+    </div>
+    <div class="demo-layout">
+      <div class="demo-intro">
+        <h1>Start a project conversation.</h1>
+        <p>Pick a project type and preview the message you could send by WhatsApp or email.</p>
+      </div>
+
+      <!-- Widget markup. Copy with its stylesheet and script. -->
+      <section id="lead-qualifier" aria-labelledby="wlq-title">
+        <header class="wlq-header">
+          <p class="wlq-agency"></p>
+          <h2 id="wlq-title">What can we help with?</h2>
+        </header>
+        <div class="wlq-content">
+          <fieldset>
+            <legend>Choose a project type</legend>
+            <div class="wlq-options"></div>
+          </fieldset>
+          <div class="wlq-actions" role="group" aria-label="Draft channels"></div>
+          <p class="wlq-note">You can edit your draft before sending it yourself.</p>
+          <div class="wlq-preview" role="status"></div>
+          <noscript><p>Enable JavaScript to choose a project and prepare a draft.</p></noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      // Supply an international phone number or a single email address to enable draft links.
+      const config = {
+        agency: 'Example Studio',
+        whatsapp: '',
+        email: '',
+        options: [
+          { id: 'website', label: 'Website redesign', description: 'Refresh an existing site or build a new one.', prompt: 'Current website:\nBudget range:\nIdeal launch date:' },
+          { id: 'automation', label: 'Lead automation', description: 'Qualify enquiries and simplify follow-up.', prompt: 'Current tools:\nMonthly enquiry volume:\nWhat should happen after an enquiry?' },
+          { id: 'other', label: 'Something else', description: 'Share what you need in a few lines.', prompt: 'What are you working on?\nBudget range:\nIdeal start date:' },
+        ],
+      };
+
+      const widget = document.querySelector('#lead-qualifier');
+      const options = widget.querySelector('.wlq-options');
+      const actions = widget.querySelector('.wlq-actions');
+      const preview = widget.querySelector('.wlq-preview');
+      widget.querySelector('.wlq-agency').textContent = config.agency;
+
+      function encode(value) {
+        return encodeURIComponent(value.replace(
+          /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g,
+          (character) => character.length === 2 ? character : '\uFFFD',
+        )).replace(/[!'()*]/g, (character) =>
+          '%' + character.charCodeAt(0).toString(16).toUpperCase(),
+        );
+      }
+
+      function makeDraft(option) {
+        const subject = `Project enquiry: ${option.label.replace(/[\r\n]+/g, ' ')}`;
+        const body = [`Hi ${config.agency}! I'm interested in ${option.label}.`, '', option.prompt].join('\n');
+        const phone = config.whatsapp.trim().replace(/[ ()-]/g, '').replace(/^\+/, '');
+        const email = /^([a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*)@([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/i.exec(config.email.trim());
+        return {
+          subject,
+          body,
+          whatsapp: /^[1-9][0-9]{6,14}$/.test(phone) ? `https://wa.me/${phone}?text=${encode(body)}` : '',
+          email: email ? `mailto:${encode(email[1])}@${email[2]}?subject=${encode(subject)}&body=${encode(body.replace(/\r\n|\r|\n/g, '\r\n'))}` : '',
+        };
+      }
+
+      function element(tag, value) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        return node;
+      }
+
+      function displayActions(option) {
+        preview.replaceChildren();
+        const draft = option && makeDraft(option);
+        const channels = [['WhatsApp', draft?.whatsapp], ['Email', draft?.email]];
+
+        actions.replaceChildren(...channels.map(([name, url]) => {
+          if (url) {
+            const link = element('a', `Open ${name} draft`);
+            link.className = 'wlq-action';
+            link.href = url;
+            if (name === 'WhatsApp') {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            }
+            return link;
+          }
+
+          const button = element('button', `Preview ${name} draft`);
+          button.className = 'wlq-action';
+          button.type = 'button';
+          button.disabled = !option;
+          if (draft) {
+            button.setAttribute('aria-expanded', 'false');
+            button.addEventListener('click', () => {
+              const show = button.getAttribute('aria-expanded') === 'false';
+              actions.querySelectorAll('button').forEach((item) => item.setAttribute('aria-expanded', 'false'));
+              preview.replaceChildren();
+              if (show) {
+                button.setAttribute('aria-expanded', 'true');
+                preview.append(element('strong', `${name} draft preview`));
+                if (name === 'Email') preview.append(element('p', draft.subject));
+                preview.append(element('p', draft.body));
+              }
+            });
+          }
+          return button;
+        }));
+      }
+
+      for (const option of config.options) {
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'wlq-project';
+        radio.value = option.id;
+        radio.addEventListener('change', () => displayActions(option));
+
+        const label = document.createElement('label');
+        label.className = 'wlq-option';
+        const copy = document.createElement('span');
+        copy.append(element('strong', option.label), element('small', option.description));
+        label.append(radio, copy);
+        options.append(label);
+      }
+      displayActions();
+    })();
+  </script>
+
+<!--
+MIT License
+
+Copyright (c) 2026 Daniel Vazquez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body>
+</html>
