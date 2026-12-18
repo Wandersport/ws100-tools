@@ -1,78 +1,130 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Daniel Vazquez · Fixed-price tech and automation</title>
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Live developer demos, Framer components, Apify actors, and fixed-price automation services by Daniel Vazquez.">
+<title>Daniel Vazquez — Developer storefront</title>
 <style>
-:root { color-scheme:light; font:16px/1.55 system-ui,sans-serif; color:#19352c; background:#f5f4ed }
-* { box-sizing:border-box }
-body { margin:0 }
-header,main,footer { width:min(65rem, calc(100% - 2rem)); margin-inline:auto }
-header { padding:1.15rem 0; border-bottom:1px solid #b6c6b9; font-weight:750 }
-h1,h2,h3,p { margin:0 }
-h1,h2,h3 { font-family:Georgia,serif; font-weight:500; line-height:1.03; letter-spacing:-.04em }
-h1 { max-width:16ch; font-size:clamp(2.8rem,8vw,5.75rem) }
-h2 { font-size:clamp(2rem,5vw,3.1rem) }
-h3 { font-size:clamp(1.85rem,4vw,2.75rem) }
-p { max-width:59ch }
-.intro { padding:clamp(2.5rem,8vw,6rem) 0 clamp(2rem,6vw,4rem) }
-.intro p { margin-top:1rem; color:#3c594e; font-size:1.125rem }
-.tools-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem }
-article,.service { padding:clamp(1.1rem,4vw,2.2rem); border-radius:.85rem }
-article { display:flex; flex-direction:column; align-items:flex-start; background:#fffefa; border:1px solid #b6c6b9 }
-article p,.service p { margin-top:.75rem }
-a { color:inherit; text-underline-offset:.2em }
-a:focus-visible { outline:3px solid #a85b28; outline-offset:4px }
-.actions { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1rem; padding-top:1.35rem; margin-top:auto }
-.button { display:inline-block; padding:.65rem 1rem; border-radius:.4rem; background:#184c3b; color:#fff; font-weight:700; text-decoration:none }
-.button:hover { background:#10382c }
-.service { margin:1rem 0 2rem; background:#193b30; color:#fffefa }
-.service .button { background:#e1ebd9; color:#183b2f }
-.service .button:hover { background:#fffefa }
-footer { padding:1rem 0 2rem; border-top:1px solid #b6c6b9; color:#3c594e; font-size:.9rem }
-@media(max-width:42rem) { .tools-grid { grid-template-columns:1fr } }
+:root { color-scheme:light; --bg:#f4f3ee; --panel:#fffefa; --text:#192c28; --muted:#495f58; --line:#c5cec5; --accent:#175b46; --button:#175b46; --button-text:#fff; --feature:#e3ece3; --focus:#98501b; font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#121d1b; --panel:#1b2926; --text:#f2f2e9; --muted:#b7c8bd; --line:#42564e; --accent:#a6e3bc; --button:#a6e3bc; --button-text:#14251e; --feature:#263c33; --focus:#ffc18b; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:var(--bg); }
+header,main,footer { width:min(76rem,calc(100% - 3rem)); margin-inline:auto; }
+header { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1.25rem 0; border-bottom:1px solid var(--line); }
+.brand { font-weight:750; letter-spacing:-.03em; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:.5rem 1.15rem; align-items:center; font-size:.875rem; }
+a { color:inherit; text-underline-offset:.24em; overflow-wrap:anywhere; }
+a:hover { color:var(--accent); }
+button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:2rem; padding:.45rem .8rem; cursor:pointer; white-space:nowrap; }
+button[aria-pressed="true"] { background:var(--button); color:var(--button-text); }
+a:focus-visible,button:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:500; line-height:1.08; letter-spacing:-.045em; overflow-wrap:break-word; }
+h1 { font-size:clamp(3.2rem,7.5vw,7.1rem); max-width:13ch; }
+h2 { font-size:clamp(2.2rem,4vw,3.8rem); }
+h3 { font-size:clamp(1.6rem,2.4vw,2.35rem); }
+p { max-width:65ch; color:var(--muted); }
+.eyebrow { font-size:.75rem; font-weight:750; letter-spacing:.11em; text-transform:uppercase; color:var(--accent); }
+.hero { padding:clamp(3rem,8vw,7.5rem) 0 clamp(3rem,6vw,5rem); display:grid; grid-template-columns:1.55fr 1fr; align-items:end; gap:2rem; }
+.hero .eyebrow { margin-bottom:1rem; }
+.hero-copy p { font-size:1.15rem; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1rem; margin-top:1.35rem; }
+.button { display:inline-block; background:var(--button); color:var(--button-text); font-weight:700; font-size:.92rem; padding:.65rem 1rem; border-radius:.3rem; text-decoration:none; }
+.button:hover { color:var(--button-text); text-decoration:underline; }
+section.catalog { border-top:1px solid var(--line); padding:2.5rem 0 3.75rem; }
+.section-head { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:.8rem 2rem; margin-bottom:1.5rem; }
+.section-head p { max-width:40ch; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.demo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.card { min-width:0; display:flex; flex-direction:column; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:.55rem; padding:clamp(1.3rem,3vw,2rem); }
+.card .eyebrow { margin-bottom:1.1rem; }
+.card p { margin-top:.75rem; }
+.card .actions { margin-top:auto; padding-top:1.5rem; }
+.feature { grid-column:1/-1; background:var(--feature); display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; align-items:center; }
+.feature .actions { margin-top:0; padding-top:0; }
+.price { font-size:1.25rem; font-weight:750; color:var(--accent); }
+.price s { color:var(--muted); font-weight:400; font-size:1rem; }
+.actor-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); }
+.actor { min-width:0; display:flex; align-items:center; justify-content:space-between; gap:1rem; text-decoration:none; padding:1.25rem .75rem; border-bottom:1px solid var(--line); }
+.actor:nth-child(odd) { border-right:1px solid var(--line); }
+.actor strong { display:block; font-size:1.05rem; }
+.actor small { display:block; color:var(--muted); margin-top:.2rem; }
+.actor span:last-child { color:var(--accent); }
+.mcp { margin-top:1rem; }
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding:1.5rem 0 2.5rem; border-top:1px solid var(--line); font-size:.875rem; }
+.skip { position:absolute; top:-10rem; left:1rem; padding:.5rem 1rem; background:var(--panel); }
+.skip:focus { top:1rem; z-index:2; }
+@media(max-width:50rem) { header { flex-wrap:wrap; } .hero,.feature { grid-template-columns:1fr; } .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:36rem) { header,main,footer { width:calc(100% - 2rem); } header { gap:.8rem; } nav { width:100%; order:3; gap:.6rem 1rem; } .grid,.actor-list { grid-template-columns:1fr; } .actor:nth-child(odd) { border-right:0; } .hero { gap:1.25rem; } section.catalog { padding:2rem 0 2.75rem; } }
 </style>
 </head>
 <body>
-<header>Daniel Vazquez · Tech &amp; automation</header>
-<main>
-<section class="intro" aria-labelledby="title">
-<h1 id="title">Get the tech fixed. Know the price first.</h1>
-<p>I fix broken apps, clean up business data, and build straightforward websites. Small, defined jobs run $49–$149. Send me the problem and I’ll confirm what I can deliver, when, and for how much.</p>
-<div class="actions"><a class="button" href="https://contra.com/daniel_vazquez_oqpny466/work">See my work and message me on Contra</a><a href="#tools-title">Try the free tools</a></div>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="#main">Daniel Vazquez</a>
+<nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#framer">Framer</a><a href="#apify">Apify &amp; MCP</a><a href="#services">Services</a></nav>
+<button id="theme" type="button" aria-pressed="false">Dark theme</button>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+<div><p class="eyebrow">Independent developer · Automation &amp; web</p><h1 id="title">Software you can try before you buy.</h1></div>
+<div class="hero-copy"><p>Explore interactive prototypes, production-ready components, data automation tools and fixed-price development services by Daniel Vazquez.</p><div class="actions"><a class="button" href="#demos">Explore live demos</a><a href="https://contra.com/daniel_vazquez_oqpny466/work">View my Contra profile ↗</a></div></div>
 </section>
-<section aria-labelledby="tools-title">
-<h2 id="tools-title">Free browser tools</h2>
-<div class="tools-grid">
-<article>
-<h3>Invoice Check</h3>
-<p>Catch invoice arithmetic errors in a CSV. Confirm suggested columns or pick your own, then run the check. Supports comma and semicolon exports.</p>
-<div class="actions"><a class="button" href="./invoice-check/">Open Invoice Check</a><a href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Get the full tool · $29</a></div>
-</article>
-<article>
-<h3>Crew Clash</h3>
-<p>Find double-booked crew. Map your roster headers, then check local call times in one project timezone or use explicit UTC offsets.</p>
-<div class="actions"><a class="button" href="./crew-clash/">Open Crew Clash</a><a href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Get the full tool · $19</a></div>
-</article>
+<section class="catalog" id="demos" aria-labelledby="demos-title">
+<div class="section-head"><h2 id="demos-title">Try the live demos.</h2><p>Open any demo to explore the interface and test the workflow yourself.</p></div>
+<div class="grid demo-grid">
+<article class="card"><p class="eyebrow">Interactive demo</p><h3>Pulse</h3><p>Explore the Pulse application and its live interface.</p><div class="actions"><a class="button" href="./pulse-demo/">Open Pulse ↗</a></div></article>
+<article class="card"><p class="eyebrow">Interactive demo</p><h3>Concierge</h3><p>Explore the Concierge experience in an interactive browser demo.</p><div class="actions"><a class="button" href="./concierge-demo/">Open Concierge ↗</a></div></article>
+<article class="card"><p class="eyebrow">Lead qualification</p><h3>WhatsApp Qualifier</h3><p>Try a lead qualification workflow for WhatsApp inquiries.</p><div class="actions"><a class="button" href="./whatsapp-qualifier/">Open WhatsApp Qualifier ↗</a></div></article>
+<article class="card"><p class="eyebrow">Finance operations</p><h3>Invoice Check</h3><p>Map CSV columns and detect invoice arithmetic errors. The free browser tool supports up to 15 data rows.</p><div class="actions"><a class="button" href="./invoice-check/">Open Invoice Check ↗</a><a href="https://contra.com/products/puOseDw7-invoice-check-reconcile-extracted-invoice-line-items">Full tool · $29</a></div></article>
+<article class="card"><p class="eyebrow">Scheduling</p><h3>Crew Clash</h3><p>Find double-booked crew in CSV rosters with local time or UTC offsets. Try up to 15 data rows.</p><div class="actions"><a class="button" href="./crew-clash/">Open Crew Clash ↗</a><a href="https://contra.com/products/QPgvCWAn-crew-clash-find-double-booked-crew-in-a-csv-roster">Full tool · $19</a></div></article>
+<article class="card"><p class="eyebrow">Animation</p><h3>DrawPilot M25</h3><p>A 1080p whiteboard animation engine with an interactive SVG preview and narration-driven timing.</p><div class="actions"><a class="button" href="./drawpilot-m25/">Watch DrawPilot ↗</a></div></article>
 </div>
 </section>
-<section class="service" aria-labelledby="proof-title">
-<h2 id="proof-title">Live demo: DrawPilot M25</h2>
-<p>A 1080p whiteboard animation engine with an interactive SVG preview and narration-driven timing.</p>
-<div class="actions"><a class="button" href="./drawpilot-m25/">Watch the demo</a></div>
-</section>
-<section aria-labelledby="service-title">
-<h2 id="service-title">Fixed-price services · $49–$149</h2>
-<div class="tools-grid">
-<article><h3>AI app rescue</h3><p>Stuck with a Cursor, Lovable, Bolt or ChatGPT build? Send the broken flow and what it should do. I’ll scope a fix you can verify.</p></article>
-<article><h3>Excel, PDF &amp; Shopify cleanup</h3><p>Turn messy exports into usable sheets, extract PDF tables, or clean up a Shopify catalogue.</p><div class="actions"><a href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">Book spreadsheet reconciliation · $149</a></div></article>
-<article><h3>48-hour local websites</h3><p>A mobile-first page with clear services, hours and tap-to-call or WhatsApp. The 48 hours start once we agree the scope and have your content.</p></article>
+<section class="catalog" id="framer" aria-labelledby="framer-title">
+<div class="section-head"><h2 id="framer-title">Build in Framer.</h2><p>Seven live components, $9 singles and free Copy options. Discover the collection on the Framer Marketplace.</p></div>
+<div class="grid">
+<article class="card feature"><div><p class="eyebrow">Complete collection</p><h3>All-7 Pro Kit</h3><p>Seven Framer components for SaaS websites and product experiences.</p></div><div><div class="price">$24 <s>$63</s></div><div class="actions"><a class="button" href="https://contra.com/products/KYukrX8J-wandersport-framer-saa-s-ui-kit-all-5-components">Get the Pro Kit ↗</a><a href="https://www.framer.com/@daniel-vazquez-4206/">Browse all seven components ↗</a></div></div></article>
+<article class="card"><p class="eyebrow">Free Copy</p><h3>Browser Frame</h3><p>Present websites and product interfaces inside a browser frame.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/browser-frame/">Copy in Framer ↗</a></div></article>
+<article class="card"><p class="eyebrow">Free Copy</p><h3>Wandersport Kinetic</h3><p>Add kinetic motion to your Framer project.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-kinetic/">Copy in Framer ↗</a></div></article>
+<article class="card"><p class="eyebrow">New · $9</p><h3>Pricing Matrix</h3><p>Compare subscription plans in a Framer pricing table.</p><div class="actions"><a class="button" href="https://contra.com/products/qbA6zLVh-wandersport-pricing-matrix-framer-plan-comparison-table">Get Pricing Matrix ↗</a></div></article>
 </div>
-<div class="actions"><a class="button" href="https://contra.com/daniel_vazquez_oqpny466/work">Contact Daniel on Contra</a><p>Include the result you want, your deadline, and a redacted sample or screenshot if it helps.</p></div>
+</section>
+<section class="catalog" id="apify" aria-labelledby="apify-title">
+<div class="section-head"><h2 id="apify-title">Automate discovery.</h2><p>Six Apify actors. Usage-based pricing ranges from $1–$5 per 1,000 outputs, plus start fees.</p></div>
+<div class="actor-list">
+<a class="actor" href="https://apify.com/wandersport/website-redesign-lead-scorer"><span><strong>Website Redesign Lead Scorer</strong><small>Identify website redesign prospects</small></span><span aria-hidden="true">↗</span></a>
+<a class="actor" href="https://apify.com/wandersport/eu-remote-tech-jobs-monitor"><span><strong>EU Remote Tech Jobs Monitor</strong><small>Discover remote technology roles</small></span><span aria-hidden="true">↗</span></a>
+<a class="actor" href="https://apify.com/wandersport/b2b-tech-firmographic-enricher"><span><strong>B2B Tech Firmographic Enricher</strong><small>Enrich business prospect data</small></span><span aria-hidden="true">↗</span></a>
+<a class="actor" href="https://apify.com/wandersport/apify-store-opportunity-finder"><span><strong>Apify Store Opportunity Finder</strong><small>Explore marketplace opportunities</small></span><span aria-hidden="true">↗</span></a>
+<a class="actor" href="https://apify.com/wandersport/github-repo-commercial-analyzer"><span><strong>GitHub Repo Commercial Analyzer</strong><small>Assess repository opportunities</small></span><span aria-hidden="true">↗</span></a>
+<a class="actor" href="https://apify.com/wandersport/vscode-extension-opportunity-finder"><span><strong>VS Code Extension Opportunity Finder</strong><small>Explore extension market opportunities</small></span><span aria-hidden="true">↗</span></a>
+</div>
+<article class="card feature mcp"><div><p class="eyebrow">Open source · MIT license</p><h3>Wandersport B2B MCP</h3><p>Discover tools without an API key. Actor execution is paid through Apify.</p></div><div class="actions"><a class="button" href="https://github.com/Wandersport/wandersport-b2b-mcp">View MCP on GitHub ↗</a></div></article>
+</section>
+<section class="catalog" id="services" aria-labelledby="services-title">
+<div class="section-head"><h2 id="services-title">Hire me at a fixed price.</h2><p>Share your desired outcome, deadline and a redacted sample if available.</p></div>
+<div class="grid">
+<article class="card"><p class="eyebrow">$149</p><h3>Spreadsheet reconciliation</h3><p>Compare two business exports and identify discrepancies.</p><div class="actions"><a class="button" href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">Book reconciliation ↗</a></div></article>
+<article class="card"><p class="eyebrow">$350</p><h3>AI lead qualification</h3><p>Custom n8n automation for lead qualification and follow-up.</p><div class="actions"><a class="button" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Book automation ↗</a></div></article>
+<article class="card"><p class="eyebrow">$490</p><h3>Custom operations app</h3><p>Replace fragile spreadsheets and repetitive manual operations with one coded web app.</p><div class="actions"><a class="button" href="https://contra.com/s/667AEWs6-replace-fragile-spreadsheets-and-manual-ops-with-one-coded-web-app">Book a web app ↗</a></div></article>
+</div>
+<div class="actions"><a href="https://contra.com/daniel_vazquez_oqpny466/work">Discuss a project on Contra ↗</a></div>
 </section>
 </main>
-<footer>Both free tools accept up to 15 data rows. Your CSV stays in your browser.</footer>
+<footer><span>Daniel Vazquez · Independent developer</span><span>Invoice Check and Crew Clash process your CSV in your browser.</span><a href="#main">Back to top ↑</a></footer>
+<script>
+const root = document.documentElement;
+const toggle = document.getElementById('theme');
+function setTheme(dark) {
+  root.dataset.theme = dark ? 'dark' : 'light';
+  toggle.setAttribute('aria-pressed', String(dark));
+}
+setTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
+toggle.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+</script>
 </body>
 </html>
