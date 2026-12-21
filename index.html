@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<meta name="description" content="Interactive voice demos, Framer components, agent skills, Apify Actors, and fixed-price automation services by Daniel Vazquez.">
+<meta name="description" content="Interactive four-agent and voice booking demos, Framer components, agent skills, Apify Actors, and fixed-price automation services by Daniel Vazquez.">
 <title>Daniel Vazquez | Developer storefront</title>
 <style>
 :root { color-scheme:light; --bg:#f4f3ee; --panel:#fffefa; --text:#192c28; --muted:#495f58; --line:#c5cec5; --accent:#175b46; --button:#175b46; --button-text:#fff; --feature:#e3ece3; --focus:#98501b; font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -22,7 +22,7 @@ button { font:inherit; color:inherit; background:var(--panel); border:1px solid 
 button[aria-pressed="true"] { background:var(--button); color:var(--button-text); }
 a:focus-visible,button:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
 h1,h2,h3,p { margin:0; }
-h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:500; line-height:1.08; letter-spacing:-.045em; overflow-wrap:break-word; }
+h1,h2,h3 { font-family:Georgia,"Times New Roman",serif; font-weight:500; line-height:1.08; letter-spacing:-.035em; overflow-wrap:break-word; }
 h1 { font-size:clamp(2.8rem,6vw,5.7rem); max-width:13ch; }
 h2 { font-size:clamp(2.2rem,4vw,3.8rem); }
 h3 { font-size:clamp(1.6rem,2.4vw,2.35rem); }
@@ -54,7 +54,18 @@ section.catalog { border-top:1px solid var(--line); padding:2.5rem 0 3.75rem; }
 .actor small { display:block; color:var(--muted); margin-top:.2rem; }
 .actor span:last-child { color:var(--accent); }
  .mcp { margin-top:1rem; }
-.voice { grid-template-columns:1.4fr 1fr; gap:2rem; }
+.agent-feature,.voice { grid-template-columns:1.4fr 1fr; gap:2rem; }
+.agent-feature h3 { font-size:clamp(2rem,4vw,3.8rem); }
+.agent-feature .actions { margin-top:1.25rem; }
+.agent-preview { min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:.55rem; padding:clamp(1rem,2.5vw,1.5rem); }
+.agent-preview figcaption { font-size:.875rem; font-weight:750; }
+.agent-preview ol { display:grid; gap:.65rem; margin:.9rem 0 0; padding:0; list-style:none; counter-reset:agent; }
+.agent-preview li { counter-increment:agent; display:grid; grid-template-columns:2rem minmax(0,1fr); align-items:center; gap:.6rem; padding:.55rem .65rem; border:1px solid var(--line); border-radius:.3rem; position:relative; }
+.agent-preview li::before { content:counter(agent,decimal-leading-zero); font-size:.75rem; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+.agent-preview li + li::after { content:""; position:absolute; width:1px; height:.65rem; left:1.5rem; top:-.65rem; background:var(--accent); }
+.agent-preview strong,.agent-preview small { display:block; line-height:1.35; }
+.agent-preview small { color:var(--muted); font-size:.78rem; margin-top:.15rem; }
+.agent-preview { margin:0; }
 .voice h3 { font-size:clamp(2rem,4vw,3.8rem); }
 .voice .actions { margin-top:1.25rem; }
 .voice-preview { background:var(--panel); border:1px solid var(--line); border-radius:.55rem; padding:1.5rem; text-align:center; }
@@ -89,15 +100,16 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; 
 <nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#framer">Framer</a><a href="#skills">Agent skills</a><a href="#apify">Apify &amp; MCP</a><a href="#services">Services</a></nav>
 <button id="theme" type="button" aria-pressed="false">Dark theme</button>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="title">
 <div><p class="eyebrow">Independent developer · Automation &amp; web</p><h1 id="title">Software you can try before you buy.</h1></div>
-<div class="hero-copy"><p>Try an interactive bilingual voice booking agent, explore Framer components and free agent skills, or find tools and services for your next automation project.</p><div class="actions"><a class="button" href="https://wandersport.github.io/ws100-tools/voice-agent-demo/">Try the voice agent ↗</a><a href="https://contra.com/daniel_vazquez_oqpny466/work">View my Contra profile ↗</a></div></div>
+<div class="hero-copy"><p>Run a four-agent lead workflow, explore bilingual voice booking, or find Framer components, free agent skills and automation services.</p><div class="actions"><a class="button" href="./open-agentic-web/">Try the four-agent demo ↗</a><a href="./voice-agent-demo/">Try the voice agent ↗</a><a href="https://contra.com/daniel_vazquez_oqpny466/work">View my Contra profile ↗</a></div></div>
 </section>
 <section class="catalog" id="demos" aria-labelledby="demos-title">
 <div class="section-head"><h2 id="demos-title">Try the live demos.</h2><p>Open any demo to explore the interface and test the workflow yourself.</p></div>
 <div class="grid demo-grid">
-<article class="card feature voice"><div><p class="eyebrow">Featured interactive demo · English / Español</p><h3>Voice booking agent</h3><p>Explore a simulated booking conversation in English or Spanish, from the first greeting through appointment scheduling. Runs as an interactive browser simulation with no real calls.</p><div class="actions"><a class="button" href="https://wandersport.github.io/ws100-tools/voice-agent-demo/">Try the voice agent ↗</a><a href="https://github.com/Wandersport/twilio-voice-booking-agent">View source on GitHub ↗</a></div></div><div class="voice-preview"><span class="voice-label">Voice booking simulation</span><div class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="language-row"><span>English</span><span>Español</span></div><p>Try a sample booking in either language.</p></div></article>
+<article class="card feature agent-feature"><div><p class="eyebrow">Featured interactive demo · Open Agentic Web</p><h3>Lead Atelier</h3><p>Run four cooperating agents on sample business profiles. Qualify leads, audit booking friction, reserve a simulated daily slot and prepare a bilingual handoff. Explore duplicate replay, outage recovery and the daily budget locally without an API key.</p><div class="actions"><a class="button" href="./open-agentic-web/">Run the four-agent demo ↗</a><a href="https://github.com/Wandersport/open-agentic-lead-hub" aria-label="View source on GitHub ↗ (View Lead Atelier source on GitHub)">View source on GitHub ↗</a></div></div><figure class="agent-preview"><figcaption>Four-agent workflow</figcaption><ol role="list"><li><div><strong>Discovery Scout</strong><small>Supplied public snapshots</small></div></li><li><div><strong>Redesign Auditor</strong><small>Form evidence</small></div></li><li><div><strong>Budget Guard</strong><small>Daily slot reservation</small></div></li><li><div><strong>Booking Dispatcher</strong><small>Bilingual handoff and replay</small></div></li></ol></figure></article>
+<article class="card feature voice"><div><p class="eyebrow">Featured interactive demo · English / Español</p><h3>Voice booking agent</h3><p>Explore a simulated booking conversation in English or Spanish, from the first greeting through appointment scheduling. Runs as an interactive browser simulation with no real calls. The open-source booking agent includes a protected dry-run mode and 20+ automated tests.</p><div class="actions"><a class="button" href="./voice-agent-demo/">Try the voice agent ↗</a><a href="https://github.com/Wandersport/twilio-voice-booking-agent" aria-label="View source on GitHub ↗ (View voice booking agent source on GitHub)">View source on GitHub ↗</a></div></div><div class="voice-preview"><span class="voice-label">Voice booking simulation</span><div class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="language-row"><span>English</span><span>Español</span></div><p>Try a sample booking in either language.</p></div></article>
 <article class="card"><p class="eyebrow">Interactive demo</p><h3>Pulse</h3><p>Explore the Pulse application and its live interface.</p><div class="actions"><a class="button" href="./pulse-demo/">Open Pulse ↗</a></div></article>
 <article class="card"><p class="eyebrow">Interactive demo</p><h3>Concierge</h3><p>Explore the Concierge experience in an interactive browser demo.</p><div class="actions"><a class="button" href="./concierge-demo/">Open Concierge ↗</a></div></article>
 <article class="card"><p class="eyebrow">Lead qualification</p><h3>WhatsApp Qualifier</h3><p>Try a lead qualification workflow for WhatsApp inquiries.</p><div class="actions"><a class="button" href="./whatsapp-qualifier/">Open WhatsApp Qualifier ↗</a></div></article>
@@ -107,29 +119,33 @@ footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; 
 </div>
 </section>
 <section class="catalog" id="framer" aria-labelledby="framer-title">
-<div class="section-head"><h2 id="framer-title">Build in Framer.</h2><p>Eight live Marketplace components, including Depth Deck for $9. Discover free Copy options and paid components.</p></div>
+<div class="section-head"><h2 id="framer-title">Build in Framer.</h2><p>Nine live Marketplace components, including Depth Deck for $9. Discover free Copy options and paid components.</p></div>
 <div class="grid">
-<article class="card feature"><div><p class="eyebrow">Seven-component bundle</p><h3>All-7 Pro Kit</h3><p>Seven Framer components for SaaS websites and product experiences.</p></div><div><div class="price">$24 <s>$63</s></div><div class="actions"><a class="button" href="https://contra.com/products/KYukrX8J-wandersport-framer-saa-s-ui-kit-all-5-components">Get the Pro Kit ↗</a><a href="https://www.framer.com/@daniel-vazquez-4206/">Browse all eight components ↗</a></div></div></article>
-<article class="card"><p class="eyebrow">Free Copy</p><h3>Browser Frame</h3><p>Present websites and product interfaces inside a browser frame.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/browser-frame/">Copy in Framer ↗</a></div></article>
-<article class="card"><p class="eyebrow">Free Copy</p><h3>Wandersport Kinetic</h3><p>Add kinetic motion to your Framer project.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-kinetic/">Copy in Framer ↗</a></div></article>
+<article class="card feature"><div><p class="eyebrow">Seven-component bundle</p><h3>All-7 Pro Kit</h3><p>Seven Framer components for SaaS websites and product experiences.</p></div><div><div class="price">$24 <s>$63</s></div><div class="actions"><a class="button" href="https://contra.com/products/KYukrX8J-wandersport-framer-saa-s-ui-kit-all-5-components">Get the Pro Kit ↗</a><a href="https://www.framer.com/@daniel-vazquez-4206/">Browse all nine components ↗</a></div></div></article>
+<article class="card"><p class="eyebrow">Free Copy</p><h3>Browser Frame</h3><p>Present websites and product interfaces inside a browser frame.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/browser-frame/" aria-label="Copy in Framer ↗ (Copy Browser Frame in Framer)">Copy in Framer ↗</a></div></article>
+<article class="card"><p class="eyebrow">Free Copy</p><h3>Wandersport Kinetic</h3><p>Add kinetic motion to your Framer project.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-kinetic/" aria-label="Copy in Framer ↗ (Copy Wandersport Kinetic in Framer)">Copy in Framer ↗</a></div></article>
 <article class="card"><p class="eyebrow">$9</p><h3>Depth Deck</h3><p>Explore the depth-based Framer component.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/depth-deck/">View Depth Deck ↗</a></div></article>
-<article class="card"><h3>Wandersport Arc</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-arc/">View in Framer ↗</a></div></article>
-<article class="card"><h3>Wandersport Bento</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-bento/">View in Framer ↗</a></div></article>
-<article class="card"><h3>Wandersport Reveal</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-reveal/">View in Framer ↗</a></div></article>
-<article class="card"><h3>Wandersport Roadmap</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-roadmap/">View in Framer ↗</a></div></article>
-<article class="card"><h3>Wandersport ROI Calc</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-roi-calc/">View in Framer ↗</a></div></article>
+<article class="card"><h3>Wandersport Arc</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-arc/" aria-label="View in Framer ↗ (View Wandersport Arc in Framer)">View in Framer ↗</a></div></article>
+<article class="card"><h3>Wandersport Bento</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-bento/" aria-label="View in Framer ↗ (View Wandersport Bento in Framer)">View in Framer ↗</a></div></article>
+<article class="card"><h3>Wandersport Reveal</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-reveal/" aria-label="View in Framer ↗ (View Wandersport Reveal in Framer)">View in Framer ↗</a></div></article>
+<article class="card"><h3>Wandersport Roadmap</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-roadmap/" aria-label="View in Framer ↗ (View Wandersport Roadmap in Framer)">View in Framer ↗</a></div></article>
+<article class="card"><h3>Wandersport ROI Calc</h3><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-roi-calc/" aria-label="View in Framer ↗ (View Wandersport ROI Calc in Framer)">View in Framer ↗</a></div></article>
+<article class="card"><p class="eyebrow">Free Copy</p><h3>Wandersport Cmd Bar</h3><p>Add a command bar to your Framer project.</p><div class="actions"><a class="button" href="https://www.framer.com/marketplace/components/wandersport-cmd-bar/" aria-label="Copy in Framer ↗ (Copy Wandersport Cmd Bar in Framer)">Copy in Framer ↗</a></div></article>
 </div>
 <div class="actions"><a href="https://contra.com/products/qbA6zLVh-wandersport-pricing-matrix-framer-plan-comparison-table">Pricing Matrix on Contra · $9 ↗</a></div>
 </section>
 <section class="catalog" id="skills" aria-labelledby="skills-title">
-<div class="section-head"><h2 id="skills-title">Equip your agent.</h2><p>Four free, MIT-licensed checks for common development and release workflows.</p></div>
+<div class="section-head"><h2 id="skills-title">Equip your agent.</h2><p>Seven free, MIT-licensed checks for common development and release workflows.</p></div>
 <article class="card feature install"><div><p class="eyebrow">Install with the skills.sh CLI</p><h3>Wandersport Agent Skills</h3><p>Choose the checks you need for a compatible agent and review the results yourself.</p></div><div><code>npx skills add Wandersport/wandersport-agent-skills</code><div class="actions"><a class="button" href="https://github.com/Wandersport/wandersport-agent-skills">Get the skills ↗</a><a href="https://skills.sh/">CLI documentation ↗</a></div></div></article>
 <div class="grid skills-grid">
 <article class="card"><h3>Framer preflight</h3><p>Check rendering, motion, layout and labels.</p><code>framer-preflight-check</code></article>
 <article class="card"><h3>Website audit</h3><p>Inspect public form markup without submitting forms.</p><code>website-audit-workflow</code></article>
 <article class="card"><h3>Voice webhook QA</h3><p>Test webhook authentication and call recovery.</p><code>voice-webhook-qa</code></article>
 <article class="card"><h3>Docker VPS preflight</h3><p>Review a shared Ubuntu host before deployment.</p><code>docker-vps-preflight</code></article>
-</div><div class="directory"><p>Find creator profiles on independent directories. Listings are subject to each directory's moderation.</p><div class="actions"><a href="https://clawhub.ai/Wandersport">ClawHub ↗</a><a href="https://www.agensi.io/creators/wandersport">Agensi ↗</a></div></div>
+<article class="card"><h3>CI/CD pipeline audit</h3><p>Review build and deployment pipelines.</p><code>ci-cd-pipeline-audit</code></article>
+<article class="card"><h3>Postgres migration safety</h3><p>Review database migrations for release risks.</p><code>postgres-migration-safety</code></article>
+<article class="card"><h3>MCP server ship check</h3><p>Review an MCP server before release.</p><code>mcp-server-ship-check</code></article>
+</div><div class="directory"><p>Explore skills through the skills.sh CLI and creator profiles on ClawHub and Agensi. Availability varies by directory and its moderation process.</p><div class="actions"><a href="https://clawhub.ai/Wandersport">ClawHub ↗</a><a href="https://www.agensi.io/creators/wandersport">Agensi ↗</a></div></div>
 </section>
 <section class="catalog" id="apify" aria-labelledby="apify-title">
 <div class="section-head"><h2 id="apify-title">Automate discovery.</h2><p>Six Apify actors. Usage-based pricing ranges from $1–$5 per 1,000 outputs, plus start fees.</p></div>

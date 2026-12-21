@@ -19,7 +19,7 @@ function labels() {
     duplicate:t('Simulate Duplicate Webhook','Simular webhook duplicado'),outage:outage?t('Restore CRM','Restaurar CRM'):t('Simulate CRM Outage','Simular fallo del CRM'),retry:t('Retry queue','Reintentar'),
     payloadHeading:t('Booking payload','Datos de reserva'),logHeading:t('Events & escalations','Eventos y alertas'),send:t('Send','Enviar'),
     start:!stage?t('Start Call','Iniciar llamada'):stage==='done'?t('New Call','Nueva llamada'):t('End Call','Colgar'),
-    audio:voiceFailed||!synth||!window.SpeechSynthesisUtterance?t('Voice unavailable','Voz no disponible'):audio?t('Voice on','Voz activa'):t('Voice off','Sin voz'),source:t('Source code ↗','Código fuente ↗'),
+    audio:!synth||!window.SpeechSynthesisUtterance?t('Voice unavailable','Voz no disponible'):voiceFailed?t('Retry voice','Reintentar voz'):audio?t('Voice on','Voz activa'):t('Voice off','Sin voz'),source:t('Source code ↗','Código fuente ↗'),
     privacy:t('Fictional details only. No real calls, messages or bookings. Your browser may process microphone audio online. Use text for a local session.','Solo datos ficticios. Sin llamadas, mensajes ni reservas reales. El navegador puede procesar el audio en línea. Usa texto para una sesión local.')
   };
   for(const [id,value] of Object.entries(labels)) $(id).textContent=value;
@@ -30,8 +30,8 @@ function labels() {
   ]) $(id).setAttribute('aria-label',t(en,spanish));
   $('utterance').placeholder=t('Type a reply','Escribe aquí');
   $('audio').setAttribute('aria-pressed',String(audio)); $('outage').setAttribute('aria-pressed',String(outage));
-  $('audio').disabled=voiceFailed||!synth||!window.SpeechSynthesisUtterance;
-  const speaking=stage && stage!=='done';
+  $('audio').disabled=!synth||!window.SpeechSynthesisUtterance;
+  const speaking=Boolean(stage && stage!=='done');
   const status=speaking?t('On the line','En llamada'):stage?t('Call ended','Finalizada'):t('Ready to answer','Disponible');
   if($('status').textContent!==status)$('status').textContent=status;
   for(const id of ['utterance','send','mic']) $(id).disabled=!speaking;
@@ -48,7 +48,7 @@ function micLabel(){
   mic.disabled=!available||!stage||stage==='done';
   mic.textContent=activeMic?t('Stop','Parar'):t('Mic','Micrófono');
   mic.title=!available?t('Speech input unavailable. Type instead.','Sin micrófono. Usa el teclado.'):activeMic?t('Stop microphone','Parar micrófono'):t('Use microphone','Usar micrófono');
-  mic.setAttribute('aria-label',mic.title);
+  mic.setAttribute('aria-label',`${mic.textContent}: ${mic.title}`);
   mic.setAttribute('aria-pressed',String(Boolean(activeMic)));
 }
 function silence(){
@@ -64,7 +64,8 @@ function stopMic(){
 }
 function voiceUnavailable(){
   audio=false;voiceFailed=true;silence();labels();
-  $('notice').textContent=t('Voice unavailable. Follow the transcript.','Voz no disponible. Lee el texto.');
+  const message=t('Local voice unavailable. Follow the transcript or retry voice.','Voz local no disponible. Lee el texto o reintenta la voz.');
+  $('notice').textContent=[$('notice').textContent,message].filter(Boolean).join(' ');
 }
 function focusReply(){
   ($('options').querySelector('button')||$('start')).focus();
@@ -74,7 +75,11 @@ function bubble(text,mine=false,read=true){
   if(!mine && read && audio){
     silence();
     try{
-      const line=new SpeechSynthesisUtterance(text);line.lang=t('en-US','es-ES');currentLine=line;
+      const line=new SpeechSynthesisUtterance(text);line.lang=t('en-US','es-ES');
+      const voices=synth.getVoices().filter(voice=>voice.localService);
+      const voice=voices.find(voice=>voice.lang===line.lang)||voices.find(voice=>voice.lang.split('-')[0]===$('lang').value);
+      if(!voice){voiceUnavailable();return;}
+      line.voice=voice;currentLine=line;
       line.onstart=()=>{if(currentLine===line)document.body.classList.add('speaking');};
       line.onend=()=>{if(currentLine===line){currentLine=null;document.body.classList.remove('speaking');}};
       line.onerror=e=>{if(currentLine!==line)return;line.onend();if(!['interrupted','canceled'].includes(e.error))voiceUnavailable();};
@@ -142,7 +147,12 @@ $('lang').onchange=()=>{if(!stage)return reset();stopMic();call.language=$('lang
 $('duplicate').onclick=()=>{if(lastEvent)deliver(lastEvent);labels();};
 $('outage').onclick=()=>{outage=!outage;record(outage?t('CRM offline for the next booking.','CRM desconectado para la próxima reserva.'):t('CRM online. Retry pending deliveries.','CRM conectado. Reintenta las entregas.'));labels();};
 $('retry').onclick=()=>{if(outage)return;for(const [id,event] of queue){queue.delete(id);deliver(event);}labels();$('outage').focus();};
-$('audio').onclick=()=>{audio=!audio;if(!audio)silence();labels();};
+$('audio').onclick=()=>{
+  audio=!audio;voiceFailed=false;
+  if(!audio)silence();
+  else $('notice').textContent='';
+  labels();
+};
 $('theme').onclick=()=>{const html=document.documentElement;html.dataset.theme=html.dataset.theme==='dark'?'light':'dark';labels();};
 $('mic').onclick=()=>{
   if(activeMic){stopMic();return;}
