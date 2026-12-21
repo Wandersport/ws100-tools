@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lead_hub",
+      "front_man": "discovery_scout",
+      "aliases": [
+        "lead_hub"
+      ],
+      "url": "lead_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

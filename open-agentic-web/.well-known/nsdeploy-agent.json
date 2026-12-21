@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "lead_hub",
+  "front_man": "discovery_scout",
+  "available": false,
+  "reason": "Static browser site."
+}

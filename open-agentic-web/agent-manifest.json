@@ -1,0 +1,12 @@
+{
+  "brand":"Lead Atelier",
+  "networks":[{"name":"lead_hub","front_man":"discovery_scout","hocon":"./lead_hub.network.json","description":"Four agents turn a supplied public-business snapshot into a bounded local booking brief.","sample_queries":["What can the four agents do?","Audit the Casa Lumen fixture.","Run a simulated booking for the Casa Lumen fixture."]}],
+  "llm_router":{"base_url":"https://api.otari.ai/api/v1","mock":false,"byok_router":"https://api.otari.ai/api/v1"},
+  "allowed_peers":[],
+  "peer_policy":{"mode":"closed","deny_origins":[],"note":"Only local actions are enabled."},
+  "agent_mcp":{"protocol":"nsdeploy-agent-mcp/v1","network":"lead_hub","front_man":"discovery_scout","available":false,"reason":"Static browser site."},
+  "linking":{"protocol":"nsdeploy-link/v1","exports":[{"network":"lead_hub","front_man":"discovery_scout","aliases":["lead_hub"],"url":"lead_hub"}],"imports":[],"link_updates":{"mode":"browser-local"}},
+  "deployment":{"mode":"static","self_contained_runtime":true,"browser_mock":false,"direct_byok":true,"public_mcp_facade":false},
+  "theme":{"primary":"#356852"},
+  "actions":{"version":1,"module":"./site-actions.js","agentTools":["discover_profile","audit_profile","budget_policy","simulate_booking"]}
+}
