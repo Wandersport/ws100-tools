@@ -62,3 +62,7 @@
 .network .stage-status[data-state=running]{border-color:#b58127}
 .network .stage-status[data-state=error],.network .stage-status[data-state=blocked]{border-color:#b44c36}
 @media(prefers-reduced-motion:reduce){.flow[data-flow]{animation:none}}
+@media(pointer:coarse),(max-width:820px){
+  nav a,.network-heading a,.graph-controls a,footer a{display:inline-flex;align-items:center;min-height:44px}
+  .network-heading p,footer span:has(a){line-height:1.35}
+}

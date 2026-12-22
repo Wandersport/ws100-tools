@@ -52,3 +52,6 @@
   .studio-tabs button{flex:1}
   .signature-fields input,.signature-fields textarea{font-size:16px}
 }
+@media(pointer:coarse),(max-width:820px){
+  header a,footer a{display:inline-flex;align-items:center;min-height:44px}
+}
