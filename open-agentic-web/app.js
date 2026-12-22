@@ -1,27 +1,76 @@
-import { fixtures, briefHtml } from "./domain.js";
+import { fixtures, briefHtml, CAP } from "./domain.js";
 import { runNetwork } from "./network.js";
 import { readLedger } from "./store.js";
 
 const el=id=>document.getElementById(id);
-let lastArgs,lastResult,deadArgs;
 const buttons=["run","duplicate","outage","recover","cap"].map(el);
-let full=false;
-el("cap").disabled=true;
+const stages=[...document.querySelectorAll(".stage-status")];
+let lastReceipt,lastResult,deadReceipt;
+let full=false,busy=false,ledgerReady=false;
+
 function fixture(){el("profile").value=JSON.stringify(fixtures[Number(el("fixture").value)],null,2);}
 fixture();
-readLedger().then(records=>{
+
+function updateButtons() {
+  buttons.forEach(button=>button.disabled=busy);
+  el("duplicate").disabled=busy || !ledgerReady || !lastReceipt;
+  el("recover").disabled=busy || !ledgerReady || !deadReceipt;
+  el("cap").disabled=busy || !ledgerReady || !full;
+}
+async function refreshLedger() {
+  const records=await readLedger();
+  records.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  lastReceipt=records.find(record=>record.id===lastReceipt?.id) || records[0];
+  deadReceipt=records.find(record=>record.status==="DEAD_LETTER");
   const today=new Date().toISOString().slice(0,10);
   const used=records.filter(record=>record.day===today).length;
-  el("slots").textContent=used+" / 2";
-  full=used>=2;
-  el("cap").disabled=!full;
-}).catch(error=>{el("state").textContent="Storage error";el("output").replaceChildren(paragraph(error.message));});
+  el("slots").textContent=used+" / "+CAP;
+  full=used>=CAP;
+  ledgerReady=true;
+  updateButtons();
+}
+function storageError(error) {
+  ledgerReady=false;
+  updateButtons();
+  el("state").textContent="Storage error";
+  el("output").replaceChildren(paragraph(error.message));
+}
+refreshLedger().then(()=>{
+  if(!busy && lastReceipt && !lastResult) {
+    el("output").replaceChildren(paragraph(full
+      ? "Daily cap reached. Replay duplicate to review your saved receipt. New slots become available on the next UTC date."
+      : "Saved receipt available. Replay duplicate to review or export it."));
+    if(deadReceipt) el("output").append(paragraph("A saved outage is ready to recover."));
+  }
+}).catch(storageError);
+window.addEventListener("focus",()=>{if(!busy) refreshLedger().catch(storageError);});
 el("fixture").addEventListener("change",fixture);
 el("theme").addEventListener("click",()=>{
   document.documentElement.dataset.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
 });
 function paragraph(text) {
   const p=document.createElement("p");p.textContent=text;return p;
+}
+function argsFor(receipt,outage) {
+  const {name,url,language,mobile,clearCTA,formAction}=receipt.profile;
+  return {profile:{name,url,language,mobile,clearCTA,formAction},trigger:receipt.trigger,outage};
+}
+function renderStages(result) {
+  const decisions={
+    RESERVED:"Reserved a new slot",
+    REPLAY:"Reused the saved receipt",
+    RETRY:"Reused the original reservation",
+    CAP_REJECTED:"Daily cap reached. New slot refused",
+    TRIGGER_CONFLICT:"Trigger conflict. No write"
+  };
+  const outcomes=[
+    "Validated snapshot · "+result.profile.name,
+    "Form evidence · "+result.audit.status,
+    decisions[result.decision]+" · "+result.count+"/"+result.cap+" slots",
+    result.receipt?result.receipt.status+" · Attempt "+result.receipt.attempt:"No write"
+  ];
+  stages.forEach((stage,index)=>{stage.textContent=outcomes[index];stage.dataset.complete="true";});
+  el("network-progress").textContent="Trace returned. Discovery validated, audit classified, budget decided and dispatcher "+(result.receipt?"returned a receipt.":"returned no write.")+" "+outcomes.join(". ")+".";
 }
 function render(result) {
   lastResult=result;
@@ -33,50 +82,57 @@ function render(result) {
   el("output").replaceChildren(paragraph(result.profile.name+" · "+result.profile.language),
     paragraph(result.audit.improvements.join(" · ") || "No gaps in supplied fields."),
     paragraph(result.audit.evidence),
-    paragraph(receipt?receipt.status+" · Attempt "+receipt.attempt+" · €0":result.decision==="TRIGGER_CONFLICT"?"Trigger payload conflict. No write.":"Daily cap reached. No receipt created."));
+    paragraph(receipt?receipt.status+" · Attempt "+receipt.attempt+" · €0":result.decision==="TRIGGER_CONFLICT"?"Trigger payload conflict. No write.":"Daily cap reached. No receipt created. Replay duplicate to review your saved receipt. The cap renews on the next UTC date."));
   if(receipt) el("output").append(paragraph(receipt.message),paragraph(receipt.handoff),paragraph("Receipt "+receipt.id.slice(0,16)));
-  el("trace").replaceChildren(...result.trace.map(item=>{const li=document.createElement("li");li.textContent=item.from+" → "+item.to+" | "+item.message;return li;}));
+  el("trace").replaceChildren(...result.trace.map(item=>{
+    const li=document.createElement("li");
+    const route=document.createElement("strong");
+    route.textContent=item.from.replaceAll("_"," ")+" → "+item.to.replaceAll("_"," ");
+    li.append(route,paragraph(item.message));
+    return li;
+  }));
+  renderStages(result);
   el("json").disabled=false;el("html").disabled=false;
 }
-async function run(mode) {
-  buttons.forEach(b=>b.disabled=true);
+async function run(mode,button) {
+  if(busy) return;
+  busy=true;
+  updateButtons();
   el("state").textContent="Running";
+  el("network-progress").textContent="Running network. Waiting for the actual trace.";
+  stages.forEach(stage=>{stage.textContent="Awaiting trace";delete stage.dataset.complete;});
   try {
+    await refreshLedger();
     let args;
     if(mode==="duplicate") {
-      if(!lastArgs) {
-        const ledger=await readLedger();
-        const prior=ledger.sort((a,b)=>b.createdAt?.localeCompare(a.createdAt || "") || 0)[0];
-        if(prior) {
-          const {name,url,language,mobile,clearCTA,formAction}=prior.profile;
-          lastArgs={profile:{name,url,language,mobile,clearCTA,formAction},trigger:prior.trigger,outage:prior.status==="DEAD_LETTER"};
-        }
-      }
-      if(!lastArgs) throw Error("Run a profile first.");
-      args={...lastArgs};
+      if(!lastReceipt) throw Error("Run a profile first.");
+      args=argsFor(lastReceipt,lastReceipt.status==="DEAD_LETTER");
     } else if(mode==="recover") {
-      if(!deadArgs) {
-        const ledger=await readLedger();
-        const dead=ledger.find(r=>r.status==="DEAD_LETTER");
-        if(dead){const {name,url,language,mobile,clearCTA,formAction}=dead.profile;deadArgs={profile:{name,url,language,mobile,clearCTA,formAction},trigger:dead.trigger,outage:true};}
-      }
-      if(!deadArgs) throw Error("No durable outage to recover.");
-      args={...deadArgs,outage:false};
+      if(!deadReceipt) throw Error("No durable outage to recover.");
+      args=argsFor(deadReceipt,false);
     } else {
       args={profile:JSON.parse(el("profile").value),trigger:crypto.randomUUID(),outage:mode==="outage"};
     }
     const result=await runNetwork(args);
-    if(result.receipt) lastArgs=args;
-    if(result.receipt?.status==="DEAD_LETTER") deadArgs=args;
-    if(mode==="recover" && result.receipt?.status==="HUMAN_HANDOFF") deadArgs=null;
+    if(result.receipt) lastReceipt=result.receipt;
     render(result);
   } catch(error) {
     el("state").textContent="Error";
+    el("network-progress").textContent="Run did not return a trace. Review the error in the execution receipt.";
+    stages.forEach(stage=>stage.textContent="No trace returned");
     el("json").disabled=true;el("html").disabled=true;
     el("output").replaceChildren(paragraph(error.message));
-  } finally {buttons.forEach(b=>b.disabled=false);el("cap").disabled=!full;}
+    el("trace").replaceChildren(Object.assign(document.createElement("li"),{textContent:"No trace returned."}));
+  } finally {
+    try {await refreshLedger();} catch(error) {storageError(error);}
+    busy=false;
+    updateButtons();
+    if(document.activeElement===document.body || document.activeElement===button) {
+      el("receipt-heading").focus();
+    }
+  }
 }
-for(const [id,mode] of [["run","normal"],["duplicate","duplicate"],["outage","outage"],["recover","recover"],["cap","cap"]]) el(id).addEventListener("click",()=>run(mode));
+for(const [id,mode] of [["run","normal"],["duplicate","duplicate"],["outage","outage"],["recover","recover"],["cap","cap"]]) el(id).addEventListener("click",event=>run(mode,event.currentTarget));
 function download(content,type,filename) {
   const url=URL.createObjectURL(new Blob([content],{type}));
   const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
