@@ -12,12 +12,27 @@
 <header class="mast"><a class="wordmark" href="./">Lead<span>Atelier</span></a><nav aria-label="Main"><a href="#workbench">Workbench</a><a href="#assistant">AI chat</a><a href="./agent-manifest.json">Manifest</a><button type="button" id="theme" aria-label="Toggle color theme">◐ Theme</button></nav></header>
 <main>
 <section class="hero"><div><p class="eyebrow">OPEN AGENTIC WEB · BROWSER WORKSPACE</p><h1>Better leads.<br><em>Thoughtful handoffs.</em></h1><p class="intro">Four cooperating agents qualify supplied business profiles, audit booking friction and prepare a bilingual handoff within a strict daily budget.</p><a class="skip-controls" href="#work-heading">Skip to run controls ↓</a></div><aside class="hero-card"><span class="live"><i></i> Local execution</span><strong>4</strong><span>Specialist agents</span><hr><div class="hero-facts"><span>Daily cap <b>2 slots</b></span><span>Cost <b>€0</b></span></div></aside></section>
-<section aria-labelledby="network-heading"><div class="network-heading"><h2 id="network-heading">Discover the agent network</h2><p><a href="./agent-manifest.json">Manifest</a> · <a href="./links.json">Peer links</a> · <a href="./lead_hub.network.json">Network graph</a></p></div><p class="muted" id="network-progress" role="status">Ready to validate four agent schemas and capabilities. Stage outcomes appear when the local trace returns.</p><div class="network">
+<section aria-labelledby="network-heading"><div class="network-heading"><h2 id="network-heading">Discover the agent network</h2><p><a href="./agent-manifest.json">Manifest</a> · <a href="./links.json">Peer links</a> · <a href="./lead_hub.network.json">Network graph</a></p></div><p class="muted" id="network-progress" role="status">Ready to validate four agent schemas and capabilities. Stage indicators follow the local execution.</p><div class="topology" aria-hidden="true">
+<svg viewBox="0 0 800 124" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="topology-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".17"/></pattern></defs>
+<rect width="800" height="124" rx="8" fill="url(#topology-grid)"/>
+<path class="topology-edge" d="M12 62H62 M138 62H262 M338 62H462 M538 62H662"/>
+<g class="topology-node" data-stage="0" transform="translate(100 62)"><circle r="36"/><path d="M-15 -4a12 12 0 1 1 24 0a12 12 0 1 1 -24 0 M6 6l12 12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
+<g class="topology-node" data-stage="1" transform="translate(300 62)"><circle r="36"/><path d="M-13 -19H13V19H-13Z M-6 -8H6 M-6 0H6 M-6 8H2"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
+<g class="topology-node" data-stage="2" transform="translate(500 62)"><circle r="36"/><path d="M0 -20L17 -13V1Q17 13 0 20Q-17 13 -17 1V-13Z M-7 0l5 5l9 -12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
+<g class="topology-node" data-stage="3" transform="translate(700 62)"><circle r="36"/><path d="M-19 -12H19V12H-19Z M-19 -12L0 2L19 -12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
+<g class="flow" data-stage="0" style="--start:12px;--end:62px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="1" style="--start:138px;--end:262px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="2" style="--start:338px;--end:462px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="3" style="--start:538px;--end:662px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+</svg></div>
+<div class="graph-controls"><button type="button" id="watch">Run and watch</button><span id="selected-profile"></span><a href="#workbench">Edit profile</a><a href="#receipt-heading">View receipt</a></div>
+<div class="network">
 <div><span>01 / DISCOVER</span><h2>Discovery Scout</h2><p>Supplied public snapshots</p><p class="stage-status">Awaiting run</p></div><div><span>02 / AUDIT</span><h2>Redesign Auditor</h2><p>Three-state form evidence</p><p class="stage-status">Awaiting run</p></div><div><span>03 / GUARANTEE</span><h2>Budget Guard</h2><p>Atomic daily reservation</p><p class="stage-status">Awaiting run</p></div><div><span>04 / HANDOFF</span><h2>Booking Dispatcher</h2><p>EN / ES · durable replay</p><p class="stage-status">Awaiting run</p></div>
 </div></section>
 <section id="workbench" aria-labelledby="work-heading"><div class="section-title"><div><p class="eyebrow">01 / WORKBENCH</p><h2 id="work-heading" tabindex="-1">Run the network</h2></div><span class="tag">FREE · NO KEY REQUIRED</span></div>
 <div class="workspace"><div class="panel input-panel">
-<label for="fixture">Select profile</label><select id="fixture"><option value="0">Casa Lumen · ES</option><option value="1">Northline Retreat · EN</option><option value="2">Studio Solace · EN</option></select>
+<label for="fixture">Select profile</label><select id="fixture"><option value="0">Casa Lumen · ES</option><option value="1">Northline Retreat · EN</option><option value="2">Studio Solace · EN</option><option value="3">Harbour &amp; Heath Physiotherapy · EN</option><option value="4">Taller Azahar · ES</option></select>
 <label for="profile">Public profile snapshot (JSON)</label><textarea id="profile" spellcheck="false" rows="10"></textarea>
 <p class="muted">Synthetic fixtures or supplied public facts. URLs are parsed locally; no site is scanned. Do not enter personal or secret information.</p>
 <button id="run" class="primary" type="button">Run Agent Network <span aria-hidden="true">↗</span></button>

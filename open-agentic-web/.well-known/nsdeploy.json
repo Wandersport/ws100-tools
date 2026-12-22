@@ -5,7 +5,8 @@
       "network": "lead_hub",
       "front_man": "discovery_scout",
       "aliases": [
-        "lead_hub"
+        "lead_hub",
+        "discovery_scout"
       ],
       "url": "lead_hub"
     }

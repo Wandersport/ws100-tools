@@ -46,7 +46,7 @@ export function handshake(manifest,links,graph) {
   if (stages.map(s=>s.action).join(",")!=="discover_profile,audit_profile,budget_policy,simulate_booking") throw Error("Incompatible capability order");
   return stages;
 }
-export async function runNetwork(args) {
+export async function runNetwork(args, onStage = () => {}) {
   validateData(runSchema,args);
   const manifest=await get("agent-manifest.json");
   const entry=manifest.networks.find(n=>n.name==="lead_hub");
@@ -56,6 +56,8 @@ export async function runNetwork(args) {
   const trace=[{from:"Browser",to:"Discovery",message:"Manifest, links and graph fetched; four schemas and capabilities validated."}];
   let profile,auditResult,transaction;
   for (const [index,stage] of stages.entries()) {
+    await onStage({index,state:"running",trace:[...trace]});
+    try {
     validateData(stage.schema,{request:JSON.stringify(args)});
     trace.push({from:index?stages[index-1].agent:"Browser",to:stage.agent,message:"Invoke "+stage.action});
     switch(stage.action) {
@@ -67,6 +69,17 @@ export async function runNetwork(args) {
         break;
       }
       case "simulate_booking": transaction=await commit(profile,args.trigger,args.outage,auditResult); trace.push({from:"budget_guard",to:stage.agent,message:transaction.decision+" · "+transaction.count+"/"+transaction.cap+" slots"}); trace.push({from:stage.agent,to:"Trace",message:transaction.receipt?.status || "No write"}); break;
+    }
+    const detail = [
+      () => "Validated snapshot · "+profile.name,
+      () => "Form evidence · "+auditResult.status,
+      () => "Policy read · "+CAP+" slots per UTC day",
+      () => transaction.decision+" · "+(transaction.receipt?.status || "No write")
+    ][index]();
+    await onStage({index,state:"complete",detail,trace:[...trace]});
+    } catch (error) {
+      await onStage({index,state:"error",detail:error.message,trace:[...trace]});
+      throw error;
     }
   }
   return {network:entry.name,profile,audit:auditResult,...transaction,trace};

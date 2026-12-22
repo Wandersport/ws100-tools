@@ -2,8 +2,13 @@
   "metadata": {
     "description": "Four-agent lead triage and local booking simulation",
     "sample_queries": [
+      "What can the four agents do?",
       "Audit the Casa Lumen fixture.",
-      "Run a simulated booking for the Casa Lumen fixture."
+      "Run a simulated booking for the Casa Lumen fixture.",
+      "List the fictional profile fixtures and their supplied evidence.",
+      "Audit Harbour & Heath Physiotherapy for booking friction.",
+      "Audita el formulario de reservas de Taller Azahar.",
+      "Explain the daily cap and outage recovery policy."
     ]
   },
   "llm_config": {

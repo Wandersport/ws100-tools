@@ -3,12 +3,44 @@ import { runNetwork } from "./network.js";
 import { readLedger } from "./store.js";
 
 const el=id=>document.getElementById(id);
-const buttons=["run","duplicate","outage","recover","cap"].map(el);
+const buttons=["watch","run","duplicate","outage","recover","cap"].map(el);
 const stages=[...document.querySelectorAll(".stage-status")];
 let lastReceipt,lastResult,deadReceipt;
 let full=false,busy=false,ledgerReady=false;
+const nodes=[...document.querySelectorAll(".topology-node")];
+const flows=[...document.querySelectorAll(".flow")];
+function showTrace(trace) {
+  el("trace").replaceChildren(...trace.map(item=>{
+    const li=document.createElement("li");
+    const route=document.createElement("strong");
+    route.textContent=item.from.replaceAll("_"," ")+" → "+item.to.replaceAll("_"," ");
+    li.append(route,paragraph(item.message));
+    return li;
+  }));
+}
+async function stageUpdate({index,state,detail,trace}) {
+  const stage=stages[index];
+  stage.dataset.state=state;
+  nodes[index].dataset.state=state;
+  stage.textContent=detail || "Executing capability";
+  if(state==="running") flows[index].dataset.flow="true";
+  if(state==="complete"){
+    stage.dataset.complete="true";
+    if(index===1) el("form-status").textContent=trace.at(-1).message;
+  }
+  if(trace.length) showTrace(trace);
+  el("network-progress").textContent=stage.parentElement.querySelector("h2").textContent+" · "+stage.textContent;
+  // Give the browser a paint opportunity without delaying the transaction artificially.
+  if(state==="running" && !document.hidden) await new Promise(resolve=>requestAnimationFrame(resolve));
+}
 
-function fixture(){el("profile").value=JSON.stringify(fixtures[Number(el("fixture").value)],null,2);}
+function fixture(){
+  const profile=fixtures[Number(el("fixture").value)];
+  el("profile").value=JSON.stringify(profile,null,2);
+  el("selected-profile").textContent=profile.name+" · "+profile.language+" · local simulation";
+}
+el("profile").addEventListener("input",()=>{el("selected-profile").textContent="Edited profile · local simulation"});
+el("watch").addEventListener("click",event=>run("normal",event.currentTarget));
 fixture();
 
 function updateButtons() {
@@ -84,14 +116,13 @@ function render(result) {
     paragraph(result.audit.evidence),
     paragraph(receipt?receipt.status+" · Attempt "+receipt.attempt+" · €0":result.decision==="TRIGGER_CONFLICT"?"Trigger payload conflict. No write.":"Daily cap reached. No receipt created. Replay duplicate to review your saved receipt. The cap renews on the next UTC date."));
   if(receipt) el("output").append(paragraph(receipt.message),paragraph(receipt.handoff),paragraph("Receipt "+receipt.id.slice(0,16)));
-  el("trace").replaceChildren(...result.trace.map(item=>{
-    const li=document.createElement("li");
-    const route=document.createElement("strong");
-    route.textContent=item.from.replaceAll("_"," ")+" → "+item.to.replaceAll("_"," ");
-    li.append(route,paragraph(item.message));
-    return li;
-  }));
+  showTrace(result.trace);
   renderStages(result);
+  if(receipt?.status==="DEAD_LETTER" || !receipt){
+    nodes[3].dataset.state="blocked";
+    stages[3].dataset.state="blocked";
+    delete stages[3].dataset.complete;
+  }
   el("json").disabled=false;el("html").disabled=false;
 }
 async function run(mode,button) {
@@ -100,7 +131,15 @@ async function run(mode,button) {
   updateButtons();
   el("state").textContent="Running";
   el("network-progress").textContent="Running network. Waiting for the actual trace.";
-  stages.forEach(stage=>{stage.textContent="Awaiting trace";delete stage.dataset.complete;});
+  stages.forEach((stage,index)=>{
+    stage.textContent="Pending";delete stage.dataset.complete;delete stage.dataset.state;
+    delete nodes[index].dataset.state;delete flows[index].dataset.flow;
+  });
+  el("form-status").textContent="Pending";
+  el("trace").replaceChildren(Object.assign(document.createElement("li"),{textContent:"Validating input and graph."}));
+  el("json").disabled=true;el("html").disabled=true;
+  // Restart presentation animations on repeated runs.
+  void document.querySelector(".topology").offsetWidth;
   try {
     await refreshLedger();
     let args;
@@ -113,22 +152,27 @@ async function run(mode,button) {
     } else {
       args={profile:JSON.parse(el("profile").value),trigger:crypto.randomUUID(),outage:mode==="outage"};
     }
-    const result=await runNetwork(args);
+    const result=await runNetwork(args,stageUpdate);
     if(result.receipt) lastReceipt=result.receipt;
     render(result);
   } catch(error) {
     el("state").textContent="Error";
-    el("network-progress").textContent="Run did not return a trace. Review the error in the execution receipt.";
-    stages.forEach(stage=>stage.textContent="No trace returned");
+    el("network-progress").textContent="Run stopped. Completed stages and any partial trace are preserved.";
+    stages.forEach((stage,index)=>{
+      if(!stage.dataset.state){
+        stage.textContent="Not reached";stage.dataset.state="blocked";nodes[index].dataset.state="blocked";
+      }
+    });
     el("json").disabled=true;el("html").disabled=true;
     el("output").replaceChildren(paragraph(error.message));
-    el("trace").replaceChildren(Object.assign(document.createElement("li"),{textContent:"No trace returned."}));
+    el("trace").append(Object.assign(document.createElement("li"),{textContent:"Run stopped: "+error.message}));
   } finally {
     try {await refreshLedger();} catch(error) {storageError(error);}
     busy=false;
     updateButtons();
     if(document.activeElement===document.body || document.activeElement===button) {
-      el("receipt-heading").focus();
+      if(button===el("watch")) button.focus({preventScroll:true});
+      else el("receipt-heading").focus();
     }
   }
 }

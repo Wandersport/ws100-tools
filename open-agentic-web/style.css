@@ -33,3 +33,32 @@
   .result-head{align-items:flex-start}
   .actions button{min-height:44px}
 }
+
+.topology{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);overflow:hidden}
+.topology svg{display:block;width:100%;height:auto;max-height:150px}
+.topology-edge{stroke:var(--line);stroke-width:2;fill:none;stroke-dasharray:5 5}
+.topology-node>circle:first-child{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.topology-node>path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.status-light{fill:var(--line);stroke:var(--surface);stroke-width:2}
+.topology-node[data-state=running]>circle:first-child,.topology-node[data-state=complete]>circle:first-child{stroke:var(--accent);fill:var(--soft)}
+.topology-node[data-state=running] .status-light{fill:#b58127}
+.topology-node[data-state=complete] .status-light{fill:var(--accent)}
+.topology-node[data-state=error] .status-light,.topology-node[data-state=blocked] .status-light{fill:#b44c36}
+.flow{opacity:0;transform:translate(var(--start),62px)}
+.flow rect{fill:var(--gold);stroke:var(--ink);stroke-width:1.5}
+.flow path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.graph-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 0;color:var(--muted);font-size:14px}
+.graph-controls span{flex:1;min-width:12ch;overflow-wrap:anywhere}
+#watch{background:var(--accent);color:var(--accent-ink)}
+.flow[data-stage="1"],.topology-node[data-stage="1"]{--hop:.42s}
+.flow[data-stage="2"],.topology-node[data-stage="2"]{--hop:.84s}
+.flow[data-stage="3"],.topology-node[data-stage="3"]{--hop:1.26s}
+.flow[data-flow]{animation:envelope-flow .46s linear var(--hop,0s) forwards}
+@media(prefers-reduced-motion:no-preference){
+  .topology-node[data-state=complete]>circle:first-child{animation:hop-light .62s ease-out calc(var(--hop,0s) + .32s)}
+  @keyframes hop-light{0%{stroke-width:7;stroke:var(--accent);fill:var(--gold)}100%{stroke-width:2}}
+}
+@keyframes envelope-flow{0%{opacity:1;transform:translate(var(--start),62px)}80%{opacity:1}100%{opacity:0;transform:translate(var(--end),62px)}}
+.network .stage-status[data-state=running]{border-color:#b58127}
+.network .stage-status[data-state=error],.network .stage-status[data-state=blocked]{border-color:#b44c36}
+@media(prefers-reduced-motion:reduce){.flow[data-flow]{animation:none}}
