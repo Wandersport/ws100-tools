@@ -10,6 +10,7 @@ let call, stage, repeats, outage, activeMic, lastEvent, audio = Boolean(synth &&
 function labels() {
   document.documentElement.lang = $('lang').value;
   const dark = document.documentElement.dataset.theme === 'dark';
+  signatureLabels();
   const labels = {
     lab:t('Voice lab / 01','Laboratorio de voz / 01'),
     theme:dark?t('Light mode','Modo claro'):t('Dark mode','Modo oscuro'),
@@ -171,4 +172,182 @@ $('mic').onclick=()=>{
     mic.start();
   }catch{unavailable();}
 };
-window.addEventListener('pagehide',()=>{stopMic();silence();});reset();
+window.addEventListener('pagehide',()=>{stopMic();silence();});
+
+const sampleUrl = 'https://voice.example.invalid/webhook?region=demo';
+const sampleBody = 'CallSid=CA_DEMO_001&CallStatus=completed&From=%2B15550101000&Tag=booking&Tag=demo&Tag=demo';
+const sampleKey = 'FICTIONAL_DEMO_KEY_ONLY';
+const encoder = new TextEncoder();
+let signatureRevision = 0;
+let signatureResult = 'pending';
+
+function canonicalForm(url, body) {
+  const values = new Map();
+  for (const [name, value] of new URLSearchParams(body)) {
+    if (!values.has(name)) values.set(name, new Set());
+    values.get(name).add(value);
+  }
+  return url + [...values.keys()].sort().map(name =>
+    [...values.get(name)].sort().map(value => name + value).join('')
+  ).join('');
+}
+
+async function signatureBytes(key, url, body) {
+  return new Uint8Array(await crypto.subtle.sign('HMAC', key, encoder.encode(canonicalForm(url, body))));
+}
+
+const base64 = bytes => btoa(String.fromCharCode(...bytes));
+let originalSignature;
+async function verifySignature() {
+  const revision = ++signatureRevision;
+  signatureResult = 'pending';
+  $('signatureComputed').textContent = '…';
+  renderSignatureStatus();
+  try {
+    if (!window.crypto?.subtle) throw new Error('Web Crypto unavailable');
+    const key = await crypto.subtle.importKey('raw', encoder.encode(sampleKey), {name:'HMAC', hash:'SHA-1'}, false, ['sign','verify']);
+    const original = originalSignature || await signatureBytes(key, sampleUrl, sampleBody);
+    const url = $('signatureUrl').value;
+    const body = $('signatureBody').value;
+    const computed = await signatureBytes(key, url, body);
+    const matches = await crypto.subtle.verify('HMAC', key, original, encoder.encode(canonicalForm(url, body)));
+    if (revision !== signatureRevision) return;
+    originalSignature = original;
+    $('signatureOriginal').textContent = base64(original);
+    $('signatureComputed').textContent = base64(computed);
+    signatureResult = matches ? 'pass' : 'fail';
+  } catch {
+    if (revision !== signatureRevision) return;
+    signatureResult = 'error';
+    $('signatureComputed').textContent = '';
+  }
+  renderSignatureStatus();
+}
+
+function renderSignatureStatus() {
+  const status = $('signatureStatus');
+  status.dataset.result = signatureResult;
+  status.textContent = {
+    pending:t('Checking signature…','Comprobando firma…'),
+    pass:t('PASS · Signature matches','VÁLIDA · La firma coincide'),
+    fail:t('REJECTED · Signature mismatch','RECHAZADA · La firma no coincide'),
+    error:t('Web Crypto unavailable. Use HTTPS or localhost.','Web Crypto no disponible. Usa HTTPS o localhost.')
+  }[signatureResult];
+}
+
+function signatureLabels() {
+  const copy = {
+    callTab:t('Call simulator','Simulador de llamadas'),
+    signatureTab:t('HMAC Signature Verifier','Verificador de firmas HMAC'),
+    signatureTag:t('WEBHOOK SECURITY','SEGURIDAD DE WEBHOOKS'),
+    signatureHeading:t('Check the request signature.','Comprueba la firma de la solicitud.'),
+    signatureHelp:t('Edit a synthetic Twilio form request to see whether its signature still matches the original sample. Use fictional data only.','Edita una solicitud de formulario ficticia de Twilio para comprobar si su firma coincide con la original. Usa solo datos ficticios.'),
+    signatureLocal:t('Local computation','Cálculo local'),
+    signatureUrlLabel:t('Exact request URL (including query)','URL exacta de la solicitud (incluida la consulta)'),
+    signatureBodyLabel:t('Form payload (URL encoded)','Datos del formulario (codificados en URL)'),
+    signatureBodyHelp:t('Names and decoded values are sorted. Identical repeated values for a name are collapsed, matching the Twilio Node SDK.','Se ordenan los nombres y los valores decodificados. Los valores idénticos repetidos para un nombre se unifican, como en el SDK de Twilio para Node.'),
+    signatureTamper:t('Tamper with payload','Alterar datos'),
+    signatureReset:t('Reset sample','Restablecer ejemplo'),
+    signatureResultHeading:t('Verification result','Resultado de verificación'),
+    signatureOriginalLabel:t('Original sample signature','Firma original del ejemplo'),
+    signatureComputedLabel:t('Computed signature','Firma calculada'),
+    signatureKeyLabel:t('Public fictional key','Clave ficticia pública'),
+    signatureLimits:t('HMAC-SHA1 with Base64 output, using the exact URL and decoded form fields. This local exercise covers form webhooks only. JSON body hashes, proxy URL reconstruction, SDK port or query normalization, replay protection and server-side authorization require separate handling. A matching signature with this public key provides no real authentication.','HMAC-SHA1 con salida Base64, usando la URL exacta y los campos decodificados. Este ejercicio local solo cubre webhooks de formulario. Los hashes de cuerpos JSON, la reconstrucción de URL tras proxies, la normalización de puertos o consultas del SDK, la protección contra repeticiones y la autorización del servidor requieren tratamiento aparte. Una firma coincidente con esta clave pública no autentica solicitudes reales.'),
+    exportHeading:t('Session evidence','Evidencia de la sesión'),
+    exportHelp:t('Download the current transcript and delivery history, including CRM outages and replays. Fictional data only.','Descarga la transcripción actual y el historial de entregas, incluidos fallos del CRM y reintentos. Solo datos ficticios.'),
+    downloadHtml:t('Download HTML','Descargar HTML'),
+    downloadJson:t('Download JSON','Descargar JSON')
+  };
+  for (const [id,value] of Object.entries(copy)) $(id).textContent = value;
+  renderSignatureStatus();
+}
+
+function resetSignature() {
+  $('signatureUrl').value = sampleUrl;
+  $('signatureBody').value = sampleBody;
+  verifySignature();
+}
+$('signatureUrl').oninput = $('signatureBody').oninput = verifySignature;
+$('signatureTamper').onclick = () => {
+  $('signatureBody').value = sampleBody.replace('completed','failed');
+  verifySignature();
+};
+$('signatureReset').onclick = resetSignature;
+$('signatureKey').textContent = sampleKey;
+
+const tabs = [$('callTab'), $('signatureTab')];
+function selectTab(tab) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    $(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+}
+for (const tab of tabs) {
+  tab.onclick = () => selectTab(tab);
+  tab.onkeydown = event => {
+    const next = {ArrowLeft:tabs[1-tabs.indexOf(tab)], ArrowRight:tabs[1-tabs.indexOf(tab)], Home:tabs[0], End:tabs[1]}[event.key];
+    if (!next) return;
+    event.preventDefault();
+    selectTab(next);
+    next.focus();
+  };
+}
+
+function sessionEvidence() {
+  return {
+    simulation:true,
+    exportedAt:new Date().toISOString(),
+    language:$('lang').value,
+    sector:$('business').value,
+    call:call || null,
+    stage:stage || 'idle',
+    transcript:call ? [...$('chat').children].map(line => ({
+      speaker:line.classList.contains('mine') ? 'caller' : 'Vera',
+      language:line.lang,
+      text:line.textContent
+    })) : [],
+    delivery:{
+      crmOffline:outage,
+      bookings:accepted.size,
+      duplicates:repeats,
+      pending:queue.size,
+      accepted:[...accepted.values()],
+      queued:[...queue.values()],
+      events:[...$('log').children].reverse().map(line => line.textContent)
+    }
+  };
+}
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[char]);
+function evidenceHtml(data) {
+  const heading = t('Simulated call report','Informe de llamada simulada');
+  const transcript = data.transcript.map(line =>
+    '<p><strong>'+escapeHtml(line.speaker)+'</strong> <span lang="'+escapeHtml(line.language)+'">'+escapeHtml(line.text)+'</span></p>'
+  ).join('');
+  const summary = [
+    [t('Bookings','Reservas'),data.delivery.bookings],
+    [t('Duplicates','Duplicados'),data.delivery.duplicates],
+    [t('Pending','Pendientes'),data.delivery.pending],
+    ['CRM',data.delivery.crmOffline?t('Offline','Sin conexión'):t('Online','Conectado')]
+  ].map(([label,value]) => '<dt>'+escapeHtml(label)+'</dt><dd>'+escapeHtml(value)+'</dd>').join('');
+  return '<!doctype html><html lang="'+escapeHtml(data.language)+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+escapeHtml(heading)+'</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:780px;padding:24px;margin:auto;color:#18342b}h1,h2{line-height:1.2}dt{font-weight:bold}dd{margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f0;padding:16px}p{overflow-wrap:anywhere}</style><main><h1>'+escapeHtml(heading)+'</h1><p>'+escapeHtml(data.exportedAt)+'</p><h2>'+escapeHtml(t('Transcript','Transcripción'))+'</h2>'+(transcript||'<p>'+escapeHtml(t('No call yet.','Sin llamada.'))+'</p>')+'<h2>'+escapeHtml(t('Delivery summary','Resumen de entregas'))+'</h2><dl>'+summary+'</dl><h2>'+escapeHtml(t('Events','Eventos'))+'</h2><ol>'+data.delivery.events.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ol><h2>'+escapeHtml(t('Call and delivery data','Datos de llamada y entrega'))+'</h2><pre>'+escapeHtml(JSON.stringify({call:data.call,accepted:data.delivery.accepted,queued:data.delivery.queued},null,2))+'</pre></main></html>';
+}
+function downloadEvidence(format) {
+  const data = sessionEvidence();
+  const blob = new Blob([format === 'json' ? JSON.stringify(data,null,2) : evidenceHtml(data)],{type:format === 'json' ? 'application/json' : 'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'voice-session.'+format;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('downloadHtml').onclick = () => downloadEvidence('html');
+$('downloadJson').onclick = () => downloadEvidence('json');
+resetSignature();
+reset();

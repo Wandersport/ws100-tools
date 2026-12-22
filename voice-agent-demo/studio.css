@@ -21,3 +21,34 @@
   .identity .avatar{flex-shrink:0}
   .metrics{gap:5px}
 }
+
+[hidden]{display:none!important}
+.studio-controls{max-width:470px;margin-bottom:16px}
+.studio-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.studio-tabs button{flex:0 1 auto;text-align:left}
+.studio-tabs [aria-selected=true]{background:var(--high);color:var(--solid);border-color:var(--high)}
+.export-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.export-panel .actions{margin:0;flex-shrink:0}
+.export-panel p,.signature-intro p{margin-top:7px}
+.signature-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.signature-intro h2{font-size:clamp(24px,3vw,36px);margin-top:8px}
+.signature-intro .badge{white-space:nowrap}
+.signature-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+.signature-grid>*{min-width:0}
+.signature-fields label{display:block;font-weight:600;margin:0 0 8px}
+.signature-fields input,.signature-fields textarea{width:100%;margin-bottom:16px;font:14px/1.5 ui-monospace,monospace}
+.signature-fields textarea{resize:vertical;min-height:120px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.signature-result{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.signature-result pre{background:var(--panel);margin-bottom:18px}
+.signature-result code{overflow-wrap:anywhere;color:var(--soft)}
+.signature-status{padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;font-weight:650}
+.signature-status[data-result=pass]{color:var(--high);background:var(--tint)}
+.signature-status[data-result=fail]{color:var(--gold);border-color:currentColor}
+.signature-limits{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;max-width:100%}
+@media(max-width:680px){
+  .signature-grid{grid-template-columns:1fr}
+  .signature-intro,.export-panel{flex-direction:column;align-items:stretch}
+  .signature-intro .badge{align-self:flex-start}
+  .studio-tabs button{flex:1}
+  .signature-fields input,.signature-fields textarea{font-size:16px}
+}
