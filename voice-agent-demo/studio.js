@@ -7,6 +7,43 @@ const synth = window.speechSynthesis;
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const accepted = new Map(), queue = new Map();
 let call, stage, repeats, outage, activeMic, lastEvent, audio = Boolean(synth && window.SpeechSynthesisUtterance), serial = 0, currentLine, voiceFailed = false;
+const scheduleZone = 'Europe/Madrid';
+const scheduleDate = new Intl.DateTimeFormat('en-GB', {
+  timeZone:scheduleZone, year:'numeric', month:'numeric', day:'numeric'
+});
+const scheduleOffset = new Intl.DateTimeFormat('en-US', {
+  timeZone:scheduleZone, timeZoneName:'longOffset'
+});
+function tomorrowInMadrid(now) {
+  const parts = Object.fromEntries(scheduleDate.formatToParts(now).map(({type,value}) => [type,Number(value)]));
+  return new Date(Date.UTC(parts.year,parts.month-1,parts.day+1)).toISOString().slice(0,10);
+}
+function appointmentFor(date, time) {
+  const wallTime = new Date(`${date}T${time}:00Z`);
+  // The simulator only offers 09:00 and 14:00, outside Madrid's DST transition hours.
+  const offset = scheduleOffset.formatToParts(wallTime).find(part => part.type === 'timeZoneName').value;
+  const startsAt = new Date(`${date}T${time}:00${offset.slice(3) || 'Z'}`);
+  return {
+    startsAt:startsAt.toISOString(),
+    endsAt:new Date(startsAt.getTime()+30*60*1000).toISOString(),
+    timeZone:scheduleZone
+  };
+}
+function appointmentLabel(appointment) {
+  const locale = t('en-GB','es-ES');
+  const start = new Date(appointment.startsAt);
+  const end = new Date(appointment.endsAt);
+  const date = new Intl.DateTimeFormat(locale, {timeZone:scheduleZone,dateStyle:'long'}).format(start);
+  const time = new Intl.DateTimeFormat(locale, {timeZone:scheduleZone,timeStyle:'short',hourCycle:'h23'});
+  return `${date}, ${time.format(start)}–${time.format(end)} (${scheduleZone})`;
+}
+function currentCalendar() {
+  return stage === 'done' && lastEvent ? accepted.get(lastEvent.idempotencyKey) : undefined;
+}
+function confirmationText(event) {
+  const appointment = appointmentLabel(event.appointment);
+  return t(`Booked for ${appointment}.`,`Reserva confirmada para el ${appointment}.`);
+}
 function labels() {
   document.documentElement.lang = $('lang').value;
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -39,6 +76,10 @@ function labels() {
   micLabel();
   $('count').textContent=accepted.size; $('duplicates').textContent=repeats; $('pending').textContent=queue.size;
   $('duplicate').disabled=!lastEvent; $('retry').hidden=!queue.size; $('retry').disabled=outage;
+  const confirmed = currentCalendar();
+  $('calendar').hidden = !confirmed;
+  $('appointment').textContent = confirmed ? appointmentLabel(confirmed.appointment) : '';
+  $('downloadCalendar').textContent = t('Download calendar (.ics)','Descargar calendario (.ics)');
   const payload=JSON.stringify(lastEvent||call||{status:t('Awaiting call','En espera')},null,2);
   if($('payload').textContent!==payload)$('payload').textContent=payload;
 }
@@ -93,7 +134,7 @@ function ask(){
     need:dental()?[t('Welcome to the clinic. What visit do you need?','Bienvenido a la clínica. ¿Qué visita necesitas?'),t('Cleaning','Limpieza'),t('Checkup','Revisión')]:[t('Hi, this is Vera. What needs fixing?','Hola, soy Vera. ¿Qué necesitas reparar?'),t('Leaking tap','Fuga de agua'),t('Heating','Calefacción')],
     zip:[t('What is your five digit ZIP code? We cover 63101 to 63105.','¿Cuál es tu código postal? Cubrimos del 63101 al 63105.'),'63101','63104','90210'],
     priority:[t('Is this routine or urgent?','¿Es una cita normal o urgente?'),t('Routine','Normal'),t('Urgent','Urgente')],
-    slot:[t('Tomorrow, I have 9 AM or 2 PM. Which works?','Mañana tengo las 9 o las 14 horas. ¿Cuál prefieres?'),'09:00','14:00'],
+    slot:[t(`Tomorrow (${call.offeredDate}, ${scheduleZone}), I have 09:00 or 14:00. Which works?`,`Mañana (${call.offeredDate}, ${scheduleZone}) tengo las 09:00 o las 14:00. ¿Cuál prefieres?`),'09:00','14:00'],
     consent:[t('May we send a summary? Choose one channel or decline.','¿Podemos enviar un resumen? Elige un canal o recházalo.'),'SMS','WhatsApp',t('No message','Sin mensaje')]
   }[stage];
   bubble(text);$('options').replaceChildren();
@@ -104,7 +145,11 @@ function deliver(event){
   const id=event.idempotencyKey;
   if(accepted.has(id)||queue.has(id)){repeats++;record(t('Replay ignored. Same booking key.','Duplicado descartado. Misma clave.'));return;}
   if(outage){queue.set(id,event);record(t('CRM offline. Saved to dead letter queue.','CRM sin conexión. Entrega pendiente.'));}
-  else{accepted.set(id,event);record(t('CRM accepted one booking.','El CRM aceptó una reserva.'));}
+  else{
+    const uid = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2,'0')).join('');
+    accepted.set(id,{...event,calendarUid:uid+'@voice-agent-demo',confirmedAt:new Date().toISOString()});
+    record(t('CRM accepted one booking.','El CRM aceptó una reserva.'));
+  }
 }
 function finish(text){const focused=document.activeElement;stage='done';$('options').replaceChildren();stopMic();bubble(text);labels();if($('say').contains(focused)||focused===$('start'))$('start').focus();}
 function escalate(reason){call.escalation=reason;record(t('Human handoff: ','Derivación: ')+reason);finish(t('I’ll flag this for a person. No booking was made. For emergencies, call local emergency services.','Te derivo al equipo. No se ha reservado cita. En emergencias llama al servicio de emergencias local.'));}
@@ -124,15 +169,15 @@ function answer(text){
     const found=options.find(([pattern])=>pattern.test(q));if(found){call.service=found[1];next='zip';}
   }else if(stage==='zip'){
     const zip=q.replace(/\s/g,'').match(/(?<!\d)\d{5}(?!\d)/)?.[0];if(zip){call.postalCode=zip;if(!/^6310[1-5]$/.test(zip))return escalate(t('Outside service area','Fuera de zona'));next='priority';}
-  }else if(stage==='priority'&&/routine|normal|not urgent|no (es )?urgente|regular/.test(q)){call.priority='routine';next='slot';}
+  }else if(stage==='priority'&&/routine|normal|not urgent|no (es )?urgente|regular/.test(q)){call.priority='routine';call.offeredDate=tomorrowInMadrid(new Date());next='slot';}
   else if(stage==='slot'){
     const slot=/\b(09|9|nine|nueve|morning)\b/.test(q)?'09:00':/\b(14|2|two|dos|tarde|afternoon)\b/.test(q)?'14:00':null;
-    if(slot){call.tomorrow=slot;next='consent';}
+    if(slot){call.tomorrow=slot;call.appointment=appointmentFor(call.offeredDate,slot);next='consent';}
   }else if(stage==='consent'){
     const reply=q.replace(/[.!?]+$/,'').trim();
     const no=/^(no|no,? thanks|no,? thank you|no message|no messages|no summary|decline|neither|sin mensaje[s]?|no,? gracias|sin resumen)$/.test(reply);
     const channel=reply.match(/^(?:(?:yes|si)[, ]+)?(?:(?:send (?:it )?(?:via|by)|enviar por|por) )?(sms|text|whats\s?app)(?:,? (?:please|por favor))?$/)?.[1];
-    if(no||channel){call.summary=no?{consent:false}:{consent:true,channel:/^(sms|text)$/.test(channel)?'SMS':'WhatsApp'};lastEvent={...call};deliver(lastEvent);return finish(outage?t('Request saved for retry. Not confirmed yet.','Solicitud pendiente. Aún no confirmada.'):t(`Booked for tomorrow at ${call.tomorrow}.`,`Reserva para mañana a las ${call.tomorrow}.`));}
+    if(no||channel){call.summary=no?{consent:false}:{consent:true,channel:/^(sms|text)$/.test(channel)?'SMS':'WhatsApp'};lastEvent={...call};deliver(lastEvent);return finish(outage?t('Request saved for retry. Not confirmed yet.','Solicitud pendiente. Aún no confirmada.'):confirmationText(accepted.get(lastEvent.idempotencyKey)));}
   }
   if(!next){if(++call.misses>=3)return escalate(t('Needs clarification','Falta aclaración'));$('notice').textContent=stage==='consent'?t('Choose SMS, WhatsApp or No message explicitly.','Elige SMS, WhatsApp o Sin mensaje de forma explícita.'):t('Try a suggested reply or request a human.','Prueba una sugerencia o pide una persona.');}
   else{stage=next;call.misses=0;record(t('Captured: ','Registrado: ')+call.service+' / '+stage);}
@@ -147,7 +192,14 @@ $('say').onsubmit=e=>{e.preventDefault();answer($('utterance').value);$('utteran
 $('lang').onchange=()=>{if(!stage)return reset();stopMic();call.language=$('lang').value;if(stage!=='done')ask();else labels();};$('business').onchange=reset;
 $('duplicate').onclick=()=>{if(lastEvent)deliver(lastEvent);labels();};
 $('outage').onclick=()=>{outage=!outage;record(outage?t('CRM offline for the next booking.','CRM desconectado para la próxima reserva.'):t('CRM online. Retry pending deliveries.','CRM conectado. Reintenta las entregas.'));labels();};
-$('retry').onclick=()=>{if(outage)return;for(const [id,event] of queue){queue.delete(id);deliver(event);}labels();$('outage').focus();};
+$('retry').onclick=()=>{
+  if(outage)return;
+  const previouslyConfirmed = currentCalendar();
+  for(const [id,event] of queue){queue.delete(id);deliver(event);}
+  const confirmed = currentCalendar();
+  if(!previouslyConfirmed && confirmed)bubble(confirmationText(confirmed));
+  labels();$('outage').focus();
+};
 $('audio').onclick=()=>{
   audio=!audio;voiceFailed=false;
   if(!audio)silence();
@@ -338,15 +390,38 @@ function evidenceHtml(data) {
 function downloadEvidence(format) {
   const data = sessionEvidence();
   const blob = new Blob([format === 'json' ? JSON.stringify(data,null,2) : evidenceHtml(data)],{type:format === 'json' ? 'application/json' : 'text/html;charset=utf-8'});
+  downloadBlob(blob,'voice-session.'+format);
+}
+function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'voice-session.'+format;
+  link.download = filename;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+$('downloadCalendar').onclick = () => {
+  const event = currentCalendar();
+  if (!event) return;
+  const timestamp = iso => iso.slice(0,19).replace(/[-:]/g,'')+'Z';
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'PRODID:-//Voice Agent Demo//Calendar Export//EN',
+    'VERSION:2.0',
+    'BEGIN:VEVENT',
+    'UID:'+event.calendarUid,
+    'DTSTAMP:'+timestamp(event.confirmedAt),
+    'DTSTART:'+timestamp(event.appointment.startsAt),
+    'DTEND:'+timestamp(event.appointment.endsAt),
+    'SUMMARY:'+(event.language === 'es' ? 'Cita simulada confirmada' : 'Confirmed demo appointment'),
+    'STATUS:CONFIRMED',
+    'END:VEVENT',
+    'END:VCALENDAR',''
+  ];
+  downloadBlob(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}),'voice-demo-booking.ics');
+};
 $('downloadHtml').onclick = () => downloadEvidence('html');
 $('downloadJson').onclick = () => downloadEvidence('json');
 resetSignature();
