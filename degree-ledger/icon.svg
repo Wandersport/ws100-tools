@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DegreeLedger">
+  <rect width="64" height="64" rx="14" fill="#194d3e" />
+  <rect x="11" y="12" width="42" height="40" rx="6" fill="#faf7f0" />
+  <path d="M18 22h28M18 30h12M18 38h18M18 44h28" stroke="#c8beac" stroke-width="2.2" stroke-linecap="round" />
+  <path d="M18 43 L28 36 L36 39 L46 25" fill="none" stroke="#194d3e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="46" cy="25" r="3.4" fill="#9a6b25" />
+</svg>
