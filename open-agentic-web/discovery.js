@@ -170,12 +170,26 @@ export async function inspectClosedNetwork(reference, readJson) {
 
 export function fetchClosedNetwork(reference) {
   return inspectClosedNetwork(reference, async url => {
-    const response = await fetch(url, {
-      credentials: "omit",
-      redirect: "error",
-      signal: AbortSignal.timeout(8000)
+    const controller = new AbortController();
+    const { signal } = controller;
+    // Some fetch implementations stop propagating abort after headers arrive.
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        const error = new DOMException("Discovery timed out", "TimeoutError");
+        reject(error);
+        controller.abort(error);
+      }, 8000);
     });
-    if (!response.ok) throw new Error("Discovery HTTP " + response.status);
-    return response.json();
+    try {
+      const response = await Promise.race([
+        fetch(url, { credentials: "omit", redirect: "error", signal }),
+        deadline
+      ]);
+      if (!response.ok) throw new Error("Discovery HTTP " + response.status);
+      return await Promise.race([response.json(), deadline]);
+    } finally {
+      clearTimeout(timer);
+    }
   });
 }
