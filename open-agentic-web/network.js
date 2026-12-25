@@ -28,6 +28,7 @@ function simulationStages({network,agents},frontAgent) {
     stages.push({agent:current,action,schema:network.getAgentSpec(current).function.parameters});
     [current]=agent.delegates;
   }
+  if (agents.length !== stages.length) throw Error("Unexpected extra agent nodes");
   if (stages.map(s=>s.action).join(",")!=="discover_profile,audit_profile,budget_policy,simulate_booking") throw Error("Incompatible capability order");
   return stages;
 }

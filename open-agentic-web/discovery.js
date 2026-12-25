@@ -13,7 +13,9 @@ export function resolveNetworkReference(reference) {
     throw new Error("Use an HTTPS network URL or a loopback HTTP network URL.");
   }
   const name = decodeURIComponent(url.pathname.split("/").at(-1));
-  if (!name || /[/\\]/.test(name)) throw new Error("The network URL must end in a network name.");
+  if (!name || name === "." || name === ".." || /[/\\\0]/.test(name)) {
+    throw new Error("The network URL must end in a network name.");
+  }
   return { name, base: new URL("./", url) };
 }
 
@@ -93,6 +95,9 @@ export function inspectClosedGraph(manifest, links, graph, entry) {
   if (externals.length || mcps.length) throw new Error("Closed graph cannot reference peers or MCP.");
   if (network.findFrontMan() !== entry.front_man) throw new Error("Manifest front agent does not match the graph.");
 
+  if (manifest.actions !== undefined && !plain(manifest.actions)) {
+    throw new Error("Invalid manifest action list.");
+  }
   const declared = manifest.actions?.agentTools ?? [];
   if (!Array.isArray(declared) || declared.some(name => !nonempty(name))) {
     throw new Error("Invalid manifest action list.");
@@ -147,7 +152,8 @@ export async function inspectClosedNetwork(reference, readJson) {
   assertClosedManifest(manifest);
   const definitionUrl = new URL(entry.hocon, base);
   if (definitionUrl.origin !== base.origin || !definitionUrl.pathname.startsWith(base.pathname) ||
-      /%2f|%5c|%25/i.test(definitionUrl.pathname) ||
+      definitionUrl.pathname.endsWith("/") ||
+      /%2f|%5c|%25|%00/i.test(definitionUrl.pathname) ||
       definitionUrl.username || definitionUrl.password || definitionUrl.search || definitionUrl.hash) {
     throw new Error("Graph definition must be inside the published site directory.");
   }
@@ -174,19 +180,24 @@ export function fetchClosedNetwork(reference) {
     const { signal } = controller;
     // Some fetch implementations stop propagating abort after headers arrive.
     let timer;
+    let response;
     const deadline = new Promise((_, reject) => {
       timer = setTimeout(() => {
         const error = new DOMException("Discovery timed out", "TimeoutError");
         reject(error);
         controller.abort(error);
+        response?.body?.cancel?.().catch(() => {});
       }, 8000);
     });
     try {
-      const response = await Promise.race([
-        fetch(url, { credentials: "omit", redirect: "error", signal }),
+      response = await Promise.race([
+        fetch(url, { cache: "no-store", credentials: "omit", redirect: "error", signal }),
         deadline
       ]);
-      if (!response.ok) throw new Error("Discovery HTTP " + response.status);
+      if (!response.ok) {
+        response.body?.cancel?.().catch(() => {});
+        throw new Error("Discovery HTTP " + response.status);
+      }
       return await Promise.race([response.json(), deadline]);
     } finally {
       clearTimeout(timer);

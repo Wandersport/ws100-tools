@@ -9,26 +9,25 @@
 <script type="module" src="./app.js"></script><script type="module" src="./site.js"></script>
 </head>
 <body>
-<header class="mast"><a class="wordmark" href="./">Lead<span>Atelier</span></a><nav aria-label="Main"><a href="#workbench">Workbench</a><a href="#assistant">AI chat</a><a href="./agent-manifest.json">Manifest</a><button type="button" id="theme" aria-label="Toggle color theme">◐ Theme</button></nav></header>
+<header class="mast"><a class="wordmark" href="./">Lead<span>Atelier</span></a><nav aria-label="Main"><a href="#workbench">Workbench</a><a href="#assistant">AI chat</a><a href="./agent-manifest.json">Manifest</a><button type="button" id="theme" aria-label="Toggle dark theme" aria-pressed="false"><span aria-hidden="true">◐</span> Theme</button></nav></header>
 <main>
-<section class="hero"><div><p class="eyebrow">OPEN AGENTIC WEB · BROWSER WORKSPACE</p><h1>Better leads.<br><em>Thoughtful handoffs.</em></h1><p class="intro">Four cooperating agents qualify supplied business profiles, audit booking friction and prepare a bilingual handoff within a strict daily budget.</p><a class="skip-controls" href="#work-heading">Skip to run controls ↓</a></div><aside class="hero-card"><span class="live"><i></i> Local execution</span><strong>4</strong><span>Specialist agents</span><hr><div class="hero-facts"><span>Daily cap <b>2 slots</b></span><span>Cost <b>€0</b></span></div></aside></section>
+<section class="hero"><div><p class="eyebrow">OPEN AGENTIC WEB · BROWSER WORKSPACE</p><h1>Better leads.<br><em>Thoughtful handoffs.</em></h1><p class="intro">Four cooperating agents qualify supplied business profiles, audit booking friction and prepare a bilingual handoff within a strict daily budget.</p><a class="skip-controls" href="#work-heading">Skip to run controls <span aria-hidden="true">↓</span></a></div><aside class="hero-card" aria-label="Local execution summary"><span class="live"><i></i> Local execution</span><strong>4</strong><span>Specialist agents</span><hr><div class="hero-facts"><span>Daily cap <b>2 slots</b></span><span>Cost <b>€0</b></span></div></aside></section>
 <section aria-labelledby="network-heading"><div class="network-heading"><h2 id="network-heading">Discover the agent network</h2><p><a href="./agent-manifest.json">Manifest</a> · <a href="./links.json">Peer links</a> · <a href="./lead_hub.network.json">Network graph</a></p></div><p class="muted" id="network-progress" role="status">Ready to validate four agent schemas and capabilities. Stage indicators follow the local execution.</p><div class="topology" aria-hidden="true">
-<svg viewBox="0 0 800 124" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="topology-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="currentColor" opacity=".17"/></pattern></defs>
-<rect width="800" height="124" rx="8" fill="url(#topology-grid)"/>
-<path class="topology-edge" d="M12 62H62 M138 62H262 M338 62H462 M538 62H662"/>
-<g class="topology-node" data-stage="0" transform="translate(100 62)"><circle r="36"/><path d="M-15 -4a12 12 0 1 1 24 0a12 12 0 1 1 -24 0 M6 6l12 12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
-<g class="topology-node" data-stage="1" transform="translate(300 62)"><circle r="36"/><path d="M-13 -19H13V19H-13Z M-6 -8H6 M-6 0H6 M-6 8H2"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
-<g class="topology-node" data-stage="2" transform="translate(500 62)"><circle r="36"/><path d="M0 -20L17 -13V1Q17 13 0 20Q-17 13 -17 1V-13Z M-7 0l5 5l9 -12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
-<g class="topology-node" data-stage="3" transform="translate(700 62)"><circle r="36"/><path d="M-19 -12H19V12H-19Z M-19 -12L0 2L19 -12"/><circle class="status-light" cx="25" cy="-25" r="6"/></g>
-<g class="flow" data-stage="0" style="--start:12px;--end:62px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
-<g class="flow" data-stage="1" style="--start:138px;--end:262px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
-<g class="flow" data-stage="2" style="--start:338px;--end:462px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
-<g class="flow" data-stage="3" style="--start:538px;--end:662px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<svg viewBox="0 0 800 144" xmlns="http://www.w3.org/2000/svg">
+<path class="topology-edge" d="M14 54H58 M140 54H258 M340 54H458 M540 54H658"/>
+<path class="topology-arrow" d="M52 48L59 54L52 60 M252 48L259 54L252 60 M452 48L459 54L452 60 M652 48L659 54L652 60"/>
+<g class="topology-node" data-stage="0" transform="translate(100 54)"><circle r="38"/><path d="M-14 -3a11 11 0 1 1 22 0a11 11 0 1 1 -22 0 M4.8 4.8l10.2 10.2"/><circle class="status-light" cx="26" cy="-26" r="7"/><text class="topology-label" y="68" text-anchor="middle">01 Discover</text></g>
+<g class="topology-node" data-stage="1" transform="translate(300 54)"><circle r="38"/><path d="M-13 -18H13V18H-13Z M-6 -8H6 M-6 0H6 M-6 8H2"/><circle class="status-light" cx="26" cy="-26" r="7"/><text class="topology-label" y="68" text-anchor="middle">02 Audit</text></g>
+<g class="topology-node" data-stage="2" transform="translate(500 54)"><circle r="38"/><path d="M0 -19L16 -12V1Q16 13 0 19Q-16 13 -16 1V-12Z M-7 0l5 5l9 -11"/><circle class="status-light" cx="26" cy="-26" r="7"/><text class="topology-label" y="68" text-anchor="middle">03 Budget</text></g>
+<g class="topology-node" data-stage="3" transform="translate(700 54)"><circle r="38"/><path d="M-18 -12H18V12H-18Z M-18 -12L0 2L18 -12"/><circle class="status-light" cx="26" cy="-26" r="7"/><text class="topology-label" y="68" text-anchor="middle">04 Handoff</text></g>
+<g class="flow" data-stage="0" style="--start:14px;--end:58px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="1" style="--start:140px;--end:258px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="2" style="--start:340px;--end:458px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
+<g class="flow" data-stage="3" style="--start:540px;--end:658px"><rect x="-10" y="-7" width="20" height="14" rx="2"/><path d="M-10 -7L0 1L10 -7"/></g>
 </svg></div>
 <div class="graph-controls"><button type="button" id="watch">Run and watch</button><span id="selected-profile"></span><a href="#workbench">Edit profile</a><a href="#receipt-heading">View receipt</a></div>
 <div class="network">
-<div><span>01 / DISCOVER</span><h2>Discovery Scout</h2><p>Supplied public snapshots</p><p class="stage-status">Awaiting run</p></div><div><span>02 / AUDIT</span><h2>Redesign Auditor</h2><p>Three-state form evidence</p><p class="stage-status">Awaiting run</p></div><div><span>03 / GUARANTEE</span><h2>Budget Guard</h2><p>Atomic daily reservation</p><p class="stage-status">Awaiting run</p></div><div><span>04 / HANDOFF</span><h2>Booking Dispatcher</h2><p>EN / ES · durable replay</p><p class="stage-status">Awaiting run</p></div>
+<div><span>01 / DISCOVER</span><h3>Discovery Scout</h3><p>Supplied public snapshots</p><p class="stage-status">Awaiting run</p></div><div><span>02 / AUDIT</span><h3>Redesign Auditor</h3><p>Three-state form evidence</p><p class="stage-status">Awaiting run</p></div><div><span>03 / GUARANTEE</span><h3>Budget Guard</h3><p>Atomic daily reservation</p><p class="stage-status">Awaiting run</p></div><div><span>04 / HANDOFF</span><h3>Booking Dispatcher</h3><p>EN / ES · durable replay</p><p class="stage-status">Awaiting run</p></div>
 </div></section>
 <section id="workbench" aria-labelledby="work-heading"><div class="section-title"><div><p class="eyebrow">01 / WORKBENCH</p><h2 id="work-heading" tabindex="-1">Run the network</h2></div><span class="tag">FREE · NO KEY REQUIRED</span></div>
 <div class="workspace"><div class="panel input-panel">

@@ -29,7 +29,7 @@ async function stageUpdate({index,state,detail,trace}) {
     if(index===1) el("form-status").textContent=trace.at(-1).message;
   }
   if(trace.length) showTrace(trace);
-  el("network-progress").textContent=stage.parentElement.querySelector("h2").textContent+" · "+stage.textContent;
+  el("network-progress").textContent=stage.parentElement.querySelector("h3").textContent+" · "+stage.textContent;
   // Give the browser a paint opportunity without delaying the transaction artificially.
   if(state==="running" && !document.hidden) await new Promise(resolve=>requestAnimationFrame(resolve));
 }
@@ -78,7 +78,9 @@ refreshLedger().then(()=>{
 window.addEventListener("focus",()=>{if(!busy) refreshLedger().catch(storageError);});
 el("fixture").addEventListener("change",fixture);
 el("theme").addEventListener("click",()=>{
-  document.documentElement.dataset.theme=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  const dark=document.documentElement.dataset.theme!=="dark";
+  document.documentElement.dataset.theme=dark?"dark":"light";
+  el("theme").setAttribute("aria-pressed",String(dark));
 });
 function paragraph(text) {
   const p=document.createElement("p");p.textContent=text;return p;
@@ -157,7 +159,7 @@ async function run(mode,button) {
     render(result);
   } catch(error) {
     el("state").textContent="Error";
-    el("network-progress").textContent="Run stopped. Completed stages and any partial trace are preserved.";
+    el("network-progress").textContent="Run stopped: "+error.message+". Completed stages and any partial trace are preserved.";
     stages.forEach((stage,index)=>{
       if(!stage.dataset.state){
         stage.textContent="Not reached";stage.dataset.state="blocked";nodes[index].dataset.state="blocked";
