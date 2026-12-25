@@ -1,5 +1,5 @@
-import { AgentNetwork, validateNetwork } from "./runtime/kernel.js";
 import { validateData, checkSchema } from "./runtime/actions.js";
+import { inspectClosedGraph, inspectClosedNetwork, selectNetwork } from "./discovery.js";
 import { discover, audit, CAP, fixtures, runSchema, profileSchema, emptySchema } from "./domain.js";
 import { commit } from "./store.js";
 
@@ -10,49 +10,37 @@ export const capabilities = {
   simulate_booking:{schema:runSchema,effect:"irreversible",description:"Run the four-agent graph to reserve a synthetic slot and create a local bilingual handoff. Never sends a message.",execute:args=>runNetwork(args)}
 };
 const base = new URL("./",import.meta.url);
-async function get(path) {
-  const url = new URL(path,base);
+async function get(url) {
   if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) throw Error("Discovery path outside site");
   const res = await fetch(url,{credentials:"omit",redirect:"error",signal:AbortSignal.timeout(8000)});
   if (!res.ok) throw Error("Discovery HTTP "+res.status);
   return res.json();
 }
 export function handshake(manifest,links,graph) {
-  const matches = manifest.networks.filter(n=>n.name==="lead_hub");
-  if (matches.length!==1 || links.version!==1 || !Object.hasOwn(links.networks,"lead_hub") ||
-      Object.keys(links.networks.lead_hub).length || manifest.peer_policy.mode!=="closed") throw Error("Discovery policy mismatch");
-  const entry=matches[0];
-  const network=new AgentNetwork(graph,entry.name);
-  const validation=validateNetwork(network);
-  if (validation.errors.length || validation.externals.length || validation.mcps.length || network.findFrontMan()!==entry.front_man) throw Error("Invalid network: "+validation.errors.join("; "));
+  const entry=selectNetwork(manifest,"lead_hub");
+  return simulationStages(inspectClosedGraph(manifest,links,graph,entry),entry.front_man);
+}
+function simulationStages({network,agents},frontAgent) {
   const stages=[];
-  const seen=new Set();
-  let current=entry.front_man;
+  const byName=new Map(agents.map(agent=>[agent.name,agent]));
+  let current=frontAgent;
   while(current) {
-    if (seen.has(current) || stages.length>=4) throw Error("Cycle or excessive network depth");
-    seen.add(current);
-    const agent=network.getAgentSpec(current);
-    if (!agent?.function?.parameters) throw Error("Missing agent schema");
-    checkSchema(agent.function.parameters);
-    const actionRefs=agent.tools.filter(t=>typeof t==="string" && t.startsWith("website_"));
-    const children=agent.tools.filter(t=>!actionRefs.includes(t));
-    if (actionRefs.length!==1 || children.length>1) throw Error("Unsupported agent capability shape");
-    const action=actionRefs[0].slice(8);
-    if (!Object.hasOwn(capabilities,action) || !manifest.actions.agentTools.includes(action)) throw Error("Unregistered capability");
+    if (stages.length>=4) throw Error("Excessive network depth");
+    const agent=byName.get(current);
+    if (agent.actions.length!==1 || agent.delegates.length>1) throw Error("Unsupported agent capability shape");
+    const [action]=agent.actions;
+    if (!Object.hasOwn(capabilities,action)) throw Error("Unregistered capability");
     checkSchema(capabilities[action].schema);
-    stages.push({agent:current,action,schema:agent.function.parameters});
-    current=children[0];
+    stages.push({agent:current,action,schema:network.getAgentSpec(current).function.parameters});
+    [current]=agent.delegates;
   }
   if (stages.map(s=>s.action).join(",")!=="discover_profile,audit_profile,budget_policy,simulate_booking") throw Error("Incompatible capability order");
   return stages;
 }
 export async function runNetwork(args, onStage = () => {}) {
   validateData(runSchema,args);
-  const manifest=await get("agent-manifest.json");
-  const entry=manifest.networks.find(n=>n.name==="lead_hub");
-  if (!entry) throw Error("Exact network missing");
-  const [links,graph]=await Promise.all([get("links.json"),get(entry.hocon)]);
-  const stages=handshake(manifest,links,graph);
+  const {network,report}=await inspectClosedNetwork(new URL("lead_hub",base),get);
+  const stages=simulationStages({network,agents:report.agents},report.frontAgent);
   const trace=[{from:"Browser",to:"Discovery",message:"Manifest, links and graph fetched; four schemas and capabilities validated."}];
   let profile,auditResult,transaction;
   for (const [index,stage] of stages.entries()) {
@@ -82,5 +70,5 @@ export async function runNetwork(args, onStage = () => {}) {
       throw error;
     }
   }
-  return {network:entry.name,profile,audit:auditResult,...transaction,trace};
+  return {network:report.name,profile,audit:auditResult,...transaction,trace};
 }
