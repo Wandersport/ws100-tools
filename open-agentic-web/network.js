@@ -1,5 +1,5 @@
 import { validateData, checkSchema } from "./runtime/actions.js";
-import { inspectClosedGraph, inspectClosedNetwork, selectNetwork } from "./discovery.js";
+import { fetchClosedNetwork, inspectClosedGraph, selectNetwork } from "./discovery.js";
 import { discover, audit, CAP, fixtures, runSchema, profileSchema, emptySchema } from "./domain.js";
 import { commit } from "./store.js";
 
@@ -10,12 +10,6 @@ export const capabilities = {
   simulate_booking:{schema:runSchema,effect:"irreversible",description:"Run the four-agent graph to reserve a synthetic slot and create a local bilingual handoff. Never sends a message.",execute:args=>runNetwork(args)}
 };
 const base = new URL("./",import.meta.url);
-async function get(url) {
-  if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) throw Error("Discovery path outside site");
-  const res = await fetch(url,{credentials:"omit",redirect:"error",signal:AbortSignal.timeout(8000)});
-  if (!res.ok) throw Error("Discovery HTTP "+res.status);
-  return res.json();
-}
 export function handshake(manifest,links,graph) {
   const entry=selectNetwork(manifest,"lead_hub");
   return simulationStages(inspectClosedGraph(manifest,links,graph,entry),entry.front_man);
@@ -39,7 +33,7 @@ function simulationStages({network,agents},frontAgent) {
 }
 export async function runNetwork(args, onStage = () => {}) {
   validateData(runSchema,args);
-  const {network,report}=await inspectClosedNetwork(new URL("lead_hub",base),get);
+  const {network,report}=await fetchClosedNetwork(new URL("lead_hub",base));
   const stages=simulationStages({network,agents:report.agents},report.frontAgent);
   const trace=[{from:"Browser",to:"Discovery",message:"Manifest, links and graph fetched; four schemas and capabilities validated."}];
   let profile,auditResult,transaction;

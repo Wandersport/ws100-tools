@@ -28,16 +28,42 @@ export function selectNetwork(manifest, name) {
   return entry;
 }
 
-function assertClosedPolicy(manifest, links, name) {
-  if (manifest.peer_policy?.mode !== "closed" || !emptyArray(manifest.allowed_peers) ||
-      (manifest.linking?.imports !== undefined && !emptyArray(manifest.linking.imports))) {
+function assertClosedManifest(manifest) {
+  const { peer_policy: policy, allowed_peers: peers, linking, coded_tools: codedTools, agent_mcp: mcp } = manifest;
+  if (!plain(policy) || policy.mode !== "closed" || !emptyArray(peers) ||
+      (linking !== undefined && (!plain(linking) ||
+        (linking.imports !== undefined && !emptyArray(linking.imports))))) {
     throw new Error("Expected closed peer policy, an empty origin allowlist and no imports.");
   }
+  for (const denied of [policy.deny_origins, policy.denied_origins]) {
+    if (denied !== undefined && (!Array.isArray(denied) || !denied.every(nonempty))) {
+      throw new Error("Expected a list of denied peer origins.");
+    }
+  }
+  if (codedTools !== undefined && (!plain(codedTools) || codedTools.bundle)) {
+    throw new Error("Coded tool bundles are outside this closed graph profile.");
+  }
+  if (mcp !== undefined && (!plain(mcp) || mcp.available !== false)) {
+    throw new Error("Closed graph cannot advertise an available MCP facade.");
+  }
+}
+
+function assertClosedLinks(links, name) {
   if (links?.version !== 1 || !plain(links.networks) || !Object.hasOwn(links.networks, name) ||
       !emptyObject(links.networks[name])) {
     throw new Error("Expected an empty version 1 link map for the requested network.");
   }
-  if (manifest.coded_tools?.bundle) throw new Error("Coded tool bundles are outside this closed graph profile.");
+}
+
+function assertGraphShape(graph) {
+  if (!Array.isArray(graph?.tools) || graph.tools.some(node =>
+    !plain(node) || !nonempty(node.name) || (node.tools !== undefined && !Array.isArray(node.tools)))) {
+    throw new Error("Expected a graph with named tool definitions and array references.");
+  }
+  if ((graph.link_slots !== undefined && !emptyObject(graph.link_slots)) ||
+      (graph.links !== undefined && !emptyObject(graph.links))) {
+    throw new Error("Closed graph cannot declare peer links or link slots.");
+  }
 }
 
 function permitsPrivateData(rule) {
@@ -47,19 +73,20 @@ function permitsPrivateData(rule) {
 }
 
 export function inspectClosedGraph(manifest, links, graph, entry) {
-  assertClosedPolicy(manifest, links, entry.name);
-  if (!Array.isArray(graph?.tools) || graph.tools.some(node =>
-    !plain(node) || !nonempty(node.name) || (node.tools !== undefined && !Array.isArray(node.tools)))) {
-    throw new Error("Expected a graph with named tool definitions and array references.");
-  }
+  assertClosedManifest(manifest);
+  assertClosedLinks(links, entry.name);
+  assertGraphShape(graph);
   const network = new AgentNetwork(graph, entry.name);
+  assertGraphShape(network.config);
   const nodes = network.config.tools;
   if (nodes.length !== new Set(nodes.map(node => node.name)).size) {
     throw new Error("Duplicate graph node name.");
   }
-  if ((network.config.link_slots !== undefined && !emptyObject(network.config.link_slots)) ||
-      (network.config.links !== undefined && !emptyObject(network.config.links))) {
-    throw new Error("Closed graph cannot declare peer links or link slots.");
+  for (const node of nodes) {
+    if (node.tools?.some(plain)) throw new Error("Closed graph cannot reference peers or MCP.");
+    if (node.tools?.some(ref => !nonempty(ref))) {
+      throw new Error("Expected nonempty graph tool references.");
+    }
   }
   const { errors, externals, mcps } = validateNetwork(network);
   if (errors.length) throw new Error(errors.join(" "));
@@ -117,6 +144,7 @@ export async function inspectClosedNetwork(reference, readJson) {
   const manifestUrl = new URL("agent-manifest.json", base);
   const manifest = await readJson(manifestUrl);
   const entry = selectNetwork(manifest, name);
+  assertClosedManifest(manifest);
   const definitionUrl = new URL(entry.hocon, base);
   if (definitionUrl.origin !== base.origin || !definitionUrl.pathname.startsWith(base.pathname) ||
       /%2f|%5c|%25/i.test(definitionUrl.pathname) ||
@@ -125,7 +153,7 @@ export async function inspectClosedNetwork(reference, readJson) {
   }
   const linksUrl = new URL("links.json", base);
   const links = await readJson(linksUrl);
-  assertClosedPolicy(manifest, links, name);
+  assertClosedLinks(links, name);
   const graph = await readJson(definitionUrl);
   const { network, agents } = inspectClosedGraph(manifest, links, graph, entry);
   return {
@@ -138,4 +166,16 @@ export async function inspectClosedNetwork(reference, readJson) {
       agents
     }
   };
+}
+
+export function fetchClosedNetwork(reference) {
+  return inspectClosedNetwork(reference, async url => {
+    const response = await fetch(url, {
+      credentials: "omit",
+      redirect: "error",
+      signal: AbortSignal.timeout(8000)
+    });
+    if (!response.ok) throw new Error("Discovery HTTP " + response.status);
+    return response.json();
+  });
 }
