@@ -6,6 +6,8 @@
 #payload{tab-size:2}
 @media(max-width:580px){
   button,input,select{min-height:44px}
+  button{min-width:44px}
+  input,select{font-size:16px}
   #options button{min-height:44px}
   .badge{letter-spacing:.5px;padding:7px 9px}
   #payload{font-size:13px;padding:12px;max-height:360px}
@@ -20,13 +22,17 @@
   nav select{flex:1 1 100%}
   .identity .avatar{flex-shrink:0}
   .metrics{gap:5px}
+  .metrics div{padding:10px 6px}
+  .metrics span{font-size:12px}
 }
 
 [hidden]{display:none!important}
 .studio-controls{max-width:470px;margin-bottom:16px}
 .studio-tabs{display:flex;gap:8px;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .studio-tabs button{flex:0 1 auto;text-align:left}
-.studio-tabs [aria-selected=true]{background:var(--high);color:var(--solid);border-color:var(--high)}
+.studio-tabs [aria-selected=true],.studio-tabs [aria-selected=true]:enabled:hover{background:var(--high);color:var(--solid);border-color:var(--high)}
+#calendar{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#calendar .actions{margin:10px 0 0}
 .export-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
 .export-panel .actions{margin:0;flex-shrink:0}
 .export-panel p,.signature-intro p{margin-top:7px}

@@ -66,6 +66,7 @@ function labels() {
     ['lang','Language','Idioma'],['business','Business','Negocio'],['chat','Transcript','Transcripción'],
     ['options','Quick replies','Respuestas rápidas'],['utterance','Caller reply','Respuesta del cliente']
   ]) $(id).setAttribute('aria-label',t(en,spanish));
+  document.querySelector('.studio-tabs')?.setAttribute('aria-label',t('Voice lab','Laboratorio de voz'));
   $('utterance').placeholder=t('Type a reply','Escribe aquí');
   $('audio').setAttribute('aria-pressed',String(audio)); $('outage').setAttribute('aria-pressed',String(outage));
   $('audio').disabled=!synth||!window.SpeechSynthesisUtterance;
@@ -171,7 +172,7 @@ function answer(text){
     const zip=q.replace(/\s/g,'').match(/(?<!\d)\d{5}(?!\d)/)?.[0];if(zip){call.postalCode=zip;if(!/^6310[1-5]$/.test(zip))return escalate(t('Outside service area','Fuera de zona'));next='priority';}
   }else if(stage==='priority'&&/routine|normal|not urgent|no (es )?urgente|regular/.test(q)){call.priority='routine';call.offeredDate=tomorrowInMadrid(new Date());next='slot';}
   else if(stage==='slot'){
-    const slot=/\b(09|9|nine|nueve|morning)\b/.test(q)?'09:00':/\b(14|2|two|dos|tarde|afternoon)\b/.test(q)?'14:00':null;
+    const slot=/\b(09|9|nine|nueve|morning)\b/.test(q)?'09:00':/\b(14|2|two|dos|tarde|afternoon)\b/.test(q)?'14:00':/\bmanana\b/.test(q)?'09:00':null;
     if(slot){call.tomorrow=slot;call.appointment=appointmentFor(call.offeredDate,slot);next='consent';}
   }else if(stage==='consent'){
     const reply=q.replace(/[.!?]+$/,'').trim();
@@ -235,7 +236,8 @@ let signatureResult = 'pending';
 
 function canonicalForm(url, body) {
   const values = new Map();
-  for (const [name, value] of new URLSearchParams(body)) {
+  const raw = body.startsWith('?') ? '%3F' + body.slice(1) : body;
+  for (const [name, value] of new URLSearchParams(raw)) {
     if (!values.has(name)) values.set(name, new Set());
     values.get(name).add(value);
   }
