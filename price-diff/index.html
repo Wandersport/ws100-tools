@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Compare two small supplier SKU,Price CSV lists locally in your browser with exact cents, source rows, duplicate and blank-key isolation, and row accounting.">
+<title>Price Diff | Free browser CSV price list comparison</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+  <a class="brand" href="../">
+    <img class="brand-mark" src="./icon.svg" alt="" width="28" height="28">
+    <span>Price Diff · Daniel Vazquez</span>
+  </a>
+  <nav aria-label="Primary navigation">
+    <a href="../">All tools</a>
+    <a href="#report-panel">Sample report</a>
+    <a href="#full-service">Full report (US$149)</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <div>
+      <p class="eyebrow">Procurement &amp; supplier lists · Free browser sample</p>
+      <h1 id="page-title">Compare two supplier price lists in seconds.</h1>
+      <p class="hero-lead">See exact old-to-new price changes, added and removed SKUs, source rows, and unresolved duplicate or blank keys. A fictional sample is precomputed on load so you can inspect the output before pasting your own CSVs.</p>
+    </div>
+    <aside class="hero-meta" aria-label="Privacy and scope note">
+      <p class="trust-line">Runs strictly in your browser. Zero uploads, tracking, or saved history.</p>
+      <div class="hero-links">
+        <a href="#report-panel">View sample report</a>
+        <a href="#full-service">Need up to 5,000 rows? US$149 service</a>
+      </div>
+    </aside>
+  </section>
+
+  <div class="workspace">
+    <section class="panel" id="inputs-panel" aria-labelledby="inputs-heading">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">01 · Source CSVs</p>
+          <h2 id="inputs-heading">Enter two lists</h2>
+        </div>
+      </div>
+
+      <p class="format-note" id="csv-format-note">
+        Expected format: fixed two-column header <code>SKU,Price</code> with plain decimal USD amounts (0 to 2 decimals, e.g. <code>12.00</code> or <code>$12.50</code>, no thousands commas). Max <strong>15 data rows</strong> and <strong>64 KB</strong> per list. Exact SKU match; leading zeros preserved.
+      </p>
+
+      <div class="list-group">
+        <label class="list-label" for="prev-csv">
+          <span>Previous price list</span>
+          <span class="list-sub">Old CSV</span>
+        </label>
+        <div class="file-row">
+          <label class="sr-only" for="prev-file">Choose a local CSV file for the previous price list</label>
+          <input id="prev-file" type="file" accept=".csv,text/csv,text/plain">
+          <p class="file-meta" id="prev-file-meta" aria-live="polite"></p>
+        </div>
+        <textarea id="prev-csv" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="csv-format-note prev-error" placeholder="SKU,Price&#10;A17,12.00"></textarea>
+        <p class="field-error" id="prev-error" role="alert" hidden></p>
+      </div>
+
+      <div class="list-group">
+        <label class="list-label" for="new-csv">
+          <span>New price list</span>
+          <span class="list-sub">Updated CSV</span>
+        </label>
+        <div class="file-row">
+          <label class="sr-only" for="new-file">Choose a local CSV file for the new price list</label>
+          <input id="new-file" type="file" accept=".csv,text/csv,text/plain">
+          <p class="file-meta" id="new-file-meta" aria-live="polite"></p>
+        </div>
+        <textarea id="new-csv" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="csv-format-note new-error" placeholder="SKU,Price&#10;A17,15.00"></textarea>
+        <p class="field-error" id="new-error" role="alert" hidden></p>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn-primary" id="compare-btn">Compare lists</button>
+        <button type="button" id="sample-btn">Reset to sample</button>
+        <button type="button" id="clear-btn">Clear</button>
+      </div>
+
+      <p class="input-footnote">Supports quoted commas, escaped quotes, CRLF line endings, and UTF-8 BOM. Invalid headers, malformed rows, extra columns, oversized files, and prices beyond 2 decimals are rejected without silent rounding.</p>
+    </section>
+
+    <section class="panel panel-report" id="report-panel" aria-labelledby="report-heading" data-state="empty">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">02 · Reconciliation report</p>
+          <h2 id="report-heading">Price comparison</h2>
+        </div>
+        <span class="mode-badge" id="mode-badge" data-mode="empty">No report loaded</span>
+      </div>
+
+      <p class="report-status" id="report-status" role="status" aria-live="polite" aria-atomic="true" data-state="empty">Preparing sample report...</p>
+
+      <div class="error-summary" id="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1" hidden>
+        <h3 id="error-summary-title">Fix these CSV issues before comparing</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <dl class="kpi-grid" id="kpi-grid" aria-label="Comparison counts" hidden></dl>
+
+      <div class="row-accounting" id="row-accounting" aria-label="Source row accounting" hidden></div>
+
+      <div class="report-block">
+        <div class="block-head">
+          <h3>Matched, added &amp; removed SKUs</h3>
+          <span class="block-note">Source row numbers include the header on row 1.</span>
+        </div>
+        <p class="empty-note" id="comparison-empty" hidden>No uniquely matched, added, or removed SKUs in this comparison. Review the Exceptions Register below.</p>
+        <div class="table-wrap" id="comparison-wrap" hidden>
+          <table class="responsive-table" aria-label="Matched, added and removed SKUs">
+            <thead>
+              <tr>
+                <th scope="col">SKU</th>
+                <th scope="col">Outcome</th>
+                <th scope="col" class="col-num">Old price</th>
+                <th scope="col" class="col-num">New price</th>
+                <th scope="col" class="col-num">Change ($)</th>
+                <th scope="col" class="col-num">Change (%)</th>
+                <th scope="col">Source rows</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
+        <p class="approx-note" id="approx-note" hidden>Percentages marked with ~ are rounded to two decimal places for readability; dollar deltas use exact cents.</p>
+      </div>
+
+      <div class="report-block">
+        <div class="block-head">
+          <h3>Exceptions register</h3>
+          <span class="block-note">Duplicate and blank keys stay unresolved and are never paired.</span>
+        </div>
+        <p class="empty-note" id="exceptions-empty" hidden>No duplicate or blank keys found in either list.</p>
+        <div class="table-wrap" id="exceptions-wrap" hidden>
+          <table class="responsive-table" aria-label="Exceptions register for duplicate and blank keys">
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">Issue</th>
+                <th scope="col">Source rows &amp; prices</th>
+                <th scope="col">Disposition</th>
+              </tr>
+            </thead>
+            <tbody id="exceptions-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="summary-bar">
+        <button type="button" class="btn-compact" id="copy-summary-btn" disabled>Copy aggregate summary</button>
+        <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <details class="summary-details" id="summary-details" hidden>
+        <summary>Preview aggregate summary (counts only, no row contents)</summary>
+        <pre class="summary-preview" id="summary-preview"></pre>
+      </details>
+    </section>
+  </div>
+
+  <section class="service-cta" id="full-service" aria-labelledby="service-heading">
+    <div class="service-cta-copy">
+      <p class="eyebrow">Fixed-scope service · US$149</p>
+      <h2 id="service-heading">Need this run on your real spreadsheets?</h2>
+      <p>This free browser demo handles small two-column CSVs only and is not the paid report. For production exports, Daniel prepares a detailed US$149 reconciliation report covering CSV or Excel files up to 5,000 rows and 5 MB each, one table per file, one agreed matching key, and up to ten comparison columns.</p>
+      <p class="delivery-note">Delivered in two business days after scope, funding and payment terms are agreed and both usable files are received.</p>
+      <div class="cta-actions">
+        <a class="button button-primary" href="https://contra.com/s/RbrboOUL-business-spreadsheet-reconciliation-compare-two-exports">Commission US$149 report ↗</a>
+        <a class="cta-secondary" href="../#services">See all fixed-price services</a>
+      </div>
+    </div>
+    <div class="service-cta-side">
+      <h3>Safe first inquiry</h3>
+      <p>Send only non-sensitive details first: your column names, approximate row counts, and the intended matching key. Please do not send confidential files, customer records, or credentials in an initial message.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Daniel Vazquez · Independent developer</span>
+  <span>Price Diff runs entirely in your browser with zero external requests or storage.</span>
+  <a href="#main">Back to top ↑</a>
+</footer>
+
+<script src="./engine.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
