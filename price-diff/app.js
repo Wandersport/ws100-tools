@@ -47,6 +47,17 @@
   let currentIsSample = false;
   let currentSummaryText = '';
   let fileReadToken = { previous: 0, new: 0 };
+  const fileState = { previous: 'idle', new: 'idle' };
+
+  function updateCompareAvailability() {
+    compareBtn.disabled = Object.values(fileState).some((state) => state !== 'idle');
+  }
+
+  function displaySku(sku) {
+    return /^\s|\s$|[\t\r\n"\\]/u.test(sku)
+      ? JSON.stringify(sku).replace(/\s/gu, (ch) => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
+      : sku;
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -113,6 +124,11 @@
       setModeBadge('empty', 'No report loaded');
     } else {
       setModeBadge('stale', 'Inputs changed');
+    }
+    if (Object.values(fileState).includes('failed')) {
+      message = 'A file could not be loaded. Edit the existing text or choose another file before comparing.';
+    } else if (Object.values(fileState).includes('loading')) {
+      message = 'A file is loading. Wait for all selected files before comparing.';
     }
     setStatus(nextState, message);
   }
@@ -278,7 +294,8 @@
       for (const item of report.comparisonRows) {
         const tr = el('tr', 'row-' + item.outcome);
 
-        const skuCell = el('th', 'cell-sku mono', item.sku);
+        const skuCell = el('th', 'cell-sku mono', displaySku(item.sku));
+        skuCell.style.whiteSpace = 'pre-wrap';
         skuCell.scope = 'row';
         skuCell.setAttribute('data-label', 'SKU');
         tr.appendChild(skuCell);
@@ -342,7 +359,8 @@
       for (const exc of report.exceptions) {
         const tr = el('tr', 'row-exception');
 
-        const keyCell = el('th', 'cell-sku', exc.type === 'blank' ? '(Blank SKU)' : exc.sku);
+        const keyCell = el('th', 'cell-sku', exc.type === 'blank' ? '(Blank SKU)' : displaySku(exc.sku));
+        keyCell.style.whiteSpace = 'pre-wrap';
         if (exc.type !== 'blank') keyCell.classList.add('mono');
         keyCell.scope = 'row';
         keyCell.setAttribute('data-label', 'Key');
@@ -382,6 +400,7 @@
   }
 
   function runComparison(isSample) {
+    if (Object.values(fileState).some((state) => state !== 'idle')) return;
     const result = engine.comparePriceLists(prevInput.value, newInput.value);
     if (!result.ok) {
       showValidationErrors(result.errors);
@@ -393,6 +412,8 @@
   function loadSample() {
     fileReadToken.previous++;
     fileReadToken.new++;
+    fileState.previous = fileState.new = 'idle';
+    updateCompareAvailability();
     prevFile.value = '';
     newFile.value = '';
     prevFileMeta.textContent = 'Sample CSV loaded (5 data rows).';
@@ -405,6 +426,8 @@
   function clearAll() {
     fileReadToken.previous++;
     fileReadToken.new++;
+    fileState.previous = fileState.new = 'idle';
+    updateCompareAvailability();
     prevFile.value = '';
     newFile.value = '';
     prevInput.value = '';
@@ -430,6 +453,9 @@
     if (!file) return;
 
     const myToken = ++fileReadToken[listId];
+    fileState[listId] = 'loading';
+    updateCompareAvailability();
+    metaEl.textContent = 'Loading selected file…';
     clearListErrors();
     invalidateResults(
       'Loading ' + listLabel.toLowerCase() + ' file. Select Compare lists once loaded.',
@@ -437,8 +463,9 @@
     );
 
     if (file.size > engine.MAX_BYTES) {
-      targetTextarea.value = '';
-      metaEl.textContent = '';
+      fileState[listId] = 'failed';
+      updateCompareAvailability();
+      metaEl.textContent = 'File not loaded. Edit the text or choose another file.';
       inputEl.value = '';
       showSingleFileError(
         listId,
@@ -450,10 +477,22 @@
       return;
     }
 
+    if (!/\.(csv|txt)$/i.test(file.name) ||
+        (file.type && !['text/csv', 'text/plain', 'application/vnd.ms-excel'].includes(file.type))) {
+      fileState[listId] = 'failed';
+      updateCompareAvailability();
+      metaEl.textContent = 'File not loaded. Edit the text or choose another file.';
+      inputEl.value = '';
+      showSingleFileError(listId, listLabel, 'Choose a CSV or plain text file. Edit the existing text or choose another file to continue.');
+      return;
+    }
+
     const reader = new FileReader();
     reader.onerror = function () {
       if (myToken !== fileReadToken[listId]) return;
-      metaEl.textContent = '';
+      fileState[listId] = 'failed';
+      updateCompareAvailability();
+      metaEl.textContent = 'File not loaded. Edit the text or choose another file.';
       inputEl.value = '';
       showSingleFileError(
         listId,
@@ -467,8 +506,9 @@
       try {
         decoded = utf8Decoder.decode(new Uint8Array(reader.result));
       } catch (_err) {
-        targetTextarea.value = '';
-        metaEl.textContent = '';
+        fileState[listId] = 'failed';
+        updateCompareAvailability();
+        metaEl.textContent = 'File not loaded. Edit the text or choose another file.';
         inputEl.value = '';
         showSingleFileError(
           listId,
@@ -479,6 +519,8 @@
       }
 
       targetTextarea.value = decoded;
+      fileState[listId] = 'idle';
+      updateCompareAvailability();
       metaEl.textContent =
         'Loaded local file (' + engine.formatByteSize(file.size) + '). Not uploaded.';
       inputEl.value = '';
@@ -509,6 +551,7 @@
 
   async function copySummary() {
     if (!currentReport || !currentSummaryText) return;
+    const reportAtStart = currentReport;
     let copied = false;
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       try {
@@ -521,6 +564,7 @@
       copied = fallbackCopy(currentSummaryText);
     }
 
+    if (currentReport !== reportAtStart) return;
     if (copied) {
       copyStatus.textContent = 'Copied aggregate summary (counts only, no row data).';
     } else {
@@ -532,6 +576,8 @@
 
   function onTextareaEdit(listId, metaEl) {
     fileReadToken[listId]++;
+    fileState[listId] = 'idle';
+    updateCompareAvailability();
     metaEl.textContent = '';
     clearListErrors();
     if (prevInput.value.trim() === '' && newInput.value.trim() === '') {

@@ -250,6 +250,7 @@
     let fieldClosed = false;
     let fieldStartedQuoted = false;
     let rowHasDelimiter = false;
+    let rowHasQuotedField = false;
     let currentLine = 1;
     let recordStartLine = 1;
 
@@ -263,12 +264,13 @@
     function finishRecord() {
       finishField();
       const isCompletelyEmptyLine =
-        !rowHasDelimiter && fields.length === 1 && fields[0].trim() === '';
+        !rowHasDelimiter && !rowHasQuotedField && fields.length === 1 && fields[0].trim() === '';
       if (!isCompletelyEmptyLine) {
         records.push({ lineNumber: recordStartLine, fields });
       }
       fields = [];
       rowHasDelimiter = false;
+      rowHasQuotedField = false;
     }
 
     for (let i = 0; i < text.length; i++) {
@@ -338,6 +340,7 @@
         field = '';
         inQuotes = true;
         fieldStartedQuoted = true;
+        rowHasQuotedField = true;
         continue;
       }
 
@@ -481,7 +484,7 @@
         continue;
       }
 
-      const sku = rec.fields[0].trim();
+      const sku = rec.fields[0];
       const rawPrice = rec.fields[1];
       const priceResult = parseUsdToCents(rawPrice);
       if (!priceResult.ok) {
@@ -494,7 +497,7 @@
         listLabel,
         lineNumber: rec.lineNumber,
         sku,
-        isBlankKey: sku === '',
+        isBlankKey: sku.trim() === '',
         priceCents: priceResult.cents,
         priceDisplay: formatCents(priceResult.cents),
       });
