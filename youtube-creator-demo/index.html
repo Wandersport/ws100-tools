@@ -292,6 +292,64 @@
           No simulated append run executed yet. Pre-seeded Sheet contains 3 synthetic rows.
         </div>
 
+        <details class="econ-disclosure" id="econ-details">
+          <summary class="econ-summary">
+            <span>What would a verified contact cost?</span>
+            <span class="econ-summary-meta" id="econ-summary-count">Optional planning tool (13 eligible)</span>
+          </summary>
+          <div class="econ-body">
+            <p class="econ-note">
+              <strong>Planning only:</strong> Sample channels are fictional, no emails were accessed or verified, and nothing entered here is stored or sent. Outputs reflect your own assumptions only.
+            </p>
+
+            <div class="econ-funnel">
+              <div class="mini-stat econ-eligible-box">
+                <span class="mini-stat-label">Eligible new channels (after dedupe)</span>
+                <strong class="mini-stat-value" id="econ-eligible-count">13</strong>
+                <span class="field-hint">Matches Ready to append now above.</span>
+              </div>
+
+              <div class="field">
+                <label for="econ-verified-input">Hypothetical verified business contacts</label>
+                <input type="text" id="econ-verified-input" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Whole number, 1 to 13" aria-describedby="econ-verified-hint econ-verified-error">
+                <span id="econ-verified-hint" class="field-hint">Whole number up to the eligible new channels above.</span>
+                <p id="econ-verified-error" class="econ-error" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="econ-cost-input">Optional third-party batch cost (USD)</label>
+                <input type="text" id="econ-cost-input" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Leave blank or enter USD" aria-describedby="econ-cost-hint econ-cost-error">
+                <span id="econ-cost-hint" class="field-hint">Your quote for this batch only (digits, optional decimal to 2 places, no $ or commas). Blank does not assume $0.</span>
+                <p id="econ-cost-error" class="econ-error" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="econ-actions">
+                <button type="button" class="btn btn-quiet btn-sm" id="btn-econ-clear" disabled>Clear assumptions</button>
+              </div>
+            </div>
+
+            <p id="econ-status-note" class="econ-status-note" role="status" aria-live="polite" hidden></p>
+
+            <div class="split-grid econ-results">
+              <div class="subcard econ-result-card">
+                <span class="mini-stat-label">Pilot fee per verified contact (one-time $150)</span>
+                <strong class="econ-result-value" id="econ-pilot-unit">Not calculated</strong>
+                <p class="econ-result-detail" id="econ-pilot-detail">Enter hypothetical verified contacts above.</p>
+                <p class="field-hint">One-time pilot fee for up to 100 channels, not a recurring batch fee. Credited once toward the $450 full engagement ($300 remaining if upgraded, not $450 additional).</p>
+              </div>
+
+              <div class="subcard econ-result-card">
+                <span class="mini-stat-label">Incremental third-party spend per verified contact</span>
+                <strong class="econ-result-value" id="econ-incremental-unit">Not entered</strong>
+                <p class="econ-result-detail" id="econ-incremental-detail">Optional. Leave blank if you have no vendor quote yet; blank does not assume $0.</p>
+                <p class="field-hint">Computed strictly from the batch cost you enter above. Only this spend repeats on later batches.</p>
+              </div>
+            </div>
+
+            <p id="econ-combined-note" class="econ-combined-note" aria-live="polite">Enter hypothetical verified contacts (1 to 13) to calculate unit costs. No contact count or provider price is prefilled.</p>
+          </div>
+        </details>
+
         <div class="split-grid">
           <div class="subcard">
             <h3 class="subsection-title">Next Batch Preview (<code>Creators</code> tab)</h3>

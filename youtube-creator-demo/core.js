@@ -1203,11 +1203,262 @@
     };
   }
 
+  const ECONOMICS_DEFAULTS = Object.freeze({
+    pilotFeeCents: 15000,
+    fullEngagementCents: 45000,
+    upgradeRemainingCents: 30000,
+    maxVerifiedContacts: 100000,
+    maxBatchCostCents: 100000000
+  });
+
+  function divideCentsHalfUp(totalCents, divisor) {
+    const quotient = Math.floor(totalCents / divisor);
+    const remainder = totalCents % divisor;
+    const roundedCents = remainder * 2 >= divisor ? quotient + 1 : quotient;
+    return {
+      cents: roundedCents,
+      exact: remainder === 0,
+      underOneCent: totalCents > 0 && roundedCents === 0
+    };
+  }
+
+  function formatCentsUsd(cents) {
+    if (cents === null || cents === undefined || !Number.isSafeInteger(cents)) {
+      return 'N/A';
+    }
+    const abs = Math.abs(cents);
+    const dollars = Math.floor(abs / 100);
+    const rem = abs % 100;
+    return (cents < 0 ? '-$' : '$') + dollars.toLocaleString('en-US') + '.' + String(rem).padStart(2, '0');
+  }
+
+  function formatPerContactUsd(divisionResult) {
+    if (!divisionResult || !Number.isSafeInteger(divisionResult.cents)) {
+      return 'N/A';
+    }
+    if (divisionResult.underOneCent) {
+      return '<$0.01';
+    }
+    return formatCentsUsd(divisionResult.cents);
+  }
+
+  function parseVerifiedContactsInput(rawInput, eligibleCount) {
+    if (rawInput === null || rawInput === undefined || rawInput === '') {
+      return { state: 'empty', value: null, error: null };
+    }
+    if (typeof rawInput === 'boolean') {
+      return { state: 'invalid', value: null, error: 'Enter a whole number of verified contacts (digits only).' };
+    }
+    const trimmed = String(rawInput).trim();
+    if (!trimmed) {
+      return { state: 'empty', value: null, error: null };
+    }
+    if (eligibleCount === 0) {
+      return {
+        state: 'no_eligible',
+        value: null,
+        error: 'No eligible new channels remain in this batch (0 after filters and dedupe), so no denominator is available.'
+      };
+    }
+    if (trimmed.startsWith('-')) {
+      return { state: 'invalid_negative', value: null, error: 'Verified contacts cannot be negative. Enter a whole number from 1 to ' + eligibleCount + '.' };
+    }
+    if (trimmed.startsWith('+')) {
+      return { state: 'invalid_format', value: null, error: 'Enter digits only for verified contacts (no plus sign, symbols, or commas).' };
+    }
+    if (/[eE]/.test(trimmed)) {
+      return { state: 'invalid_scientific', value: null, error: 'Enter a plain whole number (no scientific notation).' };
+    }
+    if (trimmed.includes('.')) {
+      return { state: 'invalid_fractional', value: null, error: 'Enter a whole number of verified contacts (no decimals).' };
+    }
+    if (/[^\d]/.test(trimmed)) {
+      return { state: 'invalid_format', value: null, error: 'Enter digits only for verified contacts (no commas, symbols, or spaces).' };
+    }
+    const normalized = trimmed.replace(/^0+/, '') || '0';
+    if (normalized === '0') {
+      return { state: 'zero_verified', value: null, error: 'Zero verified contacts gives no denominator. Enter at least 1 to calculate unit cost.' };
+    }
+    if (normalized.length > 9) {
+      return { state: 'invalid_too_large', value: null, error: 'Count is unreasonably large. Enter a whole number from 1 to ' + eligibleCount + '.' };
+    }
+    const count = Number(normalized);
+    if (!Number.isSafeInteger(count) || count > ECONOMICS_DEFAULTS.maxVerifiedContacts) {
+      return { state: 'invalid_too_large', value: null, error: 'Count is unreasonably large. Enter a whole number from 1 to ' + eligibleCount + '.' };
+    }
+    if (count > eligibleCount) {
+      return {
+        state: 'exceeds_eligible',
+        value: null,
+        error: 'Cannot exceed the ' + eligibleCount + ' eligible new ' + (eligibleCount === 1 ? 'channel' : 'channels') + ' in this batch.'
+      };
+    }
+    return { state: 'valid', value: count, error: null };
+  }
+
+  function parseBatchCostUsdInput(rawInput) {
+    if (rawInput === null || rawInput === undefined || rawInput === '') {
+      return { state: 'empty', provided: false, cents: null, error: null };
+    }
+    if (typeof rawInput === 'boolean') {
+      return { state: 'invalid', provided: true, cents: null, error: 'Enter a valid USD amount using digits and an optional decimal point.' };
+    }
+    const trimmed = String(rawInput).trim();
+    if (!trimmed) {
+      return { state: 'empty', provided: false, cents: null, error: null };
+    }
+    if (trimmed.startsWith('-')) {
+      return { state: 'invalid_negative', provided: true, cents: null, error: 'Quoted third-party cost cannot be negative.' };
+    }
+    if (trimmed.startsWith('+')) {
+      return { state: 'invalid_format', provided: true, cents: null, error: 'Enter numbers only without a plus sign (for example 25 or 25.50).' };
+    }
+    if (/[eE]/.test(trimmed)) {
+      return { state: 'invalid_scientific', provided: true, cents: null, error: 'Enter a plain USD amount (no scientific notation).' };
+    }
+    if (trimmed.includes(',')) {
+      return { state: 'invalid_comma', provided: true, cents: null, error: 'Enter digits and an optional decimal point only (no commas).' };
+    }
+    if (trimmed.includes('$')) {
+      return { state: 'invalid_symbol', provided: true, cents: null, error: 'Enter numbers only without the $ sign.' };
+    }
+    const match = trimmed.match(/^(\d+)(?:\.(\d+))?$/);
+    if (!match) {
+      return { state: 'invalid_format', provided: true, cents: null, error: 'Enter a valid USD amount with digits and up to 2 decimal places.' };
+    }
+    const dollarsRaw = match[1].replace(/^0+/, '') || '0';
+    const fracRaw = match[2] || '';
+    if (fracRaw.length > 2) {
+      return { state: 'invalid_precision', provided: true, cents: null, error: 'Enter at most 2 decimal places (whole cents).' };
+    }
+    if (dollarsRaw.length > 7) {
+      return { state: 'invalid_too_large', provided: true, cents: null, error: 'Quoted batch cost is unreasonably large. Enter 1000000.00 or less.' };
+    }
+    const cents = Number(dollarsRaw) * 100 + Number(fracRaw.padEnd(2, '0'));
+    if (!Number.isSafeInteger(cents) || cents > ECONOMICS_DEFAULTS.maxBatchCostCents) {
+      return { state: 'invalid_too_large', provided: true, cents: null, error: 'Quoted batch cost is unreasonably large. Enter 1000000.00 or less.' };
+    }
+    return { state: 'valid', provided: true, cents, error: null };
+  }
+
+  function estimateVerifiedContactEconomics(input) {
+    const opts = input && typeof input === 'object' ? input : {};
+    const rawEligible = opts.eligibleChannelCount;
+    const eligibleChannelCount = (typeof rawEligible === 'number' && Number.isInteger(rawEligible) && rawEligible >= 0)
+      ? rawEligible
+      : 0;
+
+    const pilotFeeCents = ECONOMICS_DEFAULTS.pilotFeeCents;
+    const fullEngagementCents = ECONOMICS_DEFAULTS.fullEngagementCents;
+    const upgradeRemainingCents = ECONOMICS_DEFAULTS.upgradeRemainingCents;
+
+    const costParsed = parseBatchCostUsdInput(opts.thirdPartyCostRaw);
+    const verifiedParsed = parseVerifiedContactsInput(opts.verifiedContactsRaw, eligibleChannelCount);
+
+    const base = {
+      eligibleChannelCount,
+      pilotFeeCents,
+      pilotFeeFormatted: formatCentsUsd(pilotFeeCents),
+      fullEngagementCents,
+      fullEngagementFormatted: formatCentsUsd(fullEngagementCents),
+      upgradeRemainingCents,
+      upgradeRemainingFormatted: formatCentsUsd(upgradeRemainingCents),
+      verifiedState: verifiedParsed.state,
+      verifiedCount: null,
+      verifiedError: verifiedParsed.error,
+      impliedYieldPct: null,
+      thirdPartyState: costParsed.state,
+      thirdPartyProvided: costParsed.provided,
+      thirdPartyBatchCents: null,
+      thirdPartyBatchFormatted: null,
+      thirdPartyError: costParsed.error,
+      pilotPerContact: null,
+      incrementalPerContact: null,
+      combinedFirstBatchCents: null,
+      combinedFirstBatchFormatted: null,
+      combinedFirstBatchPerContact: null
+    };
+
+    if (eligibleChannelCount === 0) {
+      return Object.assign({}, base, {
+        status: 'no_eligible',
+        canComputePilot: false,
+        canComputeIncremental: false,
+        verifiedError: null,
+        summaryMessage: '0 eligible new channels remain after filters and dedupe. Unit cost is not calculated because there is no denominator.'
+      });
+    }
+
+    if (verifiedParsed.state !== 'valid') {
+      return Object.assign({}, base, {
+        status: verifiedParsed.state === 'empty' ? 'awaiting_verified_count' : 'invalid_verified',
+        canComputePilot: false,
+        canComputeIncremental: false,
+        summaryMessage: verifiedParsed.error || (costParsed.error
+          ? 'Enter hypothetical verified contacts (1 to ' + eligibleChannelCount + ') and fix the quoted third-party cost.'
+          : 'Enter hypothetical verified contacts (1 to ' + eligibleChannelCount + ') to calculate unit costs. No contact count or provider price is prefilled.')
+      });
+    }
+
+    const verifiedCount = verifiedParsed.value;
+    const impliedYieldPct = Number(((verifiedCount / eligibleChannelCount) * 100).toFixed(1));
+    const pilotDiv = divideCentsHalfUp(pilotFeeCents, verifiedCount);
+    const pilotPerContact = Object.assign({}, pilotDiv, { formatted: formatPerContactUsd(pilotDiv) });
+
+    if (!costParsed.provided) {
+      return Object.assign({}, base, {
+        status: 'pilot_only',
+        canComputePilot: true,
+        canComputeIncremental: false,
+        verifiedCount,
+        impliedYieldPct,
+        pilotPerContact,
+        summaryMessage: 'Pilot share only (' + formatCentsUsd(pilotFeeCents) + ' one-time / ' + verifiedCount + ' = ' + pilotPerContact.formatted + ' per verified contact). Enter an optional vendor quote in USD to estimate incremental batch spend separately. Hypothetical contact rate: ' + impliedYieldPct.toFixed(1) + '% (' + verifiedCount + ' of ' + eligibleChannelCount + ').'
+      });
+    }
+
+    if (costParsed.state !== 'valid') {
+      return Object.assign({}, base, {
+        status: 'invalid_cost',
+        canComputePilot: true,
+        canComputeIncremental: false,
+        verifiedCount,
+        impliedYieldPct,
+        pilotPerContact,
+        summaryMessage: 'Fix the quoted third-party cost to calculate incremental and combined first-batch figures. Pilot share (' + formatCentsUsd(pilotFeeCents) + ' / ' + verifiedCount + ' = ' + pilotPerContact.formatted + ') is shown separately.'
+      });
+    }
+
+    const thirdPartyBatchCents = costParsed.cents;
+    const incDiv = divideCentsHalfUp(thirdPartyBatchCents, verifiedCount);
+    const incrementalPerContact = Object.assign({}, incDiv, { formatted: formatPerContactUsd(incDiv) });
+    const combinedFirstBatchCents = pilotFeeCents + thirdPartyBatchCents;
+    const combDiv = divideCentsHalfUp(combinedFirstBatchCents, verifiedCount);
+    const combinedFirstBatchPerContact = Object.assign({}, combDiv, { formatted: formatPerContactUsd(combDiv) });
+
+    return Object.assign({}, base, {
+      status: 'complete',
+      canComputePilot: true,
+      canComputeIncremental: true,
+      verifiedCount,
+      impliedYieldPct,
+      thirdPartyBatchCents,
+      thirdPartyBatchFormatted: formatCentsUsd(thirdPartyBatchCents),
+      pilotPerContact,
+      incrementalPerContact,
+      combinedFirstBatchCents,
+      combinedFirstBatchFormatted: formatCentsUsd(combinedFirstBatchCents),
+      combinedFirstBatchPerContact,
+      summaryMessage: 'Combined first-batch outlay incl. one-time ' + formatCentsUsd(pilotFeeCents) + ' pilot: ' + formatCentsUsd(combinedFirstBatchCents) + ' / ' + verifiedCount + ' = ' + combinedFirstBatchPerContact.formatted + ' per verified contact. Incremental third-party spend (' + incrementalPerContact.formatted + ' per contact) is shown separately and is the only part tied to this batch quote; the $150.00 pilot is credited once toward $450.00 ($300.00 remaining if upgraded, not $450.00 extra). Hypothetical contact rate: ' + impliedYieldPct.toFixed(1) + '% (' + verifiedCount + ' of ' + eligibleChannelCount + '). Individual rounded lines may differ by $0.01.'
+    });
+  }
+
   return {
     REFERENCE_DATE_ISO,
     SHEET_COLUMNS,
     ERROR_LOG_COLUMNS,
     DEFAULT_CONFIG,
+    ECONOMICS_DEFAULTS,
     normalizeCountryFilter,
     normalizeChannelCountry,
     matchesCountryFilter,
@@ -1225,6 +1476,8 @@
     buildSheetRow,
     planSheetAppend,
     estimateQuotaUnits,
+    formatCentsUsd,
+    estimateVerifiedContactEconomics,
     formatErrorRecord,
     runPipelineFromFixtures
   };

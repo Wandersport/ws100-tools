@@ -19,7 +19,9 @@
     runHistory: [],
     lastBatchSnapshot: null,
     lastResult: null,
-    lastFocusedTrigger: null
+    lastFocusedTrigger: null,
+    economicsBatchKey: null,
+    economicsInvalidatedMessage: ''
   };
 
   function cloneInitialSheetRows() {
@@ -334,6 +336,143 @@
     });
   }
 
+  function getEligibleBatchKey(res) {
+    return res.appendPlan.rowsToAppend
+      .map(function (rowBundle) {
+        return rowBundle.sanitizedObject.channel_id;
+      })
+      .sort()
+      .join('|');
+  }
+
+  function clearEconomicsAssumptions(reason, options) {
+    const opts = options || {};
+    const verifiedInput = qs('econ-verified-input');
+    const costInput = qs('econ-cost-input');
+    if (!verifiedInput || !costInput) return;
+    const hadInput = verifiedInput.value.trim() !== '' || costInput.value.trim() !== '';
+    verifiedInput.value = '';
+    costInput.value = '';
+    if (opts.clearNotice) {
+      state.economicsInvalidatedMessage = '';
+    } else if (hadInput && reason) {
+      state.economicsInvalidatedMessage = reason;
+    } else if (opts.forceClearNoticeWhenEmpty) {
+      state.economicsInvalidatedMessage = '';
+    }
+  }
+
+  function renderEconomicsPanel(res) {
+    const details = qs('econ-details');
+    if (!details) return;
+    const eligibleCount = res.appendPlan.summary.wouldAppend;
+    const nextBatchKey = getEligibleBatchKey(res);
+    if (state.economicsBatchKey !== null && state.economicsBatchKey !== nextBatchKey) {
+      clearEconomicsAssumptions(
+        'Previous planning assumptions were cleared because the eligible batch changed (now '
+        + eligibleCount + ' eligible new ' + (eligibleCount === 1 ? 'channel' : 'channels') + ').'
+      );
+    }
+    state.economicsBatchKey = nextBatchKey;
+
+    const verifiedInput = qs('econ-verified-input');
+    const costInput = qs('econ-cost-input');
+    const clearBtn = qs('btn-econ-clear');
+    const statusNote = qs('econ-status-note');
+    const verifiedErr = qs('econ-verified-error');
+    const costErr = qs('econ-cost-error');
+
+    qs('econ-summary-count').textContent = 'Optional planning tool (' + formatInt(eligibleCount) + ' eligible)';
+    qs('econ-eligible-count').textContent = formatInt(eligibleCount);
+
+    const noEligible = eligibleCount === 0;
+    verifiedInput.disabled = noEligible;
+    costInput.disabled = noEligible;
+    verifiedInput.placeholder = noEligible ? '0 eligible channels' : 'Whole number, 1 to ' + eligibleCount;
+    costInput.placeholder = noEligible ? '0 eligible channels' : 'Leave blank or enter USD';
+
+    if (noEligible) {
+      verifiedInput.value = '';
+      costInput.value = '';
+    }
+
+    const hasAnyValue = verifiedInput.value !== '' || costInput.value !== '';
+    clearBtn.disabled = noEligible || !hasAnyValue;
+
+    const econ = core.estimateVerifiedContactEconomics({
+      eligibleChannelCount: eligibleCount,
+      verifiedContactsRaw: verifiedInput.value,
+      thirdPartyCostRaw: costInput.value
+    });
+
+    if (state.economicsInvalidatedMessage) {
+      statusNote.textContent = state.economicsInvalidatedMessage;
+      statusNote.hidden = false;
+    } else {
+      statusNote.textContent = '';
+      statusNote.hidden = true;
+    }
+
+    if (econ.verifiedError) {
+      verifiedErr.textContent = econ.verifiedError;
+      verifiedErr.hidden = false;
+      verifiedInput.setAttribute('aria-invalid', 'true');
+    } else {
+      verifiedErr.textContent = '';
+      verifiedErr.hidden = true;
+      verifiedInput.removeAttribute('aria-invalid');
+    }
+
+    if (econ.thirdPartyError) {
+      costErr.textContent = econ.thirdPartyError;
+      costErr.hidden = false;
+      costInput.setAttribute('aria-invalid', 'true');
+    } else {
+      costErr.textContent = '';
+      costErr.hidden = true;
+      costInput.removeAttribute('aria-invalid');
+    }
+
+    const pilotUnit = qs('econ-pilot-unit');
+    const pilotDetail = qs('econ-pilot-detail');
+    if (econ.canComputePilot && econ.pilotPerContact) {
+      pilotUnit.textContent = econ.pilotPerContact.formatted;
+      pilotDetail.textContent = econ.pilotFeeFormatted + ' / ' + econ.verifiedCount + ' = '
+        + econ.pilotPerContact.formatted
+        + (econ.pilotPerContact.exact ? ' (exact).' : (econ.pilotPerContact.underOneCent ? ' (under one cent).' : ' (rounded half-up to nearest cent).'));
+    } else {
+      pilotUnit.textContent = 'Not calculated';
+      pilotDetail.textContent = noEligible
+        ? 'No eligible new channels remain; cannot divide without a denominator.'
+        : (econ.verifiedError ? 'Fix the verified contact count above.' : 'Enter hypothetical verified contacts above.');
+    }
+
+    const incUnit = qs('econ-incremental-unit');
+    const incDetail = qs('econ-incremental-detail');
+    if (econ.canComputeIncremental && econ.incrementalPerContact) {
+      incUnit.textContent = econ.incrementalPerContact.formatted;
+      incDetail.textContent = econ.thirdPartyBatchFormatted + ' / ' + econ.verifiedCount + ' = '
+        + econ.incrementalPerContact.formatted
+        + (econ.incrementalPerContact.exact ? ' (exact).' : (econ.incrementalPerContact.underOneCent ? ' (under one cent).' : ' (rounded half-up to nearest cent).'));
+    } else if (noEligible) {
+      incUnit.textContent = 'Not calculated';
+      incDetail.textContent = 'No eligible new channels remain; cannot divide without a denominator.';
+    } else if (!econ.thirdPartyProvided) {
+      incUnit.textContent = 'Not entered';
+      incDetail.textContent = 'Optional. Leave blank if you have no vendor quote yet; blank does not assume $0.';
+    } else if (econ.thirdPartyError) {
+      incUnit.textContent = 'Not calculated';
+      incDetail.textContent = 'Fix the quoted third-party cost above.';
+    } else {
+      incUnit.textContent = 'Not calculated';
+      incDetail.textContent = econ.verifiedError
+        ? 'Fix the verified contact count above.'
+        : 'Enter hypothetical verified contacts above to calculate spend per contact.';
+    }
+
+    qs('econ-combined-note').textContent = econ.summaryMessage;
+  }
+
   function renderSheetsPanel(res) {
     qs('sim-sheet-total').textContent = formatInt(state.simulatedSheetRows.length);
     qs('sheet-tab-count').textContent = formatInt(state.simulatedSheetRows.length);
@@ -344,6 +483,8 @@
       return row.formulaRiskFields.includes('channel_title');
     }).length;
     qs('sim-formula-count').textContent = formatInt(guardedInBatch) + ' (+@)';
+
+    renderEconomicsPanel(res);
 
     const appendTbody = qs('append-preview-tbody');
     clearNode(appendTbody);
@@ -660,6 +801,11 @@
       + plan.summary.skippedExisting + ' skipped as already in Sheet. '
       + 'Total simulated Sheet rows: ' + state.simulatedSheetRows.length + '.';
     qs('sim-last-outcome').textContent = summaryText;
+    clearEconomicsAssumptions(
+      isReplay
+        ? 'Previous planning assumptions were cleared after replaying the batch.'
+        : 'Previous planning assumptions were cleared after the simulated append run.'
+    );
     renderAll(summaryText);
   }
 
@@ -881,8 +1027,31 @@
       state.runHistory = [];
       state.runCounter = 0;
       state.lastBatchSnapshot = null;
+      clearEconomicsAssumptions('Previous planning assumptions were cleared because the simulation was reset.', {
+        forceClearNoticeWhenEmpty: true
+      });
       qs('sim-last-outcome').textContent = 'Simulation reset. Pre-seeded Sheet contains 3 synthetic rows.';
       renderAll('Sheet simulation reset to 3 pre-seeded rows.');
+    });
+
+    // Optional verified-contact planning panel listeners (local memory only; no storage or network)
+    ['econ-verified-input', 'econ-cost-input'].forEach(function (id) {
+      qs(id).addEventListener('input', function () {
+        state.economicsInvalidatedMessage = '';
+        if (state.lastResult) {
+          renderEconomicsPanel(state.lastResult);
+        }
+      });
+    });
+    qs('btn-econ-clear').addEventListener('click', function () {
+      clearEconomicsAssumptions('', { clearNotice: true });
+      if (state.lastResult) {
+        renderEconomicsPanel(state.lastResult);
+      }
+      if (!qs('econ-verified-input').disabled) {
+        qs('econ-verified-input').focus();
+      }
+      announce('Cleared verified-contact planning assumptions.');
     });
 
     // Workflow actions
