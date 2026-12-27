@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.250
+Offline simulation. Synthetic channels. No emails verified.
+28 synthetic search hits resolve to 24 distinct channels.
+
+00:00:04.250 --> 00:00:07.750
+Select US to match only the country recorded on the channel.
+
+00:00:07.750 --> 00:00:10.500
+Open Excluded to see why 18 channels didn’t qualify.
+
+00:00:10.500 --> 00:00:15.167
+Desklight Studio Lab lists Australia, not the US.
+
+00:00:15.167 --> 00:00:19.000
+Balanced pilot restores all countries and 13 matches.
+
+00:00:19.000 --> 00:00:22.500
+13 new rows are ready. Two IDs are already in the Sheet.
+
+00:00:22.500 --> 00:00:25.500
+Check the channel IDs, titles and safety flags before appending.
+
+00:00:25.500 --> 00:00:29.083
+The simulated append takes the Sheet from 3 rows to 16.
+
+00:00:29.083 --> 00:00:34.542
+Replay skips all 13 IDs and adds 0 duplicate rows.
+
+00:00:34.542 --> 00:00:38.000
+Download the n8n workflow JSON. The schedule starts disabled.
+
+00:00:38.000 --> 00:00:40.583
+Page and channel limits bound the search.
+
+00:00:40.583 --> 00:00:44.417
+On failure, the workflow tries to log a redacted error, then stops.
+
+00:00:44.417 --> 00:00:48.750
+This simulated 503 suggests checking for partial writes before rerunning.
+
+00:00:48.750 --> 00:00:53.958
+$150 pilot for up to 100 channels.
+Credited once toward the $450 full engagement.
+
