@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+A better margin can hide a supplier price increase.
+
+00:00:03.500 --> 00:00:09.000
+One unit per matched SKU costs $44.50 before and $42.70 after.
+If selling prices stay the same, margin rises by $1.80.
+
+00:00:09.000 --> 00:00:14.000
+Check A17 before approving the list. Its price rose $3.00.
+The $4.80 drop on F12 more than offsets that increase.
+
+00:00:14.000 --> 00:00:19.000
+D08 has two new prices: $14.00 and $15.50.
+Neither is a unique match, so both totals exclude D08.
+
+00:00:19.000 --> 00:00:22.500
+Choose Printable HTML or download the CSV.
+
+00:00:22.500 --> 00:00:27.000
+Trace F12 to row 6 in the previous list and row 7 in the new list.
+
+00:00:27.000 --> 00:00:34.000
+The $149 Contra report covers two files, up to 5,000 rows each.
+Start with column names and row counts, not confidential files.
+
