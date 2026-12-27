@@ -28,7 +28,7 @@
     <div>
       <p class="eyebrow">Procurement &amp; supplier lists · Free browser sample</p>
       <h1 id="page-title">Compare two supplier price lists in seconds.</h1>
-      <p class="hero-lead">See exact old-to-new price changes, added and removed SKUs, source rows, and unresolved duplicate or blank keys. A fictional sample is precomputed on load so you can inspect the output before pasting your own CSVs.</p>
+      <p class="hero-lead">Spot supplier increases, check the impact on margin and download a printable summary with source rows. Start with the fictional sample or compare your own CSVs.</p>
     </div>
     <aside class="hero-meta" aria-label="Privacy and scope note">
       <p class="trust-line">Runs strictly in your browser. Zero uploads, tracking, or saved history.</p>
@@ -104,6 +104,22 @@
         <h3 id="error-summary-title">Fix these CSV issues before comparing</h3>
         <ul id="error-list"></ul>
       </div>
+
+      <section id="executive" aria-labelledby="executive-title" hidden>
+        <div class="executive-head">
+          <h3 id="executive-title">Executive Discrepancy Summary</h3>
+          <div class="downloads" role="group" aria-label="Download summary with SKU and price details">
+            <button type="button" class="btn-primary" id="export-html" disabled>Printable HTML</button>
+            <button type="button" id="export-csv" disabled>Download CSV</button>
+          </div>
+        </div>
+        <div class="impact">
+          <dl id="impact-values"></dl>
+          <p id="impact-basis"></p>
+          <p id="impact-action"></p>
+        </div>
+        <a id="impact-service" href="#full-service">Larger exports? See Daniel’s US$149 reconciliation service ↓</a>
+      </section>
 
       <dl class="kpi-grid" id="kpi-grid" aria-label="Comparison counts" hidden></dl>
 

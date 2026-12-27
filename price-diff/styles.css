@@ -571,6 +571,58 @@ button:disabled {
   gap: 0.25rem;
 }
 
+.executive-head, .downloads {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.executive-head { justify-content: space-between; }
+.executive-head h3 { margin: 0; }
+.downloads button { padding-inline: .75rem; }
+
+.impact {
+  margin: .75rem 0 .4rem;
+  padding: .9rem 1rem;
+  background: var(--surface);
+  border-radius: .45rem;
+  overflow-wrap: anywhere;
+}
+
+#impact-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.65fr;
+  gap: .75rem;
+  margin: 0 0 .6rem;
+}
+
+#impact-values dt {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+#impact-values dd {
+  margin: 0;
+  font: bold 1.35rem/1.35 var(--font-serif);
+  font-variant-numeric: tabular-nums;
+}
+
+#impact-values[data-tone="favorable"] div:last-child dd { color: var(--dec-ink); }
+#impact-values[data-tone="adverse"] div:last-child dd { color: var(--inc-ink); }
+.impact p { margin: .35rem 0 0; font-size: .84rem; }
+#impact-basis { color: var(--muted); }
+#impact-action { font-weight: 650; }
+#impact-service { display: inline-block; margin-bottom: 1rem; font-size: .85rem; font-weight: 650; }
+
+@media (max-width: 44rem) {
+  #impact-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #impact-values div:last-child { grid-column: 1 / -1; }
+  .downloads { width: 100%; }
+  .downloads button { flex: 1; }
+}
+
 /* KPI grid */
 .kpi-grid {
   display: grid;
@@ -1159,6 +1211,43 @@ footer {
     flex-direction: column;
     gap: 0.1rem;
   }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101916;
+    --panel: #192622;
+    --surface: #23352f;
+    --feature: #284338;
+    --ink: #f4f6ef;
+    --muted: #becfc7;
+    --line: #486357;
+    --control-line: #91aa9c;
+    --accent: #9ce5c0;
+    --accent-hover: #c1f5d9;
+    --button-text: #10251c;
+    --focus: #ffd28e;
+    --neu-ink: var(--muted);
+    --neu-bg: var(--surface);
+    --neu-line: var(--line);
+    --inc-ink: #ffb59e;
+    --inc-bg: #412620;
+    --dec-ink: #a4eac5;
+    --dec-bg: #1d392f;
+    --add-ink: #afdafa;
+    --add-bg: #213746;
+    --exc-ink: #ffda96;
+    --exc-bg: #40311c;
+    --rem-ink: #ffb8b8;
+    --rem-bg: #412727;
+    --err-ink: var(--rem-ink);
+    --err-bg: var(--rem-bg);
+  }
+
+  textarea, textarea[aria-invalid="true"], .table-wrap,
+  .responsive-table tbody tr[class] { background: var(--panel); }
+  .responsive-table tbody tr td { border-color: var(--line); }
 }
 
 @media (pointer: coarse), (max-width: 820px) {

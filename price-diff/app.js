@@ -20,6 +20,9 @@
   const clearBtn = byId('clear-btn');
   const copyBtn = byId('copy-summary-btn');
   const copyStatus = byId('copy-status');
+  const executive = byId('executive');
+  const htmlBtn = byId('export-html');
+  const csvBtn = byId('export-csv');
 
   const reportSection = byId('report-panel');
   const modeBadge = byId('mode-badge');
@@ -92,6 +95,11 @@
 
   function clearReportOutputs() {
     currentReport = null;
+    executive.hidden = true;
+    htmlBtn.disabled = csvBtn.disabled = true;
+    byId('impact-values').replaceChildren();
+    byId('impact-basis').textContent = '';
+    byId('impact-action').textContent = '';
     currentSummaryText = '';
     copyBtn.disabled = true;
     copyStatus.textContent = '';
@@ -210,6 +218,148 @@
     return td;
   }
 
+  const basis = 'One unit per SKU, unique matches only. With selling prices unchanged, margin change equals cost before minus cost after. Not a sales forecast.';
+  const exclusions = 'Added, removed, duplicate and blank keys are excluded from both cost totals and margin.';
+
+  function marginImpact(report) {
+    const c = report.counts;
+    if (!c.matchedSkus) {
+      return { values: ['N/A', 'N/A', 'Not measurable'], tone: 'neutral',
+        action: 'No unique matches. Check exact SKU spelling and resolve missing or repeated keys before comparing costs.' };
+    }
+    let before = 0n;
+    let after = 0n;
+    let increases = 0n;
+    for (const row of report.comparisonRows) {
+      if (row.deltaCents === null) continue;
+      before += row.oldCents;
+      after += row.newCents;
+      if (row.deltaCents > 0n) increases += row.deltaCents;
+    }
+    const gain = before - after;
+    const tone = gain > 0n ? 'favorable' : gain < 0n ? 'adverse' : 'flat';
+    const action = increases > 0n
+      ? `Review ${engine.formatCents(increases)} in increases before approval. Reductions total ${engine.formatCents(increases + gain)}.`
+      : gain > 0n ? 'Confirm the lower costs on your next invoice.' : 'No matched prices changed.';
+    return {
+      values: [engine.formatCents(before), engine.formatCents(after), `${engine.formatSignedCents(gain)} ${tone}`],
+      tone, action,
+    };
+  }
+
+  const labels = ['Cost before', 'Cost after', 'Margin change'];
+
+  function renderExecutive(report) {
+    const impact = marginImpact(report);
+    const values = byId('impact-values');
+    values.dataset.tone = impact.tone;
+    labels.forEach((label, index) => {
+      const pair = el('div');
+      pair.append(el('dt', '', label), el('dd', '', impact.values[index]));
+      values.append(pair);
+    });
+    byId('impact-basis').textContent = `${matchesLabel(report.counts)}. ${basis} ${exclusions}`;
+    byId('impact-action').textContent = impact.action;
+    executive.hidden = false;
+    htmlBtn.disabled = csvBtn.disabled = false;
+  }
+
+  // Both formats use the same source references and leave missing amounts empty.
+  function exportRows(report) {
+    const rows = [];
+    for (const r of report.comparisonRows) {
+      rows.push([r.outcomeLabel, r.sku, r.oldCents, r.newCents, r.deltaCents,
+        r.deltaCents === null ? null : -r.deltaCents, r.prevLine, r.newLine]);
+    }
+    for (const issue of report.exceptions) {
+      for (const r of issue.rows) {
+        const prev = r.listId === 'previous';
+        rows.push([issue.typeLabel, issue.sku, prev ? r.priceCents : null, prev ? null : r.priceCents,
+          null, null, prev ? r.lineNumber : null, prev ? null : r.lineNumber]);
+      }
+    }
+    return rows;
+  }
+
+  function matchesLabel(counts) {
+    return `${counts.matchedSkus} matched SKU${counts.matchedSkus === 1 ? '' : 's'}`;
+  }
+
+  function exportNotes(report, impact) {
+    const c = report.counts;
+    return [
+      `Source rows: ${report.accounting.previous.totalDataRows} previous, ${report.accounting.new.totalDataRows} new · ${matchesLabel(c)} · ${c.changed} changed (${c.increased} up, ${c.decreased} down) · ${c.unchanged} unchanged · ${c.added} added · ${c.removed} removed`,
+      `Exception rows: ${c.exceptionRows} · Duplicate keys: ${c.duplicateKeys} (${c.duplicateRows} rows) · Blank keys: ${c.blankRows}.` + (c.exceptionRows ? ' Resolve these before approval.' : ''),
+      basis, exclusions, impact.action,
+      'Amounts in USD. Row numbers refer to source lines including the header. Missing amounts are not zero.',
+    ];
+  }
+
+  const headers = ['Outcome', 'SKU', 'Before', 'After', 'Cost change', 'Margin change', 'Prev row', 'New row'];
+
+  function csvSummary(title, impact, notes, rows) {
+    function quote(value) {
+      if (value === null) return '""';
+      if (typeof value === 'bigint') return engine.formatCents(value).replace(/[$,]/g, '');
+      let text = String(value);
+      // Quote delimiters separately from neutralizing spreadsheet formula triggers.
+      if (/^[\s\p{Cf}]*[=+@＠＝＋－-]|^[\t\r\n']|^0\d/u.test(text)) text = "'" + text;
+      return '"' + text.replaceAll('"', '""') + '"';
+    }
+    const records = [
+      ['Section', 'Summary', ...headers],
+      ['Report', title],
+      ...labels.map((label, i) => [label, impact.values[i]]),
+      ...notes.map(note => ['Note', note]),
+      ...rows.map(row => ['Detail', '', ...row]),
+    ];
+    return '\uFEFF' + records.map(row => row.map(quote).join(',') + ','.repeat(records[0].length - row.length)).join('\r\n') + '\r\n';
+  }
+
+  function printableSummary(title, impact, notes, rows) {
+    const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const cells = rows.map(row => '<tr>' + row.map((value, i) => {
+      const text = value === null ? 'N/A' : typeof value === 'bigint' ? engine.formatCents(value)
+        : i === 1 ? displaySku(value) || '(Blank SKU)' : value;
+      return `<td data-label="${headers[i]}">${escape(text)}</td>`;
+    }).join('') + '</tr>').join('');
+    return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>${escape(title)}</title><style>
+body{margin:2rem auto;padding:0 4%;max-width:65rem;color:#182c27;font:15px/1.45 system-ui;overflow-wrap:anywhere}
+h1{font: bold 2em Georgia;border-top:4px solid;padding-top:.5em}dl{display:flex;flex-wrap:wrap;gap:1em;background:#eef2ec;padding:1em}
+dl div{flex:1 1 10em}dd{margin:0;font-size:1.35em;font-weight:bold}section{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.88em;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #bac9c1;padding:.55em;text-align:right}
+th:nth-child(-n+2),td:nth-child(-n+2){text-align:left;white-space:pre-wrap}tr{break-inside:avoid}caption{text-align:left;font-weight:bold;font-size:1.2em}
+@media screen and (max-width:48rem){
+thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+table,caption,tbody,tr{display:block}tr{margin-top:1em;border-top:2px solid}
+td,td:nth-child(-n+2){display:grid;grid-template-columns:8em minmax(0,1fr);gap:.5em;text-align:right}
+td:before{content:attr(data-label);font-weight:bold;text-align:left}}
+@media print{body{margin:0;padding:0;font-size:10pt}section{overflow:visible}table{table-layout:fixed}td,th{padding:.35em}thead{display:table-header-group}}
+</style></head><body><main><strong>Price Diff · Daniel Vazquez</strong><h1>${escape(title)}</h1>
+<dl>${labels.map((label, i) => `<div><dt>${label}</dt><dd>${escape(impact.values[i])}</dd></div>`).join('')}</dl>
+${notes.map(note => `<p>${escape(note)}</p>`).join('')}
+<section aria-label="Source detail"><table><caption>Price changes and exceptions</caption>
+<thead><tr>${headers.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></section>
+</main></body></html>`;
+  }
+
+  function download(format) {
+    if (!currentReport) return;
+    const mode = currentIsSample ? 'sample' : 'custom';
+    const title = `Executive Discrepancy Summary · ${currentIsSample ? 'Fictional sample' : 'Custom CSVs'}`;
+    const impact = marginImpact(currentReport);
+    const serialize = format === 'csv' ? csvSummary : printableSummary;
+    const content = serialize(title, impact, exportNotes(currentReport, impact), exportRows(currentReport));
+    const link = el('a');
+    link.download = `price-diff-${mode}-summary.${format}`;
+    link.href = URL.createObjectURL(new Blob([content], { type: `text/${format};charset=utf-8` }));
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  }
+
   function renderReport(report, isSample) {
     clearErrorBanner();
     clearListErrors();
@@ -218,6 +368,7 @@
     currentReport = report;
     currentIsSample = isSample;
     currentSummaryText = engine.buildAggregateSummary(report, isSample);
+    renderExecutive(report);
 
     reportSection.dataset.state = 'ready';
     setModeBadge(
@@ -600,7 +751,9 @@
     handleFileSelect(newFile, newInput, newFileMeta, 'new', 'New list')
   );
 
-  compareBtn.addEventListener('click', () => runComparison(false));
+  compareBtn.addEventListener('click', () => runComparison(currentIsSample));
+  htmlBtn.addEventListener('click', () => download('html'));
+  csvBtn.addEventListener('click', () => download('csv'));
   sampleBtn.addEventListener('click', loadSample);
   clearBtn.addEventListener('click', clearAll);
   copyBtn.addEventListener('click', copySummary);
