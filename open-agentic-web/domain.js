@@ -35,39 +35,51 @@ export function discover(profile) {
   if (!profile.name.trim()) throw Error("Name cannot be blank");
   return {name:profile.name.trim(),url:url.href,language:profile.language,mobile:profile.mobile,clearCTA:profile.clearCTA,formAction:profile.formAction,source:"User supplied snapshot or synthetic fixture",networkRequests:0};
 }
-export function formStatus(action, base) {
+function isPlaceholderHost(hostname) {
+  return /(?:^|\.)(example\.(com|org|net)|your-?domain(?:\.[\w-]+)?|placeholder)$/i.test(hostname.toLowerCase().replace(/\.$/,""));
+}
+function classifyFormAction(action, base) {
   const value = action.trim();
-  if (!value) return "UNKNOWN_JS";
-  if (value.startsWith("#") || /^javascript:\s*(?:void\b|;?\s*$)/i.test(value)) return "BROKEN";
-  if (/^javascript:/i.test(value)) return "UNKNOWN_JS";
+  if (!value) return {status:"UNKNOWN_JS",placeholderHost:false};
+  if (value.startsWith("#") || /^javascript:\s*(?:void\b|;?\s*$)/i.test(value)) return {status:"BROKEN",placeholderHost:false};
+  if (/^javascript:/i.test(value)) return {status:"UNKNOWN_JS",placeholderHost:false};
   if (/^mailto:/i.test(value)) {
     try {
       const addresses=decodeURIComponent(value.slice(7).split("?")[0]).split(",");
-      return addresses.every(address=>{
+      let placeholderHost=false;
+      const valid=addresses.every(address=>{
         const parts=address.split("@");
-        return parts.length===2 && /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(parts[0]) &&
-          !/^test$|^\.|\.\.|\.$/i.test(parts[0]) &&
-          !/(?:^|\.)(example\.(com|org|net)|your-?domain(?:\.[\w-]+)?|placeholder)$/.test(parts[1]) &&
-          !!publicUrl("https://"+parts[1]);
-      })?"WORKING_HANDLER":"BROKEN";
-    } catch { return "BROKEN"; }
+        if (parts.length!==2 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(parts[0]) ||
+            /^test$|^\.|\.\.|\.$/i.test(parts[0])) return false;
+        const host=publicUrl("https://"+parts[1]).hostname;
+        if (isPlaceholderHost(host)) { placeholderHost=true; return false; }
+        return true;
+      });
+      return {status:valid?"WORKING_HANDLER":"BROKEN",placeholderHost};
+    } catch { return {status:"BROKEN",placeholderHost:false}; }
   }
   if (/[\s<>{}\\]/.test(value) || /%(?![\da-f]{2})/i.test(value) ||
       /^\/{3}/.test(value) || /^https?:(?!\/\/[^/])/i.test(value) ||
-      /^(?:\.?\/)?(?:placeholder|your[-_]?form[-_]?endpoint|your[-_]?endpoint|change[-_]?me)\/?$/i.test(value.split(/[?#]/)[0])) return "BROKEN";
+      /^(?:\.?\/)?(?:placeholder|your[-_]?form[-_]?endpoint|your[-_]?endpoint|change[-_]?me)\/?$/i.test(value.split(/[?#]/)[0])) return {status:"BROKEN",placeholderHost:false};
   try {
     const url = publicUrl(new URL(value,base).href);
-    if (/(?:^|\.)(example\.(com|org|net)|your-?domain(?:\.[\w-]+)?|placeholder)$/.test(url.hostname)) return "BROKEN";
-    return "WORKING_HANDLER";
-  } catch { return "BROKEN"; }
+    if (isPlaceholderHost(url.hostname)) return {status:"BROKEN",placeholderHost:true};
+    return {status:"WORKING_HANDLER",placeholderHost:false};
+  } catch { return {status:"BROKEN",placeholderHost:false}; }
+}
+export function formStatus(action, base) {
+  return classifyFormAction(action,base).status;
 }
 export function audit(profile) {
-  const status = formStatus(profile.formAction,profile.url);
+  const {status,placeholderHost} = classifyFormAction(profile.formAction,profile.url);
   const gaps = [];
   if (!profile.mobile) gaps.push("Improve mobile layout");
   if (!profile.clearCTA) gaps.push("Clarify booking call to action");
   if (status !== "WORKING_HANDLER") gaps.push("Verify form submission with owner");
-  return {status,score:gaps.length,improvements:gaps,evidence:"Static supplied fields only. Handler presence is not delivery verification."};
+  const evidence = placeholderHost
+    ? "Static supplied fields only. Handler presence is not delivery verification. Resolved form action uses a placeholder host, so it is classified as BROKEN."
+    : "Static supplied fields only. Handler presence is not delivery verification.";
+  return {status,score:gaps.length,improvements:gaps,evidence};
 }
 export async function digest(value) {
   const bytes = await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
@@ -91,8 +103,10 @@ export function budgetDecision(existing,count,outage=false) {
 }
 export function bookingRecord({id,tenantHash,day,profile,trigger,outage,auditResult,existing}) {
   const attempt = (existing?.attempt || 0)+1;
+  const now = new Date().toISOString();
   return {id,tenantHash,day,profile,trigger,audit:auditResult,attempt,
-    createdAt:existing?.createdAt || new Date().toISOString(),
+    createdAt:existing?.createdAt || now,
+    updatedAt:now,
     status:outage ? "DEAD_LETTER" : "HUMAN_HANDOFF",
     cost:0,delivery:"Local simulation only",...dispatchMessage(profile,auditResult)};
 }

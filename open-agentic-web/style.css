@@ -24,6 +24,9 @@
 #trace li{padding:9px 0}
 #trace strong{display:block;color:var(--accent);text-transform:capitalize;font-size:12px}
 #trace p{margin:3px 0 0}
+.panel[data-stale="true"]{border-color:var(--warn)}
+.stale-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--warn);background:var(--soft);color:var(--ink);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.stale-note[hidden]{display:none}
 #trace:focus-visible,#work-heading:focus-visible,#receipt-heading:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 #work-heading,#receipt-heading{scroll-margin-top:16px}
 #assistant-status button{margin-left:10px;padding:6px 12px;font-size:13px}
@@ -76,4 +79,7 @@
 @media(pointer:coarse),(max-width:820px){
   .wordmark,nav a,.network-heading a,.graph-controls a,footer a{display:inline-flex;align-items:center;min-height:44px}
   .network-heading p,footer span:has(a){line-height:1.35}
+  #agent-app button,#agent-app select,#agent-app input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]){min-height:44px}
+  #agent-app summary{display:list-item;min-height:44px;padding-block:10px;line-height:1.4}
+  #agent-app .ns-key-help>a,#agent-app .ns-openrouter-key a,#agent-app .ns-otari-key a{display:inline-flex;align-items:center;min-height:44px}
 }
