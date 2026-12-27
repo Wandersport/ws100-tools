@@ -297,13 +297,24 @@
 
   const headers = ['Outcome', 'SKU', 'Before', 'After', 'Cost change', 'Margin change', 'Prev row', 'New row'];
 
+  function spreadsheetLikeSku(sku) {
+    // Inspect past whitespace and invisible formatting without changing the source key.
+    const key = sku.replace(/^[\s\p{Cf}]+/u, '');
+    if (/^[\t\r\n]/.test(sku) || /^['=+@＠＝＋－−-]|^0\d/.test(key)) return true;
+    if (/^(?:true|false)[\s\p{Cf}]*$/iu.test(key)) return true;
+    // Numeric punctuation covers grouped amounts, fractions, dates and clock times.
+    return /^(?:\p{Sc}\s*|\()?[.,]?\d[\d.,:/%()\s\p{Cf}\p{Sc}-]*$/u.test(key)
+      || /^(?:\d+(?:[.,]\d*)?|[.,]\d+)e[+-]?\d+%?[\s\p{Cf}]*$/iu.test(key)
+      || /^\d[\d.:/\s-]*(?:am|pm|t\d[\d.:+-]*z?)[\s\p{Cf}]*$/iu.test(key);
+  }
+
   function csvSummary(title, impact, notes, rows) {
-    function quote(value) {
+    function quote(value, column) {
       if (value === null) return '""';
       if (typeof value === 'bigint') return engine.formatCents(value).replace(/[$,]/g, '');
       let text = String(value);
-      // Quote delimiters separately from neutralizing spreadsheet formula triggers.
-      if (/^[\s\p{Cf}]*[=+@＠＝＋－-]|^[\t\r\n']|^0\d/u.test(text)) text = "'" + text;
+      // Escape literal leading apostrophes too, so protected keys cannot collide.
+      if (column === 3 ? spreadsheetLikeSku(text) : /^[=+@-]/.test(text)) text = "'" + text;
       return '"' + text.replaceAll('"', '""') + '"';
     }
     const records = [
@@ -311,6 +322,7 @@
       ['Report', title],
       ...labels.map((label, i) => [label, impact.values[i]]),
       ...notes.map(note => ['Note', note]),
+      ['Note', byId('csv-import-note').textContent],
       ...rows.map(row => ['Detail', '', ...row]),
     ];
     return '\uFEFF' + records.map(row => row.map(quote).join(',') + ','.repeat(records[0].length - row.length)).join('\r\n') + '\r\n';
