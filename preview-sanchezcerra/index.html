@@ -85,8 +85,8 @@ html{scroll-padding-bottom:6rem}
   </style>
 </head>
 <body>
-  <p class="ribbon">Propuesta privada de captación y rediseño — preparada por Daniel</p>
   <header>
+    <p class="ribbon">Propuesta privada de captación y rediseño, preparada por Daniel</p>
     <div class="wrap nav">
       <div class="brand">
         <span class="mark" aria-hidden="true">AC</span>
@@ -158,7 +158,8 @@ html{scroll-padding-bottom:6rem}
             <div class="result">
               <p id="summary" role="status">Tu selección aparecerá aquí.</p>
               <div class="actions">
-                <a class="button" id="contact-action" data-whatsapp="https://wa.me/34616327054" hidden>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+                <a class="button" id="contact-action" data-whatsapp="https://wa.me/34616327054" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+                <button class="button secondary" id="reset-selection" type="button" hidden>Reiniciar</button>
               </div>
             </div>
         </div>
@@ -180,8 +181,8 @@ html{scroll-padding-bottom:6rem}
           <div>
             <h3>Consultas</h3>
             <a href="tel:+34918196763">Fijo · 918 196 763</a>
-            <a href="https://wa.me/34616327054">WhatsApp · 616 327 054</a>
-            <a href="https://wa.me/34627983979">WhatsApp · 627 983 979</a>
+            <a href="https://wa.me/34616327054" target="_blank" rel="noopener noreferrer">WhatsApp · 616 327 054</a>
+            <a href="https://wa.me/34627983979" target="_blank" rel="noopener noreferrer">WhatsApp · 627 983 979</a>
           </div>
         </div>
       </section>
@@ -195,6 +196,7 @@ const summary = document.querySelector('#summary');
 const brief = document.querySelector('#brief');
 const copy = document.querySelector('#copy-brief');
 const copyStatus = document.querySelector('#copy-status');
+const resetBtn = document.querySelector('#reset-selection');
 
 function updateConsultation() {
   const topic = document.querySelector('input[name="topic"]:checked')?.value;
@@ -202,6 +204,7 @@ function updateConsultation() {
   const ready = Boolean(topic && time);
 
   contact.hidden = !ready;
+  if (resetBtn) resetBtn.hidden = !(topic || time);
   if (brief) {
     brief.hidden = !ready;
     copy.hidden = !ready;
@@ -227,6 +230,13 @@ function updateConsultation() {
 }
 
 document.querySelector('.form-area').addEventListener('change', updateConsultation);
+if (resetBtn) {
+  resetBtn.addEventListener('click', () => {
+    document.querySelectorAll('.form-area input[type="radio"]').forEach(r => { r.checked = false; });
+    updateConsultation();
+  });
+}
+window.addEventListener('pageshow', updateConsultation);
 
 if (copy) {
   copy.addEventListener('click', async () => {

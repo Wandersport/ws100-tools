@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f7f3eb">
+  <link rel="icon" href="data:,">
   <title>Dental Care La Moraleja | Propuesta privada</title>
   <style>
     :root {
@@ -24,10 +25,11 @@
     *, *::before, *::after { box-sizing: border-box; }
     body, h1, h2, h3, p, figure { margin: 0; }
     a { color: inherit; text-underline-offset: .23em; }
-    a:focus-visible, input:focus-visible + span {
+    a:focus-visible, button:focus-visible, input:focus-visible + span {
       outline: 2px solid #9a682e;
       outline-offset: 4px;
     }
+    [hidden] { display: none !important; }
     .wrap { width: min(100% - 3rem, 76rem); margin-inline: auto; }
     .ribbon {
       padding: .55rem 1rem;
@@ -119,6 +121,17 @@
     .button[aria-disabled="true"] { background: #dfd6c9; color: #4e463c; cursor: default; }
     .direct { font-size: .82rem; font-weight: 650; }
     .button:hover[href] { background: #263d52; }
+    .reset {
+      min-height: 2.9rem;
+      padding: .5rem .85rem;
+      border: 1px solid #8b6631;
+      border-radius: .2rem;
+      background: transparent;
+      color: var(--navy);
+      font: 600 .82rem/1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .reset:hover { background: #efe6d8; }
     .help { margin-top: .55rem; min-height: 1.25em; font-size: .75rem; color: var(--muted); }
     .art {
       overflow: hidden;
@@ -163,8 +176,8 @@
   </style>
 </head>
 <body>
-  <p class="ribbon">Propuesta privada de rescate web y captación — preparada por Daniel</p>
   <header>
+    <p class="ribbon">Propuesta privada de rescate web y captación, preparada por Daniel</p>
     <div class="wrap">
       <div class="brand">
         <span class="monogram" aria-hidden="true">DC</span>
@@ -199,10 +212,11 @@
             </div>
           </fieldset>
           <div class="actions">
-            <a class="button" id="booking-link" role="link" aria-disabled="true" aria-describedby="booking-help">Abrir WhatsApp <span aria-hidden="true">↗</span></a>
-            <a class="direct" href="https://wa.me/34675655139">675 65 51 39</a>
+            <a class="button" id="booking-link" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer" aria-describedby="booking-help">Abrir WhatsApp <span aria-hidden="true">↗</span></a>
+            <button class="reset" id="booking-reset" type="reset" hidden>Reiniciar</button>
+            <a class="direct" href="https://wa.me/34675655139" target="_blank" rel="noopener noreferrer">675 65 51 39</a>
           </div>
-          <p class="help" id="booking-help">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
+          <p class="help" id="booking-help" role="status">Revisa el mensaje en WhatsApp antes de enviarlo.</p>
         </form>
       </div>
 
@@ -319,16 +333,26 @@
   <script>
     const bookingForm = document.querySelector('.booking');
     const bookingLink = document.querySelector('#booking-link');
+    const bookingReset = document.querySelector('#booking-reset');
+    const bookingHelp = document.querySelector('#booking-help');
     const whatsappUrl = 'https://wa.me/34675655139';
 
     function updateBookingLink() {
       const fields = new FormData(bookingForm);
       const treatment = fields.get('motivo');
       const time = fields.get('franja');
+      const hasAny = Boolean(treatment || time);
+
+      if (bookingReset) bookingReset.hidden = !hasAny;
 
       if (!treatment || !time) {
         bookingLink.removeAttribute('href');
         bookingLink.setAttribute('aria-disabled', 'true');
+        if (bookingHelp) {
+          bookingHelp.textContent = hasAny
+            ? 'Elige el otro campo para preparar tu mensaje de WhatsApp.'
+            : 'Revisa el mensaje en WhatsApp antes de enviarlo.';
+        }
         return;
       }
 
@@ -336,9 +360,16 @@
         + 'Motivo: ' + treatment + '. Franja preferida: ' + time + '. Gracias.';
       bookingLink.href = whatsappUrl + '?text=' + encodeURIComponent(message);
       bookingLink.removeAttribute('aria-disabled');
+      if (bookingHelp) {
+        bookingHelp.textContent = 'Listo (' + treatment + ' · ' + time + '). Revisa el mensaje en WhatsApp antes de enviarlo.';
+      }
     }
 
     bookingForm.addEventListener('change', updateBookingLink);
+    bookingForm.addEventListener('reset', () => {
+      bookingForm.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
+      updateBookingLink();
+    });
     bookingForm.addEventListener('submit', event => event.preventDefault());
     window.addEventListener('pageshow', updateBookingLink);
     updateBookingLink();

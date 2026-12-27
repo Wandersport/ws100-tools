@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:,">
   <title>José Ángel Barrero · Abogado en Las Rozas y Marbella</title>
   <style>
     :root{color-scheme:dark;--ink:#172127;--deep:#10191e;--ivory:#f6f0e3;--soft:#cfcac0;--gold:#e5c185;--line:#58605b;font-family:system-ui,sans-serif}
@@ -45,6 +46,10 @@
     .action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .85rem;background:var(--gold);color:var(--deep);font-size:.8rem;font-weight:750;text-decoration:none;text-align:center}
     .action:hover{background:#ffdfa8}
     .action[aria-disabled=true]{background:#354045;color:#d0cbc0;cursor:default}
+    .handoff-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .reset{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .8rem;background:transparent;color:var(--ivory);border:1px solid #8e7755;font:600 .78rem/1.2 system-ui,sans-serif;cursor:pointer}
+    .reset:hover{border-color:var(--gold);color:#ffe4b6}
+    [hidden]{display:none!important}
     .handoff small{display:block;max-width:27ch;margin-top:.35rem;color:var(--soft);font-size:.69rem}
     .practice{padding-block:3rem}
     .grid{display:grid;gap:1px;background:#a9a197;border:1px solid #a9a197;margin-top:1.1rem}
@@ -70,8 +75,8 @@
   </style>
 </head>
 <body>
-  <p class="ribbon">Propuesta privada de rediseño y captación — preparada por Daniel</p>
   <header>
+    <p class="ribbon">Propuesta privada de rediseño y captación, preparada por Daniel</p>
     <div class="wrap bar">
       <a class="brand" href="#inicio"><span class="seal" aria-hidden="true">B</span><span><strong>José Ángel Barrero</strong><small>Abogado</small></span></a>
       <a class="call" href="tel:+34916373761">Llamar · 91 637 37 61</a>
@@ -152,8 +157,11 @@
           </div>
         </fieldset>
         <div class="handoff">
-          <a class="action" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer" id="abrir" aria-describedby="ayuda">Abrir en WhatsApp <span aria-hidden="true">&nbsp;↗</span></a>
-          <small id="ayuda">Revisa y envía el mensaje desde WhatsApp.</small>
+          <div class="handoff-actions">
+            <a class="action" role="link" aria-disabled="true" target="_blank" rel="noopener noreferrer" id="abrir" aria-describedby="ayuda">Abrir en WhatsApp <span aria-hidden="true">&nbsp;↗</span></a>
+            <button class="reset" type="reset" id="limpiar" hidden>Reiniciar</button>
+          </div>
+          <small id="ayuda" role="status">Revisa y envía el mensaje desde WhatsApp.</small>
         </div>
       </form>
     </section>
@@ -179,15 +187,25 @@
   <script>
     const form = document.querySelector('form');
     const whatsapp = document.querySelector('#abrir');
+    const limpiar = document.querySelector('#limpiar');
+    const ayuda = document.querySelector('#ayuda');
 
     function prepareMessage() {
       const fields = new FormData(form);
       const area = fields.get('area');
       const contact = fields.get('contacto');
+      const hasAny = Boolean(area || contact);
+
+      if (limpiar) limpiar.hidden = !hasAny;
 
       if (!area || !contact) {
         whatsapp.removeAttribute('href');
         whatsapp.setAttribute('aria-disabled', 'true');
+        if (ayuda) {
+          ayuda.textContent = hasAny
+            ? 'Elige la opción pendiente para activar WhatsApp.'
+            : 'Revisa y envía el mensaje desde WhatsApp.';
+        }
         return;
       }
 
@@ -195,10 +213,19 @@
         area + '. ¿Podría responderme por ' + contact + '? Gracias.';
       whatsapp.href = 'https://wa.me/34649926973?text=' + encodeURIComponent(message);
       whatsapp.removeAttribute('aria-disabled');
+      if (ayuda) {
+        ayuda.textContent = 'Listo (' + area + ' · ' + contact + '). Revisa y envía el mensaje desde WhatsApp.';
+      }
     }
 
     form.addEventListener('change', prepareMessage);
+    form.addEventListener('reset', () => {
+      form.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
+      prepareMessage();
+    });
+    form.addEventListener('submit', event => event.preventDefault());
     window.addEventListener('pageshow', prepareMessage);
+    prepareMessage();
   </script>
 </body>
 </html>

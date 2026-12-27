@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>PG Despacho de Abogados | Calle Bronce 25, Madrid</title>
+  <meta name="description" content="PG Despacho de Abogados en Calle Bronce 25, 4ºD, 28045 Madrid. Alejandro Galán, Pedro Galán y Gloria Galán. Contacto directo y consulta inicial por WhatsApp o teléfono.">
+  <meta name="theme-color" content="#101820">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101820'/%3E%3Cpath d='M10 10h44v44H10z' fill='none' stroke='%23D4A36A' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23F2EFE9'%3EPG%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #101820;
+      --bg-elev: #17222d;
+      --bg-deep: #0b1117;
+      --paper: #f4efe6;
+      --paper-ink: #141c24;
+      --ink: #f2efe9;
+      --ink-muted: #c0c8d0;
+      --bronze: #d4a36a;
+      --bronze-strong: #e3b884;
+      --bronze-dim: rgba(212, 163, 106, 0.34);
+      --line: rgba(242, 239, 233, 0.16);
+      --focus: #6bc4e8;
+      --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+      --sans: "Helvetica Neue", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --max: 1200px;
+      --gutter: clamp(16px, 4vw, 44px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.62;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    svg { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 12px 18px;
+      background: var(--bronze);
+      color: var(--bg-deep);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    .proposal-ribbon {
+      background: var(--bg-deep);
+      color: #d6dde3;
+      font-size: 12px;
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+      text-align: center;
+      padding: 8px var(--gutter);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 20px;
+      padding-block: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--bronze);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--bronze);
+      background: var(--bg-elev);
+    }
+
+    .brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: clamp(16px, 2.2vw, 20px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .brand-loc {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-top: 2px;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 18px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-nav a:hover {
+      color: var(--bronze);
+      border-bottom-color: var(--bronze);
+    }
+
+    .site-nav .nav-tel {
+      color: var(--bg-deep);
+      background: var(--bronze);
+      padding: 8px 14px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      border-bottom: 0;
+    }
+
+    .site-nav .nav-tel:hover {
+      background: var(--bronze-strong);
+      color: var(--bg-deep);
+    }
+
+    /* Full-width dark broadsheet hero */
+    .hero {
+      padding-block: clamp(30px, 5vw, 56px) 0;
+      border-bottom: 1px solid var(--line);
+      background-image:
+        linear-gradient(to right, rgba(242,239,233,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(242,239,233,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px 44px;
+      padding-bottom: clamp(28px, 4.5vw, 44px);
+    }
+
+    @media (min-width: 900px) {
+      .hero-top {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        align-items: end;
+      }
+    }
+
+    .kicker {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5.1vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    h1 span { color: var(--bronze); }
+
+    .hero-side {
+      border-left: 2px solid var(--bronze);
+      padding-left: 18px;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-bronze {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      background: var(--bronze);
+      color: var(--bg-deep);
+      border: 1px solid var(--bronze);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-bronze:hover {
+      background: var(--bronze-strong);
+      border-color: var(--bronze-strong);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--bronze-dim);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bronze);
+      color: var(--bronze);
+    }
+
+    .hero-panorama {
+      border-top: 1px solid var(--bronze-dim);
+      background: var(--bg-deep);
+      padding-top: 8px;
+    }
+
+    .hero-panorama svg {
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(42px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: clamp(24px, 4vw, 38px);
+      max-width: 68ch;
+    }
+
+    h2 {
+      margin: 8px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    /* Team Roster (no stock photos, pure typographic monograms) */
+    .roster {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--bronze-dim);
+      border: 1px solid var(--bronze-dim);
+    }
+
+    @media (min-width: 720px) {
+      .roster {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .roster-card {
+      background: var(--bg-elev);
+      padding: clamp(22px, 3vw, 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .monogram-disc {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--bronze);
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--bronze);
+      background: var(--bg);
+    }
+
+    .roster-name {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .roster-role {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .roster-note {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Two-tap Split Console */
+    .console-section {
+      background: #131d27;
+    }
+
+    .console-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .console-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 32px;
+      }
+    }
+
+    .console-controls {
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      padding: clamp(18px, 3.2vw, 30px);
+    }
+
+    .console-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .console-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .console-steps span[data-active="true"] {
+      color: var(--bronze);
+      font-weight: 700;
+    }
+
+    .link-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--bronze-dim);
+      color: var(--ink-muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      color: var(--bronze);
+      border-color: var(--bronze);
+    }
+
+    .live-banner {
+      margin: 0 0 18px;
+      padding: 10px 14px;
+      background: var(--bg-deep);
+      border-left: 3px solid var(--bronze);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .step-title {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .option-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-row {
+      width: 100%;
+      min-height: 68px;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-align: left;
+      font-family: var(--sans);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .option-row:hover {
+      border-color: var(--bronze);
+      background: #1c2936;
+    }
+
+    .option-row[aria-pressed="true"] {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: var(--bg-deep);
+    }
+
+    .option-row[aria-pressed="true"] .opt-sub {
+      color: #261b0e;
+    }
+
+    .option-row[aria-pressed="true"] .opt-arrow {
+      color: var(--bg-deep);
+    }
+
+    .opt-copy { min-width: 0; }
+
+    .opt-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .opt-arrow {
+      font-size: 18px;
+      color: var(--bronze);
+      flex: 0 0 auto;
+    }
+
+    .chosen-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chosen-tag {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      flex: 1 1 240px;
+      padding: 8px 10px;
+      background: var(--bg-deep);
+      border: 1px solid var(--bronze-dim);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .chosen-tag strong {
+      color: var(--bronze);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .tag-btn {
+      margin-left: auto;
+      min-height: 34px;
+      padding: 2px 10px;
+      border: 1px solid var(--bronze);
+      background: transparent;
+      color: var(--bronze);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tag-btn:hover {
+      background: var(--bronze);
+      color: var(--bg-deep);
+    }
+
+    .control-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* High-contrast Parchment Dispatch Slip */
+    .dispatch-slip {
+      background: var(--paper);
+      color: var(--paper-ink);
+      border: 1px solid #cabaa3;
+      padding: clamp(20px, 3.2vw, 32px);
+    }
+
+    .slip-kicker {
+      margin: 0 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6b4c24;
+    }
+
+    .slip-heading {
+      margin: 0 0 14px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--paper-ink);
+    }
+
+    .slip-rows {
+      border-top: 1px solid #cbbda7;
+      border-bottom: 1px solid #cbbda7;
+      padding-block: 12px;
+      margin-bottom: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .slip-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slip-row dt {
+      font-weight: 700;
+      color: #4f463b;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .slip-row dd {
+      margin: 0;
+      color: var(--paper-ink);
+      font-weight: 500;
+    }
+
+    .slip-message {
+      margin: 0 0 18px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #d4c8b5;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--paper-ink);
+      overflow-wrap: break-word;
+    }
+
+    .slip-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-slip-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 18px;
+      background: #133827;
+      color: #ffffff;
+      border: 1px solid #133827;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-slip-wa:hover {
+      background: #0d271b;
+    }
+
+    .btn-slip-secondary {
+      min-height: 44px;
+      padding: 10px 14px;
+      background: transparent;
+      border: 1px solid #756857;
+      color: var(--paper-ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-slip-secondary:hover {
+      background: #e9e0d2;
+    }
+
+    .slip-pair {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .slip-pair > * {
+      flex: 1 1 120px;
+    }
+
+    .slip-note {
+      margin: 16px 0 0;
+      font-size: 13px;
+      color: #4c463d;
+      line-height: 1.5;
+    }
+
+    .slip-direct {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #cbbda7;
+      font-size: 13.5px;
+      color: #3f382f;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .slip-direct a {
+      color: #102b3d;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 3-step horizontal method */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 760px) {
+      .process-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .process-step {
+      border-top: 2px solid var(--bronze);
+      padding-top: 18px;
+    }
+
+    .process-num {
+      font-family: var(--serif);
+      font-size: 28px;
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .process-step h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .process-step p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 34px 48px;
+      background: var(--bg-deep);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px 28px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: 19px;
+      color: var(--ink);
+      display: block;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+
+    .footer-links a {
+      color: var(--bronze);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding-block: 4px;
+    }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="proposal-ribbon">Propuesta privada de rediseño y captación preparada por Daniel</div>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">PG</span>
+        <span>
+          <span class="brand-name">PG Despacho de Abogados</span>
+          <span class="brand-loc">Calle Bronce 25, 4ºD · 28045 Madrid</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#equipo">Equipo</a>
+        <a href="#proceso">Método</a>
+        <a href="#contacto">Consulta</a>
+        <a class="nav-tel" href="tel:+34645903223">645 903 223</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="container hero-top">
+        <div>
+          <p class="kicker">Asesoramiento jurídico directo · Madrid 28045</p>
+          <h1 id="hero-title">Criterio claro y trato <span>directo</span> para abordar cada consulta</h1>
+        </div>
+        <div class="hero-side">
+          <p class="hero-lead">Despacho integrado por Alejandro Galán, Pedro Galán y Gloria Galán en Calle Bronce 25, 4ºD. Indique en dos pasos el tipo de asunto para preparar su primer contacto.</p>
+          <div class="hero-actions">
+            <a class="btn-bronze" href="#contacto">Iniciar consulta</a>
+            <a class="btn-outline" href="https://wa.me/34645903223" target="_blank" rel="noopener noreferrer">WhatsApp directo</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panorama">
+        <div class="container" style="padding-inline: clamp(0px, 2vw, 24px);">
+          <svg viewBox="0 0 1120 260" role="img" aria-labelledby="svg-bronce-title svg-bronce-desc">
+            <title id="svg-bronce-title">Silueta arquitectónica de hierro y ladrillo inspirada en Madrid 28045</title>
+            <desc id="svg-bronce-desc">Ilustración vectorial horizontal original con arcos de acero remachado, pórticos y alzado modular geométrico inspirado en la arquitectura de la zona de Calle Bronce.</desc>
+            <rect width="1120" height="260" fill="#0B1117"/>
+            <!-- Horizon dusk glow band -->
+            <rect x="0" y="130" width="1120" height="100" fill="#141F2B"/>
+            <line x1="0" y1="226" x2="1120" y2="226" stroke="#D4A36A" stroke-width="1.5"/>
+
+            <!-- Background modular blocks -->
+            <rect x="64" y="68" width="150" height="158" fill="#182430" stroke="#2D3E4F" stroke-width="1"/>
+            <rect x="242" y="96" width="112" height="130" fill="#15202B" stroke="#2D3E4F" stroke-width="1"/>
+            <rect x="760" y="84" width="134" height="142" fill="#15202B" stroke="#2D3E4F" stroke-width="1"/>
+            <rect x="916" y="54" width="144" height="172" fill="#182430" stroke="#2D3E4F" stroke-width="1"/>
+
+            <!-- Subtle amber lit panes -->
+            <g fill="#D4A36A" opacity="0.22">
+              <rect x="86" y="92" width="22" height="32"/><rect x="128" y="92" width="22" height="32"/><rect x="170" y="92" width="22" height="32"/>
+              <rect x="86" y="142" width="22" height="32"/><rect x="170" y="142" width="22" height="32"/>
+              <rect x="940" y="82" width="22" height="30"/><rect x="980" y="82" width="22" height="30"/>
+              <rect x="940" y="130" width="22" height="30"/><rect x="1020" y="130" width="22" height="30"/>
+            </g>
+
+            <!-- Central riveted Madrid cast-iron arch truss -->
+            <path d="M296,226 Q560,28 824,226" fill="none" stroke="#D4A36A" stroke-width="2.4"/>
+            <path d="M326,226 Q560,62 794,226" fill="none" stroke="#D4A36A" stroke-width="1.2" opacity="0.72"/>
+            <!-- Vertical suspension rods -->
+            <g stroke="#8E7552" stroke-width="1" opacity="0.7">
+              <line x1="390" y1="168" x2="390" y2="226"/>
+              <line x1="436" y1="140" x2="436" y2="226"/>
+              <line x1="484" y1="118" x2="484" y2="226"/>
+              <line x1="532" y1="106" x2="532" y2="226"/>
+              <line x1="560" y1="104" x2="560" y2="226"/>
+              <line x1="588" y1="106" x2="588" y2="226"/>
+              <line x1="636" y1="118" x2="636" y2="226"/>
+              <line x1="684" y1="140" x2="684" y2="226"/>
+              <line x1="730" y1="168" x2="730" y2="226"/>
+            </g>
+            <!-- Diagonal truss lacing -->
+            <g stroke="#D4A36A" stroke-width="0.9" opacity="0.55">
+              <line x1="390" y1="168" x2="436" y2="122"/>
+              <line x1="436" y1="140" x2="484" y2="96"/>
+              <line x1="484" y1="118" x2="532" y2="82"/>
+              <line x1="532" y1="106" x2="560" y2="76"/>
+              <line x1="588" y1="106" x2="560" y2="76"/>
+              <line x1="636" y1="118" x2="588" y2="82"/>
+              <line x1="684" y1="140" x2="636" y2="96"/>
+              <line x1="730" y1="168" x2="684" y2="122"/>
+            </g>
+            <!-- Central pavilion arches beneath bridge -->
+            <path d="M470,226 V178 A28,28 0 0,1 526,178 V226" fill="#17222D" stroke="#D4A36A" stroke-width="1.2"/>
+            <path d="M532,226 V170 A28,28 0 0,1 588,170 V226" fill="#1F2D3A" stroke="#D4A36A" stroke-width="1.3"/>
+            <path d="M594,226 V178 A28,28 0 0,1 650,178 V226" fill="#17222D" stroke="#D4A36A" stroke-width="1.2"/>
+            <!-- Small datum ticks -->
+            <text x="64" y="248" font-family="sans-serif" font-size="11" letter-spacing="2.2" fill="#B9C2CB">CALLE BRONCE 25 · 4ºD</text>
+            <text x="1056" y="248" text-anchor="end" font-family="sans-serif" font-size="11" letter-spacing="2.2" fill="#D4A36A">28045 MADRID</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" class="section" aria-labelledby="equipo-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Profesionales del despacho</p>
+          <h2 id="equipo-title">Tres firmas al frente de PG Despacho de Abogados</h2>
+          <p class="section-desc">Atención cercana desde nuestra sede de Calle Bronce 25, 4ºD, con coordinación directa entre los miembros del despacho según la naturaleza de cada consulta.</p>
+        </div>
+
+        <div class="roster">
+          <article class="roster-card">
+            <span class="monogram-disc" aria-hidden="true">AG</span>
+            <h3 class="roster-name">Alejandro Galán</h3>
+            <p class="roster-role">PG Despacho de Abogados</p>
+            <p class="roster-note">Atención y seguimiento directo de consultas en Calle Bronce 25, 4ºD.</p>
+          </article>
+          <article class="roster-card">
+            <span class="monogram-disc" aria-hidden="true">PG</span>
+            <h3 class="roster-name">Pedro Galán</h3>
+            <p class="roster-role">PG Despacho de Abogados</p>
+            <p class="roster-note">Orientación jurídica y coordinación inicial con particulares y empresas.</p>
+          </article>
+          <article class="roster-card">
+            <span class="monogram-disc" aria-hidden="true">GG</span>
+            <h3 class="roster-name">Gloria Galán</h3>
+            <p class="roster-role">PG Despacho de Abogados</p>
+            <p class="roster-note">Atención cercana y análisis ordenado de cada solicitud recibida.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section console-section" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Canal rápido de orientación</p>
+          <h2 id="contacto-title">Configure su primer mensaje al despacho</h2>
+          <p class="section-desc">Elija el motivo general y la modalidad preferida. El borrador se actualiza al instante y solo abre WhatsApp cuando usted pulsa el botón.</p>
+        </div>
+
+        <div class="console-grid" id="wa-widget">
+          <div class="console-controls">
+            <div class="console-bar">
+              <div class="console-steps" role="group" aria-label="Pasos del asistente">
+                <span id="pg-step-ind-1" data-active="true">01. Motivo</span>
+                <span id="pg-step-ind-2" data-active="false">02. Canal</span>
+                <span id="pg-step-ind-3" data-active="false">03. Listo</span>
+              </div>
+              <button type="button" class="link-btn" id="pg-reset-top">Reiniciar</button>
+            </div>
+
+            <p class="live-banner" id="pg-status" role="status" aria-live="polite" aria-atomic="true">Paso 1 de 2: seleccione el motivo general de su consulta.</p>
+
+            <!-- Step 1 -->
+            <div id="pg-step-1" role="group" aria-labelledby="pg-s1-title">
+              <h3 class="step-title" id="pg-s1-title" tabindex="-1">1. ¿Sobre qué asunto desea orientación?</h3>
+              <div class="option-stack">
+                <button type="button" class="option-row" data-reason="civil" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Asunto civil o contractual</span>
+                    <span class="opt-sub">Contratos, obligaciones o acuerdos entre particulares</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-reason="vivienda" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Vivienda, alquiler o inmueble</span>
+                    <span class="opt-sub">Arrendamientos, compraventas o dudas de propiedad</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-reason="familia" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Asunto de familia o herencia</span>
+                    <span class="opt-sub">Primera orientación en cuestiones familiares o sucesorias</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-reason="empresa" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Actividad profesional o empresa</span>
+                    <span class="opt-sub">Consultas ligadas a negocio o relaciones mercantiles</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div id="pg-step-2" role="group" aria-labelledby="pg-s2-title" hidden>
+              <div class="chosen-bar">
+                <span class="chosen-tag">
+                  <strong>Motivo</strong>
+                  <span id="pg-chosen-r"></span>
+                  <button type="button" class="tag-btn" id="pg-edit-r">Cambiar</button>
+                </span>
+              </div>
+              <h3 class="step-title" id="pg-s2-title" tabindex="-1">2. ¿Qué modalidad de contacto prefiere?</h3>
+              <div class="option-stack">
+                <button type="button" class="option-row" data-pref="whatsapp" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Continuar por WhatsApp</span>
+                    <span class="opt-sub">Resumen breve para conocer el siguiente paso</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-pref="llamada" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Devolver llamada telefónica</span>
+                    <span class="opt-sub">Acordar una franja para hablar con el despacho</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-pref="cita" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Solicitar cita en el despacho</span>
+                    <span class="opt-sub">Consultar disponibilidad en Calle Bronce 25, 4ºD</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+                <button type="button" class="option-row" data-pref="valoracion" aria-pressed="false">
+                  <span class="opt-copy">
+                    <span class="opt-title">Primera valoración de enfoque</span>
+                    <span class="opt-sub">Confirmar si el despacho puede atender mi consulta</span>
+                  </span>
+                  <span class="opt-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+              </div>
+              <div class="control-footer">
+                <button type="button" class="link-btn" id="pg-back-1">Volver al motivo</button>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div id="pg-step-3" role="group" aria-labelledby="pg-s3-title" hidden>
+              <div class="chosen-bar">
+                <span class="chosen-tag">
+                  <strong>Motivo</strong>
+                  <span id="pg-final-r"></span>
+                  <button type="button" class="tag-btn" id="pg-edit-r2">Cambiar</button>
+                </span>
+                <span class="chosen-tag">
+                  <strong>Modalidad</strong>
+                  <span id="pg-final-p"></span>
+                  <button type="button" class="tag-btn" id="pg-edit-p2">Cambiar</button>
+                </span>
+              </div>
+              <h3 class="step-title" id="pg-s3-title" tabindex="-1">Selección completa</h3>
+              <p class="section-desc">El borrador adjunto incluye ambas opciones. Revíselo y pulse el botón de WhatsApp solo cuando decida abrir la aplicación.</p>
+              <div class="control-footer">
+                <button type="button" class="link-btn" id="pg-back-2">Cambiar modalidad</button>
+                <button type="button" class="link-btn" id="pg-reset-bottom">Empezar de nuevo</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dispatch-slip" aria-label="Borrador de mensaje para WhatsApp">
+            <p class="slip-kicker">Borrador de mensaje</p>
+            <h3 class="slip-heading" id="pg-slip-heading">Pendiente de sus dos elecciones</h3>
+            <dl class="slip-rows">
+              <div class="slip-row">
+                <dt>Motivo</dt>
+                <dd id="pg-slip-r">Sin seleccionar</dd>
+              </div>
+              <div class="slip-row">
+                <dt>Modalidad</dt>
+                <dd id="pg-slip-p">Sin seleccionar</dd>
+              </div>
+              <div class="slip-row">
+                <dt>Destino</dt>
+                <dd>+34 645 903 223</dd>
+              </div>
+            </dl>
+            <p class="slip-message" id="pg-slip-text">Seleccione un motivo y una modalidad de contacto para generar el mensaje codificado hacia el WhatsApp de PG Despacho de Abogados.</p>
+            <div class="slip-actions">
+              <a class="btn-slip-wa" id="pg-wa-anchor" href="https://wa.me/34645903223" target="_blank" rel="noopener noreferrer">Abrir WhatsApp directo</a>
+              <div class="slip-pair">
+                <button type="button" class="btn-slip-secondary" id="pg-copy-btn" hidden>Copiar mensaje</button>
+                <button type="button" class="btn-slip-secondary" id="pg-reset-slip" hidden>Reiniciar</button>
+              </div>
+            </div>
+            <p class="slip-note">Por su privacidad, evite enviar documentos sensibles, datos bancarios o detalles reservados en el primer mensaje.</p>
+            <div class="slip-direct">
+              <span>Alternativa directa:</span>
+              <a href="tel:+34645903223">Llamar al 645 903 223</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="section" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Primera toma de contacto</p>
+          <h2 id="proceso-title">Cómo se canaliza cada solicitud</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <div class="process-num">01</div>
+            <h3>Selección breve</h3>
+            <p>Indique únicamente la categoría general y el canal preferido, sin formularios largos ni datos sensibles.</p>
+          </article>
+          <article class="process-step">
+            <div class="process-num">02</div>
+            <h3>Revisión manual</h3>
+            <p>Compruebe el texto preparado en la ficha. Usted decide si copiarlo o abrir WhatsApp con un clic.</p>
+          </article>
+          <article class="process-step">
+            <div class="process-num">03</div>
+            <h3>Coordinación directa</h3>
+            <p>El despacho atiende su solicitud por WhatsApp, teléfono o cita previa en Calle Bronce 25, 4ºD.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">PG Despacho de Abogados</span>
+        <span>Calle Bronce 25, 4ºD, 28045 Madrid</span>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+34645903223">Tel. 645 903 223</a>
+        <a href="https://wa.me/34645903223" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+      <span>Alejandro Galán, Pedro Galán y Gloria Galán</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PHONE = "34645903223";
+      var REASONS = {
+        civil: "Asunto civil o contractual",
+        vivienda: "Vivienda, alquiler o inmueble",
+        familia: "Asunto de familia o herencia",
+        empresa: "Actividad profesional o empresa"
+      };
+      var PREFS = {
+        whatsapp: "Continuar por WhatsApp",
+        llamada: "Devolver llamada telefónica",
+        cita: "Solicitar cita en el despacho",
+        valoracion: "Primera valoración de enfoque"
+      };
+
+      var state = { reason: null, pref: null };
+
+      var s1 = document.getElementById("pg-step-1");
+      var s2 = document.getElementById("pg-step-2");
+      var s3 = document.getElementById("pg-step-3");
+      var ind1 = document.getElementById("pg-step-ind-1");
+      var ind2 = document.getElementById("pg-step-ind-2");
+      var ind3 = document.getElementById("pg-step-ind-3");
+      var statusEl = document.getElementById("pg-status");
+      var slipHeading = document.getElementById("pg-slip-heading");
+      var slipR = document.getElementById("pg-slip-r");
+      var slipP = document.getElementById("pg-slip-p");
+      var slipText = document.getElementById("pg-slip-text");
+      var waAnchor = document.getElementById("pg-wa-anchor");
+      var copyBtn = document.getElementById("pg-copy-btn");
+      var resetSlipBtn = document.getElementById("pg-reset-slip");
+      var reasonBtns = document.querySelectorAll("#wa-widget [data-reason]");
+      var prefBtns = document.querySelectorAll("#wa-widget [data-pref]");
+
+      var DEFAULT_TEXT = "Seleccione un motivo y una modalidad de contacto para generar el mensaje codificado hacia el WhatsApp de PG Despacho de Abogados.";
+
+      function buildMessage(rKey, pKey) {
+        return "Hola, PG Despacho de Abogados. Me pongo en contacto para solicitar orientación inicial sobre: " +
+          REASONS[rKey] +
+          ". Modalidad preferida: " +
+          PREFS[pKey] +
+          ". No adjunto documentación ni datos sensibles en este primer mensaje. Un saludo.";
+      }
+
+      function syncButtons() {
+        reasonBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-reason") === state.reason ? "true" : "false");
+        });
+        prefBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-pref") === state.pref ? "true" : "false");
+        });
+      }
+
+      function setView(n, focusId, msg) {
+        s1.hidden = n !== 1;
+        s2.hidden = n !== 2;
+        s3.hidden = n !== 3;
+        ind1.setAttribute("data-active", n === 1 ? "true" : "false");
+        ind2.setAttribute("data-active", n === 2 ? "true" : "false");
+        ind3.setAttribute("data-active", n === 3 ? "true" : "false");
+        statusEl.textContent = msg;
+        if (focusId) {
+          var el = document.getElementById(focusId);
+          if (el) { el.focus({ preventScroll: false }); }
+        }
+      }
+
+      function updateSlip() {
+        slipR.textContent = state.reason ? REASONS[state.reason] : "Sin seleccionar";
+        slipP.textContent = state.pref ? PREFS[state.pref] : "Sin seleccionar";
+
+        if (state.reason && state.pref) {
+          var message = buildMessage(state.reason, state.pref);
+          slipHeading.textContent = "Mensaje preparado para WhatsApp";
+          slipText.textContent = message;
+          waAnchor.setAttribute("href", "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message));
+          waAnchor.textContent = "Abrir WhatsApp con este mensaje";
+          copyBtn.hidden = false;
+          resetSlipBtn.hidden = false;
+          copyBtn.textContent = "Copiar mensaje";
+        } else {
+          slipHeading.textContent = state.reason ? "Falta elegir la modalidad" : "Pendiente de sus dos elecciones";
+          slipText.textContent = DEFAULT_TEXT;
+          waAnchor.setAttribute("href", "https://wa.me/" + PHONE);
+          waAnchor.textContent = "Abrir WhatsApp directo";
+          copyBtn.hidden = true;
+          resetSlipBtn.hidden = true;
+        }
+      }
+
+      function chooseReason(key) {
+        if (!REASONS[key]) { return; }
+        state.reason = key;
+        state.pref = null;
+        syncButtons();
+        document.getElementById("pg-chosen-r").textContent = REASONS[key];
+        updateSlip();
+        setView(2, "pg-s2-title", "Motivo elegido: " + REASONS[key] + ". Paso 2 de 2: seleccione una modalidad de contacto.");
+      }
+
+      function choosePref(key) {
+        if (!state.reason || !PREFS[key]) { return; }
+        state.pref = key;
+        syncButtons();
+        document.getElementById("pg-final-r").textContent = REASONS[state.reason];
+        document.getElementById("pg-final-p").textContent = PREFS[key];
+        updateSlip();
+        setView(3, "pg-s3-title", "Mensaje listo con ambas opciones: " + REASONS[state.reason] + " y " + PREFS[key] + ".");
+      }
+
+      function resetAll() {
+        state.reason = null;
+        state.pref = null;
+        syncButtons();
+        updateSlip();
+        setView(1, "pg-s1-title", "Selección reiniciada. Paso 1 de 2: seleccione el motivo general de su consulta.");
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      reasonBtns.forEach(function (b) {
+        b.addEventListener("click", function () { chooseReason(b.getAttribute("data-reason")); });
+      });
+
+      prefBtns.forEach(function (b) {
+        b.addEventListener("click", function () { choosePref(b.getAttribute("data-pref")); });
+      });
+
+      document.getElementById("pg-edit-r").addEventListener("click", function () {
+        setView(1, "pg-s1-title", "Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
+      });
+      document.getElementById("pg-edit-r2").addEventListener("click", function () {
+        setView(1, "pg-s1-title", "Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
+      });
+      document.getElementById("pg-back-1").addEventListener("click", function () {
+        setView(1, "pg-s1-title", "Paso 1 de 2: seleccione el motivo general de su consulta.");
+      });
+      document.getElementById("pg-edit-p2").addEventListener("click", function () {
+        document.getElementById("pg-chosen-r").textContent = REASONS[state.reason];
+        setView(2, "pg-s2-title", "Editando modalidad para " + REASONS[state.reason] + ".");
+      });
+      document.getElementById("pg-back-2").addEventListener("click", function () {
+        document.getElementById("pg-chosen-r").textContent = REASONS[state.reason];
+        setView(2, "pg-s2-title", "Paso 2 de 2: cambie la modalidad de contacto.");
+      });
+
+      document.getElementById("pg-reset-top").addEventListener("click", resetAll);
+      document.getElementById("pg-reset-bottom").addEventListener("click", resetAll);
+      resetSlipBtn.addEventListener("click", resetAll);
+
+      copyBtn.addEventListener("click", function () {
+        var text = slipText.textContent || "";
+        if (!state.reason || !state.pref || !text) { return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            copyBtn.textContent = "Copiado";
+            statusEl.textContent = "Mensaje copiado al portapapeles.";
+          }).catch(function () {
+            var ok = fallbackCopy(text);
+            copyBtn.textContent = ok ? "Copiado" : "Copia manual";
+            statusEl.textContent = ok ? "Mensaje copiado al portapapeles." : "Puede seleccionar y copiar el mensaje mostrado.";
+          });
+        } else {
+          var ok = fallbackCopy(text);
+          copyBtn.textContent = ok ? "Copiado" : "Copia manual";
+          statusEl.textContent = ok ? "Mensaje copiado al portapapeles." : "Puede seleccionar y copiar el mensaje mostrado.";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
