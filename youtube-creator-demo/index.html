@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Creator Discovery Workbench | Offline n8n Pilot Proof</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f5c5c'/%3E%3Cpath d='M12 9l11 7-11 7z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta name="description" content="Offline interactive proof using synthetic YouTube channel data, transparent filtering, channel ID deduplication, formula-safe Google Sheets append preview, and an importable native n8n workflow.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand-block">
+        <div class="brand-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Offline synthetic preview, zero live API calls</span>
+        </div>
+        <h1 class="brand-title">YouTube Creator Discovery Workbench</h1>
+        <p class="brand-subtitle">
+          Working proof for Daniel's $150 pilot (up to 100 channels, credited toward the $450 full engagement, 5 to 7 working days once scope and access are agreed). No guarantees, no emails scraped, and no personal data collected.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="./youtube-creator-discovery.workflow.json" download="youtube-creator-discovery.workflow.json" id="header-download-workflow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+          </svg>
+          <span>Download n8n JSON</span>
+        </a>
+        <div class="header-meta" aria-label="Reference snapshot details">
+          <span>Reference date: <strong>2026-12-27</strong></span>
+          <span>Dataset: <strong>24 fictional channels</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell">
+      <div class="tablist" role="tablist" aria-label="Workbench sections">
+        <button class="tab-btn" role="tab" id="tab-discover" aria-selected="true" aria-controls="panel-discover" tabindex="0">
+          Discover &amp; Filter
+        </button>
+        <button class="tab-btn" role="tab" id="tab-sheets" aria-selected="false" aria-controls="panel-sheets" tabindex="-1">
+          Sheet Preview &amp; Replay
+          <span class="tab-count" id="tab-sheets-count">13</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-workflow" aria-selected="false" aria-controls="panel-workflow" tabindex="-1">
+          Workflow &amp; Architecture
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell main-content" tabindex="-1">
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- PANEL 1: DISCOVER & FILTER -->
+    <section id="panel-discover" role="tabpanel" aria-labelledby="tab-discover" class="tab-panel">
+      <div class="notice-bar" role="note">
+        <strong>Synthetic dataset notice:</strong> All channel IDs, handles, titles, and video statistics shown below are fictional test records (including duplicate pages, hidden subscribers, missing channel country, zero-view clips, disabled comments, and formula-like titles) built so you can inspect real filtering and deduplication math offline.
+      </div>
+
+      <section aria-label="Pipeline stage summary" class="kpi-grid">
+        <article class="kpi-card">
+          <p class="kpi-label">Raw Search Hits</p>
+          <p class="kpi-value" id="kpi-raw">28</p>
+          <p class="kpi-note" id="kpi-pages-note">Across 3 bounded pages</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Unique Channel IDs</p>
+          <p class="kpi-value" id="kpi-unique">24</p>
+          <p class="kpi-note" id="kpi-dupes-note">4 duplicate hits collapsed</p>
+        </article>
+        <article class="kpi-card kpi-card-accent">
+          <p class="kpi-label">Included Matches</p>
+          <p class="kpi-value" id="kpi-included">13</p>
+          <p class="kpi-note" id="kpi-included-note">Ready to append (new IDs)</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Excluded Rows</p>
+          <p class="kpi-value" id="kpi-excluded">9</p>
+          <p class="kpi-note" id="kpi-review-note">0 flagged for review</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Already in Sheet</p>
+          <p class="kpi-value" id="kpi-existing">2</p>
+          <p class="kpi-note" id="kpi-formula-note">4 titles + @handles guarded</p>
+        </article>
+        <article class="kpi-card">
+          <p class="kpi-label">Est. API Buckets</p>
+          <p class="kpi-value kpi-value-buckets" id="kpi-quota">
+            <span id="kpi-quota-search">3 search calls</span>
+            <span id="kpi-quota-units">24 other units</span>
+          </p>
+          <p class="kpi-note" id="kpi-quota-note">1ch + 22pl + 1vid | 100/d search, 10k/d other (not summed)</p>
+        </article>
+      </section>
+
+      <section class="card filter-panel" aria-labelledby="filters-heading">
+        <div class="section-header-row">
+          <div>
+            <h2 id="filters-heading" class="section-title">Filters &amp; Data-Quality Controls</h2>
+            <p class="section-desc">Adjust any threshold to recompute pass, exclusion, review, and sheet-append outcomes instantly using the shared logic in <code>core.js</code>.</p>
+          </div>
+          <div class="preset-group" role="group" aria-label="Quick filter presets">
+            <button type="button" class="btn btn-quiet" data-preset="pilot">Balanced pilot</button>
+            <button type="button" class="btn btn-quiet" data-preset="engagement">High engagement</button>
+            <button type="button" class="btn btn-quiet" data-preset="strict">Strict floor</button>
+            <button type="button" class="btn btn-quiet" data-preset="reset">Reset</button>
+          </div>
+        </div>
+
+        <form id="filter-form" class="filter-grid" novalidate>
+          <div class="field field-wide">
+            <label for="filter-query">Search query (title, handle, description, keyword)</label>
+            <input type="search" id="filter-query" name="query" placeholder="e.g. cli, sheets, sql, audio" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="filter-niche">Niche</label>
+            <select id="filter-niche" name="niche">
+              <option value="All">All niches</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-sort">Sort results by</label>
+            <select id="filter-sort" name="sort">
+              <option value="status">Status (included first)</option>
+              <option value="subscribers_desc">Subscribers (high to low)</option>
+              <option value="avg_views_desc">Avg recent views (high to low)</option>
+              <option value="engagement_desc">Engagement rate (high to low)</option>
+              <option value="recency_asc">Most recently active</option>
+              <option value="title_asc">Channel title (A to Z)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-subs">Min subscribers</label>
+            <input type="number" id="filter-subs" name="minSubscribers" min="0" step="1000" value="10000">
+          </div>
+
+          <div class="field">
+            <label for="filter-views">Min recent avg views</label>
+            <input type="number" id="filter-views" name="minAvgViews" min="0" step="500" value="3000">
+          </div>
+
+          <div class="field">
+            <label for="filter-engagement">Min engagement %</label>
+            <input type="number" id="filter-engagement" name="minEngagementPct" min="0" max="100" step="0.5" value="2">
+          </div>
+
+          <div class="field">
+            <label for="filter-days">Max days since upload</label>
+            <input type="number" id="filter-days" name="maxDaysSinceUpload" min="0" max="3650" step="5" value="60">
+          </div>
+
+          <div class="field field-wide">
+            <label for="filter-country">Creator country (channels.snippet.country only)</label>
+            <select id="filter-country" name="country" aria-describedby="country-help">
+              <option value="All" selected>All countries (no filter)</option>
+            </select>
+            <span id="country-help" class="field-hint">Matches recorded channel country only (no inference from language, title, video, or query). Unknown country is excluded when selected. Not a search.list regionCode restriction.</span>
+          </div>
+
+          <div class="field">
+            <label for="filter-max-pages">Bounded search pages</label>
+            <select id="filter-max-pages" name="maxPages">
+              <option value="1">1 page (10 hits max)</option>
+              <option value="2">2 pages (20 hits max)</option>
+              <option value="3" selected>3 pages (28 hits in demo)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-missing">Missing stats policy</label>
+            <select id="filter-missing" name="missingStatsPolicy" aria-describedby="missing-help">
+              <option value="exclude" selected>Exclude incomplete channels</option>
+              <option value="review">Flag for manual review</option>
+            </select>
+            <span id="missing-help" class="field-hint">Controls hidden subs, 0 uploads, and missing likes/comments. Unknown country is always excluded when a country filter is selected.</span>
+          </div>
+
+          <div class="field field-toggle">
+            <input type="checkbox" id="filter-dedupe" name="dedupeEnabled" checked>
+            <div>
+              <label for="filter-dedupe" class="toggle-label">Collapse duplicate channel IDs across pages</label>
+              <span class="field-hint">Turn off to see why cross-page and same-page duplicates must be removed.</span>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card results-panel" aria-labelledby="results-heading">
+        <div class="results-toolbar">
+          <div>
+            <h2 id="results-heading" class="section-title">Channel Evaluation Results</h2>
+            <p class="section-desc" id="results-subtitle">Showing 24 evaluated rows. Select any channel to inspect video-level calculations and exclusion reasons.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Filter table by outcome">
+            <button type="button" class="seg-btn active" data-segment="all" aria-pressed="true">All <span id="seg-all-count">24</span></button>
+            <button type="button" class="seg-btn" data-segment="included" aria-pressed="false">Included <span id="seg-included-count">13</span></button>
+            <button type="button" class="seg-btn" data-segment="excluded" aria-pressed="false">Excluded <span id="seg-excluded-count">9</span></button>
+            <button type="button" class="seg-btn" data-segment="review" aria-pressed="false">Review <span id="seg-review-count">0</span></button>
+            <button type="button" class="seg-btn" data-segment="duplicate_sheet" aria-pressed="false">In Sheet <span id="seg-sheet-count">2</span></button>
+            <button type="button" class="seg-btn" data-segment="duplicates" aria-pressed="false">Search Dupes <span id="seg-dupes-count">4</span></button>
+          </div>
+        </div>
+
+        <div id="table-region">
+          <table class="data-table" id="channels-table">
+            <caption class="sr-only">Synthetic YouTube creator evaluation table with computed subscriber, view, engagement, recency, and status columns.</caption>
+            <thead>
+              <tr>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="title_asc">Channel</button></th>
+                <th scope="col">Niche</th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="subscribers_desc">Subscribers</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="avg_views_desc">Avg Recent Views</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="engagement_desc">Engagement</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="recency_asc">Last Upload</button></th>
+                <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-sort-col="status">Status &amp; Notes</button></th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="channels-tbody"></tbody>
+          </table>
+
+          <div id="duplicates-region" hidden>
+            <table class="data-table" id="duplicates-table">
+              <caption class="sr-only">Duplicate channel IDs detected during bounded search pagination.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Channel ID</th>
+                  <th scope="col">Title</th>
+                  <th scope="col">Collision Type</th>
+                  <th scope="col" class="num">First Seen Page</th>
+                  <th scope="col" class="num">Duplicate Page</th>
+                  <th scope="col" class="num">Position</th>
+                </tr>
+              </thead>
+              <tbody id="duplicates-tbody"></tbody>
+            </table>
+          </div>
+
+          <p id="empty-state" class="empty-state" hidden>No channels match the current view and filters. Try broadening your query or clicking Reset.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL 2: SHEET PREVIEW & REPLAY -->
+    <section id="panel-sheets" role="tabpanel" aria-labelledby="tab-sheets" class="tab-panel" hidden>
+      <div class="notice-bar" role="note">
+        <strong>Local simulation only:</strong> Appending and replaying below updates in-memory browser state to demonstrate idempotent <code>channel_id</code> deduplication and formula-injection neutralization. It never connects to Google Sheets.
+      </div>
+
+      <section class="card">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Google Sheets Append &amp; Duplicate Replay</h2>
+            <p class="section-desc">Run the current included batch once, then click <strong>Replay Same Batch</strong> to verify zero duplicate rows are added. Text cells starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, tab, or newline are prefixed with a leading apostrophe and paired with <code>RAW</code> mode.</p>
+          </div>
+          <div class="button-row">
+            <button type="button" class="btn btn-primary" id="btn-simulate-append">Simulate Append Run</button>
+            <button type="button" class="btn btn-secondary" id="btn-replay-batch">Replay Same Batch</button>
+            <button type="button" class="btn btn-quiet" id="btn-download-csv">Download Preview CSV</button>
+            <button type="button" class="btn btn-quiet" id="btn-reset-sheet">Reset Simulation</button>
+          </div>
+        </div>
+
+        <div class="sheet-stats-grid" aria-label="Simulation summary">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Rows in simulated Sheet</span>
+            <strong class="mini-stat-value" id="sim-sheet-total">3</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Ready to append now</span>
+            <strong class="mini-stat-value" id="sim-ready-count">13</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Skipped (already in Sheet)</span>
+            <strong class="mini-stat-value" id="sim-skipped-existing">2</strong>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-label">Formula-risk fields guarded</span>
+            <strong class="mini-stat-value" id="sim-formula-count">3</strong>
+          </div>
+        </div>
+
+        <div class="run-log-box" aria-live="polite" id="sim-last-outcome">
+          No simulated append run executed yet. Pre-seeded Sheet contains 3 synthetic rows.
+        </div>
+
+        <div class="split-grid">
+          <div class="subcard">
+            <h3 class="subsection-title">Next Batch Preview (<code>Creators</code> tab)</h3>
+            <p class="field-hint">Only <code>included</code> channels whose <code>channel_id</code> is absent from the Sheet below will append.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Next batch preview table">
+              <table class="compact-table">
+                <caption class="sr-only">Preview of rows queued to append to Google Sheets with formula safety status.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">channel_id</th>
+                    <th scope="col">Sanitized channel_title (RAW)</th>
+                    <th scope="col" class="num">Avg Views</th>
+                    <th scope="col">Safety</th>
+                  </tr>
+                </thead>
+                <tbody id="append-preview-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <h3 class="subsection-title">Simulated Sheet State (<span id="sheet-tab-count">3</span> rows)</h3>
+            <p class="field-hint">Represents the existing <code>channel_id</code> column checked before every append.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Simulated Sheet state table">
+              <table class="compact-table">
+                <caption class="sr-only">Current rows inside the simulated Google Sheet.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" class="num">Row</th>
+                    <th scope="col">channel_id</th>
+                    <th scope="col">Stored Title</th>
+                    <th scope="col">Run</th>
+                  </tr>
+                </thead>
+                <tbody id="existing-sheet-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">Simulated Run History</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Simulated run history table">
+          <table class="compact-table">
+            <caption class="sr-only">Log of simulated append and replay runs in this session.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Run ID</th>
+                <th scope="col">Action</th>
+                <th scope="col" class="num">Appended</th>
+                <th scope="col" class="num">Skipped Existing</th>
+                <th scope="col" class="num">Excluded</th>
+                <th scope="col">Note</th>
+              </tr>
+            </thead>
+            <tbody id="run-history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- PANEL 3: WORKFLOW & ARCHITECTURE -->
+    <section id="panel-workflow" role="tabpanel" aria-labelledby="tab-workflow" class="tab-panel" hidden>
+      <section class="card">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Native n8n Workflow &amp; Download</h2>
+            <p class="section-desc">Importable JSON built strictly with native n8n nodes (no community plugins, no hardcoded secrets). The Schedule Trigger starts disabled so nothing fires until you verify a manual run.</p>
+          </div>
+          <div class="button-row">
+            <a class="btn btn-primary" href="./youtube-creator-discovery.workflow.json" download="youtube-creator-discovery.workflow.json" id="panel-download-workflow">Download Workflow JSON</a>
+            <button type="button" class="btn btn-secondary" id="btn-copy-workflow">Copy JSON</button>
+          </div>
+        </div>
+
+        <h3 class="subsection-title">Pipeline Flow</h3>
+        <ol class="flow-grid" aria-label="n8n workflow steps">
+          <li class="flow-step">
+            <span class="flow-num">1</span>
+            <strong>Manual &amp; Disabled Schedule</strong>
+            <span>Starts on manual click; weekly Schedule Trigger is disabled by default.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">2</span>
+            <strong>Init Config &amp; Bounds</strong>
+            <span>Validates floors, optional ISO 2-letter country, page cap (1 to 10), channel cap (default 100), Sheet ID and tab names.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">3</span>
+            <strong>Read Existing Sheet IDs</strong>
+            <span>Checks the 26 headers in A1:Z1 and reads existing IDs from A2:A before search.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">4</span>
+            <strong>Bounded search.list Loop</strong>
+            <span>Follows <code>nextPageToken</code> only while under <code>maxPages</code> and <code>maxChannels</code>.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">5</span>
+            <strong>Batch channels.list (50 max)</strong>
+            <span>Fetches public stats, <code>snippet.country</code>, and uploads playlist IDs; skips upload fetches for country-excluded rows.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">6</span>
+            <strong>playlistItems + videos.list</strong>
+            <span>Checks latest uploads and batches video stats (skips empty ID lists cleanly).</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">7</span>
+            <strong>Metrics, Filters &amp; Sanitize</strong>
+            <span>Zero-denominator safe math, exclusion reasons, and leading-quote neutralization.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">8</span>
+            <strong>Conditional Append (RAW)</strong>
+            <span>Appends only new <code>included</code> rows across 26 explicit columns in <code>RAW</code> format.</span>
+          </li>
+          <li class="flow-step flow-step-error">
+            <span class="flow-num">!</span>
+            <strong>Shared Error Branch</strong>
+            <span>Routes HTTP and payload failures to a redacted <code>ErrorLog</code> write when available, then stops. Invalid settings stop before I/O.</span>
+          </li>
+        </ol>
+
+        <details class="json-disclosure">
+          <summary>Inspect canonical workflow JSON</summary>
+          <pre class="code-block"><code id="workflow-json-preview">Loading canonical workflow JSON...</code></pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Error Branch Simulator (Secret-Redacted)</h2>
+            <p class="section-desc">Preview the structured <code>ErrorLog</code> record generated when an upstream API, Sheets call, or payload check fails. Any API key or bearer token pattern is scrubbed before logging.</p>
+          </div>
+        </div>
+        <div class="error-sim-controls">
+          <div class="field">
+            <label for="error-scenario">Failure scenario</label>
+            <select id="error-scenario">
+              <option value="quota403">YouTube 403 quotaExceeded (includes fake key to test redaction)</option>
+              <option value="rate429">YouTube 429 rateLimitExceeded</option>
+              <option value="server500">YouTube 503 temporary upstream error</option>
+              <option value="sheets403">Google Sheets 403 permission denied</option>
+              <option value="malformed">Malformed search.list response (missing items array)</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-simulate-error">Simulate Error Branch</button>
+        </div>
+        <pre class="code-block" id="error-sim-output" aria-live="polite">Select a scenario and click Simulate Error Branch to inspect the redacted ErrorLog output.</pre>
+      </section>
+
+      <div class="split-grid">
+        <section class="card">
+          <h2 class="section-title">Native Node &amp; Credential Map</h2>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Native n8n node and credential map">
+            <table class="compact-table">
+              <caption class="sr-only">n8n workflow nodes, native types, versions, and credentials needed.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node</th>
+                  <th scope="col">Native Type</th>
+                  <th scope="col">Credential Needed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Manual / Schedule (Disabled)</td>
+                  <td><code>manualTrigger</code> / <code>scheduleTrigger</code> v1.2</td>
+                  <td>None</td>
+                </tr>
+                <tr>
+                  <td>Read Existing Sheet IDs</td>
+                  <td><code>httpRequest</code> v4.2 (Sheets batchGet)</td>
+                  <td>Google Sheets OAuth2</td>
+                </tr>
+                <tr>
+                  <td>Append / Log Error</td>
+                  <td><code>googleSheets</code> v4.5 (<code>RAW</code>)</td>
+                  <td>Google Sheets OAuth2</td>
+                </tr>
+                <tr>
+                  <td>YouTube search / channels / playlistItems / videos</td>
+                  <td><code>httpRequest</code> v4.2</td>
+                  <td>HTTP Query Auth (<code>key</code>)</td>
+                </tr>
+                <tr>
+                  <td>Config, Dedupe, Metrics, Error Format</td>
+                  <td><code>code</code> v2</td>
+                  <td>None</td>
+                </tr>
+                <tr>
+                  <td>Branching / Skip / Fail</td>
+                  <td><code>if</code> v2.2 / <code>noOp</code> / <code>stopAndError</code></td>
+                  <td>None</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">Verified Offline vs Unvalidated Live</h2>
+          <ul class="checklist">
+            <li><strong>Verified offline:</strong> Filtering math, zero-denominator guards, hidden subscriber and disabled-comment handling, cross-page and same-page channel ID dedupe, Sheet replay dedupe, formula-injection neutralization, secret redaction, workflow Code node fixture execution, Node dry-run adapter, keyboard navigation, and axe-core accessibility checks.</li>
+            <li><strong>Unvalidated live (needs buyer credentials):</strong> Real YouTube Data API v3 key and GCP quota allowance, live Google Sheets OAuth2 sharing permissions, live n8n instance import and execution, real creator data variability, and enabling the Schedule Trigger after manual validation.</li>
+            <li><strong>Separate API quota buckets:</strong> Planning estimates keep YouTube Data API v3 buckets separate and never sum them: <code>search.list</code> has its own default limit of 100 calls/day (1 call per page; additional pages each cost 1 call), <code>videos.insert</code> has its own 100 calls/day bucket (unused here), and <code>channels.list</code>, <code>playlistItems.list</code>, and <code>videos.list</code> share the default 10,000 units/day bucket (1 unit per call). Not live GCP telemetry; excludes retries and Google Sheets calls.</li>
+            <li><strong>Creator country filter:</strong> Optional ISO 2-letter filter reads <code>channels.snippet.country</code> only. It never infers country from language, title, video, or query, and excludes missing/unknown country when selected. It is distinct from <code>search.list</code> <code>regionCode</code>, which restricts search results rather than proving creator country.</li>
+            <li><strong>No sampling claims:</strong> Bounded pagination inspects only the first configured pages returned by YouTube <code>search.list</code>. It is not a statistically representative sample of YouTube.</li>
+            <li><strong>Pilot terms:</strong> $150 pilot for up to 100 channels, credited toward the $450 full engagement, delivered in 5 to 7 working days once scope and access are agreed. No performance guarantees, no email scraping, no personal data.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>Prepared by Daniel as an offline working proof. Uses 100% synthetic local data, zero third-party assets, and zero external requests.</p>
+      <p>Node live adapter defaults to dry-run mode and keeps credentials in environment variables only.</p>
+    </div>
+  </footer>
+
+  <!-- CHANNEL DETAIL INSPECTOR DIALOG -->
+  <dialog id="inspector-dialog" class="inspector-dialog" aria-labelledby="inspector-title">
+    <div class="inspector-header">
+      <div>
+        <p class="inspector-eyebrow" id="inspector-channel-id">UCsynth...</p>
+        <h2 id="inspector-title" class="inspector-title">Channel Inspector</h2>
+      </div>
+      <button type="button" class="btn btn-quiet" id="inspector-close" aria-label="Close channel inspector">Close</button>
+    </div>
+    <div id="inspector-body" class="inspector-body"></div>
+  </dialog>
+
+  <script src="./core.js"></script>
+  <script src="./synthetic-dataset.js"></script>
+  <script src="./workflow-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
