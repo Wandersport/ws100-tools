@@ -32,7 +32,17 @@
 .studio-tabs button{flex:0 1 auto;text-align:left}
 .studio-tabs [aria-selected=true],.studio-tabs [aria-selected=true]:enabled:hover{background:var(--high);color:var(--solid);border-color:var(--high)}
 #calendar{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+#calendar h3{margin-bottom:8px}
 #calendar .actions{margin:10px 0 0}
+#calendar .actions button{flex:1 1 auto}
+#bookingList{display:grid;gap:10px;margin-top:12px}
+.booking-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.booking-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.booking-meta strong{font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.booking-badge{font:600 11px/1.3 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.9px;padding:4px 8px;border-radius:12px;background:var(--tint);color:var(--high)}
+.booking-badge[data-state=pending]{background:var(--panel);color:var(--gold);border:1px solid currentColor}
+.booking-item p{font-size:13px;color:var(--soft);margin:0;overflow-wrap:anywhere}
+.booking-item .actions{margin:10px 0 0}
 .export-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
 .export-panel .actions{margin:0;flex-shrink:0}
 .export-panel p,.signature-intro p{margin-top:7px}
