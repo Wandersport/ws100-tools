@@ -12,6 +12,9 @@
     .demo-brand { display: flex; align-items: center; gap: .65rem; font-size: .9rem; font-weight: 700; }
     .demo-brand svg { background: #1e2d20; color: #d8f6aa; padding: 7px; border-radius: 9px; flex: none; }
     .demo-back { display: inline-flex; align-items: center; min-block-size: 44px; color: #182515; font-size: .9rem; font-weight: 600; text-underline-offset: .22em; }
+    .demo-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; }
+    .demo-nav-link { display: inline-flex; align-items: center; min-block-size: 44px; color: #274713; font-size: .9rem; font-weight: 700; text-underline-offset: .22em; }
+    .demo-nav-link:hover { color: #182515; }
     .demo-back:hover, .demo-jump:hover, .service-secondary:hover { color: #2f5217; }
     .demo-topbar a:focus-visible, .demo-jump:focus-visible, .service-strip a:focus-visible { outline: 3px solid #2f5217; outline-offset: 3px; }
     .demo { padding-block: 18px 40px; }
@@ -71,6 +74,79 @@
     #lead-qualifier .wlq-preview:not(:empty) { margin-top: 16px; padding: 14px; border: 1px solid #dce4d8; border-radius: 12px; background: #f7faf4; font-size: .875rem; overflow-wrap: anywhere; }
     #lead-qualifier .wlq-preview p { margin-top: 8px; white-space: pre-wrap; }
   </style>
+  <!-- Support menu stylesheet. All rules are scoped to #support. -->
+  <style>
+    #support { box-sizing: border-box; margin-top: clamp(24px, 3.2vw, 34px); scroll-margin-top: 16px; overflow: hidden; border: 1px solid #c6d0c1; border-radius: 24px; background: #fff; color: #182515; font: 16px/1.5 system-ui, sans-serif; box-shadow: 0 12px 42px #263c190d; }
+    #support * { box-sizing: border-box; }
+    #support h2, #support h3, #support p, #support dl, #support dd { margin: 0; }
+    #support :focus-visible { outline: 3px solid #2f5217; outline-offset: 2px; }
+    #support .sup-header :focus-visible { outline-color: #d8f6aa; }
+    #support .sup-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 14px 24px; padding: clamp(18px, 3vw, 26px) clamp(18px, 3.5vw, 30px); background: #1e2d20; color: #fff; }
+    #support .sup-header-copy { min-inline-size: 0; flex: 1 1 320px; }
+    #support .sup-eyebrow { margin-bottom: 5px; color: #d8f6aa; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    #support h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 660; line-height: 1.18; letter-spacing: -.025em; }
+    #support .sup-subtitle { margin-top: 6px; max-inline-size: 60ch; color: #e6efe0; font-size: .9rem; line-height: 1.45; }
+    #support .sup-lang-group { display: inline-flex; flex-wrap: wrap; gap: 8px; flex: none; }
+    #support .sup-lang-btn { min-block-size: 44px; padding: 8px 16px; border: 1px solid #8ea87f; border-radius: 999px; background: transparent; color: #fff; font: 650 .875rem/1.2 system-ui, sans-serif; cursor: pointer; }
+    #support .sup-lang-btn:hover { background: #2d4430; }
+    #support .sup-lang-btn[aria-pressed="true"] { border-color: #d8f6aa; background: #d8f6aa; color: #182515; }
+    #support .sup-body { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(18px, 3vw, 28px); padding: clamp(18px, 3vw, 26px) clamp(18px, 3.5vw, 30px); align-items: start; }
+    #support .sup-controls, #support .sup-panel { min-inline-size: 0; display: grid; gap: 14px; }
+    #support .sup-greeting { padding: 14px 16px; border: 1px solid #dce4d8; border-radius: 14px; background: #f7faf4; }
+    #support .sup-label { margin-bottom: 4px; color: #274713; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    #support .sup-greeting p { font-size: .92rem; line-height: 1.48; color: #182515; }
+    #support .sup-clock { display: grid; gap: 8px; }
+    #support .sup-clock-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #support .sup-clock-btn { min-block-size: 44px; padding: 8px 10px; border: 1px solid #c6d0c1; border-radius: 10px; background: #fff; color: #182515; font: 600 .84rem/1.25 system-ui, sans-serif; text-align: center; cursor: pointer; }
+    #support .sup-clock-btn:hover { background: #f7faf4; }
+    #support .sup-clock-btn[aria-pressed="true"] { border-color: #2f5217; background: #f1f8e9; color: #1f3910; }
+    #support .sup-clock-btn[data-clock="after"][aria-pressed="true"] { border-color: #9e7420; background: #fbf4e4; color: #3b2a06; }
+    #support .sup-clock-note { color: #3f4f3d; font-size: .82rem; line-height: 1.4; }
+    #support .sup-menu-wrap { display: grid; gap: 8px; }
+    #support .sup-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    #support .sup-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-block-size: 56px; padding: 10px 12px; border: 1px solid #c6d0c1; border-radius: 12px; background: #fff; color: #182515; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+    #support .sup-choice:hover { background: #f7faf4; }
+    #support .sup-choice[aria-pressed="true"] { border-color: #426b21; background: #f1f8e9; }
+    #support .sup-choice strong { font-size: .9rem; font-weight: 660; line-height: 1.25; }
+    #support .sup-choice small { color: #3f4f3d; font-size: .8rem; line-height: 1.3; }
+    #support .sup-actions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    #support .sup-btn { display: inline-flex; min-block-size: 44px; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid #c6d0c1; border-radius: 10px; background: #fff; color: #182515; font: 650 .875rem/1.25 system-ui, sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
+    #support .sup-btn:hover { background: #f7faf4; }
+    #support .sup-btn-primary { border-color: #1e2d20; background: #1e2d20; color: #fff; }
+    #support .sup-btn-primary:hover { background: #2d4430; color: #fff; text-decoration: underline; }
+    #support .sup-btn-accent { border-color: #8ea87f; background: #d8f6aa; color: #182515; }
+    #support .sup-btn-accent:hover { background: #c8ee8c; }
+    #support .sup-response { min-inline-size: 0; padding: 16px 18px; border: 1px solid #dce4d8; border-radius: 16px; background: #f7faf4; display: grid; gap: 12px; overflow-wrap: anywhere; }
+    #support .sup-response h3 { font-size: 1.15rem; font-weight: 660; line-height: 1.25; color: #182515; }
+    #support .sup-copy { color: #2b3a29; font-size: .92rem; line-height: 1.5; }
+    #support .sup-sublist { display: grid; gap: 8px; }
+    #support .sup-subbtn { display: flex; width: 100%; min-block-size: 44px; align-items: center; justify-content: flex-start; padding: 9px 12px; border: 1px solid #c6d0c1; border-radius: 10px; background: #fff; color: #182515; font: 600 .88rem/1.3 system-ui, sans-serif; text-align: left; cursor: pointer; }
+    #support .sup-subbtn:hover { background: #f1f8e9; }
+    #support .sup-subbtn[aria-pressed="true"] { border-color: #426b21; background: #e6efe0; color: #182515; }
+    #support .sup-answer, #support .sup-callout { padding: 12px 14px; border: 1px solid #c6d0c1; border-radius: 12px; background: #fff; display: grid; gap: 6px; }
+    #support .sup-callout-after { border-color: #b98f3b; background: #fbf4e4; color: #3b2a06; }
+    #support .sup-callout-after .sup-label { color: #5a400a; }
+    #support .sup-callout-after p { color: #3b2a06; font-size: .88rem; line-height: 1.45; }
+    #support .sup-dl { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid #dce4d8; border-radius: 12px; background: #fff; }
+    #support .sup-dl-row { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #e6ece2; }
+    #support .sup-dl-row:last-child { padding-bottom: 0; border-bottom: 0; }
+    #support .sup-dl dt { color: #3f4f3d; font-size: .78rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+    #support .sup-dl dd { color: #182515; font-size: .9rem; line-height: 1.45; }
+    #support .sup-status-badge { display: inline-block; justify-self: start; padding: 4px 10px; border: 1px solid #8ea87f; border-radius: 999px; background: #e6efe0; color: #1f3910; font-size: .78rem; font-weight: 700; }
+    #support .sup-status-badge-after { border-color: #b98f3b; background: #fbf4e4; color: #3b2a06; }
+    #support .sup-scope-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; padding: 16px clamp(18px, 3.5vw, 30px); border-top: 1px solid #dce4d8; background: #fafcf8; }
+    #support .sup-scope-copy { display: grid; gap: 4px; font-size: .85rem; line-height: 1.45; color: #3f4f3d; }
+    #support .sup-scope-copy strong { color: #182515; }
+    #support .sup-live-note { color: #3f4f3d; font-size: .8rem; line-height: 1.35; }
+    #support .sup-noscript { padding: 18px 24px; font-size: .92rem; color: #182515; }
+    @media (max-width: 760px) {
+      #support .sup-body, #support .sup-scope-bar { grid-template-columns: minmax(0, 1fr); }
+      #support .sup-scope-bar .sup-btn { width: 100%; }
+    }
+    @media (max-width: 520px) {
+      #support .sup-menu, #support .sup-clock-row { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
 </head>
 <body>
   <header class="demo-topbar">
@@ -81,7 +157,8 @@
       </svg>
       Lead Qualifier
     </div>
-    <nav aria-label="Page navigation">
+    <nav class="demo-nav" aria-label="Page navigation">
+      <a class="demo-nav-link" href="#support"><span>Support menu (EN / <span lang="es">ES</span>)</span></a>
       <a class="demo-back" href="../#services">Storefront &amp; services</a>
     </nav>
   </header>
@@ -125,6 +202,58 @@
         <a class="service-cta" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Book $350 n8n service&nbsp;↗</a>
         <a class="service-secondary" href="../#services">Compare all fixed-price services</a>
       </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <header class="sup-header">
+        <div class="sup-header-copy">
+          <p class="sup-eyebrow" id="sup-eyebrow">Interactive example · Fictional Example Studio</p>
+          <h2 id="support-title">Customer support welcome menu</h2>
+          <p class="sup-subtitle" id="sup-subtitle">Preview common questions, weekday opening hours and a human handoff summary locally. Nothing is sent or saved.</p>
+        </div>
+        <div class="sup-lang-group" role="group" id="sup-lang-group" aria-label="Support menu language">
+          <button class="sup-lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+          <button class="sup-lang-btn" type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
+      </header>
+      <div class="sup-body" id="sup-body" hidden>
+        <div class="sup-controls">
+          <div class="sup-greeting">
+            <p class="sup-label" id="sup-greeting-label">Welcome message</p>
+            <p id="sup-greeting-text"></p>
+          </div>
+          <div class="sup-clock">
+            <p class="sup-label" id="sup-clock-label">Simulated clock</p>
+            <div class="sup-clock-row" role="group" id="sup-clock-group" aria-label="Simulated opening hours">
+              <button class="sup-clock-btn" type="button" data-clock="weekday" aria-pressed="true"></button>
+              <button class="sup-clock-btn" type="button" data-clock="after" aria-pressed="false"></button>
+            </div>
+            <p class="sup-clock-note" id="sup-clock-note"></p>
+          </div>
+          <div class="sup-menu-wrap">
+            <p class="sup-label" id="sup-menu-label">Choose a topic</p>
+            <div class="sup-menu" role="group" id="sup-menu" aria-label="Support menu choices"></div>
+          </div>
+          <div class="sup-actions-bar">
+            <button class="sup-btn" type="button" id="sup-reset"></button>
+            <span class="sup-live-note" id="sup-live-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="sup-panel">
+          <div class="sup-response" id="sup-response"></div>
+        </div>
+      </div>
+      <div class="sup-scope-bar" id="sup-scope-bar" hidden>
+        <div class="sup-scope-copy" id="sup-scope-copy"></div>
+        <a class="sup-btn sup-btn-primary" id="sup-contra-link" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Book $350 n8n service on Contra</a>
+      </div>
+      <noscript>
+        <div class="sup-noscript">
+          <p><strong>English:</strong> Enable JavaScript to explore the fictional Example Studio welcome menu (weekday hours Mon to Fri, 09:00 to 17:00 CET, with out-of-hours human escalation preview). This simulation sends no messages and saves no data. For a real project, Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification workflow (not WhatsApp API setup).</p>
+          <p lang="es" style="margin-top:8px;"><strong>Español:</strong> Activa JavaScript para probar el menú ficticio de Example Studio (horario laboral de lunes a viernes, de 09:00 a 17:00 CET, y vista previa de derivación fuera de horario). Esta simulación no envía mensajes ni guarda datos. Para un proyecto real, Daniel Vazquez ofrece un servicio aparte de alcance fijo de $350 USD en n8n (no incluye configuración de la API de WhatsApp).</p>
+          <p style="margin-top:8px;"><a href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Contra: $350 USD n8n lead qualification service</a></p>
+        </div>
+      </noscript>
     </section>
   </main>
 
@@ -230,6 +359,529 @@
         options.append(label);
       }
       displayActions();
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const CONTRA_URL = 'https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation';
+
+      const COPY = {
+        en: {
+          eyebrow: 'Interactive example · Fictional Example Studio',
+          title: 'Customer support welcome menu',
+          subtitle: 'Preview common questions, weekday opening hours and a human handoff summary locally. Nothing is sent or saved.',
+          langGroupLabel: 'Support menu language',
+          greetingLabel: 'Welcome message',
+          greetingText: 'Hello. Welcome to fictional Example Studio. Select a topic to inspect answers, weekday opening hours or an actionable human handoff preview.',
+          clockLabel: 'Simulated clock',
+          clockGroupLabel: 'Simulated opening hours',
+          clockWeekday: 'Weekday hours (09:00 to 17:00)',
+          clockAfter: 'Out of hours / weekend',
+          clockNoteWeekday: 'Simulated time is within weekday hours: Mon to Fri, 09:00 to 17:00 CET.',
+          clockNoteAfter: 'Simulated time is out of hours. Live replies are unavailable until the next business day at 09:00 CET.',
+          menuLabel: 'Choose a topic',
+          menuGroupLabel: 'Support menu choices',
+          resetLabel: 'Reset demo',
+          resetDone: 'Support preview reset to the welcome menu.',
+          backToMenu: 'Back to menu',
+          prepareHandoff: 'Preview human handoff',
+          changeTopic: 'Change topic',
+          menu: [
+            { id: 'faq', title: 'Common questions', desc: 'Timelines, revisions and safe sharing.' },
+            { id: 'hours', title: 'Opening hours', desc: 'Weekday schedule and after-hours rule.' },
+            { id: 'scope', title: 'Services and scope', desc: 'What this example studio covers.' },
+            { id: 'handoff', title: 'Talk to a person', desc: 'Open a human handoff preview.' },
+          ],
+          overviewTitle: 'Select a choice to begin',
+          overviewBody: 'This menu uses fixed example choices with no free-text input, no external requests and no stored data. Switch between weekday hours and out of hours at any time to see how escalation updates.',
+          overviewHoursLabel: 'Example weekday hours',
+          overviewHoursValue: 'Monday to Friday, 09:00 to 17:00 CET. Closed weekends and holidays.',
+          overviewEscalationLabel: 'Out-of-hours escalation',
+          overviewEscalationValue: 'Outside weekday hours, the preview marks the request for next-business-day human review at 09:00 CET rather than promising an instant reply.',
+          faqTitle: 'Common questions',
+          faqPrompt: 'Choose a question to inspect the example answer and prepare a handoff summary.',
+          faqs: [
+            {
+              id: 'turnaround',
+              question: 'How quickly do you respond?',
+              answer: 'Fictional Example Studio reviews enquiries within one business day during weekday hours (Mon to Fri, 09:00 to 17:00 CET). Requests sent out of hours wait for the next business day.',
+              context: 'FAQ: Response timing and turnaround',
+            },
+            {
+              id: 'revisions',
+              question: 'How do revisions work?',
+              answer: 'Example policy: each drafted deliverable includes one consolidated round of revisions before sign-off so changes stay organized and predictable.',
+              context: 'FAQ: Revisions and review process',
+            },
+            {
+              id: 'safety',
+              question: 'What is safe to share first?',
+              answer: 'Share general goals, approximate timelines and redacted examples only. Do not send personal customer data, passwords or API keys in a first message.',
+              context: 'FAQ: Safe information for first contact',
+            },
+          ],
+          hoursTitle: 'Opening hours and escalation',
+          hoursRows: [
+            ['Monday to Friday', '09:00 to 17:00 CET'],
+            ['Saturday and Sunday', 'Closed (escalates to next business day)'],
+            ['Public holidays', 'Closed (next business day review)'],
+          ],
+          hoursInNoteLabel: 'Simulated status: in hours',
+          hoursInNote: 'During Mon to Fri, 09:00 to 17:00 CET, a team member can review a handoff summary during normal business hours.',
+          hoursAfterNoteLabel: 'Simulated status: out of hours',
+          hoursAfterNote: 'No live agent is online outside Mon to Fri, 09:00 to 17:00 CET. Escalation marks the handoff preview for human review on the next business day at 09:00 CET.',
+          hoursContextWeekday: 'Opening hours: Weekday availability check',
+          hoursContextAfter: 'Out-of-hours escalation: After-hours availability check',
+          scopeTitle: 'Services and simulation scope',
+          scopeBody: 'Fictional Example Studio handles general website and workflow enquiries by reviewing the request first, confirming scope in writing and keeping personal data out of early triage.',
+          scopeNoteLabel: 'Distinct real-world scope',
+          scopeNote: 'This support menu is only a browser example. Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow, not WhatsApp API setup or hosted messaging.',
+          scopeContext: 'Services and scope: Written scope confirmation request',
+          handoffTitle: 'Human handoff preview',
+          handoffIntro: 'Choose the reason that matches your inquiry. This summary is only a preview so you can inspect context, status and next steps before contacting a real team.',
+          handoffReasonLabel: 'Reason',
+          handoffReasons: [
+            { id: 'general', label: 'General support', context: 'General support inquiry for human review' },
+            { id: 'hours', label: 'Hours or scheduling', context: 'Availability and weekday scheduling question' },
+            { id: 'scope', label: 'Service scope', context: 'Scope clarification before booking' },
+            { id: 'after', label: 'Urgent request', context: 'The customer needs a person to review a time-sensitive request.' },
+          ],
+          badgeWeekday: 'Preview only · Not sent',
+          badgeAfter: 'Out-of-hours preview · Not sent',
+          dlContext: 'Reason and context',
+          dlStatus: 'Status',
+          dlNext: 'Next step',
+          dlBoundary: 'Simulation boundary',
+          statusWeekday: 'Prepared for human review during weekday hours (Mon to Fri, 09:00 to 17:00 CET). Nothing has been sent.',
+          statusAfter: 'Flagged for out-of-hours human escalation, pending next business day at 09:00 CET. Nothing has been sent.',
+          nextWeekday: 'Review or adapt this context inside a real support channel so a team member can answer. Remove any personal data, passwords or API keys before sharing.',
+          nextAfter: 'Do not expect an instant reply outside weekday hours. Keep this context ready to share through a real channel so a team member can review it on the next business day at 09:00 CET.',
+          boundaryText: 'Zero outbound messages, zero tickets created, no free text captured and no browser storage used.',
+          scopeBarSafetyTitle: 'Safety disclosure:',
+          scopeBarSafety: 'Simulation for fictional Example Studio. Sends nothing, stores nothing. Never share personal data, passwords or API keys.',
+          scopeBarPriceTitle: 'Distinct paid service:',
+          scopeBarPrice: 'Daniel Vazquez builds a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow (72-hour delivery after inputs and access; native n8n nodes, AI optional). Not selling WhatsApp API setup.',
+          contraCta: 'Book $350 n8n service on Contra',
+          statusReady: (langLabel) => `Language set to ${langLabel}.`,
+          statusClock: (mode) => `Simulated clock set to ${mode}.`,
+          statusSelected: (label) => `Showing ${label}.`,
+        },
+        es: {
+          eyebrow: 'Ejemplo interactivo · Example Studio ficticia',
+          title: 'Menú de bienvenida de soporte',
+          subtitle: 'Consulta respuestas frecuentes, el horario laboral y una vista previa de derivación humana en tu navegador. No se envía ni se guarda nada.',
+          langGroupLabel: 'Idioma del menú de soporte',
+          greetingLabel: 'Mensaje de bienvenida',
+          greetingText: 'Hola. Te damos la bienvenida a Example Studio (empresa ficticia). Elige una opción para ver respuestas frecuentes, el horario o una vista previa clara de derivación a una persona.',
+          clockLabel: 'Horario simulado',
+          clockGroupLabel: 'Horario de atención simulado',
+          clockWeekday: 'Horario laboral (09:00 a 17:00)',
+          clockAfter: 'Fuera de horario / fin de semana',
+          clockNoteWeekday: 'La simulación está dentro del horario laboral: lunes a viernes, de 09:00 a 17:00 CET.',
+          clockNoteAfter: 'La simulación está fuera de horario. No hay respuesta en directo hasta el siguiente día laborable a las 09:00 CET.',
+          menuLabel: 'Elige un tema',
+          menuGroupLabel: 'Opciones del menú de soporte',
+          resetLabel: 'Reiniciar demo',
+          resetDone: 'Vista previa reiniciada al menú de bienvenida.',
+          backToMenu: 'Volver al menú',
+          prepareHandoff: 'Ver vista previa de derivación',
+          changeTopic: 'Cambiar tema',
+          menu: [
+            { id: 'faq', title: 'Preguntas frecuentes', desc: 'Plazos, revisiones y qué compartir.' },
+            { id: 'hours', title: 'Horario de atención', desc: 'Días laborables y regla fuera de horario.' },
+            { id: 'scope', title: 'Servicios y alcance', desc: 'Qué cubre este estudio ficticio.' },
+            { id: 'handoff', title: 'Hablar con una persona', desc: 'Abrir vista previa de derivación.' },
+          ],
+          overviewTitle: 'Elige una opción para empezar',
+          overviewBody: 'Este menú usa opciones fijas de ejemplo, sin texto libre, sin peticiones externas y sin almacenamiento. Cambia entre horario laboral y fuera de horario para ver cómo se actualiza la derivación.',
+          overviewHoursLabel: 'Horario laboral de ejemplo',
+          overviewHoursValue: 'Lunes a viernes, de 09:00 a 17:00 CET. Cerrado fines de semana y festivos.',
+          overviewEscalationLabel: 'Derivación fuera de horario',
+          overviewEscalationValue: 'Fuera del horario laboral, la vista previa marca la consulta para revisión humana el siguiente día laborable a las 09:00 CET, sin prometer respuesta inmediata.',
+          faqTitle: 'Preguntas frecuentes',
+          faqPrompt: 'Selecciona una pregunta para leer la respuesta de ejemplo y preparar una vista previa de derivación.',
+          faqs: [
+            {
+              id: 'turnaround',
+              question: '¿Cuál es el plazo de respuesta?',
+              answer: 'Example Studio (ficticia) revisa las consultas en un día laborable dentro del horario de lunes a viernes, de 09:00 a 17:00 CET. Las solicitudes fuera de horario pasan al siguiente día laborable.',
+              context: 'FAQ: Plazos de respuesta',
+            },
+            {
+              id: 'revisions',
+              question: '¿Cómo funcionan las revisiones?',
+              answer: 'Política de ejemplo: cada entrega en borrador incluye una ronda consolidada de revisiones antes de la aprobación final para mantener los cambios ordenados.',
+              context: 'FAQ: Revisiones y aprobación',
+            },
+            {
+              id: 'safety',
+              question: '¿Qué conviene compartir primero?',
+              answer: 'Comparte objetivos generales, plazos aproximados y ejemplos sin datos reales. Nunca envíes datos personales de clientes, contraseñas ni claves de API en el primer mensaje.',
+              context: 'FAQ: Información segura para el primer contacto',
+            },
+          ],
+          hoursTitle: 'Horario y derivación',
+          hoursRows: [
+            ['Lunes a viernes', '09:00 a 17:00 CET'],
+            ['Sábado y domingo', 'Cerrado (pasa al siguiente día laborable)'],
+            ['Festivos', 'Cerrado (revisión el siguiente día laborable)'],
+          ],
+          hoursInNoteLabel: 'Estado simulado: dentro de horario',
+          hoursInNote: 'De lunes a viernes, de 09:00 a 17:00 CET, una persona del equipo puede revisar el resumen de derivación en horario habitual.',
+          hoursAfterNoteLabel: 'Estado simulado: fuera de horario',
+          hoursAfterNote: 'No hay atención en directo fuera de lunes a viernes, de 09:00 a 17:00 CET. La derivación marca la vista previa para revisión humana el siguiente día laborable a las 09:00 CET.',
+          hoursContextWeekday: 'Horario: Consulta de disponibilidad en día laborable',
+          hoursContextAfter: 'Derivación fuera de horario: Consulta de disponibilidad',
+          scopeTitle: 'Servicios y alcance de la simulación',
+          scopeBody: 'Example Studio (ficticia) revisa primero cada consulta web o de automatización, confirma el alcance por escrito y evita recopilar datos personales en la fase inicial.',
+          scopeNoteLabel: 'Alcance real distinto',
+          scopeNote: 'Este menú es solo un ejemplo en navegador. Daniel Vazquez ofrece por separado un servicio de alcance fijo de $350 USD en n8n para cualificación y seguimiento de contactos; no vende configuración ni alta de la API de WhatsApp.',
+          scopeContext: 'Servicios y alcance: Solicitud de confirmación de alcance',
+          handoffTitle: 'Vista previa de derivación humana',
+          handoffIntro: 'Elige el motivo que mejor describa tu consulta. Este resumen es solo una vista previa para revisar contexto, estado y siguiente paso antes de contactar con un equipo real.',
+          handoffReasonLabel: 'Motivo',
+          handoffReasons: [
+            { id: 'general', label: 'Soporte general', context: 'Consulta general de soporte para revisión humana' },
+            { id: 'hours', label: 'Horario o disponibilidad', context: 'Consulta de disponibilidad y horario laboral' },
+            { id: 'scope', label: 'Alcance del servicio', context: 'Aclaración de alcance antes de reservar' },
+            { id: 'after', label: 'Consulta urgente', context: 'El cliente necesita que una persona revise una consulta urgente.' },
+          ],
+          badgeWeekday: 'Solo vista previa · No enviado',
+          badgeAfter: 'Vista previa fuera de horario · No enviado',
+          dlContext: 'Motivo y contexto',
+          dlStatus: 'Estado',
+          dlNext: 'Siguiente paso',
+          dlBoundary: 'Límite de la simulación',
+          statusWeekday: 'Preparado para revisión humana en horario laboral (lunes a viernes, de 09:00 a 17:00 CET). No se ha enviado nada.',
+          statusAfter: 'Marcado para derivación humana fuera de horario, previsto para el siguiente día laborable a las 09:00 CET. No se ha enviado nada.',
+          nextWeekday: 'Revisa o adapta este contexto en un canal real de soporte para que una persona pueda responder. Elimina datos personales, contraseñas y claves de API antes de compartir.',
+          nextAfter: 'No esperes respuesta inmediata fuera del horario laboral. Conserva este contexto para enviarlo por un canal real y que una persona lo revise el siguiente día laborable a las 09:00 CET.',
+          boundaryText: 'Sin mensajes salientes, sin tickets creados, sin texto libre y sin almacenamiento en el navegador.',
+          scopeBarSafetyTitle: 'Aviso de seguridad:',
+          scopeBarSafety: 'Simulación de Example Studio (ficticia). No envía ni guarda datos. Nunca compartas datos personales, contraseñas ni claves de API.',
+          scopeBarPriceTitle: 'Servicio real de alcance distinto:',
+          scopeBarPrice: 'Daniel Vazquez ofrece aparte un flujo n8n de cualificación y seguimiento de contactos a precio fijo de $350 USD (entrega en 72 horas tras recibir datos y accesos; nodos nativos, IA opcional). No incluye configuración de la API de WhatsApp.',
+          contraCta: 'Reservar servicio n8n de $350 en Contra',
+          statusReady: (langLabel) => `Idioma cambiado a ${langLabel}.`,
+          statusClock: (mode) => `Horario simulado: ${mode}.`,
+          statusSelected: (label) => `Mostrando ${label}.`,
+        },
+      };
+
+      const section = document.querySelector('#support');
+      if (!section) return;
+
+      const body = section.querySelector('#sup-body');
+      const scopeBar = section.querySelector('#sup-scope-bar');
+      const eyebrow = section.querySelector('#sup-eyebrow');
+      const title = section.querySelector('#support-title');
+      const subtitle = section.querySelector('#sup-subtitle');
+      const langGroup = section.querySelector('#sup-lang-group');
+      const langButtons = [...section.querySelectorAll('.sup-lang-btn')];
+      const greetingLabel = section.querySelector('#sup-greeting-label');
+      const greetingText = section.querySelector('#sup-greeting-text');
+      const clockLabel = section.querySelector('#sup-clock-label');
+      const clockGroup = section.querySelector('#sup-clock-group');
+      const clockButtons = [...section.querySelectorAll('.sup-clock-btn')];
+      const clockNote = section.querySelector('#sup-clock-note');
+      const menuLabel = section.querySelector('#sup-menu-label');
+      const menu = section.querySelector('#sup-menu');
+      const resetBtn = section.querySelector('#sup-reset');
+      const liveStatus = section.querySelector('#sup-live-status');
+      const response = section.querySelector('#sup-response');
+      const scopeCopy = section.querySelector('#sup-scope-copy');
+      const contraLink = section.querySelector('#sup-contra-link');
+
+      contraLink.href = CONTRA_URL;
+      body.hidden = false;
+      scopeBar.hidden = false;
+
+      const initialLang = new URLSearchParams(window.location.search).get('lang') === 'es' ? 'es' : 'en';
+      const state = {
+        lang: initialLang,
+        clock: 'weekday',
+        topic: null,
+        faqId: 'turnaround',
+        handoffReasonId: 'general',
+        handoffCustomContext: null,
+      };
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function dlRow(term, desc) {
+        const row = el('div', 'sup-dl-row');
+        row.append(el('dt', '', term), el('dd', '', desc));
+        return row;
+      }
+
+      function setStatus(msg) {
+        liveStatus.textContent = msg;
+      }
+
+      function openHandoff(customContext, reasonId) {
+        state.topic = 'handoff';
+        if (customContext) {
+          state.handoffCustomContext = customContext;
+        } else {
+          state.handoffCustomContext = null;
+          state.handoffReasonId = reasonId || state.handoffReasonId || 'general';
+        }
+        render();
+        const t = COPY[state.lang];
+        setStatus(t.statusSelected(t.handoffTitle));
+        const target = response.querySelector('button[data-reason][aria-pressed="true"]') || response.querySelector('button[data-reason]');
+        if (target) target.focus();
+      }
+
+      function buildActionRow(t, onBack, onHandoff) {
+        const row = el('div', 'sup-actions-bar');
+        if (onHandoff) {
+          const hBtn = el('button', 'sup-btn sup-btn-accent', t.prepareHandoff);
+          hBtn.type = 'button';
+          hBtn.addEventListener('click', onHandoff);
+          row.append(hBtn);
+        }
+        const bBtn = el('button', 'sup-btn', onBack ? t.backToMenu : t.changeTopic);
+        bBtn.type = 'button';
+        bBtn.addEventListener('click', () => {
+          state.topic = null;
+          state.handoffCustomContext = null;
+          render();
+          setStatus(t.resetDone);
+          const first = menu.querySelector('button');
+          if (first) first.focus();
+        });
+        row.append(bBtn);
+        return row;
+      }
+
+      function renderOverview(t) {
+        response.append(el('h3', '', t.overviewTitle));
+        response.append(el('p', 'sup-copy', t.overviewBody));
+        const dl = el('dl', 'sup-dl');
+        dl.append(dlRow(t.overviewHoursLabel, t.overviewHoursValue));
+        dl.append(dlRow(t.overviewEscalationLabel, t.overviewEscalationValue));
+        response.append(dl);
+      }
+
+      function renderFaq(t) {
+        response.append(el('h3', '', t.faqTitle));
+        response.append(el('p', 'sup-copy', t.faqPrompt));
+        const list = el('div', 'sup-sublist');
+        list.setAttribute('role', 'group');
+        list.setAttribute('aria-label', t.faqTitle);
+        for (const item of t.faqs) {
+          const btn = el('button', 'sup-subbtn', item.question);
+          btn.type = 'button';
+          btn.dataset.faq = item.id;
+          btn.setAttribute('aria-pressed', String(state.faqId === item.id));
+          btn.addEventListener('click', () => {
+            state.faqId = item.id;
+            render();
+            setStatus(t.statusSelected(item.question));
+            const ref = response.querySelector(`button[data-faq="${item.id}"]`);
+            if (ref) ref.focus();
+          });
+          list.append(btn);
+        }
+        response.append(list);
+
+        const active = t.faqs.find((f) => f.id === state.faqId) || t.faqs[0];
+        const card = el('div', 'sup-answer');
+        card.append(el('p', 'sup-label', active.question), el('p', 'sup-copy', active.answer));
+        response.append(card);
+        response.append(buildActionRow(t, true, () => openHandoff({ kind: 'faq', id: active.id })));
+      }
+
+      function renderHours(t) {
+        response.append(el('h3', '', t.hoursTitle));
+        const dl = el('dl', 'sup-dl');
+        for (const [label, value] of t.hoursRows) {
+          dl.append(dlRow(label, value));
+        }
+        response.append(dl);
+
+        const isAfter = state.clock === 'after';
+        const callout = el('div', isAfter ? 'sup-callout sup-callout-after' : 'sup-callout');
+        callout.append(
+          el('p', 'sup-label', isAfter ? t.hoursAfterNoteLabel : t.hoursInNoteLabel),
+          el('p', 'sup-copy', isAfter ? t.hoursAfterNote : t.hoursInNote),
+        );
+        response.append(callout);
+        response.append(buildActionRow(t, true, () => openHandoff({ kind: 'hours' })));
+      }
+
+      function renderScope(t) {
+        response.append(el('h3', '', t.scopeTitle));
+        response.append(el('p', 'sup-copy', t.scopeBody));
+        const callout = el('div', 'sup-callout');
+        callout.append(el('p', 'sup-label', t.scopeNoteLabel), el('p', 'sup-copy', t.scopeNote));
+        response.append(callout);
+        response.append(buildActionRow(t, true, () => openHandoff({ kind: 'scope' })));
+      }
+
+      function resolveContext(t) {
+        if (state.handoffCustomContext) {
+          if (state.handoffCustomContext.kind === 'faq') {
+            const match = t.faqs.find((f) => f.id === state.handoffCustomContext.id) || t.faqs[0];
+            return match.context;
+          }
+          if (state.handoffCustomContext.kind === 'hours') {
+            return state.clock === 'after' ? t.hoursContextAfter : t.hoursContextWeekday;
+          }
+          if (state.handoffCustomContext.kind === 'scope') {
+            return t.scopeContext;
+          }
+        }
+        const reason = t.handoffReasons.find((r) => r.id === state.handoffReasonId) || t.handoffReasons[0];
+        return reason.context;
+      }
+
+      function renderHandoff(t) {
+        const isAfter = state.clock === 'after';
+        response.append(el('h3', '', t.handoffTitle));
+        response.append(el('p', 'sup-copy', t.handoffIntro));
+
+        const reasons = el('div', 'sup-sublist');
+        reasons.setAttribute('role', 'group');
+        reasons.setAttribute('aria-label', t.handoffReasonLabel);
+        for (const r of t.handoffReasons) {
+          const isActive = !state.handoffCustomContext && state.handoffReasonId === r.id;
+          const btn = el('button', 'sup-subbtn', r.label);
+          btn.type = 'button';
+          btn.dataset.reason = r.id;
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.addEventListener('click', () => {
+            state.handoffCustomContext = null;
+            state.handoffReasonId = r.id;
+            render();
+            setStatus(t.statusSelected(r.label));
+            const ref = response.querySelector(`button[data-reason="${r.id}"]`);
+            if (ref) ref.focus();
+          });
+          reasons.append(btn);
+        }
+        response.append(reasons);
+
+        const badge = el('span', isAfter ? 'sup-status-badge sup-status-badge-after' : 'sup-status-badge', isAfter ? t.badgeAfter : t.badgeWeekday);
+        response.append(badge);
+
+        const dl = el('dl', 'sup-dl');
+        dl.append(dlRow(t.dlContext, resolveContext(t)));
+        dl.append(dlRow(t.dlStatus, isAfter ? t.statusAfter : t.statusWeekday));
+        dl.append(dlRow(t.dlNext, isAfter ? t.nextAfter : t.nextWeekday));
+        dl.append(dlRow(t.dlBoundary, t.boundaryText));
+        response.append(dl);
+        response.append(buildActionRow(t, false));
+      }
+
+      function render() {
+        const t = COPY[state.lang];
+        section.setAttribute('lang', state.lang);
+        eyebrow.textContent = t.eyebrow;
+        title.textContent = t.title;
+        subtitle.textContent = t.subtitle;
+        langGroup.setAttribute('aria-label', t.langGroupLabel);
+        for (const btn of langButtons) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.lang));
+        }
+
+        greetingLabel.textContent = t.greetingLabel;
+        greetingText.textContent = t.greetingText;
+        clockLabel.textContent = t.clockLabel;
+        clockGroup.setAttribute('aria-label', t.clockGroupLabel);
+        for (const btn of clockButtons) {
+          const isWeekday = btn.dataset.clock === 'weekday';
+          btn.textContent = isWeekday ? t.clockWeekday : t.clockAfter;
+          btn.setAttribute('aria-pressed', String(btn.dataset.clock === state.clock));
+        }
+        clockNote.textContent = state.clock === 'after' ? t.clockNoteAfter : t.clockNoteWeekday;
+
+        menuLabel.textContent = t.menuLabel;
+        menu.setAttribute('aria-label', t.menuGroupLabel);
+        menu.replaceChildren(...t.menu.map((item) => {
+          const btn = el('button', 'sup-choice');
+          btn.type = 'button';
+          btn.dataset.topic = item.id;
+          btn.setAttribute('aria-pressed', String(state.topic === item.id));
+          btn.append(el('strong', '', item.title), el('small', '', item.desc));
+          btn.addEventListener('click', () => {
+            state.topic = item.id;
+            if (item.id === 'handoff') {
+              state.handoffCustomContext = null;
+            }
+            render();
+            setStatus(t.statusSelected(item.title));
+            const ref = menu.querySelector(`button[data-topic="${item.id}"]`);
+            if (ref) ref.focus();
+          });
+          return btn;
+        }));
+
+        resetBtn.textContent = t.resetLabel;
+
+        response.replaceChildren();
+        if (state.topic === 'faq') {
+          renderFaq(t);
+        } else if (state.topic === 'hours') {
+          renderHours(t);
+        } else if (state.topic === 'scope') {
+          renderScope(t);
+        } else if (state.topic === 'handoff') {
+          renderHandoff(t);
+        } else {
+          renderOverview(t);
+        }
+
+        scopeCopy.replaceChildren();
+        const safetyLine = el('p');
+        safetyLine.append(el('strong', '', t.scopeBarSafetyTitle + ' '), document.createTextNode(t.scopeBarSafety));
+        const priceLine = el('p');
+        priceLine.append(el('strong', '', t.scopeBarPriceTitle + ' '), document.createTextNode(t.scopeBarPrice));
+        scopeCopy.append(safetyLine, priceLine);
+        contraLink.textContent = t.contraCta;
+      }
+
+      for (const btn of langButtons) {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.lang === 'es' ? 'es' : 'en';
+          state.lang = next;
+          render();
+          setStatus(COPY[state.lang].statusReady(next === 'es' ? 'Español' : 'English'));
+        });
+      }
+
+      for (const btn of clockButtons) {
+        btn.addEventListener('click', () => {
+          state.clock = btn.dataset.clock === 'after' ? 'after' : 'weekday';
+          render();
+          const t = COPY[state.lang];
+          setStatus(t.statusClock(state.clock === 'after' ? t.clockAfter : t.clockWeekday));
+        });
+      }
+
+      resetBtn.addEventListener('click', () => {
+        state.clock = 'weekday';
+        state.topic = null;
+        state.faqId = 'turnaround';
+        state.handoffReasonId = 'general';
+        state.handoffCustomContext = null;
+        render();
+        setStatus(COPY[state.lang].resetDone);
+        const firstChoice = menu.querySelector('button');
+        if (firstChoice) firstChoice.focus();
+      });
+
+      render();
+      if (window.location.hash === '#support') {
+        section.scrollIntoView();
+      }
     })();
   </script>
 
