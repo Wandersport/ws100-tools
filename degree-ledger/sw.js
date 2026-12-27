@@ -7,6 +7,7 @@ const APP_SHELL = [
   "./assets/index-BrB08Z4L.css",
   "./assets/index-CtCXeRiC.js"
 ];
+const ROOT_PATH = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -59,23 +60,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === 'navigate') {
+  if (request.mode === 'navigate' && (url.pathname === ROOT_PATH || url.pathname === ROOT_PATH + 'index.html')) {
+    // Only installation replaces the offline document, together with its matching assets.
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            event.waitUntil(
-              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy)),
-            );
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cachedIndex = await caches.match('./index.html', { ignoreVary: true });
-          if (cachedIndex) return cachedIndex;
-          return caches.match('./', { ignoreVary: true });
-        }),
+      fetch(request).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return cache.match('./index.html', { ignoreVary: true });
+      }),
     );
     return;
   }
