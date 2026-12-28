@@ -5,7 +5,7 @@ const t = (en, spanish) => es() ? spanish : en;
 const dental = () => $('business').value === 'dental';
 const synth = window.speechSynthesis;
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const accepted = new Map(), queue = new Map(), canceledKeys = new Set();
+const accepted = new Map(), queue = new Map(), canceledKeys = new Set(), callHistory = [], bookingRevisions = new Map();
 const OFFERED_SLOTS = ['09:00','14:00'];
 const SERVICE_LABELS = {
   cleaning:['cleaning','limpieza'],
@@ -105,6 +105,48 @@ function activeBookings() {
 }
 function findCanceled(id) {
   return canceled.find(item => item.idempotencyKey === id);
+}
+function cloneValue(value) {
+  return value && typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
+}
+function bumpRevision(id) {
+  const next = (bookingRevisions.get(id) || 0) + 1;
+  bookingRevisions.set(id, next);
+  return next;
+}
+function recordCallState(id, status, booking = null) {
+  const entry = callHistory.find(item => item.call === call);
+  if (!entry) return;
+  entry.recordedState = {
+    idempotencyKey:id,
+    status,
+    tomorrow:booking?.tomorrow || null,
+    startsAt:booking?.appointment?.startsAt || null,
+    sequence:status === 'conflict' ? null : (booking?.sequence || 0),
+    revision:bookingRevisions.get(id) || 0
+  };
+}
+function explicitBookingKeys(q) {
+  return [...new Set([...String(q || '').matchAll(/\bdemo-call-\d+\b/g)].map(match => match[0]))];
+}
+function stripBookingKeys(q) {
+  return String(q || '').replace(/\bdemo-call-\d+\b/g,' ').replace(/\s+/g,' ').trim();
+}
+function missingKeyNotice(key) {
+  const keyLower = key.toLowerCase();
+  const isCanceled = [...canceledKeys].some(item => item.toLowerCase() === keyLower);
+  return isCanceled
+    ? t(`Booking ${key} was already canceled. No other booking was changed.`,`La reserva ${key} ya fue cancelada. No se modificó ninguna otra reserva.`)
+    : t(`Active booking ${key} was not found. No other booking was changed.`,`No se encontró la reserva activa ${key}. No se modificó ninguna otra reserva.`);
+}
+function statusLabel(status) {
+  return ({
+    accepted:t('Confirmed','Confirmada'),
+    queued:t('Pending CRM','Pendiente CRM'),
+    canceled:t('Canceled','Cancelada'),
+    conflict:t('Conflict','Conflicto'),
+    none:t('No booking created','Sin reserva creada')
+  })[status] || String(status || '');
 }
 function currentCalendar() {
   if (lastEvent && accepted.has(lastEvent.idempotencyKey)) return accepted.get(lastEvent.idempotencyKey);
@@ -562,12 +604,14 @@ function deliver(event){
   }
   if (outage) {
     queue.set(id, event);
+    bumpRevision(id);
     record(t('CRM offline. Saved to dead letter queue.','CRM sin conexión. Entrega pendiente.'));
     return { status:'queued', booking:event };
   }
   const uid = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2,'0')).join('');
   const confirmed = { ...event, calendarUid:uid+'@voice-agent-demo', confirmedAt:new Date().toISOString(), sequence:event.sequence || 0 };
   accepted.set(id, confirmed);
+  bumpRevision(id);
   record(t('CRM accepted one booking.','El CRM aceptó una reserva.'));
   return { status:'accepted', booking:confirmed };
 }
@@ -579,6 +623,7 @@ function cancelBooking(id) {
     const recordItem = { ...booking, status:'canceled', previousStatus:'accepted', canceledAt:new Date().toISOString() };
     canceled.push(recordItem);
     canceledKeys.add(id);
+    bumpRevision(id);
     if (lastEvent?.idempotencyKey === id || !stage || stage === 'done') lastEvent = { ...recordItem };
     record(t(`Booking canceled (simulation): ${id} (${booking.tomorrow}). Slot released.`,`Reserva cancelada (simulación): ${id} (${booking.tomorrow}). Horario liberado.`));
     if (stage === 'slot' || stage === 'manage') renderOptions();
@@ -590,6 +635,8 @@ function cancelBooking(id) {
     const recordItem = { ...booking, status:'canceled', previousStatus:'queued', canceledAt:new Date().toISOString() };
     canceled.push(recordItem);
     canceledKeys.add(id);
+    bumpRevision(id);
+    if (lastEvent?.idempotencyKey === id || !stage || stage === 'done') lastEvent = { ...recordItem };
     record(t(`Pending request canceled locally: ${id} (${booking.tomorrow}). Slot released.`,`Solicitud pendiente cancelada localmente: ${id} (${booking.tomorrow}). Horario liberado.`));
     if (stage === 'slot' || stage === 'manage') renderOptions();
     return { ok:true, status:'queued', booking:recordItem };
@@ -615,6 +662,7 @@ function rescheduleBooking(id, newSlot) {
     confirmedAt:status === 'accepted' ? new Date().toISOString() : existing.confirmedAt
   };
   map.set(id, updated);
+  bumpRevision(id);
   if (lastEvent?.idempotencyKey === id || !stage || stage === 'done') lastEvent = { ...updated };
   record(
     status === 'accepted'
@@ -708,12 +756,28 @@ function handleManageUtterance(q) {
   const hasCancelWord = /\b(cancel|cancelar|confirm cancel|confirmar cancelar)\b/.test(q);
   const hasMoveWord = /\b(move|reschedule|rebook|change|cambiar|reprogramar|reagendar|mover|posponer)\b/.test(q);
   const hasConfirmWord = /^(yes|si|confirm|confirmar|ok|okay|hazlo|adelante)$/.test(q);
-  const slotInfo = extractRequestedSlot(q);
-  const targetByKey = list.find(({ booking }) => q.includes(booking.idempotencyKey.toLowerCase()));
+  const explicitKeys = explicitBookingKeys(q);
+  const qNoKeys = stripBookingKeys(q);
+  const slotInfo = extractRequestedSlot(qNoKeys);
+  if (explicitKeys.length > 1) {
+    $('notice').textContent = t('Specify one booking ID at a time. No booking was changed.','Indica una sola clave de reserva a la vez. No se modificó ninguna reserva.');
+    return ask();
+  }
+  const targetByKey = explicitKeys.length === 1
+    ? list.find(({ booking }) => booking.idempotencyKey.toLowerCase() === explicitKeys[0])
+    : null;
+  if (explicitKeys.length === 1 && !targetByKey) {
+    $('notice').textContent = missingKeyNotice(explicitKeys[0]);
+    return ask();
+  }
   const targetBySlot = !targetByKey && !hasMoveWord ? list.find(({ booking }) => {
-    const parsed = parseSlot(q);
+    const parsed = parseSlot(qNoKeys);
     return parsed && booking.tomorrow === parsed;
   }) : null;
+  if (hasCancelWord && !hasMoveWord && slotInfo.attempted && (!slotInfo.slot || (!targetByKey && !targetBySlot) || (targetByKey && targetByKey.booking.tomorrow !== slotInfo.slot))) {
+    $('notice').textContent = t('No active booking matches that time. No booking was changed.','No hay ninguna reserva activa a esa hora. No se modificó ninguna reserva.');
+    return ask();
+  }
   const target = targetByKey || targetBySlot || (manageContext?.targetId ? list.find(item => item.booking.idempotencyKey === manageContext.targetId) : (list.length === 1 ? list[0] : null));
 
   if (hasCancelWord && !hasMoveWord && target) {
@@ -726,6 +790,8 @@ function handleManageUtterance(q) {
     }
     call.outcome = 'canceled-booking';
     call.canceledBookingKey = target.booking.idempotencyKey;
+    call.canceledSlot = target.booking.tomorrow;
+    recordCallState(target.booking.idempotencyKey, 'canceled', result.booking);
     return finish(
       result.status === 'queued'
         ? t(`Canceled pending local request ${target.booking.idempotencyKey} (${target.booking.tomorrow}). Nothing was sent to the CRM and the slot is open again.`,`Se canceló la solicitud pendiente ${target.booking.idempotencyKey} (${target.booking.tomorrow}). No se envió al CRM y el horario vuelve a estar libre.`)
@@ -740,6 +806,8 @@ function handleManageUtterance(q) {
     }
     call.outcome = 'canceled-booking';
     call.canceledBookingKey = target.booking.idempotencyKey;
+    call.canceledSlot = target.booking.tomorrow;
+    recordCallState(target.booking.idempotencyKey, 'canceled', result.booking);
     return finish(
       result.status === 'queued'
         ? t(`Canceled pending local request ${target.booking.idempotencyKey} (${target.booking.tomorrow}). Nothing was sent to the CRM and the slot is open again.`,`Se canceló la solicitud pendiente ${target.booking.idempotencyKey} (${target.booking.tomorrow}). No se envió al CRM y el horario vuelve a estar libre.`)
@@ -767,7 +835,9 @@ function handleManageUtterance(q) {
       }
       call.outcome = 'rescheduled-booking';
       call.rescheduledBookingKey = target.booking.idempotencyKey;
-      call.tomorrow = moveTargetSlot;
+      call.rescheduledFromSlot = result.oldSlot;
+      call.rescheduledToSlot = moveTargetSlot;
+      recordCallState(target.booking.idempotencyKey, result.status, result.booking);
       return finish(
         result.status === 'queued'
           ? t(`Updated pending request ${target.booking.idempotencyKey} from ${result.oldSlot} to ${moveTargetSlot}.`,`Solicitud pendiente ${target.booking.idempotencyKey} actualizada de ${result.oldSlot} a ${moveTargetSlot}.`)
@@ -809,10 +879,12 @@ function answer(text){
     return finish(t('Okay, I canceled this call. No booking was made and existing bookings were not changed.','De acuerdo, he cancelado esta llamada. No se ha creado ninguna reserva ni se han modificado reservas existentes.'));
   }
 
-  const mentionsExisting = /\b(my |the |an )?(?:appointment|booking|reservation)|(?:mi |la |una )?(?:cita|reserva)\b/.test(qClean);
-  const cancelExisting = /\b(cancel(?:ing)? (?:my |an |the )?(?:appointment|booking|reservation|visit)|cancelar (?:mi |una |la )?(?:cita|reserva|visita))\b/.test(qClean) || (stage==='need' && /^(cancel|cancelar)$/.test(qClean) && activeBookings().length>0);
+  const explicitKeys = explicitBookingKeys(qClean);
+  const qNoKeys = stripBookingKeys(qClean);
+  const mentionsExisting = /\b(my |the |an )?(?:appointment|booking|reservation)|(?:mi |la |una )?(?:cita|reserva)\b/.test(qNoKeys) || explicitKeys.length > 0;
+  const cancelExisting = /\b(cancel(?:ing)? (?:my |an |the )?(?:appointment|booking|reservation|visit)|cancelar (?:mi |una |la )?(?:cita|reserva|visita))\b/.test(qNoKeys) || (/\b(?:cancel|cancelar)\b/.test(qNoKeys) && explicitKeys.length > 0) || (stage==='need' && /^(cancel|cancelar)$/.test(qClean) && activeBookings().length>0);
   const manageWord = /\b(manage bookings?|gestionar citas?)\b/.test(qClean);
-  const rescheduleExisting = /\b(reschedule|rebook|move (?:my |the )?(?:appointment|booking|reservation)|change (?:my |the )?(?:appointment|booking|reservation)|reprogramar|reagendar|posponer|cambiar (?:mi |la )?(?:cita|reserva)|mover (?:mi |la )?(?:cita|reserva))\b/.test(qClean) || (stage==='need' && /\b(change|cambiar)\b/.test(qClean) && /\b(time|slot|hora|horario)\b/.test(qClean));
+  const rescheduleExisting = /\b(reschedule|rebook|move (?:my |the )?(?:appointment|booking|reservation)|change (?:my |the )?(?:appointment|booking|reservation)|reprogramar|reagendar|posponer|cambiar (?:mi |la )?(?:cita|reserva)|mover (?:mi |la )?(?:cita|reserva))\b/.test(qNoKeys) || (/\b(?:move|change|cambiar|mover)\b/.test(qNoKeys) && explicitKeys.length > 0) || (stage==='need' && /\b(change|cambiar)\b/.test(qClean) && /\b(time|slot|hora|horario)\b/.test(qClean));
   const intakeTimeCorrection = (stage==='slot'||stage==='consent') && !mentionsExisting && /\b(actually|sorry|wait|change|instead|meant|make it|better|prefer|reschedule|move|cambiar|en realidad|perdon|mejor|quise decir|prefiero)\b/.test(qClean);
 
   if(manageWord||cancelExisting||(rescheduleExisting&&!intakeTimeCorrection)){
@@ -822,8 +894,23 @@ function answer(text){
       record(t('Human handoff: ','Derivación: ')+call.escalation);
       return finish(t('I could not find an active booking in this session, so nothing was canceled or changed. I’ll flag this for a person.','No encontré una reserva activa en esta sesión, así que no se ha cancelado ni cambiado nada. Lo derivo al equipo.'));
     }
-    const slotInfo=extractRequestedSlot(qClean);
-    manageContext={returnStage:stage,action:cancelExisting?'cancel':'reschedule',targetId:list.length===1?list[0].booking.idempotencyKey:null,requestedSlot:slotInfo.slot||null};
+    if(explicitKeys.length>1){
+      $('notice').textContent=t('Specify one booking ID at a time. No booking was changed.','Indica una sola clave de reserva a la vez. No se modificó ninguna reserva.');
+      return ask();
+    }
+    const matchedByKey=explicitKeys.length===1?list.find(item=>item.booking.idempotencyKey.toLowerCase()===explicitKeys[0]):null;
+    if(explicitKeys.length===1&&!matchedByKey){
+      $('notice').textContent=missingKeyNotice(explicitKeys[0]);
+      return ask();
+    }
+    const slotInfo=extractRequestedSlot(qNoKeys);
+    const matchedBySlot=cancelExisting&&!matchedByKey&&slotInfo.attempted&&slotInfo.slot?list.find(item=>item.booking.tomorrow===slotInfo.slot):null;
+    if(cancelExisting&&slotInfo.attempted&&(!slotInfo.slot||(!matchedByKey&&!matchedBySlot)||(matchedByKey&&matchedByKey.booking.tomorrow!==slotInfo.slot))){
+      $('notice').textContent=t('No active booking matches that time. No booking was changed.','No hay ninguna reserva activa a esa hora. No se modificó ninguna reserva.');
+      return ask();
+    }
+    const targetId=matchedByKey?.booking.idempotencyKey||matchedBySlot?.booking.idempotencyKey||(list.length===1?list[0].booking.idempotencyKey:null);
+    manageContext={returnStage:stage,action:cancelExisting?'cancel':'reschedule',targetId,requestedSlot:cancelExisting?null:(slotInfo.slot||null)};
     stage='manage';
     call.misses=0;
     record(t('Entered booking management.','Gestión de reserva iniciada.'));
@@ -909,13 +996,17 @@ function answer(text){
     const channel=reply.match(/^(?:(?:yes|si)[, ]+)?(?:(?:send (?:it )?(?:via|by)|enviar por|por) )?(sms|text|whats\s?app)(?:,? (?:please|por favor))?$/)?.[1];
     if(no||channel){
       call.summary=no?{consent:false}:{consent:true,channel:/^(sms|text)$/.test(channel)?'SMS':'WhatsApp'};
-      const event={...call};
+      const event=cloneValue(call);
       const result=deliver(event);
       if(result.status==='conflict'){
+        call.outcome='conflict';
         call.conflict={conflictsWith:result.conflict.booking.idempotencyKey,status:result.conflict.status,alternative:result.alternative};
+        recordCallState(event.idempotencyKey,'conflict',event);
         return finish(conflictText(event,result.conflict,result.alternative));
       }
-      lastEvent=event;
+      call.outcome=result.status;
+      recordCallState(event.idempotencyKey,result.status,result.booking);
+      lastEvent=result.status==='accepted'?{...result.booking}:event;
       return finish(result.status==='queued'?t('Request saved for retry. Not confirmed yet.','Solicitud pendiente. Aún no confirmada.'):confirmationText(result.booking));
     }
   }
@@ -927,10 +1018,10 @@ function answer(text){
   }
   ask();
 }
-function reset(){stopMic();silence();accepted.clear();queue.clear();canceledKeys.clear();canceled=[];conflicts=[];bookingListSignature='';manageContext=null;stage=call=lastEvent=null;outage=false;repeats=0;for(const id of ['chat','log','options','notice'])$(id).replaceChildren();$('utterance').value='';bubble(t('Start a simulated call. Use quick replies, type or speak. Ask for a human at any time.','Inicia una llamada simulada. Elige respuestas, escribe o habla. Pide una persona cuando quieras.'),false,false);record(t('Ready. No external delivery.','Listo. Sin envíos externos.'));labels();}
+function reset(){stopMic();silence();accepted.clear();queue.clear();canceledKeys.clear();callHistory.length=0;bookingRevisions.clear();canceled=[];conflicts=[];bookingListSignature='';manageContext=null;stage=call=lastEvent=null;outage=false;repeats=0;for(const id of ['chat','log','options','notice'])$(id).replaceChildren();$('utterance').value='';bubble(t('Start a simulated call. Use quick replies, type or speak. Ask for a human at any time.','Inicia una llamada simulada. Elige respuestas, escribe o habla. Pide una persona cuando quieras.'),false,false);record(t('Ready. No external delivery.','Listo. Sin envíos externos.'));labels();}
 $('start').onclick=()=>{
   if(stage&&stage!=='done'){silence();finish(t('Call ended. No booking created.','Fin de llamada. Sin reserva.'));return;}
-  $('chat').replaceChildren();$('notice').textContent='';$('utterance').value='';lastEvent=null;manageContext=null;stage='need';call={idempotencyKey:'demo-call-'+String(++serial).padStart(3,'0'),business:$('business').value,language:$('lang').value,misses:0};record(t('Call started','Llamada iniciada'));ask();focusReply();
+  $('chat').replaceChildren();$('notice').textContent='';$('utterance').value='';lastEvent=null;manageContext=null;stage='need';call={idempotencyKey:'demo-call-'+String(++serial).padStart(3,'0'),business:$('business').value,language:$('lang').value,misses:0};callHistory.push({call,recordedState:null});record(t('Call started','Llamada iniciada'));ask();focusReply();
 };
 $('say').onsubmit=e=>{e.preventDefault();answer($('utterance').value);$('utterance').value='';if(stage!=='done'&&stage)$('utterance').focus();};
 $('lang').onchange=()=>{if(!stage)return reset();stopMic();if(stage!=='done'){call.language=$('lang').value;ask();}else labels();};$('business').onchange=reset;
@@ -944,7 +1035,7 @@ $('retry').onclick=()=>{
   const conflictNow=[];
   for(const [,event] of queuedEntries){
     const result=deliver(event);
-    if(result.status==='accepted'){acceptedNow.push(result.booking);lastEvent={...event};}
+    if(result.status==='accepted'){acceptedNow.push(result.booking);lastEvent={...result.booking};}
     else if(result.status==='conflict'){conflictNow.push(result);}
   }
   if(acceptedNow.length>0){
@@ -1107,13 +1198,55 @@ for (const tab of tabs) {
   };
 }
 
+function authoritativeBookingFor(id, recordedState = null) {
+  if (!id) return { idempotencyKey:null, status:'none', authoritative:true, booking:null };
+  if (accepted.has(id)) return { idempotencyKey:id, status:'accepted', authoritative:true, booking:cloneValue(accepted.get(id)) };
+  if (queue.has(id)) return { idempotencyKey:id, status:'queued', authoritative:true, booking:cloneValue(queue.get(id)) };
+  const canceledItem = findCanceled(id);
+  if (canceledItem) return { idempotencyKey:id, status:'canceled', authoritative:true, booking:null, canceled:cloneValue(canceledItem) };
+  if (recordedState?.status === 'conflict') {
+    const conflictItem = [...conflicts].reverse().find(item => item.idempotencyKey === id) || null;
+    return { idempotencyKey:id, status:'conflict', authoritative:true, booking:null, conflict:cloneValue(conflictItem) };
+  }
+  return { idempotencyKey:id, status:'none', authoritative:true, booking:null };
+}
+function callHistoryRecord(entry) {
+  const refKey = entry.recordedState?.idempotencyKey || entry.call.rescheduledBookingKey || entry.call.canceledBookingKey || entry.call.idempotencyKey;
+  const current = authoritativeBookingFor(refKey, entry.recordedState);
+  const currentRevision = refKey ? (bookingRevisions.get(refKey) || 0) : 0;
+  const modifiedAfterCall = Boolean(
+    entry.recordedState && (
+      current.status !== entry.recordedState.status ||
+      currentRevision !== entry.recordedState.revision
+    )
+  );
+  return {
+    snapshot:{
+      ...cloneValue(entry.call),
+      recordRole:'call-history',
+      authoritative:false,
+      referencedBookingKey:refKey,
+      currentBookingStatus:current.status,
+      modifiedAfterCall
+    },
+    current:{
+      ...current,
+      modifiedAfterCall
+    }
+  };
+}
 function sessionEvidence() {
+  const history = callHistory.map(callHistoryRecord);
+  const latestEntry = history.length ? history[history.length - 1] : null;
   return {
     simulation:true,
     exportedAt:new Date().toISOString(),
     language:$('lang').value,
     sector:$('business').value,
-    call:call || null,
+    authoritativeSource:'delivery',
+    currentBooking:latestEntry ? latestEntry.current : null,
+    call:latestEntry ? latestEntry.snapshot : null,
+    callHistory:history.map(item => item.snapshot),
     stage:stage || 'idle',
     transcript:call ? [...$('chat').children].map(line => ({
       speaker:line.classList.contains('mine') ? 'caller' : 'Vera',
@@ -1125,10 +1258,10 @@ function sessionEvidence() {
       bookings:accepted.size,
       duplicates:repeats,
       pending:queue.size,
-      accepted:[...accepted.values()],
-      queued:[...queue.values()],
-      canceled:[...canceled],
-      conflicts:[...conflicts],
+      accepted:[...accepted.values()].map(cloneValue),
+      queued:[...queue.values()].map(cloneValue),
+      canceled:canceled.map(cloneValue),
+      conflicts:conflicts.map(cloneValue),
       events:[...$('log').children].reverse().map(line => line.textContent)
     }
   };
@@ -1136,6 +1269,46 @@ function sessionEvidence() {
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
 })[char]);
+function bookingSummaryText(record, status) {
+  if (!record) return statusLabel(status);
+  const when = record.appointment ? appointmentLabel(record.appointment) : (record.tomorrow || '');
+  const parts = [record.idempotencyKey, statusLabel(status)];
+  if (record.service) parts.push(serviceLabel(record.service));
+  if (when) parts.push(when);
+  if (status === 'accepted') parts.push(`seq ${record.sequence || 0}`);
+  if (status === 'canceled' && record.previousStatus) parts.push(t(`prior: ${statusLabel(record.previousStatus)}`,`anterior: ${statusLabel(record.previousStatus)}`));
+  if (status === 'canceled' && record.canceledAt) parts.push(t(`canceledAt: ${record.canceledAt}`,`cancelada: ${record.canceledAt}`));
+  return parts.join(' · ');
+}
+function currentBookingHtml(current) {
+  if (!current) return '<p>'+escapeHtml(t('No booking in this session yet.','Todavía no hay reservas en esta sesión.'))+'</p>';
+  const changed = current.modifiedAfterCall ? ' · '+t('Modified after call','Modificada tras la llamada') : '';
+  if (current.status === 'accepted' || current.status === 'queued') {
+    return '<p><strong>'+escapeHtml(bookingSummaryText(current.booking, current.status)+changed)+'</strong></p>';
+  }
+  if (current.status === 'canceled') {
+    return '<p><strong>'+escapeHtml(bookingSummaryText(current.canceled, 'canceled')+changed)+'</strong></p>';
+  }
+  if (current.status === 'conflict') {
+    const conflictNote = current.conflict?.conflictsWith ? ` (${t('with','con')} ${current.conflict.conflictsWith})` : '';
+    return '<p><strong>'+escapeHtml(`${current.idempotencyKey} · ${statusLabel('conflict')}${conflictNote}`)+'</strong></p>';
+  }
+  return '<p>'+escapeHtml(`${current.idempotencyKey} · ${statusLabel('none')}`)+'</p>';
+}
+function callHistoryHtml(history) {
+  if (!history.length) return '<p>'+escapeHtml(t('No call yet.','Sin llamada.'))+'</p>';
+  return '<ul>'+history.map(item => {
+    const parts = [item.idempotencyKey];
+    if (item.outcome) parts.push(t(`call outcome: ${item.outcome}`,`resultado de llamada: ${item.outcome}`));
+    if (item.rescheduledBookingKey) parts.push(t(`rescheduled ${item.rescheduledBookingKey} (${item.rescheduledFromSlot || ''} to ${item.rescheduledToSlot || ''})`,`cambió ${item.rescheduledBookingKey} (${item.rescheduledFromSlot || ''} a ${item.rescheduledToSlot || ''})`));
+    else if (item.canceledBookingKey) parts.push(t(`canceled ${item.canceledBookingKey} (${item.canceledSlot || ''})`,`canceló ${item.canceledBookingKey} (${item.canceledSlot || ''})`));
+    else if (item.appointment) parts.push(t(`original request: ${appointmentLabel(item.appointment)}`,`solicitud original: ${appointmentLabel(item.appointment)}`));
+    else if (item.tomorrow) parts.push(t(`original request: ${item.tomorrow}`,`solicitud original: ${item.tomorrow}`));
+    parts.push(t(`current status of ${item.referencedBookingKey}: ${statusLabel(item.currentBookingStatus)}`,`estado actual de ${item.referencedBookingKey}: ${statusLabel(item.currentBookingStatus)}`));
+    if (item.modifiedAfterCall) parts.push(t('modified after call (see authoritative state above)','modificada tras la llamada (ver estado autoritativo arriba)'));
+    return '<li>'+escapeHtml(parts.join(' · '))+'</li>';
+  }).join('')+'</ul>';
+}
 function evidenceHtml(data) {
   const heading = t('Simulated call report','Informe de llamada simulada');
   const transcript = data.transcript.map(line =>
@@ -1149,7 +1322,29 @@ function evidenceHtml(data) {
     [t('Conflicts','Conflictos'),data.delivery.conflicts.length],
     ['CRM',data.delivery.crmOffline?t('Offline','Sin conexión'):t('Online','Conectado')]
   ].map(([label,value]) => '<dt>'+escapeHtml(label)+'</dt><dd>'+escapeHtml(value)+'</dd>').join('');
-  return '<!doctype html><html lang="'+escapeHtml(data.language)+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+escapeHtml(heading)+'</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:780px;padding:24px;margin:auto;color:#18342b}h1,h2{line-height:1.2}dt{font-weight:bold}dd{margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f0;padding:16px}p{overflow-wrap:anywhere}</style><main><h1>'+escapeHtml(heading)+'</h1><p>'+escapeHtml(data.exportedAt)+'</p><h2>'+escapeHtml(t('Transcript','Transcripción'))+'</h2>'+(transcript||'<p>'+escapeHtml(t('No call yet.','Sin llamada.'))+'</p>')+'<h2>'+escapeHtml(t('Delivery summary','Resumen de entregas'))+'</h2><dl>'+summary+'</dl><h2>'+escapeHtml(t('Events','Eventos'))+'</h2><ol>'+data.delivery.events.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ol><h2>'+escapeHtml(t('Call and delivery data','Datos de llamada y entrega'))+'</h2><pre>'+escapeHtml(JSON.stringify({call:data.call,accepted:data.delivery.accepted,queued:data.delivery.queued,canceled:data.delivery.canceled,conflicts:data.delivery.conflicts},null,2))+'</pre></main></html>';
+  const bookingListItems = [
+    ...data.delivery.accepted.map(item => '<li>'+escapeHtml(bookingSummaryText(item, 'accepted'))+'</li>'),
+    ...data.delivery.queued.map(item => '<li>'+escapeHtml(bookingSummaryText(item, 'queued'))+'</li>'),
+    ...data.delivery.canceled.map(item => '<li>'+escapeHtml(bookingSummaryText(item, 'canceled'))+'</li>')
+  ].join('');
+  const authoritativeSection = '<h3>'+escapeHtml(t('Latest call booking status','Estado de la reserva de la última llamada'))+'</h3>'
+    +currentBookingHtml(data.currentBooking)
+    +'<h3>'+escapeHtml(t('All bookings (authoritative)','Todas las reservas (autoritativo)'))+'</h3>'
+    +(bookingListItems ? '<ul>'+bookingListItems+'</ul>' : '<p>'+escapeHtml(t('No active or canceled bookings.','No hay reservas activas ni canceladas.'))+'</p>');
+  const historySection = '<h2>'+escapeHtml(t('Call history (original, not authoritative)','Historial de llamadas (original, no autoritativo)'))+'</h2>'
+    +'<p>'+escapeHtml(t('Original call records stay unchanged as history. Use the authoritative booking state above for current times and cancellations.','Los registros originales de llamada se conservan sin cambios como historial. Usa el estado autoritativo de arriba para los horarios actuales y las cancelaciones.'))+'</p>'
+    +callHistoryHtml(data.callHistory);
+  const dataPayload = {
+    authoritativeSource:data.authoritativeSource,
+    currentBooking:data.currentBooking,
+    accepted:data.delivery.accepted,
+    queued:data.delivery.queued,
+    canceled:data.delivery.canceled,
+    conflicts:data.delivery.conflicts,
+    call:data.call,
+    callHistory:data.callHistory
+  };
+  return '<!doctype html><html lang="'+escapeHtml(data.language)+'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'"><title>'+escapeHtml(heading)+'</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:780px;padding:24px;margin:auto;color:#18342b}h1,h2,h3{line-height:1.25}dt{font-weight:bold}dd{margin:0 0 8px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef5f0;padding:16px}p,li{overflow-wrap:anywhere}ul,ol{padding-left:20px}</style><main><h1>'+escapeHtml(heading)+'</h1><p>'+escapeHtml(data.exportedAt)+'</p><h2>'+escapeHtml(t('Delivery summary','Resumen de entregas'))+'</h2><dl>'+summary+'</dl><h2>'+escapeHtml(t('Current booking state (authoritative)','Estado actual de las reservas (autoritativo)'))+'</h2>'+authoritativeSection+'<h2>'+escapeHtml(t('Transcript','Transcripción'))+'</h2>'+(transcript||'<p>'+escapeHtml(t('No call yet.','Sin llamada.'))+'</p>')+'<h2>'+escapeHtml(t('Events','Eventos'))+'</h2><ol>'+data.delivery.events.map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ol>'+historySection+'<h2>'+escapeHtml(t('Call and delivery data','Datos de llamada y entrega'))+'</h2><pre>'+escapeHtml(JSON.stringify(dataPayload,null,2))+'</pre></main></html>';
 }
 function downloadEvidence(format) {
   const data = sessionEvidence();

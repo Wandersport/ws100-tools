@@ -1,10 +1,10 @@
-const CACHE_NAME = "degree-ledger-ea6768d1c2";
+const CACHE_NAME = "degree-ledger-39105daa6d";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./icon.svg",
   "./manifest.webmanifest",
-  "./assets/index-2CHroRJx.js",
+  "./assets/index-BEerp93I.js",
   "./assets/index-BoEpBX3P.css"
 ];
 const ROOT_PATH = new URL('./', self.location).pathname;
