@@ -48,7 +48,7 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.62;
       background: var(--bg);
       color: var(--ink);
@@ -79,7 +79,7 @@
     .proposal-ribbon {
       background: var(--bg-deep);
       color: #d6dde3;
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.4;
       letter-spacing: 0.03em;
       text-align: center;
@@ -118,14 +118,15 @@
     }
 
     .brand-mark {
-      flex: 0 0 44px;
-      width: 44px;
-      height: 44px;
+      flex: 0 0 auto;
+      min-width: 2.75rem;
+      height: 2.75rem;
+      padding-inline: 0.25rem;
       border: 1.5px solid var(--bronze);
       display: grid;
       place-items: center;
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 600;
       color: var(--bronze);
       background: var(--bg-elev);
@@ -134,14 +135,15 @@
     .brand-name {
       display: block;
       font-family: var(--serif);
-      font-size: clamp(16px, 2.2vw, 20px);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
       line-height: 1.15;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .brand-loc {
       display: block;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--bronze);
@@ -153,7 +155,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px 18px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -210,9 +212,11 @@
       }
     }
 
+    .hero-top > * { min-width: 0; }
+
     .kicker {
       margin: 0 0 14px;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -222,12 +226,13 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(2rem, 5.1vw, 3.8rem);
+      font-size: min(clamp(2rem, 5.1vw, 3.8rem), 12vw);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.015em;
       color: var(--ink);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     h1 span { color: var(--bronze); }
@@ -240,7 +245,7 @@
     .hero-lead {
       margin: 0 0 20px;
       color: var(--ink-muted);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.62;
     }
 
@@ -260,12 +265,13 @@
       color: var(--bg-deep);
       border: 1px solid var(--bronze);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-bronze:hover {
@@ -283,10 +289,11 @@
       color: var(--ink);
       border: 1px solid var(--bronze-dim);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-outline:hover {
@@ -324,12 +331,13 @@
       line-height: 1.15;
       color: var(--ink);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     .section-desc {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 16px;
+      font-size: 1rem;
     }
 
     /* Team Roster (no stock photos, pure typographic monograms) */
@@ -353,17 +361,18 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
     }
 
     .monogram-disc {
-      width: 52px;
-      height: 52px;
+      width: 3.25rem;
+      height: 3.25rem;
       border-radius: 50%;
       border: 1px solid var(--bronze);
       display: grid;
       place-items: center;
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 1.125rem;
       color: var(--bronze);
       background: var(--bg);
     }
@@ -371,15 +380,16 @@
     .roster-name {
       margin: 0;
       font-family: var(--serif);
-      font-size: 24px;
+      font-size: 1.5rem;
       font-weight: 400;
       color: var(--ink);
       line-height: 1.2;
+      overflow-wrap: break-word;
     }
 
     .roster-role {
       margin: 0;
-      font-size: 13px;
+      font-size: 0.8125rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--bronze);
@@ -387,7 +397,7 @@
 
     .roster-note {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 0.9063rem;
       color: var(--ink-muted);
     }
 
@@ -402,6 +412,8 @@
       gap: 24px;
       align-items: start;
     }
+
+    .console-grid > * { min-width: 0; }
 
     @media (min-width: 920px) {
       .console-grid {
@@ -431,7 +443,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px 14px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       font-variant-numeric: tabular-nums;
@@ -450,7 +462,7 @@
       border: 1px solid var(--bronze-dim);
       color: var(--ink-muted);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 0.75rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
@@ -467,15 +479,16 @@
       background: var(--bg-deep);
       border-left: 3px solid var(--bronze);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .step-title {
       margin: 0 0 14px;
       font-family: var(--serif);
-      font-size: 23px;
+      font-size: 1.4375rem;
       font-weight: 400;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .option-stack {
@@ -520,24 +533,24 @@
       color: var(--bg-deep);
     }
 
-    .opt-copy { min-width: 0; }
+    .opt-copy { min-width: 0; overflow-wrap: break-word; }
 
     .opt-title {
       display: block;
-      font-size: 16px;
+      font-size: 1rem;
       font-weight: 600;
       line-height: 1.3;
     }
 
     .opt-sub {
       display: block;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
 
     .opt-arrow {
-      font-size: 18px;
+      font-size: 1.125rem;
       color: var(--bronze);
       flex: 0 0 auto;
     }
@@ -555,16 +568,18 @@
       align-items: center;
       gap: 6px 10px;
       flex: 1 1 240px;
+      min-width: 0;
       padding: 8px 10px;
       background: var(--bg-deep);
       border: 1px solid var(--bronze-dim);
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .chosen-tag strong {
       color: var(--bronze);
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -576,7 +591,7 @@
       border: 1px solid var(--bronze);
       background: transparent;
       color: var(--bronze);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -603,7 +618,7 @@
 
     .slip-kicker {
       margin: 0 0 8px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -613,10 +628,11 @@
     .slip-heading {
       margin: 0 0 14px;
       font-family: var(--serif);
-      font-size: 24px;
+      font-size: 1.5rem;
       font-weight: 400;
       line-height: 1.2;
       color: var(--paper-ink);
+      overflow-wrap: break-word;
     }
 
     .slip-rows {
@@ -626,13 +642,13 @@
       margin-bottom: 16px;
       display: grid;
       gap: 8px;
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .slip-row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: 4px 12px;
       flex-wrap: wrap;
     }
 
@@ -640,7 +656,7 @@
       font-weight: 700;
       color: #4f463b;
       text-transform: uppercase;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.08em;
     }
 
@@ -648,6 +664,8 @@
       margin: 0;
       color: var(--paper-ink);
       font-weight: 500;
+      min-width: 0;
+      overflow-wrap: break-word;
     }
 
     .slip-message {
@@ -655,7 +673,7 @@
       padding: 14px;
       background: #ffffff;
       border: 1px solid #d4c8b5;
-      font-size: 15px;
+      font-size: 0.9375rem;
       line-height: 1.55;
       color: var(--paper-ink);
       overflow-wrap: break-word;
@@ -676,7 +694,7 @@
       background: #133827;
       color: #ffffff;
       border: 1px solid #133827;
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
@@ -693,7 +711,7 @@
       border: 1px solid #756857;
       color: var(--paper-ink);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -714,7 +732,7 @@
 
     .slip-note {
       margin: 16px 0 0;
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: #4c463d;
       line-height: 1.5;
     }
@@ -723,14 +741,18 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid #cbbda7;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: #3f382f;
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px 14px;
     }
 
     .slip-direct a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
       color: #102b3d;
       font-weight: 700;
       text-decoration: underline;
@@ -753,11 +775,12 @@
     .process-step {
       border-top: 2px solid var(--bronze);
       padding-top: 18px;
+      min-width: 0;
     }
 
     .process-num {
       font-family: var(--serif);
-      font-size: 28px;
+      font-size: 1.75rem;
       color: var(--bronze);
       font-variant-numeric: tabular-nums;
       line-height: 1;
@@ -767,7 +790,7 @@
     .process-step h3 {
       margin: 0 0 8px;
       font-family: var(--serif);
-      font-size: 21px;
+      font-size: 1.3125rem;
       font-weight: 400;
       color: var(--ink);
     }
@@ -775,7 +798,7 @@
     .process-step p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
 
     /* Footer */
@@ -783,7 +806,7 @@
       padding-block: 34px 48px;
       background: var(--bg-deep);
       color: var(--ink-muted);
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .footer-grid {
@@ -796,7 +819,7 @@
 
     .footer-brand {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 1.1875rem;
       color: var(--ink);
       display: block;
     }
@@ -808,6 +831,9 @@
     }
 
     .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
       color: var(--bronze);
       text-decoration: underline;
       text-underline-offset: 4px;
@@ -1074,7 +1100,7 @@
 
           <aside class="dispatch-slip" aria-label="Borrador de mensaje para WhatsApp">
             <p class="slip-kicker">Borrador de mensaje</p>
-            <h3 class="slip-heading" id="pg-slip-heading">Pendiente de sus dos elecciones</h3>
+            <h3 class="slip-heading" id="pg-slip-heading" tabindex="-1">Pendiente de sus dos elecciones</h3>
             <dl class="slip-rows">
               <div class="slip-row">
                 <dt>Motivo</dt>
@@ -1251,6 +1277,27 @@
         setView(2, "pg-s2-title", "Motivo elegido: " + REASONS[key] + ". Paso 2 de 2: seleccione una modalidad de contacto.");
       }
 
+      function revealSlip() {
+        var slipCard = document.querySelector(".dispatch-slip");
+        if (!slipCard) { return; }
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var cardRect = slipCard.getBoundingClientRect();
+        var msgRect = slipText.getBoundingClientRect();
+        var ctaRect = waAnchor.getBoundingClientRect();
+        if (ctaRect.bottom > vh - 12 || msgRect.top < 8) {
+          var targetTop;
+          if (ctaRect.bottom - cardRect.top <= vh - 20) {
+            targetTop = window.scrollY + cardRect.top - 10;
+          } else if (ctaRect.bottom - msgRect.top <= vh - 20) {
+            targetTop = window.scrollY + msgRect.top - 10;
+          } else {
+            targetTop = window.scrollY + ctaRect.bottom - vh + 12;
+          }
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: Math.max(0, Math.round(targetTop)), behavior: reduced ? "auto" : "smooth" });
+        }
+      }
+
       function choosePref(key) {
         if (!state.reason || !PREFS[key]) { return; }
         state.pref = key;
@@ -1258,7 +1305,9 @@
         document.getElementById("pg-final-r").textContent = REASONS[state.reason];
         document.getElementById("pg-final-p").textContent = PREFS[key];
         updateSlip();
-        setView(3, "pg-s3-title", "Mensaje listo con ambas opciones: " + REASONS[state.reason] + " y " + PREFS[key] + ".");
+        setView(3, null, "Mensaje listo con ambas opciones: " + REASONS[state.reason] + " y " + PREFS[key] + ".");
+        slipHeading.focus({ preventScroll: true });
+        revealSlip();
       }
 
       function resetAll() {
@@ -1291,22 +1340,37 @@
         b.addEventListener("click", function () { choosePref(b.getAttribute("data-pref")); });
       });
 
+      function editReason(msg) {
+        state.reason = null;
+        state.pref = null;
+        syncButtons();
+        updateSlip();
+        setView(1, "pg-s1-title", msg);
+      }
+
+      function editPref(msg) {
+        if (!state.reason) { resetAll(); return; }
+        state.pref = null;
+        syncButtons();
+        document.getElementById("pg-chosen-r").textContent = REASONS[state.reason];
+        updateSlip();
+        setView(2, "pg-s2-title", msg);
+      }
+
       document.getElementById("pg-edit-r").addEventListener("click", function () {
-        setView(1, "pg-s1-title", "Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
+        editReason("Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
       });
       document.getElementById("pg-edit-r2").addEventListener("click", function () {
-        setView(1, "pg-s1-title", "Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
+        editReason("Editando motivo. Paso 1 de 2: elija el asunto de su consulta.");
       });
       document.getElementById("pg-back-1").addEventListener("click", function () {
-        setView(1, "pg-s1-title", "Paso 1 de 2: seleccione el motivo general de su consulta.");
+        editReason("Paso 1 de 2: seleccione el motivo general de su consulta.");
       });
       document.getElementById("pg-edit-p2").addEventListener("click", function () {
-        document.getElementById("pg-chosen-r").textContent = REASONS[state.reason];
-        setView(2, "pg-s2-title", "Editando modalidad para " + REASONS[state.reason] + ".");
+        editPref("Editando modalidad para " + REASONS[state.reason] + ".");
       });
       document.getElementById("pg-back-2").addEventListener("click", function () {
-        document.getElementById("pg-chosen-r").textContent = REASONS[state.reason];
-        setView(2, "pg-s2-title", "Paso 2 de 2: cambie la modalidad de contacto.");
+        editPref("Paso 2 de 2: cambie la modalidad de contacto.");
       });
 
       document.getElementById("pg-reset-top").addEventListener("click", resetAll);

@@ -48,7 +48,7 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.62;
       background: var(--bg);
       color: var(--ink);
@@ -95,7 +95,7 @@
     .proposal-ribbon {
       background: #2b2420;
       color: #f3ede2;
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.4;
       letter-spacing: 0.03em;
       text-align: center;
@@ -134,15 +134,16 @@
     }
 
     .brand-seal {
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
+      flex: 0 0 auto;
+      min-width: 2.625rem;
+      height: 2.625rem;
+      padding-inline: 0.25rem;
       display: grid;
       place-items: center;
       border: 1px solid var(--accent);
       color: var(--accent);
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 1.0625rem;
       letter-spacing: 0.08em;
       background: var(--surface);
     }
@@ -155,14 +156,15 @@
 
     .brand-name {
       font-family: var(--serif);
-      font-size: clamp(16px, 2.2vw, 20px);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
       line-height: 1.15;
       color: var(--ink);
       font-weight: 600;
+      overflow-wrap: break-word;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--brass);
@@ -174,7 +176,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px 18px;
-      font-size: 13px;
+      font-size: 0.8125rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -214,6 +216,8 @@
       align-items: center;
     }
 
+    .hero-grid > * { min-width: 0; }
+
     @media (min-width: 900px) {
       .hero-grid {
         grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
@@ -222,7 +226,7 @@
 
     .eyebrow {
       margin: 0 0 14px;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -243,12 +247,13 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(2rem, 5.2vw, 3.85rem);
+      font-size: min(clamp(2rem, 5.2vw, 3.85rem), 11vw);
       font-weight: 400;
       line-height: 1.07;
       letter-spacing: -0.012em;
       color: var(--ink);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     h1 em {
@@ -259,7 +264,7 @@
     .hero-lead {
       margin: 22px 0 28px;
       max-width: 56ch;
-      font-size: clamp(16px, 1.6vw, 18px);
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
       line-height: 1.68;
       color: var(--ink-muted);
     }
@@ -282,13 +287,14 @@
       color: #ffffff;
       border: 1px solid var(--accent);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       transition: background 0.18s ease, border-color 0.18s ease;
+      max-width: 100%;
     }
 
     .btn-primary:hover {
@@ -307,12 +313,13 @@
       color: var(--ink);
       border: 1px solid var(--rule-strong);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.03em;
       text-decoration: none;
       cursor: pointer;
       transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+      max-width: 100%;
     }
 
     .btn-secondary:hover {
@@ -344,7 +351,7 @@
 
     .frame-caption {
       margin: 10px 4px 2px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -396,7 +403,7 @@
 
     .fact-label {
       display: block;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--brass);
@@ -405,13 +412,16 @@
 
     .fact-value {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 1.1875rem;
       line-height: 1.3;
       color: var(--ink);
       overflow-wrap: anywhere;
     }
 
     .fact-value a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
       text-decoration: underline;
       text-decoration-color: var(--rule-strong);
       text-underline-offset: 4px;
@@ -435,6 +445,8 @@
       margin-bottom: clamp(24px, 4vw, 40px);
     }
 
+    .section-head > * { min-width: 0; }
+
     @media (min-width: 820px) {
       .section-head {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -450,13 +462,14 @@
       line-height: 1.14;
       color: var(--ink);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     .section-intro {
       margin: 0;
       color: var(--ink-muted);
       max-width: 58ch;
-      font-size: 16px;
+      font-size: 1rem;
     }
 
     /* Roman Numeral Ledger */
@@ -486,24 +499,25 @@
     .ledger-num {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 20px;
+      font-size: 1.25rem;
       color: var(--accent);
     }
 
     .ledger-title {
       margin: 0;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 400;
       line-height: 1.25;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .ledger-desc {
       grid-column: 2 / -1;
       margin: 4px 0 0;
       color: var(--ink-muted);
-      font-size: 15px;
+      font-size: 0.9375rem;
       max-width: 54ch;
     }
 
@@ -524,7 +538,7 @@
       border: 1px solid var(--rule-strong);
       color: var(--accent);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -571,7 +585,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px 16px;
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -604,7 +618,7 @@
       border: 1px solid var(--rule-strong);
       color: var(--ink-muted);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 0.75rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
@@ -620,7 +634,7 @@
       padding: 10px 14px;
       background: var(--bg);
       border-left: 3px solid var(--brass);
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink);
     }
 
@@ -630,11 +644,12 @@
       font-size: clamp(1.3rem, 2.5vw, 1.7rem);
       font-weight: 400;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .step-hint {
       margin: 0 0 20px;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink-muted);
     }
 
@@ -683,15 +698,17 @@
 
     .choice-title {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 1.1875rem;
       line-height: 1.25;
       font-weight: 400;
+      overflow-wrap: break-word;
     }
 
     .choice-sub {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       line-height: 1.45;
       color: var(--ink-muted);
+      overflow-wrap: break-word;
     }
 
     .selected-summary {
@@ -707,16 +724,18 @@
       align-items: center;
       gap: 6px 10px;
       flex: 1 1 250px;
+      min-width: 0;
       padding: 8px 12px;
       background: var(--accent-tint);
       border: 1px solid var(--accent);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
+      overflow-wrap: break-word;
     }
 
     .summary-chip strong {
       color: var(--accent);
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
@@ -729,7 +748,7 @@
       border: 1px solid var(--accent);
       color: var(--accent);
       font-family: var(--sans);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -756,7 +775,7 @@
 
     .memo-label {
       margin: 0 0 8px;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -766,7 +785,7 @@
     .memo-text {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(17px, 2vw, 20px);
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
       line-height: 1.55;
       color: var(--ink);
       white-space: pre-wrap;
@@ -784,7 +803,7 @@
       margin: 22px 0 0;
       padding-top: 16px;
       border-top: 1px solid var(--rule);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
     }
 
@@ -794,16 +813,19 @@
       flex-wrap: wrap;
       gap: 10px 22px;
       align-items: center;
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink-muted);
     }
 
     .direct-alt a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
       color: var(--accent);
       font-weight: 600;
       text-decoration: underline;
       text-underline-offset: 4px;
-      padding-block: 6px;
+      padding-block: 4px;
       overflow-wrap: anywhere;
     }
 
@@ -814,6 +836,8 @@
       gap: 28px;
       align-items: start;
     }
+
+    .office-grid > * { min-width: 0; }
 
     @media (min-width: 820px) {
       .office-grid {
@@ -828,7 +852,7 @@
     }
 
     .office-list dt {
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--brass);
@@ -840,12 +864,15 @@
       padding-bottom: 16px;
       border-bottom: 1px solid var(--rule);
       font-family: var(--serif);
-      font-size: 20px;
+      font-size: 1.25rem;
       line-height: 1.35;
       overflow-wrap: anywhere;
     }
 
     .office-list dd a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
       text-decoration: underline;
       text-decoration-color: var(--rule-strong);
       text-underline-offset: 4px;
@@ -865,7 +892,7 @@
     /* Footer */
     .site-footer {
       padding-block: 32px 44px;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
     }
 
@@ -879,7 +906,7 @@
 
     .footer-title {
       font-family: var(--serif);
-      font-size: 17px;
+      font-size: 1.0625rem;
       color: var(--ink);
     }
 
@@ -1385,10 +1412,19 @@
         );
       }
 
+      function clearPrepared() {
+        finalReasonLabel.textContent = "";
+        finalPrefLabel.textContent = "";
+        previewEl.textContent = "";
+        launchEl.setAttribute("href", "https://wa.me/" + PHONE);
+        copyBtn.textContent = "Copiar mensaje";
+      }
+
       function selectReason(key, shouldScroll) {
         if (!REASONS[key]) { return; }
         state.reason = key;
         state.pref = null;
+        clearPrepared();
         updatePressed();
         chosenReasonLabel.textContent = REASONS[key];
         showStep(
@@ -1416,9 +1452,7 @@
         state.reason = null;
         state.pref = null;
         updatePressed();
-        previewEl.textContent = "";
-        launchEl.setAttribute("href", "https://wa.me/" + PHONE);
-        copyBtn.textContent = "Copiar mensaje";
+        clearPrepared();
         showStep(
           1,
           "step-1-heading",
@@ -1462,26 +1496,41 @@
         });
       });
 
+      function editReason(statusMsg) {
+        state.reason = null;
+        state.pref = null;
+        updatePressed();
+        clearPrepared();
+        showStep(1, "step-1-heading", statusMsg);
+      }
+
+      function editPref(statusMsg) {
+        if (!state.reason) { resetAll(); return; }
+        state.pref = null;
+        updatePressed();
+        clearPrepared();
+        chosenReasonLabel.textContent = REASONS[state.reason];
+        showStep(2, "step-2-heading", statusMsg);
+      }
+
       document.getElementById("btn-edit-reason").addEventListener("click", function () {
-        showStep(1, "step-1-heading", "Editando motivo. Paso 1 de 2: elija el ámbito de su consulta.");
+        editReason("Editando motivo. Paso 1 de 2: elija el ámbito de su consulta.");
       });
 
       document.getElementById("btn-change-reason-final").addEventListener("click", function () {
-        showStep(1, "step-1-heading", "Editando motivo. Paso 1 de 2: elija el ámbito de su consulta.");
+        editReason("Editando motivo. Paso 1 de 2: elija el ámbito de su consulta.");
       });
 
       document.getElementById("btn-back-1").addEventListener("click", function () {
-        showStep(1, "step-1-heading", "Paso 1 de 2: seleccione el motivo de su consulta inmobiliaria.");
+        editReason("Paso 1 de 2: seleccione el motivo de su consulta inmobiliaria.");
       });
 
       document.getElementById("btn-change-pref-final").addEventListener("click", function () {
-        chosenReasonLabel.textContent = REASONS[state.reason];
-        showStep(2, "step-2-heading", "Editando preferencia para " + REASONS[state.reason] + ".");
+        editPref("Editando preferencia para " + REASONS[state.reason] + ".");
       });
 
       document.getElementById("btn-back-2").addEventListener("click", function () {
-        chosenReasonLabel.textContent = REASONS[state.reason];
-        showStep(2, "step-2-heading", "Paso 2 de 2: cambie su preferencia de contacto.");
+        editPref("Paso 2 de 2: cambie su preferencia de contacto.");
       });
 
       document.getElementById("btn-reset-top").addEventListener("click", resetAll);
@@ -1489,7 +1538,7 @@
 
       copyBtn.addEventListener("click", function () {
         var text = previewEl.textContent || "";
-        if (!text) { return; }
+        if (!state.reason || !state.pref || !text) { return; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
             copyBtn.textContent = "Mensaje copiado";

@@ -18,17 +18,18 @@ button{font:inherit}
 .wrap{width:min(calc(100% - 2rem),80rem);margin-inline:auto}
 .ribbon{background:var(--ink);color:var(--card);text-align:center;padding:.5rem 1rem;margin:0;font-size:.73rem;line-height:1.4;letter-spacing:.025em}
 header{border-bottom:1px solid var(--rule)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:4.7rem;padding-block:.65rem}
-.brand{display:flex;align-items:center;gap:.62rem;line-height:1.18}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;min-height:4.7rem;padding-block:.65rem}
+.brand{display:flex;align-items:center;gap:.62rem;line-height:1.18;min-width:0}
 .brand strong,.brand small{display:block}
 .brand small{color:var(--quiet);margin-top:.25rem;font-size:.73rem}
-.mark{min-width:2.3rem;height:2.3rem;display:grid;place-items:center;border:1px solid var(--accent);font:700 .95rem var(--heading)}
-.nav-link{padding:.35rem 0;font-size:.82rem;font-weight:650;flex:none}
+.mark{min-width:2.3rem;height:2.3rem;flex:none;display:grid;place-items:center;border:1px solid var(--accent);font:700 .95rem var(--heading)}
+.nav-link{display:inline-flex;align-items:center;min-height:2.25rem;padding:.35rem 0;font-size:.82rem;font-weight:650;flex:none}
 .hero{display:grid;gap:1.75rem;align-items:center;padding-block:2.5rem 2rem}
+.hero>*{min-width:0}
 .eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 .65rem}
 h1,h2,h3,p,figure{margin-top:0}
-h1,h2{font-family:var(--heading);line-height:1.01}
-h1{font-size:clamp(2.85rem,6.4vw,5.4rem);letter-spacing:-.065em;margin-bottom:1.05rem}
+h1,h2{font-family:var(--heading);line-height:1.01;overflow-wrap:break-word}
+h1{font-size:min(clamp(2.85rem,6.4vw,5.4rem),12.5vw);letter-spacing:-.065em;margin-bottom:1.05rem}
 h1 em{display:block;font-weight:inherit}
 h2{font-size:clamp(2rem,4vw,3.55rem);letter-spacing:-.05em;margin-bottom:.75rem}
 .intro{max-width:34ch;color:var(--quiet);font-size:clamp(1rem,1.65vw,1.25rem);margin-bottom:1.35rem}
@@ -65,10 +66,11 @@ legend{font-weight:700;margin-bottom:.38rem;padding:0}
 .contact{border-top:1px solid var(--rule)}
 .contact-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
 .contact-grid p,.contact-grid address{margin:0;font-style:normal;color:var(--quiet)}
-.contact-grid a{display:block;min-height:2rem;overflow-wrap:anywhere}
+.contact-grid a{display:flex;align-items:center;width:fit-content;max-width:100%;min-height:2.25rem;padding-block:.25rem;overflow-wrap:anywhere}
+.contact-grid a+a{margin-top:.5rem}
 footer{border-top:1px solid var(--rule);padding-block:1.1rem;color:var(--quiet);font-size:.82rem}
 .call-bar{position:fixed;z-index:2;inset:auto 0 0;background:var(--ink);color:var(--on);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom))}
-.call-bar a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;font-weight:700;text-decoration:none}
+.call-bar a{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:2.8rem;font-size:min(1rem,5.5vw);line-height:1.2;font-weight:700;text-decoration:none}
 .call-bar a:hover{text-decoration:underline}
 .call-bar a:focus-visible{outline-color:var(--on)}
 html{scroll-padding-bottom:6rem}
@@ -82,6 +84,11 @@ html{scroll-padding-bottom:6rem}
 
 :root{--paper:#f7ecdf;--ink:#17333d;--quiet:#494f4d;--accent:#8d402c;--rule:#dbbfa6;--card:#fff8ee;--button:#193947;--on:#fff8eb;--radius:.55rem;--heading:Georgia,serif;
         } .hero h1 em{color:#8d402c} .hero-art{border:3px solid #193947;border-radius:11rem 11rem 0 0} .mark{background:#193947;color:#fff4e5} body{padding-bottom:5.25rem}
+@media(max-height:500px){
+ html{scroll-padding-bottom:1rem}
+ body{padding-bottom:0}
+ .call-bar{position:static}
+}
   </style>
 </head>
 <body>
@@ -202,8 +209,19 @@ const brief = document.querySelector('#brief');
 const copy = document.querySelector('#copy-brief');
 const copyStatus = document.querySelector('#copy-status');
 const resetBtn = document.querySelector('#reset-selection');
+const callBar = document.querySelector('.call-bar');
 
-function updateConsultation() {
+function ensureClearOfCallBar(el) {
+  if (!el || !callBar || getComputedStyle(callBar).position !== 'fixed') return;
+  const barTop = callBar.getBoundingClientRect().top;
+  const elBottom = el.getBoundingClientRect().bottom;
+  if (elBottom > barTop - 12) {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollBy({ top: Math.ceil(elBottom - barTop + 16), behavior: reduced ? 'auto' : 'smooth' });
+  }
+}
+
+function updateConsultation(fromUser) {
   const topic = document.querySelector('input[name="topic"]:checked')?.value;
   const time = document.querySelector('input[name="time"]:checked')?.value;
   const ready = Boolean(topic && time);
@@ -232,16 +250,17 @@ function updateConsultation() {
     const message = 'Hola, me gustaría consultar sobre: ' + topic + '. Mi franja preferida es: ' + time + '. Gracias.';
     contact.href = contact.dataset.whatsapp + '?text=' + encodeURIComponent(message);
   }
+  if (fromUser === true) ensureClearOfCallBar(document.querySelector('.actions'));
 }
 
-document.querySelector('.form-area').addEventListener('change', updateConsultation);
+document.querySelector('.form-area').addEventListener('change', () => updateConsultation(true));
 if (resetBtn) {
   resetBtn.addEventListener('click', () => {
     document.querySelectorAll('.form-area input[type="radio"]').forEach(r => { r.checked = false; });
-    updateConsultation();
+    updateConsultation(false);
   });
 }
-window.addEventListener('pageshow', updateConsultation);
+window.addEventListener('pageshow', () => updateConsultation(false));
 
 if (copy) {
   copy.addEventListener('click', async () => {
@@ -253,14 +272,18 @@ if (copy) {
       brief.select();
       if (!document.execCommand('copy')) {
         copyStatus.textContent = 'Texto seleccionado. Puedes copiarlo desde el menú de tu dispositivo.';
+        ensureClearOfCallBar(copyStatus);
         return;
       }
       copy.focus();
     }
-    if (brief.value === currentBrief) copyStatus.textContent = 'Resumen copiado.';
+    if (brief.value === currentBrief) {
+      copyStatus.textContent = 'Resumen copiado.';
+      ensureClearOfCallBar(copyStatus);
+    }
   });
 }
-updateConsultation();
+updateConsultation(false);
 
   </script>
 </body>

@@ -50,7 +50,7 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.58;
       background: var(--bg);
       color: var(--ink);
@@ -81,7 +81,7 @@
     .proposal-ribbon {
       background: var(--ink);
       color: #f4f2ee;
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.4;
       text-align: center;
       padding: 8px var(--gutter);
@@ -118,15 +118,16 @@
     }
 
     .datum-box {
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
+      flex: 0 0 auto;
+      min-width: 2.625rem;
+      height: 2.625rem;
+      padding-inline: 0.25rem;
       background: var(--terracotta);
       color: #ffffff;
       display: grid;
       place-items: center;
       font-family: var(--display);
-      font-size: 18px;
+      font-size: 1.125rem;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -134,17 +135,18 @@
     .brand-name {
       display: block;
       font-family: var(--display);
-      font-size: clamp(15px, 2.2vw, 19px);
+      font-size: clamp(0.9375rem, 2.2vw, 1.1875rem);
       font-weight: 700;
       line-height: 1.15;
       color: var(--ink);
       letter-spacing: 0.01em;
+      overflow-wrap: break-word;
     }
 
     .brand-meta {
       display: block;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 0.6875rem;
       color: var(--ink-muted);
       margin-top: 2px;
     }
@@ -158,7 +160,7 @@
 
     .hours-badge {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       padding: 6px 10px;
       border: 1px solid var(--grid-dark);
       background: var(--bg);
@@ -175,7 +177,7 @@
       color: #ffffff;
       text-decoration: none;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
     }
 
@@ -194,6 +196,8 @@
       display: grid;
       grid-template-columns: 1fr;
     }
+
+    .hero-grid > * { min-width: 0; }
 
     @media (min-width: 920px) {
       .hero-grid {
@@ -214,7 +218,7 @@
       color: var(--blueprint);
       background: var(--white);
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
@@ -222,19 +226,20 @@
     h1 {
       margin: 0;
       font-family: var(--display);
-      font-size: clamp(2rem, 5.2vw, 3.85rem);
+      font-size: min(clamp(2rem, 5.2vw, 3.85rem), 11vw);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.025em;
       color: var(--ink);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     h1 span { color: var(--terracotta); }
 
     .hero-lead {
       margin: 20px 0 28px;
-      font-size: clamp(16px, 1.55vw, 18px);
+      font-size: clamp(1rem, 1.55vw, 1.125rem);
       color: var(--ink-muted);
       max-width: 48ch;
     }
@@ -255,12 +260,13 @@
       color: #ffffff;
       border: 1.5px solid var(--terracotta);
       font-family: var(--display);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-terracotta:hover {
@@ -278,10 +284,11 @@
       color: var(--ink);
       border: 1.5px solid var(--ink);
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 0.8125rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-ink-outline:hover {
@@ -324,7 +331,7 @@
       flex-wrap: wrap;
       gap: 6px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 0.6875rem;
       color: var(--ink-muted);
     }
 
@@ -351,11 +358,12 @@
       line-height: 1.08;
       letter-spacing: -0.02em;
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     .mono-label {
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--terracotta-text);
@@ -366,7 +374,7 @@
       margin: 0;
       color: var(--ink-muted);
       max-width: 48ch;
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
 
     .modules-grid {
@@ -391,11 +399,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
+      min-width: 0;
     }
 
     .module-code {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       color: var(--blueprint);
       font-weight: 700;
     }
@@ -403,15 +412,16 @@
     .module-cell h3 {
       margin: 6px 0 8px;
       font-family: var(--display);
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 700;
       line-height: 1.16;
+      overflow-wrap: break-word;
     }
 
     .module-cell p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 15px;
+      font-size: 0.9375rem;
     }
 
     .module-btn {
@@ -422,9 +432,10 @@
       border: 1.5px solid var(--ink);
       color: var(--ink);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .module-btn:hover {
@@ -453,7 +464,7 @@
       background: var(--ink);
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
     }
 
     .spec-progress {
@@ -478,7 +489,7 @@
       border: 1px solid #9fa7b0;
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 11.5px;
+      font-size: 0.7188rem;
       cursor: pointer;
     }
 
@@ -491,6 +502,8 @@
       display: grid;
       grid-template-columns: 1fr;
     }
+
+    .spec-body > * { min-width: 0; }
 
     @media (min-width: 900px) {
       .spec-body {
@@ -507,16 +520,17 @@
       padding: 10px 12px;
       background: var(--bg);
       border-left: 4px solid var(--terracotta);
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink);
     }
 
     .spec-q {
       margin: 0 0 14px;
       font-family: var(--display);
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 700;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .tile-grid {
@@ -562,15 +576,17 @@
 
     .tile-title {
       font-family: var(--display);
-      font-size: 16.5px;
+      font-size: 1.0313rem;
       font-weight: 700;
       line-height: 1.22;
+      overflow-wrap: break-word;
     }
 
     .tile-sub {
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--ink-muted);
       line-height: 1.38;
+      overflow-wrap: break-word;
     }
 
     .chip-row {
@@ -586,16 +602,18 @@
       align-items: center;
       gap: 6px 10px;
       flex: 1 1 240px;
+      min-width: 0;
       padding: 6px 10px;
       background: #e9f0f7;
       border: 1px solid var(--blueprint);
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: var(--ink);
+      overflow-wrap: break-word;
     }
 
     .spec-chip strong {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 0.6875rem;
       color: var(--blueprint);
       text-transform: uppercase;
     }
@@ -608,7 +626,7 @@
       border: 1px solid var(--blueprint);
       color: var(--blueprint);
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -647,7 +665,7 @@
     .ticket-kicker {
       margin: 0 0 6px;
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #cfe3f6;
@@ -656,9 +674,10 @@
     .ticket-title {
       margin: 0 0 12px;
       font-family: var(--display);
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 700;
       color: #ffffff;
+      overflow-wrap: break-word;
     }
 
     .ticket-meta {
@@ -667,17 +686,19 @@
       padding-block: 10px;
       margin-bottom: 14px;
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.7813rem;
       display: grid;
       gap: 6px;
     }
 
     .ticket-meta div {
       display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
+      grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr);
       gap: 8px;
       align-items: baseline;
     }
+
+    .ticket-meta span { overflow-wrap: break-word; }
 
     .ticket-meta span:first-child { color: #c7dcf0; }
 
@@ -687,7 +708,7 @@
       background: var(--blueprint-dark);
       border: 1px solid rgba(255, 255, 255, 0.28);
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.7813rem;
       line-height: 1.55;
       color: #f4f7fb;
       overflow-wrap: break-word;
@@ -709,7 +730,7 @@
       color: #ffffff;
       border: 1.5px solid #ffffff;
       font-family: var(--display);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 700;
       text-decoration: none;
       text-align: center;
@@ -731,7 +752,7 @@
       border: 1px solid rgba(255, 255, 255, 0.65);
       color: #ffffff;
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -742,13 +763,16 @@
     }
 
     .ticket-direct {
-      font-size: 13px;
+      font-size: 0.8125rem;
       color: #ddeaf7;
       border-top: 1px solid rgba(255, 255, 255, 0.24);
       padding-top: 12px;
     }
 
     .ticket-direct a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
       color: #ffffff;
       font-weight: 700;
       text-decoration: underline;
@@ -773,11 +797,12 @@
     .wf-card {
       border-top: 3px solid var(--ink);
       padding-top: 14px;
+      min-width: 0;
     }
 
     .wf-code {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--terracotta-text);
     }
@@ -785,14 +810,15 @@
     .wf-card h3 {
       margin: 6px 0 6px;
       font-family: var(--display);
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: 700;
+      overflow-wrap: break-word;
     }
 
     .wf-card p {
       margin: 0;
       color: var(--ink-muted);
-      font-size: 14.5px;
+      font-size: 0.9063rem;
     }
 
     /* Footer */
@@ -800,7 +826,7 @@
       background: var(--ink);
       color: #d6dae0;
       padding-block: 34px 46px;
-      font-size: 14px;
+      font-size: 0.875rem;
     }
 
     .footer-grid {
@@ -813,7 +839,7 @@
 
     .footer-brand {
       font-family: var(--display);
-      font-size: 19px;
+      font-size: 1.1875rem;
       font-weight: 700;
       color: #ffffff;
       display: block;
@@ -821,7 +847,7 @@
 
     .footer-mono {
       font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 0.7813rem;
       color: #c2c8d1;
     }
 
@@ -832,11 +858,14 @@
     }
 
     .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
       color: #f6b39d;
       text-decoration: underline;
       text-underline-offset: 4px;
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 0.8125rem;
     }
 
     [hidden] { display: none !important; }
@@ -1101,13 +1130,13 @@
             <aside class="spec-ticket" aria-label="Resumen de solicitud para WhatsApp">
               <div>
                 <p class="ticket-kicker">Resumen // WhatsApp</p>
-                <h3 class="ticket-title" id="mv-ticket-title">Esperando sus dos opciones</h3>
+                <h3 class="ticket-title" id="mv-ticket-title" tabindex="-1">Esperando sus dos opciones</h3>
                 <div class="ticket-meta">
                   <div><span>OBRA</span><span id="mv-meta-r">Sin definir</span></div>
                   <div><span>CONTACTO</span><span id="mv-meta-p">Sin definir</span></div>
                   <div><span>HORARIO</span><span>L a V · 09:00 a 18:00</span></div>
                 </div>
-                <p class="ticket-msg" id="mv-ticket-msg">Elija el tipo de obra y la franja horaria en el panel izquierdo para construir el enlace codificado a 603 316 873.</p>
+                <p class="ticket-msg" id="mv-ticket-msg">Elija el tipo de obra y la franja horaria en el selector para construir el enlace codificado a 603 316 873.</p>
               </div>
 
               <div class="ticket-actions">
@@ -1212,7 +1241,7 @@
       var prefBtns = document.querySelectorAll("#wa-widget [data-pref]");
       var presetBtns = document.querySelectorAll("[data-preset]");
 
-      var DEFAULT_MSG = "Elija el tipo de obra y la franja horaria en el panel izquierdo para construir el enlace codificado a 603 316 873.";
+      var DEFAULT_MSG = "Elija el tipo de obra y la franja horaria en el selector para construir el enlace codificado a 603 316 873.";
 
       function buildMessage(rKey, pKey) {
         return "Hola, Reformas Integrales Marvin Madrid. Me gustaría consultar una obra de: " +
@@ -1285,6 +1314,27 @@
         }
       }
 
+      function revealTicket() {
+        var ticketCard = document.querySelector(".spec-ticket");
+        if (!ticketCard) { return; }
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var cardRect = ticketCard.getBoundingClientRect();
+        var msgRect = ticketMsg.getBoundingClientRect();
+        var ctaRect = waAnchor.getBoundingClientRect();
+        if (ctaRect.bottom > vh - 12 || msgRect.top < 8) {
+          var targetTop;
+          if (ctaRect.bottom - cardRect.top <= vh - 20) {
+            targetTop = window.scrollY + cardRect.top - 10;
+          } else if (ctaRect.bottom - msgRect.top <= vh - 20) {
+            targetTop = window.scrollY + msgRect.top - 10;
+          } else {
+            targetTop = window.scrollY + ctaRect.bottom - vh + 12;
+          }
+          var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          window.scrollTo({ top: Math.max(0, Math.round(targetTop)), behavior: reduced ? "auto" : "smooth" });
+        }
+      }
+
       function choosePref(key) {
         if (!state.reason || !PREFS[key]) { return; }
         state.pref = key;
@@ -1292,7 +1342,9 @@
         document.getElementById("mv-final-r").textContent = REASONS[state.reason];
         document.getElementById("mv-final-p").textContent = PREFS[key];
         updateTicket();
-        setStep(3, "mv-q3", "Ficha lista con ambas opciones: " + REASONS[state.reason] + " y " + PREFS[key] + ".");
+        setStep(3, null, "Ficha lista con ambas opciones: " + REASONS[state.reason] + " y " + PREFS[key] + ".");
+        ticketTitle.focus({ preventScroll: true });
+        revealTicket();
       }
 
       function resetAll() {
@@ -1329,22 +1381,37 @@
         btn.addEventListener("click", function () { chooseReason(btn.getAttribute("data-preset"), true); });
       });
 
+      function editReason(msg) {
+        state.reason = null;
+        state.pref = null;
+        syncPressed();
+        updateTicket();
+        setStep(1, "mv-q1", msg);
+      }
+
+      function editPref(msg) {
+        if (!state.reason) { resetAll(); return; }
+        state.pref = null;
+        syncPressed();
+        document.getElementById("mv-chosen-r").textContent = REASONS[state.reason];
+        updateTicket();
+        setStep(2, "mv-q2", msg);
+      }
+
       document.getElementById("mv-edit-r1").addEventListener("click", function () {
-        setStep(1, "mv-q1", "Editando obra. Paso 1 de 2: seleccione una tipología.");
+        editReason("Editando obra. Paso 1 de 2: seleccione una tipología.");
       });
       document.getElementById("mv-edit-r2").addEventListener("click", function () {
-        setStep(1, "mv-q1", "Editando obra. Paso 1 de 2: seleccione una tipología.");
+        editReason("Editando obra. Paso 1 de 2: seleccione una tipología.");
       });
       document.getElementById("mv-back-1").addEventListener("click", function () {
-        setStep(1, "mv-q1", "Paso 1 de 2: elija el tipo de reforma o mejora.");
+        editReason("Paso 1 de 2: elija el tipo de reforma o mejora.");
       });
       document.getElementById("mv-edit-p2").addEventListener("click", function () {
-        document.getElementById("mv-chosen-r").textContent = REASONS[state.reason];
-        setStep(2, "mv-q2", "Editando preferencia para " + REASONS[state.reason] + ".");
+        editPref("Editando preferencia para " + REASONS[state.reason] + ".");
       });
       document.getElementById("mv-back-2").addEventListener("click", function () {
-        document.getElementById("mv-chosen-r").textContent = REASONS[state.reason];
-        setStep(2, "mv-q2", "Paso 2 de 2: cambie su preferencia de contacto.");
+        editPref("Paso 2 de 2: cambie su preferencia de contacto.");
       });
 
       document.getElementById("mv-reset-top").addEventListener("click", resetAll);

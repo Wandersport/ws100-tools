@@ -20,7 +20,7 @@
     .brand svg{width:2.55rem;height:2.55rem;flex:none}
     .brand strong{display:block;font:1.3rem Georgia,serif;letter-spacing:-.03em}
     .brand small{display:block;font-size:.71rem;color:var(--muted)}
-    .access{color:var(--green);font-size:.8rem;font-weight:650;text-align:right}
+    .access{display:inline-flex;align-items:center;justify-content:flex-end;min-height:2.75rem;padding-inline:.2rem;color:var(--green);font-size:.8rem;font-weight:650;text-align:right}
     .hero{display:grid;gap:1.3rem;align-items:center;padding-block:2rem 1.65rem}
     .eyebrow{margin:0 0 .58rem;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
     h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04;margin:0}
@@ -57,7 +57,8 @@
     footer{background:#244537;color:#f8f2e8;padding-block:1.7rem;font-size:.85rem}
     footer h2{font-size:1.5rem}
     footer p,footer address{margin:.45rem 0;font-style:normal}
-    .contact-links{display:flex;flex-wrap:wrap;gap:.25rem 1rem;overflow-wrap:anywhere}
+    .contact-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;overflow-wrap:anywhere}
+    .contact-links a{display:inline-flex;align-items:center;min-height:2.25rem;overflow-wrap:anywhere}
     @media(min-width:37rem){.grid{grid-template-columns:repeat(3,1fr)}.wrap{width:min(100% - 3.5rem,75rem)}}
     @media(min-width:62rem){
       .hero{grid-template-columns:.94fr 1.06fr;gap:2.6rem;padding-block:2.8rem 1.95rem}

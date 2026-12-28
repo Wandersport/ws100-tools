@@ -15,19 +15,20 @@
     .ribbon{margin:0;padding:.48rem 1rem;text-align:center;background:var(--deep);color:var(--soft);font-size:.73rem;border-bottom:1px solid #343e41}
     .wrap{width:min(100% - 2rem,75rem);margin-inline:auto}
     header{border-bottom:1px solid #414a4c}
-    .bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.9rem 0}
-    .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none}
+    .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .8rem;padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;min-width:0}
     .seal{width:2.25rem;height:2.25rem;flex:none;display:grid;place-items:center;border:1px solid #9c825c;color:var(--gold);font:1rem Georgia,serif}
     .brand strong{display:block;font:1rem Georgia,serif}
     .brand small{display:block;color:var(--soft);font-size:.67rem}
-    .call{color:var(--gold);font-size:.8rem;white-space:nowrap}
+    .call{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--gold);font-size:.8rem;white-space:nowrap}
     .hero{position:relative;display:grid;gap:1.6rem;padding-block:2.4rem 1.8rem}
+    .hero>*{min-width:0}
     .eyebrow{margin:0 0 .8rem;color:var(--gold);font-size:.72rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase}
-    h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-    h1{font-size:clamp(2.8rem,8vw,5.75rem);letter-spacing:-.055em}
+    h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:0;overflow-wrap:break-word}
+    h1{font-size:min(clamp(2.8rem,8vw,5.75rem),13.5vw);letter-spacing:-.055em}
     h1 em{display:block;color:var(--gold);font-weight:400}
     .intro{max-width:35ch;color:var(--soft);margin:1rem 0}
-    .consult{display:inline-flex;align-items:center;gap:.65rem;color:var(--gold);font-size:.85rem}
+    .consult{display:inline-flex;align-items:center;min-height:2.75rem;gap:.65rem;color:var(--gold);font-size:.85rem}
     .consult:before{content:"";width:1.25rem;height:1px;background:currentColor}
     .art{position:relative;margin:0;min-width:0;border:1px solid #665d4d;background:#111b20}
     .art svg{width:100%;height:auto;display:block;aspect-ratio:620/330}
@@ -61,7 +62,8 @@
     footer{background:var(--deep);padding-block:1.8rem;color:var(--soft);font-size:.85rem}
     footer h2{color:var(--ivory);font-size:1.45rem}
     footer p,footer address{margin:.45rem 0;font-style:normal}
-    .contact-links{display:flex;flex-wrap:wrap;gap:.25rem 1rem;overflow-wrap:anywhere}
+    .contact-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;overflow-wrap:anywhere}
+    .contact-links a{display:inline-flex;align-items:center;min-height:2.25rem;overflow-wrap:anywhere}
     @media(min-width:37rem){.grid{grid-template-columns:repeat(2,1fr)}.wrap{width:min(100% - 3.5rem,75rem)}}
     @media(min-width:62rem){
       .hero{grid-template-columns:.86fr 1.14fr;gap:2.1rem;align-items:center;padding-block:3.2rem 2rem}

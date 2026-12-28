@@ -47,7 +47,7 @@
     body {
       margin: 0;
       font-family: var(--sans);
-      font-size: 16px;
+      font-size: 1rem;
       line-height: 1.62;
       background: var(--paper);
       color: var(--ink);
@@ -90,7 +90,7 @@
     .proposal-ribbon {
       background: var(--green-dark);
       color: #f3f0e8;
-      font-size: 12px;
+      font-size: 0.75rem;
       line-height: 1.4;
       letter-spacing: 0.025em;
       text-align: center;
@@ -121,7 +121,7 @@
     }
 
     .masthead-sup {
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--terracotta);
@@ -135,10 +135,11 @@
       letter-spacing: 0.03em;
       line-height: 1.12;
       color: var(--green);
+      overflow-wrap: break-word;
     }
 
     .masthead-sub {
-      font-size: 12px;
+      font-size: 0.75rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -159,7 +160,7 @@
       padding: 10px 0;
       margin: 0;
       list-style: none;
-      font-size: 13px;
+      font-size: 0.8125rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
@@ -190,6 +191,8 @@
       align-items: center;
     }
 
+    .hero-grid > * { min-width: 0; }
+
     @media (min-width: 880px) {
       .hero-grid {
         grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
@@ -219,7 +222,7 @@
 
     .hero-kicker {
       margin: 0 0 12px;
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -229,11 +232,12 @@
     h1 {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(2rem, 4.9vw, 3.6rem);
+      font-size: min(clamp(2rem, 4.9vw, 3.6rem), 11.5vw);
       font-weight: 400;
       line-height: 1.09;
       color: var(--green);
       text-wrap: balance;
+      overflow-wrap: break-word;
     }
 
     h1 em {
@@ -243,7 +247,7 @@
 
     .hero-lead {
       margin: 20px 0 26px;
-      font-size: clamp(16px, 1.55vw, 18px);
+      font-size: clamp(1rem, 1.55vw, 1.125rem);
       line-height: 1.66;
       color: var(--ink-muted);
       max-width: 52ch;
@@ -265,12 +269,13 @@
       color: #ffffff;
       border: 1px solid var(--green);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-green:hover {
@@ -287,11 +292,12 @@
       color: var(--terracotta);
       border: 1px solid var(--terracotta);
       font-family: var(--sans);
-      font-size: 14px;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       text-decoration: none;
       cursor: pointer;
+      max-width: 100%;
     }
 
     .btn-terracotta-outline:hover {
@@ -329,9 +335,11 @@
       margin: 0 0 8px;
     }
 
+    .heritage-grid > * { min-width: 0; }
+
     .heritage-caption {
       margin: 0;
-      font-size: 15px;
+      font-size: 0.9375rem;
       color: #dce4de;
       max-width: 34ch;
     }
@@ -351,19 +359,21 @@
     .partner-item {
       border-top: 1px solid rgba(250, 248, 243, 0.35);
       padding-top: 14px;
+      min-width: 0;
     }
 
     .partner-item h3 {
       margin: 0 0 4px;
       font-family: var(--serif);
-      font-size: 23px;
+      font-size: 1.4375rem;
       font-weight: 400;
       color: #ffffff;
+      overflow-wrap: break-word;
     }
 
     .partner-cred {
       margin: 0 0 6px;
-      font-size: 12px;
+      font-size: 0.75rem;
       letter-spacing: 0.13em;
       text-transform: uppercase;
       color: #f0ccb8;
@@ -372,7 +382,7 @@
 
     .partner-note {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 0.9063rem;
       color: #dde5df;
     }
 
@@ -427,14 +437,15 @@
 
     .tab-pill {
       text-align: center;
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       padding: 8px 4px;
       color: var(--ink-muted);
       border-bottom: 3px solid transparent;
       font-weight: 600;
-      white-space: nowrap;
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
     .tab-pill[data-state="active"] {
@@ -452,7 +463,7 @@
       padding: 10px 14px;
       background: var(--sage-bg);
       border-left: 3px solid var(--terracotta);
-      font-size: 14px;
+      font-size: 0.875rem;
       color: var(--ink);
     }
 
@@ -509,14 +520,16 @@
 
     .fb-title {
       font-family: var(--serif);
-      font-size: 19px;
+      font-size: 1.1875rem;
       line-height: 1.24;
+      overflow-wrap: break-word;
     }
 
     .fb-sub {
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
       line-height: 1.4;
+      overflow-wrap: break-word;
     }
 
     .folio-summary {
@@ -533,14 +546,16 @@
       align-items: center;
       gap: 6px 10px;
       flex: 1 1 250px;
+      min-width: 0;
       padding: 8px 12px;
       background: var(--sage-bg);
       border: 1px solid var(--green);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
+      overflow-wrap: break-word;
     }
 
     .folio-chip strong {
-      font-size: 11px;
+      font-size: 0.6875rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--green);
@@ -553,7 +568,7 @@
       border: 1px solid var(--terracotta);
       background: transparent;
       color: var(--terracotta);
-      font-size: 12px;
+      font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -573,7 +588,7 @@
 
     .folio-preview-label {
       display: block;
-      font-size: 11px;
+      font-size: 0.6875rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -584,7 +599,7 @@
     .folio-preview-text {
       margin: 0;
       font-family: var(--serif);
-      font-size: clamp(17px, 2vw, 19.5px);
+      font-size: clamp(1.0625rem, 2vw, 1.2188rem);
       line-height: 1.56;
       color: var(--ink);
       overflow-wrap: break-word;
@@ -604,7 +619,7 @@
       color: #ffffff;
       border: 1px solid var(--terracotta);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -619,7 +634,7 @@
       color: var(--ink);
       border: 1px solid var(--rule-dark);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       cursor: pointer;
     }
 
@@ -633,7 +648,7 @@
       padding-top: 16px;
       border-top: 1px solid var(--rule);
       text-align: center;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
     }
 
@@ -642,10 +657,14 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
+      align-items: center;
       gap: 8px 18px;
     }
 
     .folio-direct a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
       color: var(--green);
       font-weight: 700;
       text-decoration: underline;
@@ -666,6 +685,8 @@
       padding-top: 28px;
     }
 
+    .location-grid > * { min-width: 0; }
+
     @media (min-width: 780px) {
       .location-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -675,7 +696,7 @@
     .loc-block h3 {
       margin: 0 0 8px;
       font-family: var(--serif);
-      font-size: 22px;
+      font-size: 1.375rem;
       font-weight: 400;
       color: var(--green);
     }
@@ -686,6 +707,9 @@
     }
 
     .loc-block a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
       color: var(--terracotta);
       font-weight: 600;
       text-decoration: underline;
@@ -697,14 +721,14 @@
       border-top: 4px double var(--green);
       padding-block: 28px 42px;
       text-align: center;
-      font-size: 13.5px;
+      font-size: 0.8438rem;
       color: var(--ink-muted);
       background: var(--paper);
     }
 
     .footer-brand {
       font-family: var(--serif);
-      font-size: 18px;
+      font-size: 1.125rem;
       color: var(--green);
       display: block;
       margin-bottom: 4px;
@@ -1026,10 +1050,19 @@
         }
       }
 
+      function clearPrepared() {
+        document.getElementById("pj-final-r").textContent = "";
+        document.getElementById("pj-final-p").textContent = "";
+        previewEl.textContent = "";
+        waLink.setAttribute("href", "https://wa.me/" + PHONE);
+        copyBtn.textContent = "Copiar mensaje";
+      }
+
       function selectReason(key) {
         if (!REASONS[key]) { return; }
         state.reason = key;
         state.pref = null;
+        clearPrepared();
         syncPressed();
         document.getElementById("pj-chosen-r").textContent = REASONS[key];
         showStep(2, "pj-q2", "Motivo seleccionado: " + REASONS[key] + ". Paso 2 de 2: elija cómo prefiere continuar.");
@@ -1052,9 +1085,7 @@
         state.reason = null;
         state.pref = null;
         syncPressed();
-        previewEl.textContent = "";
-        waLink.setAttribute("href", "https://wa.me/" + PHONE);
-        copyBtn.textContent = "Copiar mensaje";
+        clearPrepared();
         showStep(1, "pj-q1", "Selección reiniciada. Paso 1 de 2: seleccione el motivo general de su consulta.");
       }
 
@@ -1080,22 +1111,37 @@
         btn.addEventListener("click", function () { selectPref(btn.getAttribute("data-pref")); });
       });
 
+      function editReason(msg) {
+        state.reason = null;
+        state.pref = null;
+        syncPressed();
+        clearPrepared();
+        showStep(1, "pj-q1", msg);
+      }
+
+      function editPref(msg) {
+        if (!state.reason) { resetAll(); return; }
+        state.pref = null;
+        syncPressed();
+        clearPrepared();
+        document.getElementById("pj-chosen-r").textContent = REASONS[state.reason];
+        showStep(2, "pj-q2", msg);
+      }
+
       document.getElementById("pj-edit-r1").addEventListener("click", function () {
-        showStep(1, "pj-q1", "Editando motivo. Paso 1 de 2: elija el asunto general.");
+        editReason("Editando motivo. Paso 1 de 2: elija el asunto general.");
       });
       document.getElementById("pj-edit-r2").addEventListener("click", function () {
-        showStep(1, "pj-q1", "Editando motivo. Paso 1 de 2: elija el asunto general.");
+        editReason("Editando motivo. Paso 1 de 2: elija el asunto general.");
       });
       document.getElementById("pj-back-1").addEventListener("click", function () {
-        showStep(1, "pj-q1", "Paso 1 de 2: seleccione el motivo general de su consulta.");
+        editReason("Paso 1 de 2: seleccione el motivo general de su consulta.");
       });
       document.getElementById("pj-edit-p2").addEventListener("click", function () {
-        document.getElementById("pj-chosen-r").textContent = REASONS[state.reason];
-        showStep(2, "pj-q2", "Editando preferencia para " + REASONS[state.reason] + ".");
+        editPref("Editando preferencia para " + REASONS[state.reason] + ".");
       });
       document.getElementById("pj-back-2").addEventListener("click", function () {
-        document.getElementById("pj-chosen-r").textContent = REASONS[state.reason];
-        showStep(2, "pj-q2", "Paso 2 de 2: cambie cómo prefiere dar el siguiente paso.");
+        editPref("Paso 2 de 2: cambie cómo prefiere dar el siguiente paso.");
       });
 
       document.getElementById("pj-reset-2").addEventListener("click", resetAll);
@@ -1103,7 +1149,7 @@
 
       copyBtn.addEventListener("click", function () {
         var text = previewEl.textContent || "";
-        if (!text) { return; }
+        if (!state.reason || !state.pref || !text) { return; }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
             copyBtn.textContent = "Mensaje copiado";
