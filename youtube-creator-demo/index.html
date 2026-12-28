@@ -22,6 +22,11 @@
         <p class="brand-subtitle">
           Working proof for Daniel's $150 pilot (up to 100 channels, credited toward the $450 full engagement, 5 to 7 working days once scope and access are agreed). No guarantees, no emails scraped, and no personal data collected.
         </p>
+        <nav class="proof-links" aria-label="Catalog and pilot discussion">
+          <a class="proof-link" href="https://wandersport.github.io/ws100-tools/#demos">Back to catalog</a>
+          <a class="proof-link" href="https://contra.com/daniel_vazquez_oqpny466/work">Discuss this pilot on Contra</a>
+        </nav>
+        <p class="proof-note">Discussion only on Contra (no direct checkout). This $150 pilot (credited once toward $450) is separate from the $350 lead qualification service.</p>
       </div>
       <div class="header-actions">
         <a class="btn btn-primary" href="./youtube-creator-discovery.workflow.json" download="youtube-creator-discovery.workflow.json" id="header-download-workflow">
@@ -215,13 +220,13 @@
             <caption class="sr-only">Synthetic YouTube creator evaluation table with computed subscriber, view, engagement, recency, and status columns.</caption>
             <thead>
               <tr>
-                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="title_asc">Channel</button></th>
+                <th scope="col" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="title_asc">Channel</button><span class="col-label-mobile">Channel</span></th>
                 <th scope="col">Niche</th>
-                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="subscribers_desc">Subscribers</button></th>
-                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="avg_views_desc">Avg Recent Views</button></th>
-                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="engagement_desc">Engagement</button></th>
-                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="recency_asc">Last Upload</button></th>
-                <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-sort-col="status">Status &amp; Notes</button></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="subscribers_desc">Subscribers</button><span class="col-label-mobile">Subscribers</span></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="avg_views_desc">Avg Recent Views</button><span class="col-label-mobile">Avg Recent Views</span></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="engagement_desc">Engagement</button><span class="col-label-mobile">Engagement</span></th>
+                <th scope="col" class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="recency_asc">Last Upload</button><span class="col-label-mobile">Last Upload</span></th>
+                <th scope="col" aria-sort="ascending"><button type="button" class="sort-btn" data-sort-col="status">Status &amp; Notes</button><span class="col-label-mobile">Status &amp; Notes</span></th>
                 <th scope="col">Action</th>
               </tr>
             </thead>
@@ -571,8 +576,14 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <p>Prepared by Daniel as an offline working proof. Uses 100% synthetic local data, zero third-party assets, and zero external requests.</p>
-      <p>Node live adapter defaults to dry-run mode and keeps credentials in environment variables only.</p>
+      <div class="footer-copy">
+        <p>Prepared by Daniel as an offline working proof. Uses 100% synthetic local data, zero third-party assets, and zero external requests.</p>
+        <p>Node live adapter defaults to dry-run mode and keeps credentials in environment variables only. Catalog and Contra links navigate only if you select them.</p>
+      </div>
+      <nav class="proof-links proof-links-footer" aria-label="Footer catalog and pilot discussion">
+        <a class="proof-link" href="https://wandersport.github.io/ws100-tools/#demos">Back to catalog</a>
+        <a class="proof-link" href="https://contra.com/daniel_vazquez_oqpny466/work">Discuss this pilot on Contra</a>
+      </nav>
     </div>
   </footer>
 
