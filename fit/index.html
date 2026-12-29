@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artwork Fit Preflight | Retail Banner Geometry Preview</title>
+  <meta name="description" content="Local spreadsheet preflight preview for resizing a retail master banner to store dimensions in millimeters without distortion. Example geometry preview only.">
+  <style>
+    :root {
+      --bg: #f5f2eb;
+      --surface: #ffffff;
+      --surface-subtle: #faf8f4;
+      --ink: #171a1f;
+      --ink-soft: #4e5662;
+      --ink-muted: #66707d;
+      --line: #e2dcd0;
+      --line-strong: #cfc7b8;
+      --accent: #1d4e89;
+      --accent-hover: #153c6b;
+      --accent-soft: #e9f0f8;
+
+      --perfect: #146341;
+      --perfect-bg: #e5f3ec;
+      --perfect-border: #b6dcca;
+
+      --mild: #8a5306;
+      --mild-bg: #fdf2dc;
+      --mild-border: #edd19a;
+
+      --extreme: #9e2436;
+      --extreme-bg: #fdebee;
+      --extreme-border: #efb8c0;
+
+      --blocked: #5a2b6e;
+      --blocked-bg: #f4ecf8;
+      --blocked-border: #d8bfe3;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(23, 26, 31, 0.05);
+      --shadow-md: 0 8px 24px rgba(23, 26, 31, 0.07), 0 1px 3px rgba(23, 26, 31, 0.05);
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(29, 78, 137, 0.04), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(194, 101, 67, 0.05), transparent 36%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible,
+    tr:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fbf7f0;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-subtle);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .scope-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: #b7ae9d;
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Notice strip */
+    .intro-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      background: #ece7dc;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      color: #323740;
+    }
+
+    .intro-bar strong {
+      color: var(--ink);
+    }
+
+    .intro-limits {
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    /* Summary KPI strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .kpi-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    .kpi-value {
+      margin: 4px 0 1px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Main workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-subtle);
+    }
+
+    .panel-title-group {
+      min-width: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-desc {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    /* Example tier switcher */
+    .tier-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tier-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: all 120ms ease;
+    }
+
+    .tier-chip:hover {
+      border-color: #aba190;
+      color: var(--ink);
+    }
+
+    .tier-chip[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .tier-chip .chip-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+
+    /* Preview controls toolbar */
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      background: #ece8df;
+      border: 1px solid var(--line);
+      max-width: 100%;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(23, 26, 31, 0.08);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-label input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      margin: 0;
+    }
+
+    /* Drafting stage */
+    .stage-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-strong);
+      background-color: #efece5;
+      background-image:
+        radial-gradient(rgba(78, 86, 98, 0.22) 1px, transparent 1px);
+      background-size: 16px 16px;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .stage-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      max-height: 430px;
+    }
+
+    .selected-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .selected-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      overflow-wrap: anywhere;
+    }
+
+    .selected-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-perfect {
+      color: var(--perfect);
+      background: var(--perfect-bg);
+      border-color: var(--perfect-border);
+    }
+
+    .badge-mild {
+      color: var(--mild);
+      background: var(--mild-bg);
+      border-color: var(--mild-border);
+    }
+
+    .badge-extreme {
+      color: var(--extreme);
+      background: var(--extreme-bg);
+      border-color: var(--extreme-border);
+    }
+
+    .badge-blocked {
+      color: var(--blocked);
+      background: var(--blocked-bg);
+      border-color: var(--blocked-border);
+    }
+
+    .badge-ready {
+      color: #0e4a31;
+      background: #d7eee3;
+      border-color: #9ed0b9;
+    }
+
+    .badge-manual {
+      color: #891c2d;
+      background: #fadfe3;
+      border-color: #e8a7b2;
+    }
+
+    /* Measurements grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .metric {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      min-width: 0;
+    }
+
+    .metric-k {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .metric-v {
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .routing-callout {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .routing-callout strong {
+      color: var(--ink);
+    }
+
+    .routing-callout.is-perfect {
+      background: var(--perfect-bg);
+      border-color: var(--perfect-border);
+      color: #134630;
+    }
+
+    .routing-callout.is-mild {
+      background: var(--mild-bg);
+      border-color: var(--mild-border);
+      color: #633b05;
+    }
+
+    .routing-callout.is-extreme {
+      background: var(--extreme-bg);
+      border-color: var(--extreme-border);
+      color: #6d1925;
+    }
+
+    /* Master & rule controls */
+    .rule-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .field input[type="number"],
+    .input-textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 6px 9px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .field input[type="number"]:hover,
+    .input-textarea:hover {
+      border-color: #ada493;
+    }
+
+    .input-textarea {
+      min-height: 228px;
+      resize: vertical;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+      margin: 4px 0 0;
+    }
+
+    .formula-box {
+      margin-bottom: 12px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid #c7d7eb;
+      font-size: 12px;
+      color: #163760;
+      line-height: 1.45;
+    }
+
+    .formula-box code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .editor-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-banner {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-subtle);
+      color: var(--ink-soft);
+    }
+
+    .status-banner.is-warn {
+      background: var(--mild-bg);
+      border-color: var(--mild-border);
+      color: #633b05;
+    }
+
+    .status-banner.is-error {
+      background: var(--blocked-bg);
+      border-color: var(--blocked-border);
+      color: #4a215c;
+    }
+
+    .status-banner ul {
+      margin: 5px 0 0;
+      padding-left: 18px;
+    }
+
+    .status-banner li {
+      margin: 2px 0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Filter pills & table */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+      font-size: 12.5px;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+
+    thead th.num, tbody td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--line);
+      transition: background-color 100ms ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody tr.selectable {
+      cursor: pointer;
+    }
+
+    tbody tr.selectable:hover {
+      background: #f8f5ef;
+    }
+
+    tbody tr.is-selected {
+      background: #ebf1f8;
+    }
+
+    tbody tr.is-selected:hover {
+      background: #e3ecf6;
+    }
+
+    tbody tr.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    tbody tr.is-blocked {
+      background: #faf6fc;
+    }
+
+    tbody td {
+      padding: 8px 11px;
+      vertical-align: middle;
+    }
+
+    .store-cell {
+      font-weight: 600;
+      color: var(--ink);
+      min-width: 148px;
+      max-width: 230px;
+      overflow-wrap: break-word;
+    }
+
+    .mini-shape {
+      display: block;
+    }
+
+    .issue-text {
+      font-size: 12px;
+      color: var(--ink-soft);
+      max-width: 250px;
+      overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-copy {
+      max-width: 68ch;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .footer-copy strong {
+      color: var(--ink);
+    }
+
+    /* Responsive breakpoints */
+    @media (min-width: 640px) {
+      .shell {
+        padding: 18px 20px 44px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .rule-bar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .shell {
+        padding: 22px 24px 48px;
+      }
+
+      .workbench {
+        grid-template-columns: minmax(0, 1.38fr) minmax(390px, 1fr);
+        align-items: start;
+      }
+
+      .panel-head-nowrap {
+        flex-wrap: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="4" width="16" height="12" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="5" y="6.8" width="10" height="6.4" rx="0.8" stroke="#d8a24a" stroke-width="1.4" stroke-dasharray="2 1.5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">Artwork Fit Preflight</h1>
+          <p class="brand-sub">Retail banner resize check before CorelDRAW production</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="scope-pill"><span class="scope-dot" aria-hidden="true"></span>Example · Geometry preview only</span>
+        <a class="btn btn-sm" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Work with Daniel</a>
+      </div>
+    </header>
+
+    <div class="intro-bar" role="note">
+      <div><strong>Example only.</strong> Paste store dimensions from Excel (TSV or CSV) to preview proportional fit without stretching master artwork. <strong>No CorelDRAW (.cdr) file generation and no print-ready export.</strong></div>
+      <div class="intro-limits">Runs locally in your browser · No uploads</div>
+    </div>
+
+    <section class="kpi-grid" aria-label="Preflight counts">
+      <div class="kpi-card">
+        <div class="kpi-label"><span class="kpi-dot" style="background:#171a1f" aria-hidden="true"></span>Total rows</div>
+        <div class="kpi-value tabular" id="kpi-total">0</div>
+        <div class="kpi-note" id="kpi-total-note">Parsed data rows</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span class="kpi-dot" style="background:var(--perfect)" aria-hidden="true"></span>Ready</div>
+        <div class="kpi-value tabular" id="kpi-ready" style="color:var(--perfect)">0</div>
+        <div class="kpi-note" id="kpi-ready-note">0 perfect · 0 mild</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span class="kpi-dot" style="background:var(--extreme)" aria-hidden="true"></span>Manual review</div>
+        <div class="kpi-value tabular" id="kpi-manual" style="color:var(--extreme)">0</div>
+        <div class="kpi-note" id="kpi-manual-note">Above ratio limit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label"><span class="kpi-dot" style="background:var(--blocked)" aria-hidden="true"></span>Blocked</div>
+        <div class="kpi-value tabular" id="kpi-blocked" style="color:var(--blocked)">0</div>
+        <div class="kpi-note" id="kpi-blocked-note">Invalid or duplicate</div>
+      </div>
+    </section>
+
+    <main class="workbench">
+      <!-- Live proportional preview panel -->
+      <section class="panel" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="preview-heading">Live proportional fit preview</h2>
+            <p class="panel-desc">Fictional master banner (Alder &amp; Clay) scaled uniformly inside the selected store size</p>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" id="toggle-guides" checked>
+            Safe zone &amp; guides
+          </label>
+        </div>
+
+        <div class="panel-body">
+          <div class="tier-switcher" role="group" aria-label="Quick example store states" id="tier-switcher">
+            <button type="button" class="tier-chip" data-tier="perfect" aria-pressed="false">
+              <span class="kpi-dot" style="background:var(--perfect)" aria-hidden="true"></span>
+              <span>Perfect fit</span>
+              <span class="chip-meta" id="chip-perfect-meta"></span>
+            </button>
+            <button type="button" class="tier-chip" data-tier="mild" aria-pressed="false">
+              <span class="kpi-dot" style="background:var(--mild)" aria-hidden="true"></span>
+              <span>Mild mismatch</span>
+              <span class="chip-meta" id="chip-mild-meta"></span>
+            </button>
+            <button type="button" class="tier-chip" data-tier="extreme" aria-pressed="false">
+              <span class="kpi-dot" style="background:var(--extreme)" aria-hidden="true"></span>
+              <span>Extreme mismatch</span>
+              <span class="chip-meta" id="chip-extreme-meta"></span>
+            </button>
+          </div>
+
+          <div class="stage-toolbar">
+            <div class="segmented" role="group" aria-label="Fill mode for aspect difference">
+              <button type="button" id="mode-extend" aria-pressed="true">Extend background</button>
+              <button type="button" id="mode-letterbox" aria-pressed="false">Letterbox bars</button>
+            </div>
+            <div class="mono" style="font-size:11.5px; color:var(--ink-muted);" id="master-summary-pill">Master 1200 × 600 mm (2.00:1)</div>
+          </div>
+
+          <div class="stage-wrap">
+            <!-- Master artwork symbol defined once, placed undistorted via nested svg / preserveAspectRatio -->
+            <svg id="preview-svg" class="stage-svg" viewBox="0 0 800 500" role="img" aria-labelledby="preview-svg-title preview-svg-desc">
+              <title id="preview-svg-title">Proportional retail banner preview</title>
+              <desc id="preview-svg-desc">Shows the fictional Alder and Clay master artwork centered inside the selected store dimensions without distortion.</desc>
+              <defs>
+                <pattern id="hatch-letterbox" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="10" height="10" fill="#d9d3c7"/>
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#c3bba9" stroke-width="2"/>
+                </pattern>
+                <pattern id="hatch-extend" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+                  <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(29, 78, 137, 0.14)" stroke-width="1.5"/>
+                </pattern>
+                <linearGradient id="paper-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fcf8f1"/>
+                  <stop offset="55%" stop-color="#f6efe3"/>
+                  <stop offset="100%" stop-color="#ede3d2"/>
+                </linearGradient>
+                <linearGradient id="paper-ext" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#f4ece0"/>
+                  <stop offset="50%" stop-color="#faf5eb"/>
+                  <stop offset="100%" stop-color="#eee4d4"/>
+                </linearGradient>
+                <filter id="board-shadow" x="-8%" y="-8%" width="116%" height="122%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#171a1f" flood-opacity="0.14"/>
+                </filter>
+
+                <!-- Original fictional retail banner master artwork: 1200 x 600 viewBox -->
+                <symbol id="master-artwork" viewBox="0 0 1200 600">
+                  <rect x="0" y="0" width="1200" height="600" fill="url(#paper-bg)"/>
+
+                  <!-- Subtle editorial accent bands -->
+                  <rect x="0" y="0" width="1200" height="14" fill="#c26543"/>
+                  <rect x="0" y="586" width="1200" height="14" fill="#2d3b32"/>
+
+                  <!-- Soft arch backdrop on right -->
+                  <path d="M740 586 L740 250 A210 210 0 0 1 1160 250 L1160 586 Z" fill="#e5dccb"/>
+                  <circle cx="1018" cy="186" r="66" fill="#d8a24a" opacity="0.88"/>
+                  <path d="M680 586 L680 340 A140 140 0 0 1 960 340 L960 586 Z" fill="#cbd6c7" opacity="0.85"/>
+
+                  <!-- Subtle botanical sprig behind stoneware -->
+                  <path d="M1038 470 Q1058 355 1094 252" stroke="#425d49" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <ellipse cx="1055" cy="378" rx="18" ry="8" transform="rotate(-38 1055 378)" fill="#5c7b63"/>
+                  <ellipse cx="1078" cy="336" rx="17" ry="7.5" transform="rotate(28 1078 336)" fill="#5c7b63"/>
+                  <ellipse cx="1070" cy="296" rx="16" ry="7" transform="rotate(-32 1070 296)" fill="#6d8d74"/>
+                  <ellipse cx="1093" cy="260" rx="14" ry="6.5" transform="rotate(18 1093 260)" fill="#425d49"/>
+
+                  <!-- Table shelf -->
+                  <rect x="654" y="468" width="500" height="14" rx="4" fill="#3a332c"/>
+                  <ellipse cx="834" cy="468" rx="94" ry="11" fill="#231f1b" opacity="0.16"/>
+                  <ellipse cx="972" cy="468" rx="76" ry="10" fill="#231f1b" opacity="0.16"/>
+
+                  <!-- Stoneware plate standing in back -->
+                  <circle cx="888" cy="390" r="82" fill="#f9f5ee" stroke="#2d3b32" stroke-width="4"/>
+                  <circle cx="888" cy="390" r="64" fill="none" stroke="#c9bba4" stroke-width="3"/>
+                  <circle cx="888" cy="390" r="46" fill="#ebe3d5" opacity="0.7"/>
+
+                  <!-- Terracotta ceramic pitcher -->
+                  <path d="M778 278 C778 262 848 262 848 278 L842 308 C872 332 886 382 868 438 C860 460 842 468 813 468 C784 468 766 460 758 438 C740 382 754 332 784 308 Z" fill="#c26543"/>
+                  <path d="M846 292 C884 294 892 346 862 368" fill="none" stroke="#9e4d30" stroke-width="11" stroke-linecap="round"/>
+                  <ellipse cx="813" cy="276" rx="35" ry="9" fill="#d9815f"/>
+                  <path d="M780 356 Q813 372 846 356" fill="none" stroke="#f5eadb" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+                  <path d="M770 400 Q813 418 856 400" fill="none" stroke="#9e4d30" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+
+                  <!-- Stacked cream bowl and cup -->
+                  <path d="M902 414 L1042 414 C1038 452 1012 468 972 468 C932 468 906 452 902 414 Z" fill="#2d3b32"/>
+                  <path d="M912 414 L1032 414" stroke="#d8a24a" stroke-width="6" stroke-linecap="round"/>
+                  <rect x="932" y="366" width="80" height="48" rx="10" fill="#fbf7f0" stroke="#2d3b32" stroke-width="3.5"/>
+                  <path d="M1012 378 C1029 378 1029 402 1012 402" fill="none" stroke="#2d3b32" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="945" y="384" width="54" height="8" rx="4" fill="#c26543" opacity="0.78"/>
+
+                  <!-- Left editorial lockup -->
+                  <g transform="translate(76, 86)">
+                    <!-- Brand mark -->
+                    <rect x="0" y="0" width="46" height="46" rx="10" fill="#2d3b32"/>
+                    <path d="M12 33 L23 13 L34 33" stroke="#fbf7f0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="23" cy="27" r="4" fill="#d8a24a"/>
+
+                    <text x="62" y="23" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="3.5" fill="#24211d">ALDER &amp; CLAY</text>
+                    <text x="62" y="42" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.6" fill="#686056">HOME &amp; TABLEWARE · FICTIONAL EXAMPLE</text>
+                  </g>
+
+                  <!-- Campaign badge -->
+                  <rect x="76" y="168" width="166" height="34" rx="17" fill="#c26543"/>
+                  <text x="159" y="191" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="1.8" fill="#ffffff">NEW SEASON</text>
+
+                  <!-- Main legible headline -->
+                  <text x="76" y="286" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#1e1c19">Spring</text>
+                  <text x="76" y="362" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="-1.5" fill="#1e1c19">Tableware</text>
+
+                  <!-- Supporting copy -->
+                  <text x="76" y="416" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="500" fill="#4f483f">Hand-glazed stoneware for quiet kitchens.</text>
+
+                  <!-- Callout bar / lockup -->
+                  <rect x="76" y="458" width="248" height="58" rx="8" fill="#2d3b32"/>
+                  <text x="200" y="494" text-anchor="middle" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0.4" fill="#fbf7f0">Explore the Collection</text>
+
+                  <text x="348" y="494" font-family="ui-sans-serif, -apple-system, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="600" fill="#5e554b">In store · Aisle 04</text>
+
+                  <!-- Subtle corner registration markers inside master -->
+                  <g stroke="#2d3b32" stroke-opacity="0.22" stroke-width="2" fill="none">
+                    <path d="M18 38 L18 18 L38 18"/>
+                    <path d="M1162 18 L1182 18 L1182 38"/>
+                    <path d="M18 562 L18 582 L38 582"/>
+                    <path d="M1162 582 L1182 582 L1182 562"/>
+                  </g>
+                </symbol>
+              </defs>
+              <g id="stage-dynamic"></g>
+            </svg>
+          </div>
+
+          <div class="selected-header">
+            <div style="min-width:0;">
+              <h3 class="selected-name" id="sel-store">Select a store row</h3>
+              <div class="selected-sub mono" id="sel-dims">No valid store selected</div>
+            </div>
+            <div class="badge-row" id="sel-badges"></div>
+          </div>
+
+          <div class="metrics-grid" aria-label="Selected store geometry measurements">
+            <div class="metric">
+              <div class="metric-k">Aspect ratio</div>
+              <div class="metric-v" id="m-ratio">0.00:1</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Aspect difference</div>
+              <div class="metric-v" id="m-delta">0.0%</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Uniform scale</div>
+              <div class="metric-v" id="m-scale">1.00×</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Master coverage</div>
+              <div class="metric-v" id="m-coverage">100.0%</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Placed artwork</div>
+              <div class="metric-v" id="m-placed">0 × 0 mm</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Margin left / right</div>
+              <div class="metric-v" id="m-padx">0.0 mm each</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Margin top / bottom</div>
+              <div class="metric-v" id="m-pady">0.0 mm each</div>
+            </div>
+            <div class="metric">
+              <div class="metric-k">Routing decision</div>
+              <div class="metric-v" id="m-route">Ready</div>
+            </div>
+          </div>
+
+          <div class="routing-callout" id="sel-callout">
+            Select any store row in the table or use the quick buttons above to inspect how the banner fits inside its target dimensions.
+          </div>
+        </div>
+      </section>
+
+      <!-- Spreadsheet paste & rule controls panel -->
+      <section class="panel" aria-labelledby="input-heading">
+        <div class="panel-head panel-head-nowrap">
+          <div class="panel-title-group">
+            <h2 class="panel-title" id="input-heading">Spreadsheet rows &amp; fit rule</h2>
+            <p class="panel-desc">Edit or paste Excel TSV/CSV (no upload)</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-export">Export review CSV</button>
+        </div>
+
+        <div class="panel-body">
+          <div class="rule-bar" aria-label="Master size and routing thresholds">
+            <div class="field">
+              <label for="master-w">Master W (mm)</label>
+              <input type="number" id="master-w" min="50" max="50000" step="10" value="1200">
+            </div>
+            <div class="field">
+              <label for="master-h">Master H (mm)</label>
+              <input type="number" id="master-h" min="50" max="50000" step="10" value="600">
+            </div>
+            <div class="field">
+              <label for="thr-perfect">Perfect ≤ (%)</label>
+              <input type="number" id="thr-perfect" min="0" max="20" step="0.5" value="1">
+            </div>
+            <div class="field">
+              <label for="thr-mild">Manual &gt; (%)</label>
+              <input type="number" id="thr-mild" min="1" max="100" step="1" value="12">
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <strong>Aspect rule:</strong> <code>diff = (max(target / master, master / target) - 1) × 100%</code>.
+            Uniform scaling keeps <code>scaleX = scaleY</code> so type and products never stretch.
+            Rows at or below <strong id="rule-mild-readout">12%</strong> route to <strong>Ready</strong>; rows above go to <strong>Manual review</strong> before CorelDRAW production.
+          </div>
+
+          <div class="field">
+            <label for="sheet-input">Store data (<code>store,width,height</code> in mm · CSV or Excel TSV)</label>
+            <textarea id="sheet-input" class="input-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="sheet-hint"></textarea>
+            <p class="field-hint" id="sheet-hint">
+              One store per line. Header row optional. Limits: 300 rows max, 40,000 characters max, store names up to 80 characters, dimensions positive finite up to 50,000 mm. Duplicate store names are blocked.
+            </p>
+          </div>
+
+          <div class="editor-actions">
+            <div class="editor-actions-left">
+              <button type="button" class="btn btn-sm" id="btn-reset">Reset sample</button>
+              <button type="button" class="btn btn-sm" id="btn-clear">Clear</button>
+            </div>
+            <span class="mono" style="font-size:11.5px; color:var(--ink-muted);" id="char-count">0 / 40,000 chars</span>
+          </div>
+
+          <div class="status-banner" id="validation-banner" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Full-width table -->
+    <section class="panel" aria-labelledby="table-heading">
+      <div class="panel-head">
+        <div class="panel-title-group">
+          <h2 class="panel-title" id="table-heading">Store preflight table</h2>
+          <p class="panel-desc">Click any valid row to update the proportional preview above</p>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter stores by routing status" id="filter-pills">
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-filter="ready" aria-pressed="false">Ready</button>
+          <button type="button" class="filter-pill" data-filter="manual" aria-pressed="false">Manual review</button>
+          <button type="button" class="filter-pill" data-filter="blocked" aria-pressed="false">Blocked</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Row</th>
+              <th scope="col">Store</th>
+              <th scope="col" class="num">Size (mm)</th>
+              <th scope="col">Fit shape</th>
+              <th scope="col" class="num">Ratio</th>
+              <th scope="col" class="num">Diff</th>
+              <th scope="col" class="num">Scale</th>
+              <th scope="col" class="num">Pad / side</th>
+              <th scope="col">Fit tier</th>
+              <th scope="col">Routing</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="store-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="empty-state" hidden>No rows match this filter.</div>
+    </section>
+
+    <footer class="footer-cta">
+      <div class="footer-copy">
+        <strong>About this example:</strong> All store rows and the Alder &amp; Clay banner are fictional sample data created for demonstration. This page previews proportional geometry in the browser only. It does not generate CorelDRAW (.cdr) files, color profiles, or print-ready artwork, and nothing you paste leaves your browser. Exported CSV cells neutralize spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, leading tab or CR).
+      </div>
+      <a class="btn btn-primary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">See Daniel's work on Contra</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var MAX_CHARS = 40000;
+      var MAX_ROWS = 300;
+      var MAX_STORE_LEN = 80;
+      var MAX_DIM_MM = 50000;
+      var MIN_MASTER_MM = 50;
+      var DEFAULT_MASTER_W = 1200;
+      var DEFAULT_MASTER_H = 600;
+      var DEFAULT_PERFECT_PCT = 1;
+      var DEFAULT_MILD_PCT = 12;
+
+      var SAMPLE_CSV = [
+        'store,width,height',
+        'Central Flagship,1200,600',
+        'Harbor Gallery,2400,1200',
+        'North Atrium,900,450',
+        'Riverwalk Entry,1600,796',
+        'Station Concourse,1800,850',
+        'Parkside Counter,1500,810',
+        'Old Town Window,1400,640',
+        'Market Endcap,1000,550',
+        'Airport Fascia,3600,600',
+        'Subway Lightbox,800,1200',
+        'Courtyard Column,600,1500',
+        'Kiosk Square,1000,1000'
+      ].join('\n');
+
+      var SVG_NS = 'http://www.w3.org/2000/svg';
+      var XLINK_NS = 'http://www.w3.org/1999/xlink';
+
+      var state = {
+        masterW: DEFAULT_MASTER_W,
+        masterH: DEFAULT_MASTER_H,
+        perfectPct: DEFAULT_PERFECT_PCT,
+        mildPct: DEFAULT_MILD_PCT,
+        fillMode: 'extend',
+        showGuides: true,
+        filter: 'all',
+        selectedRowIndex: null,
+        rows: [],
+        notices: [],
+        inputTruncated: false,
+        rowsCapped: false,
+        skippedExtraRows: 0,
+        delimiterLabel: 'CSV',
+        exportMessage: ''
+      };
+
+      var el = {
+        sheetInput: document.getElementById('sheet-input'),
+        masterW: document.getElementById('master-w'),
+        masterH: document.getElementById('master-h'),
+        thrPerfect: document.getElementById('thr-perfect'),
+        thrMild: document.getElementById('thr-mild'),
+        ruleMildReadout: document.getElementById('rule-mild-readout'),
+        masterSummaryPill: document.getElementById('master-summary-pill'),
+        toggleGuides: document.getElementById('toggle-guides'),
+        modeExtend: document.getElementById('mode-extend'),
+        modeLetterbox: document.getElementById('mode-letterbox'),
+        btnReset: document.getElementById('btn-reset'),
+        btnClear: document.getElementById('btn-clear'),
+        btnExport: document.getElementById('btn-export'),
+        charCount: document.getElementById('char-count'),
+        validationBanner: document.getElementById('validation-banner'),
+        stageDynamic: document.getElementById('stage-dynamic'),
+        previewSvgTitle: document.getElementById('preview-svg-title'),
+        previewSvgDesc: document.getElementById('preview-svg-desc'),
+        selStore: document.getElementById('sel-store'),
+        selDims: document.getElementById('sel-dims'),
+        selBadges: document.getElementById('sel-badges'),
+        selCallout: document.getElementById('sel-callout'),
+        mRatio: document.getElementById('m-ratio'),
+        mDelta: document.getElementById('m-delta'),
+        mScale: document.getElementById('m-scale'),
+        mCoverage: document.getElementById('m-coverage'),
+        mPlaced: document.getElementById('m-placed'),
+        mPadX: document.getElementById('m-padx'),
+        mPadY: document.getElementById('m-pady'),
+        mRoute: document.getElementById('m-route'),
+        kpiTotal: document.getElementById('kpi-total'),
+        kpiTotalNote: document.getElementById('kpi-total-note'),
+        kpiReady: document.getElementById('kpi-ready'),
+        kpiReadyNote: document.getElementById('kpi-ready-note'),
+        kpiManual: document.getElementById('kpi-manual'),
+        kpiManualNote: document.getElementById('kpi-manual-note'),
+        kpiBlocked: document.getElementById('kpi-blocked'),
+        kpiBlockedNote: document.getElementById('kpi-blocked-note'),
+        tbody: document.getElementById('store-tbody'),
+        emptyState: document.getElementById('empty-state'),
+        tierSwitcher: document.getElementById('tier-switcher'),
+        filterPills: document.getElementById('filter-pills'),
+        chipPerfectMeta: document.getElementById('chip-perfect-meta'),
+        chipMildMeta: document.getElementById('chip-mild-meta'),
+        chipExtremeMeta: document.getElementById('chip-extreme-meta')
+      };
+
+      function svgEl(tag, attrs, text) {
+        var node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (var key in attrs) {
+            if (Object.prototype.hasOwnProperty.call(attrs, key)) {
+              node.setAttribute(key, String(attrs[key]));
+            }
+          }
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function clearChildren(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function formatNumber(n, decimals) {
+        if (!Number.isFinite(n)) return '0';
+        var factor = Math.pow(10, decimals);
+        var rounded = Math.round(n * factor) / factor;
+        return rounded.toFixed(decimals);
+      }
+
+      function formatMm(n) {
+        if (!Number.isFinite(n)) return '0';
+        var rounded = Math.round(n * 10) / 10;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+      }
+
+      function normalizeKey(name) {
+        return name.trim().replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function parseStrictPositiveNumber(raw) {
+        var trimmed = String(raw == null ? '' : raw).trim();
+        if (trimmed === '') {
+          return { ok: false, reason: 'missing value' };
+        }
+        if (/[,_\s]/.test(trimmed) || /[a-zA-Z]$/.test(trimmed) && !/e[+-]?\d+$/i.test(trimmed)) {
+          return { ok: false, reason: 'not a plain number (remove units or commas)' };
+        }
+        if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(trimmed)) {
+          return { ok: false, reason: 'not a valid number' };
+        }
+        var num = Number(trimmed);
+        if (!Number.isFinite(num)) {
+          return { ok: false, reason: 'non-finite number' };
+        }
+        if (num <= 0) {
+          return { ok: false, reason: 'must be greater than 0' };
+        }
+        if (num > MAX_DIM_MM) {
+          return { ok: false, reason: 'exceeds ' + MAX_DIM_MM + ' mm limit' };
+        }
+        return { ok: true, value: num };
+      }
+
+      function parseDelimitedLine(line, delimiter) {
+        var fields = [];
+        var cur = '';
+        var inQuotes = false;
+        var i = 0;
+
+        while (i < line.length) {
+          var ch = line.charAt(i);
+          if (inQuotes) {
+            if (ch === '"') {
+              if (i + 1 < line.length && line.charAt(i + 1) === '"') {
+                cur += '"';
+                i += 2;
+              } else {
+                inQuotes = false;
+                i += 1;
+              }
+            } else {
+              cur += ch;
+              i += 1;
+            }
+          } else {
+            if (ch === '"') {
+              if (cur.trim().length > 0) {
+                return { ok: false, error: 'Unexpected quote inside unquoted field' };
+              }
+              cur = '';
+              inQuotes = true;
+              i += 1;
+            } else if (ch === delimiter) {
+              fields.push(cur);
+              cur = '';
+              i += 1;
+            } else {
+              cur += ch;
+              i += 1;
+            }
+          }
+        }
+
+        if (inQuotes) {
+          return { ok: false, error: 'Unclosed double quote' };
+        }
+        fields.push(cur);
+        return { ok: true, fields: fields };
+      }
+
+      function looksLikeHeader(fields) {
+        if (fields.length < 3) return false;
+        var f1 = fields[1].trim().toLowerCase();
+        var f2 = fields[2].trim().toLowerCase();
+        var wMatch = /^(w|width|width_mm|width \(mm\)|width\(mm\))$/.test(f1);
+        var hMatch = /^(h|height|height_mm|height \(mm\)|height\(mm\))$/.test(f2);
+        return wMatch && hMatch;
+      }
+
+      function detectDelimiter(nonEmptyLines) {
+        for (var i = 0; i < Math.min(nonEmptyLines.length, 5); i += 1) {
+          if (nonEmptyLines[i].indexOf('\t') !== -1) {
+            return { char: '\t', label: 'TSV (Excel)' };
+          }
+        }
+        return { char: ',', label: 'CSV' };
+      }
+
+      function readRulesFromInputs() {
+        var mw = Number(el.masterW.value);
+        var mh = Number(el.masterH.value);
+        var p = Number(el.thrPerfect.value);
+        var m = Number(el.thrMild.value);
+        var ruleIssues = [];
+
+        if (!Number.isFinite(mw) || mw < MIN_MASTER_MM || mw > MAX_DIM_MM) {
+          mw = DEFAULT_MASTER_W;
+          ruleIssues.push('Master width must be between ' + MIN_MASTER_MM + ' and ' + MAX_DIM_MM + ' mm. Using ' + DEFAULT_MASTER_W + ' mm.');
+        }
+        if (!Number.isFinite(mh) || mh < MIN_MASTER_MM || mh > MAX_DIM_MM) {
+          mh = DEFAULT_MASTER_H;
+          ruleIssues.push('Master height must be between ' + MIN_MASTER_MM + ' and ' + MAX_DIM_MM + ' mm. Using ' + DEFAULT_MASTER_H + ' mm.');
+        }
+        if (!Number.isFinite(p) || p < 0 || p > 50) {
+          p = DEFAULT_PERFECT_PCT;
+          ruleIssues.push('Perfect threshold must be between 0% and 50%. Using ' + DEFAULT_PERFECT_PCT + '%.');
+        }
+        if (!Number.isFinite(m) || m < 0 || m > 500) {
+          m = DEFAULT_MILD_PCT;
+          ruleIssues.push('Manual review threshold must be between 0% and 500%. Using ' + DEFAULT_MILD_PCT + '%.');
+        }
+        if (p > m) {
+          m = p;
+          ruleIssues.push('Manual review threshold was raised to match Perfect threshold (' + formatNumber(p, 1) + '%).');
+        }
+
+        state.masterW = mw;
+        state.masterH = mh;
+        state.perfectPct = p;
+        state.mildPct = m;
+        return ruleIssues;
+      }
+
+      function computeGeometry(targetW, targetH, masterW, masterH, perfectPct, mildPct) {
+        var masterRatio = masterW / masterH;
+        var targetRatio = targetW / targetH;
+        var ratioDeltaPct = (Math.max(targetRatio / masterRatio, masterRatio / targetRatio) - 1) * 100;
+        var scale = Math.min(targetW / masterW, targetH / masterH);
+        var placedW = masterW * scale;
+        var placedH = masterH * scale;
+        var padXTotal = Math.max(0, targetW - placedW);
+        var padYTotal = Math.max(0, targetH - placedH);
+        var padXSide = padXTotal / 2;
+        var padYSide = padYTotal / 2;
+        var coveragePct = ((placedW * placedH) / (targetW * targetH)) * 100;
+
+        var padAxis = 'none';
+        if (padXSide > 0.05) padAxis = 'lr';
+        else if (padYSide > 0.05) padAxis = 'tb';
+
+        var tier = 'extreme';
+        var tierLabel = 'Extreme mismatch';
+        var routing = 'manual';
+        var routingLabel = 'Manual review';
+        var note = '';
+
+        if (ratioDeltaPct <= perfectPct + 1e-9) {
+          tier = 'perfect';
+          tierLabel = 'Perfect fit';
+          routing = 'ready';
+          routingLabel = 'Ready';
+          note = padAxis === 'none'
+            ? 'Exact proportion match. Direct uniform scale.'
+            : 'Near-exact proportion. Negligible margin (' + formatMm(Math.max(padXSide, padYSide)) + ' mm per side).';
+        } else if (ratioDeltaPct <= mildPct + 1e-9) {
+          tier = 'mild';
+          tierLabel = 'Mild mismatch';
+          routing = 'ready';
+          routingLabel = 'Ready';
+          note = padAxis === 'lr'
+            ? 'Safe left/right background extension (+' + formatMm(padXSide) + ' mm each).'
+            : 'Safe top/bottom background extension (+' + formatMm(padYSide) + ' mm each).';
+        } else {
+          tier = 'extreme';
+          tierLabel = 'Extreme mismatch';
+          routing = 'manual';
+          routingLabel = 'Manual review';
+          note = padAxis === 'lr'
+            ? 'Target is much wider than master. Re-compose layout before CorelDRAW.'
+            : 'Target is much taller than master. Re-compose layout before CorelDRAW.';
+        }
+
+        return {
+          masterRatio: masterRatio,
+          targetRatio: targetRatio,
+          ratioDeltaPct: ratioDeltaPct,
+          scale: scale,
+          placedW: placedW,
+          placedH: placedH,
+          padXTotal: padXTotal,
+          padYTotal: padYTotal,
+          padXSide: padXSide,
+          padYSide: padYSide,
+          padAxis: padAxis,
+          coveragePct: coveragePct,
+          tier: tier,
+          tierLabel: tierLabel,
+          routing: routing,
+          routingLabel: routingLabel,
+          note: note
+        };
+      }
+
+      function parseAll() {
+        var ruleIssues = readRulesFromInputs();
+        var raw = el.sheetInput.value;
+        var inputTruncated = false;
+
+        if (raw.length > MAX_CHARS) {
+          raw = raw.slice(0, MAX_CHARS);
+          inputTruncated = true;
+          el.sheetInput.value = raw;
+        }
+
+        var normalized = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        var rawLines = normalized.split('\n');
+        var nonEmptyEntries = [];
+
+        for (var i = 0; i < rawLines.length; i += 1) {
+          if (rawLines[i].trim() !== '') {
+            nonEmptyEntries.push({ lineNo: i + 1, text: rawLines[i] });
+          }
+        }
+
+        var delimInfo = detectDelimiter(nonEmptyEntries.map(function (item) { return item.text; }));
+        state.delimiterLabel = delimInfo.label;
+
+        var startIndex = 0;
+        if (nonEmptyEntries.length > 0) {
+          var firstParsed = parseDelimitedLine(nonEmptyEntries[0].text, delimInfo.char);
+          if (firstParsed.ok && looksLikeHeader(firstParsed.fields)) {
+            startIndex = 1;
+          }
+        }
+
+        var dataEntries = nonEmptyEntries.slice(startIndex);
+        var rowsCapped = false;
+        var skippedExtraRows = 0;
+        if (dataEntries.length > MAX_ROWS) {
+          rowsCapped = true;
+          skippedExtraRows = dataEntries.length - MAX_ROWS;
+          dataEntries = dataEntries.slice(0, MAX_ROWS);
+        }
+
+        var seenNames = Object.create(null);
+        var parsedRows = [];
+
+        for (var r = 0; r < dataEntries.length; r += 1) {
+          var entry = dataEntries[r];
+          var rowNum = r + 1;
+          var parsedLine = parseDelimitedLine(entry.text, delimInfo.char);
+
+          if (!parsedLine.ok) {
+            parsedRows.push({
+              rowNum: rowNum,
+              lineNo: entry.lineNo,
+              store: entry.text.slice(0, MAX_STORE_LEN),
+              rawWidth: '',
+              rawHeight: '',
+              valid: false,
+              tier: 'blocked',
+              tierLabel: 'Malformed',
+              routing: 'blocked',
+              routingLabel: 'Blocked',
+              issues: ['Line ' + entry.lineNo + ': ' + parsedLine.error],
+              geom: null
+            });
+            continue;
+          }
+
+          var fields = parsedLine.fields.slice();
+          while (fields.length > 3 && fields[fields.length - 1].trim() === '') {
+            fields.pop();
+          }
+
+          if (fields.length !== 3) {
+            parsedRows.push({
+              rowNum: rowNum,
+              lineNo: entry.lineNo,
+              store: (fields[0] || entry.text).trim().slice(0, MAX_STORE_LEN) || '(empty row)',
+              rawWidth: fields[1] ? fields[1].trim() : '',
+              rawHeight: fields[2] ? fields[2].trim() : '',
+              valid: false,
+              tier: 'blocked',
+              tierLabel: 'Malformed',
+              routing: 'blocked',
+              routingLabel: 'Blocked',
+              issues: ['Expected 3 columns (store, width, height), found ' + fields.length],
+              geom: null
+            });
+            continue;
+          }
+
+          var store = fields[0].trim();
+          var rawW = fields[1].trim();
+          var rawH = fields[2].trim();
+          var rowIssues = [];
+          var rowTierLabel = 'Invalid';
+
+          if (!store) {
+            rowIssues.push('Store name is empty');
+          } else if (store.length > MAX_STORE_LEN) {
+            rowIssues.push('Store name exceeds ' + MAX_STORE_LEN + ' characters');
+          }
+
+          var wCheck = parseStrictPositiveNumber(rawW);
+          if (!wCheck.ok) {
+            rowIssues.push('Width ' + wCheck.reason);
+          }
+
+          var hCheck = parseStrictPositiveNumber(rawH);
+          if (!hCheck.ok) {
+            rowIssues.push('Height ' + hCheck.reason);
+          }
+
+          var key = store ? normalizeKey(store) : '';
+          var isDuplicate = false;
+          if (key) {
+            if (Object.prototype.hasOwnProperty.call(seenNames, key)) {
+              isDuplicate = true;
+              rowTierLabel = 'Duplicate';
+              rowIssues.push('Duplicate store name (matches row ' + seenNames[key] + ')');
+            } else {
+              seenNames[key] = rowNum;
+            }
+          }
+
+          if (rowIssues.length > 0) {
+            parsedRows.push({
+              rowNum: rowNum,
+              lineNo: entry.lineNo,
+              store: store ? store.slice(0, MAX_STORE_LEN) : '(unnamed)',
+              rawWidth: rawW,
+              rawHeight: rawH,
+              width: wCheck.ok ? wCheck.value : null,
+              height: hCheck.ok ? hCheck.value : null,
+              valid: false,
+              isDuplicate: isDuplicate,
+              tier: 'blocked',
+              tierLabel: rowTierLabel,
+              routing: 'blocked',
+              routingLabel: 'Blocked',
+              issues: rowIssues,
+              geom: null
+            });
+            continue;
+          }
+
+          var geom = computeGeometry(wCheck.value, hCheck.value, state.masterW, state.masterH, state.perfectPct, state.mildPct);
+          parsedRows.push({
+            rowNum: rowNum,
+            lineNo: entry.lineNo,
+            store: store,
+            rawWidth: rawW,
+            rawHeight: rawH,
+            width: wCheck.value,
+            height: hCheck.value,
+            valid: true,
+            isDuplicate: false,
+            tier: geom.tier,
+            tierLabel: geom.tierLabel,
+            routing: geom.routing,
+            routingLabel: geom.routingLabel,
+            issues: [],
+            geom: geom
+          });
+        }
+
+        state.rows = parsedRows;
+        state.notices = ruleIssues;
+        state.inputTruncated = inputTruncated;
+        state.rowsCapped = rowsCapped;
+        state.skippedExtraRows = skippedExtraRows;
+
+        var selectedExists = state.rows.some(function (row) {
+          return row.rowNum === state.selectedRowIndex && row.valid;
+        });
+        if (!selectedExists) {
+          var firstValid = state.rows.find(function (row) { return row.valid; });
+          state.selectedRowIndex = firstValid ? firstValid.rowNum : null;
+        }
+      }
+
+      function renderCountsAndBanner() {
+        var total = state.rows.length;
+        var perfect = 0;
+        var mild = 0;
+        var manual = 0;
+        var blocked = 0;
+        var duplicates = 0;
+
+        for (var i = 0; i < state.rows.length; i += 1) {
+          var row = state.rows[i];
+          if (row.routing === 'ready') {
+            if (row.tier === 'perfect') perfect += 1;
+            else mild += 1;
+          } else if (row.routing === 'manual') {
+            manual += 1;
+          } else {
+            blocked += 1;
+            if (row.isDuplicate) duplicates += 1;
+          }
+        }
+
+        var ready = perfect + mild;
+        el.kpiTotal.textContent = String(total);
+        el.kpiTotalNote.textContent = total === 0
+          ? 'Paste rows to start'
+          : state.delimiterLabel + ' detected · max ' + MAX_ROWS;
+
+        el.kpiReady.textContent = String(ready);
+        el.kpiReadyNote.textContent = perfect + ' perfect · ' + mild + ' mild';
+
+        el.kpiManual.textContent = String(manual);
+        el.kpiManualNote.textContent = 'Diff > ' + formatNumber(state.mildPct, 1) + '%';
+
+        el.kpiBlocked.textContent = String(blocked);
+        el.kpiBlockedNote.textContent = duplicates > 0
+          ? duplicates + ' duplicate · ' + (blocked - duplicates) + ' invalid'
+          : 'Invalid or duplicate';
+
+        el.ruleMildReadout.textContent = formatNumber(state.mildPct, 1) + '%';
+        el.masterSummaryPill.textContent = 'Master ' + formatMm(state.masterW) + ' × ' + formatMm(state.masterH) + ' mm (' + formatNumber(state.masterW / state.masterH, 2) + ':1)';
+        el.charCount.textContent = el.sheetInput.value.length.toLocaleString('en-US') + ' / ' + MAX_CHARS.toLocaleString('en-US') + ' chars';
+        el.btnExport.disabled = total === 0;
+        el.btnExport.textContent = total === 0 ? 'Export review CSV' : 'Export review CSV (' + total + ')';
+
+        // Update quick example tier chips
+        var firstPerfect = state.rows.find(function (r) { return r.valid && r.tier === 'perfect'; });
+        var firstMild = state.rows.find(function (r) { return r.valid && r.tier === 'mild'; });
+        var firstExtreme = state.rows.find(function (r) { return r.valid && r.tier === 'extreme'; });
+        var selected = getSelectedRow();
+
+        var chipMap = [
+          { tier: 'perfect', row: firstPerfect, metaEl: el.chipPerfectMeta },
+          { tier: 'mild', row: firstMild, metaEl: el.chipMildMeta },
+          { tier: 'extreme', row: firstExtreme, metaEl: el.chipExtremeMeta }
+        ];
+
+        for (var c = 0; c < chipMap.length; c += 1) {
+          var item = chipMap[c];
+          var btn = el.tierSwitcher.querySelector('[data-tier="' + item.tier + '"]');
+          if (item.row) {
+            btn.disabled = false;
+            item.metaEl.textContent = formatMm(item.row.width) + '×' + formatMm(item.row.height);
+            btn.setAttribute('aria-pressed', selected && selected.tier === item.tier ? 'true' : 'false');
+          } else {
+            btn.disabled = true;
+            item.metaEl.textContent = 'none';
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        }
+
+        // Validation banner
+        clearChildren(el.validationBanner);
+        el.validationBanner.className = 'status-banner';
+
+        var alerts = [];
+        if (state.inputTruncated) {
+          alerts.push('Input reached the ' + MAX_CHARS.toLocaleString('en-US') + ' character cap and was truncated.');
+        }
+        if (state.rowsCapped) {
+          alerts.push('Row cap applied: processed the first ' + MAX_ROWS + ' rows (' + state.skippedExtraRows + ' extra skipped).');
+        }
+        for (var n = 0; n < state.notices.length; n += 1) {
+          alerts.push(state.notices[n]);
+        }
+
+        var blockedRows = state.rows.filter(function (r) { return r.routing === 'blocked'; });
+
+        if (alerts.length > 0 || blockedRows.length > 0) {
+          el.validationBanner.classList.add(blockedRows.length > 0 ? 'is-error' : 'is-warn');
+          var headline = document.createElement('strong');
+          headline.textContent = blockedRows.length > 0
+            ? blockedRows.length + ' blocked row' + (blockedRows.length === 1 ? '' : 's') + ' need attention before production.'
+            : 'Input notice';
+          el.validationBanner.appendChild(headline);
+
+          var list = document.createElement('ul');
+          var shownAlerts = alerts.slice(0, 4);
+          for (var a = 0; a < shownAlerts.length; a += 1) {
+            var liA = document.createElement('li');
+            liA.textContent = shownAlerts[a];
+            list.appendChild(liA);
+          }
+          var shownBlocked = blockedRows.slice(0, 5);
+          for (var b = 0; b < shownBlocked.length; b += 1) {
+            var liB = document.createElement('li');
+            liB.textContent = 'Row ' + shownBlocked[b].rowNum + ' (' + shownBlocked[b].store + '): ' + shownBlocked[b].issues.join('; ');
+            list.appendChild(liB);
+          }
+          if (blockedRows.length > 5) {
+            var liMore = document.createElement('li');
+            liMore.textContent = 'Plus ' + (blockedRows.length - 5) + ' more blocked rows in the table below.';
+            list.appendChild(liMore);
+          }
+          el.validationBanner.appendChild(list);
+        } else if (total === 0) {
+          el.validationBanner.textContent = 'No data rows yet. Paste Excel TSV or CSV lines (store, width, height in mm) or click Reset sample.';
+        } else {
+          var okText = 'All ' + total + ' rows parsed cleanly with no duplicate or invalid dimensions.';
+          if (state.exportMessage) {
+            okText += ' ' + state.exportMessage;
+          }
+          el.validationBanner.textContent = okText;
+        }
+        if ((alerts.length > 0 || blockedRows.length > 0) && state.exportMessage) {
+          var exportNote = document.createElement('div');
+          exportNote.style.marginTop = '6px';
+          exportNote.style.fontWeight = '600';
+          exportNote.textContent = state.exportMessage;
+          el.validationBanner.appendChild(exportNote);
+        }
+      }
+
+      function getSelectedRow() {
+        if (state.selectedRowIndex === null) return null;
+        return state.rows.find(function (row) {
+          return row.rowNum === state.selectedRowIndex && row.valid;
+        }) || null;
+      }
+
+      function drawDimensionLine(parent, x1, y1, x2, y2, label, textX, textY, anchor, color) {
+        var g = svgEl('g', { stroke: color, fill: color });
+        g.appendChild(svgEl('line', {
+          x1: x1, y1: y1, x2: x2, y2: y2,
+          'stroke-width': 1.25
+        }));
+
+        var isHorizontal = Math.abs(y2 - y1) < 0.01;
+        if (isHorizontal) {
+          g.appendChild(svgEl('line', { x1: x1, y1: y1 - 5, x2: x1, y2: y1 + 5, 'stroke-width': 1.25 }));
+          g.appendChild(svgEl('line', { x1: x2, y1: y2 - 5, x2: x2, y2: y2 + 5, 'stroke-width': 1.25 }));
+        } else {
+          g.appendChild(svgEl('line', { x1: x1 - 5, y1: y1, x2: x1 + 5, y2: y1, 'stroke-width': 1.25 }));
+          g.appendChild(svgEl('line', { x1: x2 - 5, y1: y2, x2: x2 + 5, y2: y2, 'stroke-width': 1.25 }));
+        }
+
+        var t = svgEl('text', {
+          x: textX,
+          y: textY,
+          'text-anchor': anchor || 'middle',
+          'dominant-baseline': 'central',
+          stroke: 'none',
+          'font-family': 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          'font-size': 13.5,
+          'font-weight': 700
+        }, label);
+        g.appendChild(t);
+        parent.appendChild(g);
+      }
+
+      function renderPreview() {
+        var stage = el.stageDynamic;
+        clearChildren(stage);
+        var row = getSelectedRow();
+
+        el.modeExtend.setAttribute('aria-pressed', state.fillMode === 'extend' ? 'true' : 'false');
+        el.modeLetterbox.setAttribute('aria-pressed', state.fillMode === 'letterbox' ? 'true' : 'false');
+
+        if (!row) {
+          stage.appendChild(svgEl('rect', {
+            x: 160, y: 150, width: 480, height: 200, rx: 12,
+            fill: '#ffffff', stroke: '#cfc7b8', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'
+          }));
+          stage.appendChild(svgEl('text', {
+            x: 400, y: 242, 'text-anchor': 'middle',
+            'font-family': 'ui-sans-serif, -apple-system, sans-serif',
+            'font-size': 18, 'font-weight': 700, fill: '#4e5662'
+          }, 'No valid store row selected'));
+          stage.appendChild(svgEl('text', {
+            x: 400, y: 268, 'text-anchor': 'middle',
+            'font-family': 'ui-sans-serif, -apple-system, sans-serif',
+            'font-size': 13, fill: '#66707d'
+          }, 'Paste valid store,width,height rows or click Reset sample.'));
+
+          el.selStore.textContent = 'No valid store selected';
+          el.selDims.textContent = 'Waiting for valid mm dimensions';
+          clearChildren(el.selBadges);
+          el.mRatio.textContent = '0.00:1';
+          el.mDelta.textContent = '0.0%';
+          el.mScale.textContent = '1.00×';
+          el.mCoverage.textContent = '0.0%';
+          el.mPlaced.textContent = '0 × 0 mm';
+          el.mPadX.textContent = '0.0 mm each';
+          el.mPadY.textContent = '0.0 mm each';
+          el.mRoute.textContent = 'None';
+          el.selCallout.className = 'routing-callout';
+          el.selCallout.textContent = 'Enter at least one valid store row (positive width and height in mm) to preview proportional banner fit.';
+          el.previewSvgTitle.textContent = 'No valid retail banner preview';
+          el.previewSvgDesc.textContent = 'No valid store dimensions are currently selected.';
+          return;
+        }
+
+        var g = row.geom;
+        var vbW = 800;
+        var vbH = 500;
+        var padLeft = 48;
+        var padRight = 108;
+        var padTop = 56;
+        var padBottom = 68;
+        var availW = vbW - padLeft - padRight;
+        var availH = vbH - padTop - padBottom;
+
+        var pxPerMm = Math.min(availW / row.width, availH / row.height);
+        var targetPxW = row.width * pxPerMm;
+        var targetPxH = row.height * pxPerMm;
+        var targetX = padLeft + (availW - targetPxW) / 2;
+        var targetY = padTop + (availH - targetPxH) / 2;
+
+        var placedPxW = g.placedW * pxPerMm;
+        var placedPxH = g.placedH * pxPerMm;
+        var placedX = targetX + (targetPxW - placedPxW) / 2;
+        var placedY = targetY + (targetPxH - placedPxH) / 2;
+
+        var tierColor = g.tier === 'perfect' ? '#146341' : (g.tier === 'mild' ? '#8a5306' : '#9e2436');
+
+        // Shadow & target surface
+        var boardGroup = svgEl('g', { filter: 'url(#board-shadow)' });
+        boardGroup.appendChild(svgEl('rect', {
+          x: targetX, y: targetY, width: targetPxW, height: targetPxH,
+          fill: state.fillMode === 'letterbox' ? 'url(#hatch-letterbox)' : 'url(#paper-ext)',
+          stroke: '#8a8274', 'stroke-width': 1.2
+        }));
+        stage.appendChild(boardGroup);
+
+        // Clip to exact target frame so extended accents stay strictly inside target bounds
+        var clipId = 'target-clip-live';
+        var defsClip = svgEl('clipPath', { id: clipId });
+        defsClip.appendChild(svgEl('rect', { x: targetX, y: targetY, width: targetPxW, height: targetPxH }));
+        stage.appendChild(defsClip);
+
+        var inside = svgEl('g', { 'clip-path': 'url(#' + clipId + ')' });
+
+        if (state.fillMode === 'extend') {
+          // Seamless edge-band continuation derived from master top/bottom rails (no stretched content)
+          var barH = Math.max(2, (14 / 600) * placedPxH);
+          if (g.padAxis === 'lr') {
+            inside.appendChild(svgEl('rect', { x: targetX, y: targetY, width: targetPxW, height: barH, fill: '#c26543' }));
+            inside.appendChild(svgEl('rect', { x: targetX, y: targetY + targetPxH - barH, width: targetPxW, height: barH, fill: '#2d3b32' }));
+          } else if (g.padAxis === 'tb') {
+            // Soft top terracotta cap and bottom espresso anchor extending smoothly beyond master
+            inside.appendChild(svgEl('rect', { x: targetX, y: targetY, width: targetPxW, height: Math.max(2, barH), fill: '#c26543' }));
+            inside.appendChild(svgEl('rect', { x: targetX, y: targetY + targetPxH - Math.max(2, barH), width: targetPxW, height: Math.max(2, barH), fill: '#2d3b32' }));
+          }
+
+          if (state.showGuides) {
+            // Subtle hatch tint strictly over added extension zones so buyers see what was extended
+            if (g.padAxis === 'lr' && placedX > targetX + 1) {
+              inside.appendChild(svgEl('rect', { x: targetX, y: targetY, width: placedX - targetX, height: targetPxH, fill: 'url(#hatch-extend)' }));
+              inside.appendChild(svgEl('rect', { x: placedX + placedPxW, y: targetY, width: (targetX + targetPxW) - (placedX + placedPxW), height: targetPxH, fill: 'url(#hatch-extend)' }));
+            } else if (g.padAxis === 'tb' && placedY > targetY + 1) {
+              inside.appendChild(svgEl('rect', { x: targetX, y: targetY, width: targetPxW, height: placedY - targetY, fill: 'url(#hatch-extend)' }));
+              inside.appendChild(svgEl('rect', { x: targetX, y: placedY + placedPxH, width: targetPxW, height: (targetY + targetPxH) - (placedY + placedPxH), fill: 'url(#hatch-extend)' }));
+            }
+          }
+        }
+
+        // Centered undistorted master artwork using uniform scaling (xMidYMid meet)
+        var masterNode = svgEl('svg', {
+          x: placedX,
+          y: placedY,
+          width: placedPxW,
+          height: placedPxH,
+          viewBox: '0 0 1200 600',
+          preserveAspectRatio: 'xMidYMid meet'
+        });
+        var useNode = svgEl('use', { href: '#master-artwork' });
+        useNode.setAttributeNS(XLINK_NS, 'xlink:href', '#master-artwork');
+        masterNode.appendChild(useNode);
+        inside.appendChild(masterNode);
+
+        if (state.showGuides) {
+          // Master artwork boundary (shows exact placed area inside target)
+          inside.appendChild(svgEl('rect', {
+            x: placedX + 0.5,
+            y: placedY + 0.5,
+            width: Math.max(0, placedPxW - 1),
+            height: Math.max(0, placedPxH - 1),
+            fill: 'none',
+            stroke: '#1d4e89',
+            'stroke-width': 1.5,
+            'stroke-dasharray': g.padAxis === 'none' ? 'none' : '5 3'
+          }));
+
+          // Safe zone inset inside actual undistorted banner area (5% of placed box)
+          var artPxScale = Math.min(placedPxW / 1200, placedPxH / 600);
+          var artDrawW = 1200 * artPxScale;
+          var artDrawH = 600 * artPxScale;
+          var artX = placedX + (placedPxW - artDrawW) / 2;
+          var artY = placedY + (placedPxH - artDrawH) / 2;
+          var safeX = artDrawW * 0.05;
+          var safeY = artDrawH * 0.08;
+          if (artDrawW > 36 && artDrawH > 24) {
+            inside.appendChild(svgEl('rect', {
+              x: artX + safeX,
+              y: artY + safeY,
+              width: Math.max(0, artDrawW - safeX * 2),
+              height: Math.max(0, artDrawH - safeY * 2),
+              fill: 'none',
+              stroke: '#0f7a53',
+              'stroke-width': 1.4,
+              'stroke-dasharray': '4 3',
+              'stroke-opacity': 0.9
+            }));
+          }
+        }
+
+        stage.appendChild(inside);
+
+        // Outer target border colored gently by fit status
+        stage.appendChild(svgEl('rect', {
+          x: targetX, y: targetY, width: targetPxW, height: targetPxH,
+          fill: 'none', stroke: tierColor, 'stroke-width': 2
+        }));
+
+        // Outer engineering dimension lines (top width, right height)
+        drawDimensionLine(
+          stage,
+          targetX, targetY - 18, targetX + targetPxW, targetY - 18,
+          'Target W: ' + formatMm(row.width) + ' mm',
+          targetX + targetPxW / 2, targetY - 32,
+          'middle',
+          '#27303c'
+        );
+
+        drawDimensionLine(
+          stage,
+          targetX + targetPxW + 16, targetY, targetX + targetPxW + 16, targetY + targetPxH,
+          formatMm(row.height) + ' mm',
+          targetX + targetPxW + 26, targetY + targetPxH / 2,
+          'start',
+          '#27303c'
+        );
+
+        // Added margin callout pills underneath target frame when guides on
+        if (state.showGuides) {
+          var marginLabel = '';
+          if (g.padAxis === 'lr') {
+            marginLabel = (state.fillMode === 'extend' ? 'Background extension: ' : 'Letterbox bars: ') + '+' + formatMm(g.padXSide) + ' mm left & right';
+          } else if (g.padAxis === 'tb') {
+            marginLabel = (state.fillMode === 'extend' ? 'Background extension: ' : 'Letterbox bars: ') + '+' + formatMm(g.padYSide) + ' mm top & bottom';
+          } else {
+            marginLabel = 'Exact aspect match · No extension or letterbox needed';
+          }
+
+          stage.appendChild(svgEl('text', {
+            x: padLeft + availW / 2,
+            y: targetY + targetPxH + 22,
+            'text-anchor': 'middle',
+            'font-family': 'ui-sans-serif, -apple-system, sans-serif',
+            'font-size': 13,
+            'font-weight': 600,
+            fill: tierColor
+          }, marginLabel));
+
+          // Compact legend bottom-left of SVG
+          var leg = svgEl('g', { transform: 'translate(22, 484)' });
+          leg.appendChild(svgEl('line', { x1: 0, y1: 0, x2: 18, y2: 0, stroke: tierColor, 'stroke-width': 2 }));
+          leg.appendChild(svgEl('text', { x: 24, y: 4, 'font-size': 12, 'font-family': 'ui-sans-serif, sans-serif', fill: '#4e5662' }, 'Target cut'));
+          leg.appendChild(svgEl('line', { x1: 102, y1: 0, x2: 120, y2: 0, stroke: '#1d4e89', 'stroke-width': 1.5, 'stroke-dasharray': '4 2' }));
+          leg.appendChild(svgEl('text', { x: 126, y: 4, 'font-size': 12, 'font-family': 'ui-sans-serif, sans-serif', fill: '#4e5662' }, 'Undistorted master'));
+          leg.appendChild(svgEl('line', { x1: 256, y1: 0, x2: 274, y2: 0, stroke: '#0f7a53', 'stroke-width': 1.5, 'stroke-dasharray': '4 2' }));
+          leg.appendChild(svgEl('text', { x: 280, y: 4, 'font-size': 12, 'font-family': 'ui-sans-serif, sans-serif', fill: '#4e5662' }, 'Safe zone'));
+          stage.appendChild(leg);
+        }
+
+        // Update accessible SVG description
+        el.previewSvgTitle.textContent = row.store + ' proportional banner preview (' + formatMm(row.width) + ' by ' + formatMm(row.height) + ' mm)';
+        el.previewSvgDesc.textContent = g.tierLabel + '. Routing: ' + g.routingLabel + '. Aspect difference ' + formatNumber(g.ratioDeltaPct, 1) + ' percent.';
+
+        // Update selected readout card safely via textContent
+        el.selStore.textContent = row.store;
+        el.selDims.textContent = 'Row ' + row.rowNum + ' · ' + formatMm(row.width) + ' × ' + formatMm(row.height) + ' mm target vs ' + formatMm(state.masterW) + ' × ' + formatMm(state.masterH) + ' mm master';
+
+        clearChildren(el.selBadges);
+        var tierBadge = document.createElement('span');
+        tierBadge.className = 'badge badge-' + g.tier;
+        tierBadge.textContent = g.tierLabel;
+        el.selBadges.appendChild(tierBadge);
+
+        var routeBadge = document.createElement('span');
+        routeBadge.className = 'badge ' + (g.routing === 'ready' ? 'badge-ready' : 'badge-manual');
+        routeBadge.textContent = g.routingLabel;
+        el.selBadges.appendChild(routeBadge);
+
+        el.mRatio.textContent = formatNumber(g.targetRatio, 2) + ':1';
+        el.mDelta.textContent = formatNumber(g.ratioDeltaPct, 1) + '%';
+        el.mScale.textContent = formatNumber(g.scale, 2) + '×';
+        el.mCoverage.textContent = formatNumber(g.coveragePct, 1) + '%';
+        el.mPlaced.textContent = formatMm(g.placedW) + ' × ' + formatMm(g.placedH) + ' mm';
+        el.mPadX.textContent = formatMm(g.padXSide) + ' mm each';
+        el.mPadY.textContent = formatMm(g.padYSide) + ' mm each';
+        el.mRoute.textContent = g.routingLabel;
+
+        el.selCallout.className = 'routing-callout is-' + g.tier;
+        clearChildren(el.selCallout);
+        var strong = document.createElement('strong');
+        strong.textContent = g.routingLabel + ' (' + g.tierLabel + '): ';
+        el.selCallout.appendChild(strong);
+        el.selCallout.appendChild(document.createTextNode(g.note + ' Master scaled uniformly by ' + formatNumber(g.scale, 2) + '× with zero distortion.'));
+      }
+
+      function createMiniShape(row) {
+        var boxW = 46;
+        var boxH = 26;
+        var svg = svgEl('svg', {
+          width: boxW, height: boxH, viewBox: '0 0 ' + boxW + ' ' + boxH,
+          class: 'mini-shape', 'aria-hidden': 'true'
+        });
+
+        if (!row.valid) {
+          svg.appendChild(svgEl('rect', { x: 8, y: 5, width: 30, height: 16, rx: 2, fill: '#f4ecf8', stroke: '#9b6bb2', 'stroke-dasharray': '3 2' }));
+          return svg;
+        }
+
+        var g = row.geom;
+        var scale = Math.min((boxW - 4) / row.width, (boxH - 4) / row.height);
+        var tw = row.width * scale;
+        var th = row.height * scale;
+        var tx = (boxW - tw) / 2;
+        var ty = (boxH - th) / 2;
+
+        var pw = g.placedW * scale;
+        var ph = g.placedH * scale;
+        var px = tx + (tw - pw) / 2;
+        var py = ty + (th - ph) / 2;
+
+        var strokeColor = g.tier === 'perfect' ? '#146341' : (g.tier === 'mild' ? '#8a5306' : '#9e2436');
+        var fillMaster = g.tier === 'perfect' ? '#8cc9ad' : (g.tier === 'mild' ? '#ebd09a' : '#e5a4af');
+
+        svg.appendChild(svgEl('rect', { x: tx, y: ty, width: tw, height: th, fill: '#ede8de', stroke: strokeColor, 'stroke-width': 1.2 }));
+        svg.appendChild(svgEl('rect', { x: px, y: py, width: pw, height: ph, fill: fillMaster, stroke: '#1d4e89', 'stroke-width': 0.8 }));
+        return svg;
+      }
+
+      function renderTable() {
+        var filterButtons = el.filterPills.querySelectorAll('[data-filter]');
+        for (var i = 0; i < filterButtons.length; i += 1) {
+          var fb = filterButtons[i];
+          fb.setAttribute('aria-pressed', fb.getAttribute('data-filter') === state.filter ? 'true' : 'false');
+        }
+
+        var filtered = state.rows.filter(function (row) {
+          if (state.filter === 'all') return true;
+          return row.routing === state.filter;
+        });
+
+        clearChildren(el.tbody);
+
+        if (filtered.length === 0) {
+          el.emptyState.hidden = false;
+          el.emptyState.textContent = state.rows.length === 0
+            ? 'No spreadsheet rows yet. Paste Excel TSV or CSV above or click Reset sample.'
+            : 'No rows match the selected filter.';
+          return;
+        }
+        el.emptyState.hidden = true;
+
+        var selected = getSelectedRow();
+        var frag = document.createDocumentFragment();
+
+        for (var r = 0; r < filtered.length; r += 1) {
+          var row = filtered[r];
+          var tr = document.createElement('tr');
+
+          if (row.valid) {
+            tr.className = 'selectable' + (selected && selected.rowNum === row.rowNum ? ' is-selected' : '');
+            tr.tabIndex = 0;
+            tr.setAttribute('role', 'button');
+            tr.setAttribute('aria-label', 'Preview ' + row.store + ', ' + formatMm(row.width) + ' by ' + formatMm(row.height) + ' mm, ' + row.tierLabel);
+            (function (targetRowNum) {
+              tr.addEventListener('click', function () {
+                selectRow(targetRowNum);
+              });
+              tr.addEventListener('keydown', function (ev) {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                  ev.preventDefault();
+                  selectRow(targetRowNum);
+                }
+              });
+            })(row.rowNum);
+          } else {
+            tr.className = 'is-blocked';
+          }
+
+          var tdRow = document.createElement('td');
+          tdRow.className = 'mono';
+          tdRow.textContent = String(row.rowNum);
+          tr.appendChild(tdRow);
+
+          var tdStore = document.createElement('td');
+          tdStore.className = 'store-cell';
+          tdStore.textContent = row.store;
+          tr.appendChild(tdStore);
+
+          var tdSize = document.createElement('td');
+          tdSize.className = 'num mono';
+          tdSize.textContent = row.valid
+            ? formatMm(row.width) + ' × ' + formatMm(row.height)
+            : (row.rawWidth || '?') + ' × ' + (row.rawHeight || '?');
+          tr.appendChild(tdSize);
+
+          var tdShape = document.createElement('td');
+          tdShape.appendChild(createMiniShape(row));
+          tr.appendChild(tdShape);
+
+          var tdRatio = document.createElement('td');
+          tdRatio.className = 'num mono';
+          tdRatio.textContent = row.valid ? formatNumber(row.geom.targetRatio, 2) + ':1' : 'n/a';
+          tr.appendChild(tdRatio);
+
+          var tdDelta = document.createElement('td');
+          tdDelta.className = 'num mono';
+          tdDelta.textContent = row.valid ? formatNumber(row.geom.ratioDeltaPct, 1) + '%' : 'n/a';
+          tr.appendChild(tdDelta);
+
+          var tdScale = document.createElement('td');
+          tdScale.className = 'num mono';
+          tdScale.textContent = row.valid ? formatNumber(row.geom.scale, 2) + '×' : 'n/a';
+          tr.appendChild(tdScale);
+
+          var tdPad = document.createElement('td');
+          tdPad.className = 'num mono';
+          if (row.valid) {
+            if (row.geom.padAxis === 'lr') {
+              tdPad.textContent = formatMm(row.geom.padXSide) + ' L/R';
+            } else if (row.geom.padAxis === 'tb') {
+              tdPad.textContent = formatMm(row.geom.padYSide) + ' T/B';
+            } else {
+              tdPad.textContent = '0';
+            }
+          } else {
+            tdPad.textContent = 'n/a';
+          }
+          tr.appendChild(tdPad);
+
+          var tdTier = document.createElement('td');
+          var badgeTier = document.createElement('span');
+          badgeTier.className = 'badge badge-' + row.tier;
+          badgeTier.textContent = row.tierLabel;
+          tdTier.appendChild(badgeTier);
+          tr.appendChild(tdTier);
+
+          var tdRoute = document.createElement('td');
+          var badgeRoute = document.createElement('span');
+          badgeRoute.className = 'badge ' + (row.routing === 'ready' ? 'badge-ready' : (row.routing === 'manual' ? 'badge-manual' : 'badge-blocked'));
+          badgeRoute.textContent = row.routingLabel;
+          tdRoute.appendChild(badgeRoute);
+          tr.appendChild(tdRoute);
+
+          var tdNote = document.createElement('td');
+          tdNote.className = 'issue-text';
+          tdNote.textContent = row.valid ? row.geom.note : row.issues.join('; ');
+          tr.appendChild(tdNote);
+
+          frag.appendChild(tr);
+        }
+
+        el.tbody.appendChild(frag);
+      }
+
+      function selectRow(rowNum) {
+        state.selectedRowIndex = rowNum;
+        renderCountsAndBanner();
+        renderPreview();
+        renderTable();
+      }
+
+      function renderAll() {
+        parseAll();
+        renderCountsAndBanner();
+        renderPreview();
+        renderTable();
+      }
+
+      function sanitizeCsvCell(value) {
+        var str = String(value == null ? '' : value);
+        // Strip null bytes and neutralize formula injection triggers (= + - @ tab CR) including after leading spaces
+        str = str.replace(/\0/g, '');
+        var hasFormulaRisk = /^[=+\-@\t\r]/.test(str) || /^\s+[=+\-@]/.test(str);
+        var safe = hasFormulaRisk ? "'" + str : str;
+        if (/[",\r\n]/.test(safe) || hasFormulaRisk) {
+          return '"' + safe.replace(/"/g, '""') + '"';
+        }
+        return safe;
+      }
+
+      function buildReviewCsv() {
+        var header = [
+          'row',
+          'store',
+          'width_mm',
+          'height_mm',
+          'master_w_mm',
+          'master_h_mm',
+          'target_ratio',
+          'master_ratio',
+          'aspect_diff_pct',
+          'fit_tier',
+          'routing',
+          'scale_factor',
+          'placed_w_mm',
+          'placed_h_mm',
+          'pad_each_side_x_mm',
+          'pad_each_side_y_mm',
+          'coverage_pct',
+          'notes'
+        ];
+        var lines = [header.join(',')];
+
+        for (var i = 0; i < state.rows.length; i += 1) {
+          var row = state.rows[i];
+          var cells;
+          if (row.valid) {
+            var g = row.geom;
+            cells = [
+              row.rowNum,
+              row.store,
+              formatMm(row.width),
+              formatMm(row.height),
+              formatMm(state.masterW),
+              formatMm(state.masterH),
+              formatNumber(g.targetRatio, 4),
+              formatNumber(g.masterRatio, 4),
+              formatNumber(g.ratioDeltaPct, 2),
+              g.tierLabel,
+              g.routingLabel,
+              formatNumber(g.scale, 4),
+              formatMm(g.placedW),
+              formatMm(g.placedH),
+              formatMm(g.padXSide),
+              formatMm(g.padYSide),
+              formatNumber(g.coveragePct, 2),
+              g.note
+            ];
+          } else {
+            cells = [
+              row.rowNum,
+              row.store,
+              row.rawWidth,
+              row.rawHeight,
+              formatMm(state.masterW),
+              formatMm(state.masterH),
+              '',
+              formatNumber(state.masterW / state.masterH, 4),
+              '',
+              row.tierLabel,
+              row.routingLabel,
+              '',
+              '',
+              '',
+              '',
+              '',
+              '',
+              row.issues.join('; ')
+            ];
+          }
+          lines.push(cells.map(sanitizeCsvCell).join(','));
+        }
+        return lines.join('\r\n');
+      }
+
+      function exportCsv() {
+        if (state.rows.length === 0) return;
+        var csv = buildReviewCsv();
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'artwork-fit-preflight-review.csv';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        state.exportMessage = 'Exported ' + state.rows.length + ' row(s) with formula-safe CSV quoting.';
+        renderCountsAndBanner();
+      }
+
+      var inputTimer = null;
+      function scheduleRender() {
+        state.exportMessage = '';
+        if (inputTimer) clearTimeout(inputTimer);
+        inputTimer = setTimeout(function () {
+          inputTimer = null;
+          renderAll();
+        }, 60);
+      }
+
+      // Wire events
+      el.sheetInput.addEventListener('input', scheduleRender);
+      el.masterW.addEventListener('input', scheduleRender);
+      el.masterH.addEventListener('input', scheduleRender);
+      el.thrPerfect.addEventListener('input', scheduleRender);
+      el.thrMild.addEventListener('input', scheduleRender);
+
+      el.toggleGuides.addEventListener('change', function () {
+        state.showGuides = el.toggleGuides.checked;
+        renderPreview();
+      });
+
+      el.modeExtend.addEventListener('click', function () {
+        state.fillMode = 'extend';
+        renderPreview();
+      });
+
+      el.modeLetterbox.addEventListener('click', function () {
+        state.fillMode = 'letterbox';
+        renderPreview();
+      });
+
+      el.tierSwitcher.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-tier]');
+        if (!btn || btn.disabled) return;
+        var tier = btn.getAttribute('data-tier');
+        var match = state.rows.find(function (r) { return r.valid && r.tier === tier; });
+        if (match) {
+          selectRow(match.rowNum);
+        }
+      });
+
+      el.filterPills.addEventListener('click', function (ev) {
+        var btn = ev.target.closest('button[data-filter]');
+        if (!btn) return;
+        state.filter = btn.getAttribute('data-filter');
+        renderTable();
+      });
+
+      el.btnReset.addEventListener('click', function () {
+        state.exportMessage = '';
+        el.masterW.value = String(DEFAULT_MASTER_W);
+        el.masterH.value = String(DEFAULT_MASTER_H);
+        el.thrPerfect.value = String(DEFAULT_PERFECT_PCT);
+        el.thrMild.value = String(DEFAULT_MILD_PCT);
+        el.sheetInput.value = SAMPLE_CSV;
+        state.filter = 'all';
+        state.fillMode = 'extend';
+        state.showGuides = true;
+        el.toggleGuides.checked = true;
+        state.selectedRowIndex = 1;
+        renderAll();
+      });
+
+      el.btnClear.addEventListener('click', function () {
+        state.exportMessage = '';
+        el.sheetInput.value = '';
+        state.selectedRowIndex = null;
+        renderAll();
+      });
+
+      el.btnExport.addEventListener('click', exportCsv);
+
+      // Initial load with sample retail store data
+      el.sheetInput.value = SAMPLE_CSV;
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
