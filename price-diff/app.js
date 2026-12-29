@@ -29,6 +29,7 @@
   const statusBanner = byId('report-status');
   const errorBox = byId('error-summary');
   const errorList = byId('error-list');
+  const errorCta = byId('error-cta');
 
   const kpiGrid = byId('kpi-grid');
   const accountingBox = byId('row-accounting');
@@ -80,6 +81,7 @@
 
   function clearErrorBanner() {
     errorList.replaceChildren();
+    errorCta.hidden = true;
     errorBox.hidden = true;
   }
 
@@ -170,6 +172,8 @@
       newInput.setAttribute('aria-invalid', 'true');
     }
 
+    const hasLimitError = errors.some((err) => /US\$149|5,000 rows|5 MB|64 KB/i.test(err.message));
+    errorCta.hidden = !hasLimitError;
     errorBox.hidden = false;
     reportSection.dataset.state = 'error';
     setModeBadge('error', 'Action needed');
@@ -562,7 +566,7 @@ ${notes.map(note => `<p>${escape(note)}</p>`).join('')}
     copyBtn.disabled = false;
   }
 
-  function runComparison(isSample) {
+  function runComparison(isSample, scrollToReport) {
     if (Object.values(fileState).some((state) => state !== 'idle')) return;
     const result = engine.comparePriceLists(prevInput.value, newInput.value);
     if (!result.ok) {
@@ -570,6 +574,12 @@ ${notes.map(note => `<p>${escape(note)}</p>`).join('')}
       return;
     }
     renderReport(result, Boolean(isSample));
+    if (
+      scrollToReport &&
+      (window.matchMedia('(max-width: 66rem)').matches || reportSection.getBoundingClientRect().top < 0)
+    ) {
+      reportSection.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
   }
 
   function loadSample() {
@@ -763,7 +773,7 @@ ${notes.map(note => `<p>${escape(note)}</p>`).join('')}
     handleFileSelect(newFile, newInput, newFileMeta, 'new', 'New list')
   );
 
-  compareBtn.addEventListener('click', () => runComparison(currentIsSample));
+  compareBtn.addEventListener('click', () => runComparison(currentIsSample, true));
   htmlBtn.addEventListener('click', () => download('html'));
   csvBtn.addEventListener('click', () => download('csv'));
   sampleBtn.addEventListener('click', loadSample);

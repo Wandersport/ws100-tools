@@ -22,7 +22,12 @@
     .demo-badge { display: inline-block; margin: 0 0 .75rem; padding: .26rem .65rem; border: 1px solid #8ea87f; border-radius: 999px; background: #e6efe0; color: #1f3910; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     .demo-intro h1 { margin: 0; max-inline-size: 12ch; font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: .99; letter-spacing: -.04em; font-weight: 680; }
     .demo-intro .demo-lead { margin: 1rem 0 0; max-inline-size: 36ch; color: #3f4f3d; font-size: clamp(1rem, 1.5vw, 1.1rem); }
-    .demo-jump { display: inline-flex; align-items: center; min-block-size: 44px; margin-top: .65rem; color: #274713; font-size: .95rem; font-weight: 700; text-underline-offset: .22em; }
+    .demo-intro-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-top: .75rem; }
+    .demo-jump { display: inline-flex; align-items: center; gap: .28rem; min-block-size: 44px; color: #274713; font-size: .95rem; font-weight: 700; text-underline-offset: .22em; }
+    .demo-entry-cta { display: inline-flex; min-block-size: 44px; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 10px; background: #1e2d20; color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; text-align: center; }
+    .demo-entry-cta:hover { background: #2d4430; color: #fff; text-decoration: underline; }
+    .demo-entry-note { margin: 6px 0 0; max-inline-size: 40ch; color: #3f4f3d; font-size: .8rem; line-height: 1.4; }
+    .sr-only { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .service-strip { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 28px; padding: clamp(16px, 2.4vw, 20px) clamp(18px, 3vw, 26px); border: 1px solid #c6d0c1; border-radius: 18px; background: #fff; color: #182515; }
     .service-strip * { box-sizing: border-box; }
     .service-eyebrow { margin: 0 0 3px; color: #274713; font-size: .76rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
@@ -73,6 +78,13 @@
     #lead-qualifier .wlq-note { margin-top: 12px; font-size: .75rem; color: #4c5c4b; }
     #lead-qualifier .wlq-preview:not(:empty) { margin-top: 16px; padding: 14px; border: 1px solid #dce4d8; border-radius: 12px; background: #f7faf4; font-size: .875rem; overflow-wrap: anywhere; }
     #lead-qualifier .wlq-preview p { margin-top: 8px; white-space: pre-wrap; }
+    #lead-qualifier .wlq-cta-bar { margin-top: 10px; padding: 10px 12px; border: 1px solid #c6d0c1; border-left: 4px solid #2f5217; border-radius: 12px; background: #f1f8e9; display: grid; gap: 8px; }
+    #lead-qualifier .wlq-cta-bar[hidden] { display: none; }
+    #lead-qualifier .wlq-cta-bar p { font-size: .84rem; line-height: 1.4; color: #182515; }
+    #lead-qualifier .wlq-cta-link { display: inline-flex; justify-self: start; min-block-size: 44px; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 10px; background: #1e2d20; color: #fff; font: 700 .86rem/1.25 system-ui, sans-serif; text-decoration: none; text-align: center; }
+    @media (max-width: 760px) { #lead-qualifier .wlq-cta-link { justify-self: stretch; } }
+    #lead-qualifier .wlq-cta-link:hover { background: #2d4430; color: #fff; text-decoration: underline; }
+    #lead-qualifier .wlq-cta-link:focus-visible { outline: 3px solid #2f5217; outline-offset: 2px; }
   </style>
   <!-- Support menu stylesheet. All rules are scoped to #support. -->
   <style>
@@ -86,7 +98,15 @@
     #support .sup-eyebrow { margin-bottom: 5px; color: #d8f6aa; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     #support h2 { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 660; line-height: 1.18; letter-spacing: -.025em; }
     #support .sup-subtitle { margin-top: 6px; max-inline-size: 60ch; color: #e6efe0; font-size: .9rem; line-height: 1.45; }
+    #support .sup-header-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex: none; }
     #support .sup-lang-group { display: inline-flex; flex-wrap: wrap; gap: 8px; flex: none; }
+    #support .sup-header-cta { display: inline-flex; min-block-size: 44px; align-items: center; justify-content: center; padding: 8px 16px; border: 1px solid #d8f6aa; border-radius: 10px; background: #d8f6aa; color: #182515; font: 700 .86rem/1.25 system-ui, sans-serif; text-decoration: none; text-align: center; }
+    #support .sup-header-cta:hover { background: #c8ee8c; color: #182515; text-decoration: underline; }
+    #support .sup-header-note { margin-top: 6px; max-inline-size: 62ch; color: #d8f6aa; font-size: .82rem; font-weight: 600; line-height: 1.4; }
+    #support .sup-scope-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    #support .sup-scope-secondary { display: inline-flex; min-block-size: 44px; align-items: center; color: #182515; font-size: .85rem; font-weight: 600; text-underline-offset: .22em; }
+    #support .sup-scope-secondary:hover { color: #2f5217; }
+    #support .sup-inline-note { color: #3f4f3d; font-size: .8rem; line-height: 1.4; }
     #support .sup-lang-btn { min-block-size: 44px; padding: 8px 16px; border: 1px solid #8ea87f; border-radius: 999px; background: transparent; color: #fff; font: 650 .875rem/1.2 system-ui, sans-serif; cursor: pointer; }
     #support .sup-lang-btn:hover { background: #2d4430; }
     #support .sup-lang-btn[aria-pressed="true"] { border-color: #d8f6aa; background: #d8f6aa; color: #182515; }
@@ -140,8 +160,12 @@
     #support .sup-live-note { color: #3f4f3d; font-size: .8rem; line-height: 1.35; }
     #support .sup-noscript { padding: 18px 24px; font-size: .92rem; color: #182515; }
     @media (max-width: 760px) {
+      #support .sup-header-actions { align-items: stretch; width: 100%; }
+      #support .sup-header-cta { width: 100%; }
       #support .sup-body, #support .sup-scope-bar { grid-template-columns: minmax(0, 1fr); }
+      #support .sup-scope-actions { align-items: stretch; }
       #support .sup-scope-bar .sup-btn { width: 100%; }
+      #support .sup-scope-secondary { justify-content: center; }
     }
     @media (max-width: 520px) {
       #support .sup-menu, #support .sup-clock-row { grid-template-columns: minmax(0, 1fr); }
@@ -168,7 +192,11 @@
         <p class="demo-badge">Interactive simulation · Example Studio</p>
         <h1>Start a project conversation.</h1>
         <p class="demo-lead">Pick a project type to preview an example WhatsApp or email draft locally. This simulation does not send messages or submit a real inquiry.</p>
-        <a class="demo-jump" href="#real-service">Need a real workflow? See the $350 n8n service ↓</a>
+        <div class="demo-intro-links">
+          <a class="demo-entry-cta" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra ($350 n8n)<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="demo-jump" href="#real-service">See $350 n8n scope <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="demo-entry-note">$350 USD n8n workflow does not include WhatsApp API access or hosted messaging.</p>
       </div>
 
       <!-- Widget markup. Copy with its stylesheet and script. -->
@@ -183,8 +211,12 @@
             <div class="wlq-options"></div>
           </fieldset>
           <div class="wlq-actions" role="group" aria-label="Draft channels"></div>
-          <p class="wlq-note">You can edit your draft before sending it yourself.</p>
+          <p class="wlq-note">Simulation preview only: nothing is sent or saved.</p>
           <div class="wlq-preview" role="status"></div>
+          <div class="wlq-cta-bar" hidden>
+            <p>Want a real workflow in your n8n account? ($350 USD fixed scope; does not include WhatsApp API access.)</p>
+            <a class="wlq-cta-link" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra ($350 n8n service)<span class="sr-only"> (opens in new tab)</span></a>
+          </div>
           <noscript><p>Enable JavaScript to choose a project and prepare a draft.</p></noscript>
         </div>
       </section>
@@ -196,10 +228,10 @@
         <h2 id="real-service-title">Custom n8n + AI Lead Qualification &amp; Follow-Up Automation</h2>
         <p class="service-price">$350 USD fixed scope · Delivered in 72 hours from receipt of the required inputs and access.</p>
         <p class="service-scope">One production-ready workflow in your n8n account, built with native n8n nodes: form intake, field validation, lead qualification, CRM or Google Sheets routing, and follow-up using your approved rules and copy. Includes retries for temporary failures, error alerts, verification with real sample submissions you provide before sign-off, and a written handover. AI is optional (rules-only works; connect your provider key through n8n Credentials for AI-assisted qualification).</p>
-        <p class="service-distinction">Example Studio sends nothing. On Contra, tell me where leads come from and who should follow up. Leave out customer data, passwords and API keys.</p>
+        <p class="service-distinction">Example Studio sends nothing. This $350 n8n workflow does not include bundled WhatsApp Business API access, setup or hosted messaging. Separate from the $149 spreadsheet reconciliation and $150 creator discovery pilot. On Contra, share where leads come from and who should follow up; leave out customer data, passwords and API keys.</p>
       </div>
       <div class="service-actions">
-        <a class="service-cta" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Book $350 n8n service&nbsp;↗</a>
+        <a class="service-cta" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra ($350 n8n) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
         <a class="service-secondary" href="../#services">Compare all fixed-price services</a>
       </div>
     </section>
@@ -210,10 +242,14 @@
           <p class="sup-eyebrow" id="sup-eyebrow">Interactive example · Fictional Example Studio</p>
           <h2 id="support-title">Customer support welcome menu</h2>
           <p class="sup-subtitle" id="sup-subtitle">Preview common questions, weekday opening hours and a human handoff summary locally. Nothing is sent or saved.</p>
+          <p class="sup-header-note" id="sup-header-note">Real project: $350 USD n8n workflow (WhatsApp API access not included).</p>
         </div>
-        <div class="sup-lang-group" role="group" id="sup-lang-group" aria-label="Support menu language">
-          <button class="sup-lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
-          <button class="sup-lang-btn" type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+        <div class="sup-header-actions">
+          <div class="sup-lang-group" role="group" id="sup-lang-group" aria-label="Support menu language">
+            <button class="sup-lang-btn" type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+            <button class="sup-lang-btn" type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+          </div>
+          <a class="sup-header-cta" id="sup-header-contra-link" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra ($350 n8n)<span class="sr-only"> (opens in new tab)</span></a>
         </div>
       </header>
       <div class="sup-body" id="sup-body" hidden>
@@ -245,13 +281,16 @@
       </div>
       <div class="sup-scope-bar" id="sup-scope-bar" hidden>
         <div class="sup-scope-copy" id="sup-scope-copy"></div>
-        <a class="sup-btn sup-btn-primary" id="sup-contra-link" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Book $350 n8n service on Contra</a>
+        <div class="sup-scope-actions">
+          <a class="sup-btn sup-btn-primary" id="sup-contra-link" href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra ($350 n8n service)<span class="sr-only"> (opens in new tab)</span></a>
+          <a class="sup-scope-secondary" id="sup-services-link" href="../#services">Compare all fixed-price services</a>
+        </div>
       </div>
       <noscript>
         <div class="sup-noscript">
-          <p><strong>English:</strong> Enable JavaScript to explore the fictional Example Studio welcome menu (weekday hours Mon to Fri, 09:00 to 17:00 CET, with out-of-hours human escalation preview). This simulation sends no messages and saves no data. For a real project, Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification workflow (not WhatsApp API setup).</p>
-          <p lang="es" style="margin-top:8px;"><strong>Español:</strong> Activa JavaScript para probar el menú ficticio de Example Studio (horario laboral de lunes a viernes, de 09:00 a 17:00 CET, y vista previa de derivación fuera de horario). Esta simulación no envía mensajes ni guarda datos. Para un proyecto real, Daniel Vazquez ofrece un servicio aparte de alcance fijo de $350 USD en n8n (no incluye configuración de la API de WhatsApp).</p>
-          <p style="margin-top:8px;"><a href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation">Contra: $350 USD n8n lead qualification service</a></p>
+          <p><strong>English:</strong> Enable JavaScript to explore the fictional Example Studio welcome menu (weekday hours Mon to Fri, 09:00 to 17:00 CET, with out-of-hours human escalation preview). This simulation sends no messages and saves no data. For a real project, Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification workflow (does not include WhatsApp API access or setup).</p>
+          <p lang="es" style="margin-top:8px;"><strong>Español:</strong> Activa JavaScript para probar el menú ficticio de Example Studio (horario laboral de lunes a viernes, de 09:00 a 17:00 CET, y vista previa de derivación fuera de horario). Esta simulación no envía mensajes ni guarda datos. Para un proyecto real, Daniel Vazquez ofrece un servicio aparte de alcance fijo de $350 USD en n8n (no incluye acceso ni configuración de la API de WhatsApp).</p>
+          <p style="margin-top:8px;"><a href="https://contra.com/s/LOP6NBr2-custom-n8n-ai-lead-qualification-and-follow-up-automation" target="_blank" rel="noopener noreferrer">Contact Daniel on Contra: $350 USD n8n lead qualification service (opens in new tab)</a></p>
         </div>
       </noscript>
     </section>
@@ -274,7 +313,13 @@
       const widget = document.querySelector('#lead-qualifier');
       const options = widget.querySelector('.wlq-options');
       const actions = widget.querySelector('.wlq-actions');
+      const note = widget.querySelector('.wlq-note');
       const preview = widget.querySelector('.wlq-preview');
+      const ctaBar = widget.querySelector('.wlq-cta-bar');
+      const isSimulationOnly = !config.whatsapp.trim() && !config.email.trim();
+      note.textContent = isSimulationOnly
+        ? 'Simulation preview only: nothing is sent or saved.'
+        : 'You can edit your draft before sending it yourself.';
       widget.querySelector('.wlq-agency').textContent = config.agency;
 
       function encode(value) {
@@ -307,6 +352,7 @@
 
       function displayActions(option) {
         preview.replaceChildren();
+        ctaBar.hidden = true;
         const draft = option && makeDraft(option);
         const channels = [['WhatsApp', draft?.whatsapp], ['Email', draft?.email]];
 
@@ -332,11 +378,13 @@
               const show = button.getAttribute('aria-expanded') === 'false';
               actions.querySelectorAll('button').forEach((item) => item.setAttribute('aria-expanded', 'false'));
               preview.replaceChildren();
+              ctaBar.hidden = true;
               if (show) {
                 button.setAttribute('aria-expanded', 'true');
                 preview.append(element('strong', `${name} draft preview`));
                 if (name === 'Email') preview.append(element('p', draft.subject));
                 preview.append(element('p', draft.body));
+                ctaBar.hidden = !isSimulationOnly;
               }
             });
           }
@@ -371,6 +419,12 @@
           eyebrow: 'Interactive example · Fictional Example Studio',
           title: 'Customer support welcome menu',
           subtitle: 'Preview common questions, weekday opening hours and a human handoff summary locally. Nothing is sent or saved.',
+          headerNote: 'Real project: $350 USD n8n workflow (WhatsApp API access not included).',
+          headerContraCta: 'Contact Daniel on Contra ($350 n8n)',
+          inlineContraCta: 'Contact Daniel ($350 n8n)',
+          inlineContraNote: 'Fixed-scope $350 USD n8n workflow does not include bundled WhatsApp API access, setup or hosted messaging.',
+          newTabNote: ' (opens in new tab)',
+          servicesLink: 'Compare all fixed-price services',
           langGroupLabel: 'Support menu language',
           greetingLabel: 'Welcome message',
           greetingText: 'Hello. Welcome to fictional Example Studio. Select a topic to inspect answers, weekday opening hours or an actionable human handoff preview.',
@@ -436,7 +490,7 @@
           scopeTitle: 'Services and simulation scope',
           scopeBody: 'Fictional Example Studio handles general website and workflow enquiries by reviewing the request first, confirming scope in writing and keeping personal data out of early triage.',
           scopeNoteLabel: 'Distinct real-world scope',
-          scopeNote: 'This support menu is only a browser example. Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow, not WhatsApp API setup or hosted messaging.',
+          scopeNote: 'This support menu is only a browser example. Daniel Vazquez offers a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow, not bundled WhatsApp API access, setup or hosted messaging.',
           scopeContext: 'Services and scope: Written scope confirmation request',
           handoffTitle: 'Human handoff preview',
           handoffIntro: 'Choose the reason that matches your inquiry. This summary is only a preview so you can inspect context, status and next steps before contacting a real team.',
@@ -444,7 +498,7 @@
           handoffReasons: [
             { id: 'general', label: 'General support', context: 'General support inquiry for human review' },
             { id: 'hours', label: 'Hours or scheduling', context: 'Availability and weekday scheduling question' },
-            { id: 'scope', label: 'Service scope', context: 'Scope clarification before booking' },
+            { id: 'scope', label: 'Service scope', context: 'Scope clarification before engaging' },
             { id: 'after', label: 'Urgent request', context: 'The customer needs a person to review a time-sensitive request.' },
           ],
           badgeWeekday: 'Preview only · Not sent',
@@ -461,8 +515,8 @@
           scopeBarSafetyTitle: 'Safety disclosure:',
           scopeBarSafety: 'Simulation for fictional Example Studio. Sends nothing, stores nothing. Never share personal data, passwords or API keys.',
           scopeBarPriceTitle: 'Distinct paid service:',
-          scopeBarPrice: 'Daniel Vazquez builds a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow (72-hour delivery after inputs and access; native n8n nodes, AI optional). Not selling WhatsApp API setup.',
-          contraCta: 'Book $350 n8n service on Contra',
+          scopeBarPrice: 'Daniel Vazquez builds a separate fixed-scope $350 USD n8n lead qualification and follow-up workflow (72-hour delivery after inputs and access; native n8n nodes, AI optional). Does not include bundled WhatsApp API access, setup or hosted messaging.',
+          contraCta: 'Contact Daniel on Contra ($350 n8n service)',
           statusReady: (langLabel) => `Language set to ${langLabel}.`,
           statusClock: (mode) => `Simulated clock set to ${mode}.`,
           statusSelected: (label) => `Showing ${label}.`,
@@ -471,6 +525,12 @@
           eyebrow: 'Ejemplo interactivo · Example Studio ficticia',
           title: 'Menú de bienvenida de soporte',
           subtitle: 'Consulta respuestas frecuentes, el horario laboral y una vista previa de derivación humana en tu navegador. No se envía ni se guarda nada.',
+          headerNote: 'Proyecto real: flujo n8n de $350 USD (no incluye acceso a la API de WhatsApp).',
+          headerContraCta: 'Contactar a Daniel en Contra (n8n $350)',
+          inlineContraCta: 'Contactar a Daniel ($350 n8n)',
+          inlineContraNote: 'El servicio fijo de $350 USD en n8n no incluye acceso, alta ni configuración de la API de WhatsApp.',
+          newTabNote: ' (se abre en una pestaña nueva)',
+          servicesLink: 'Comparar todos los servicios de precio fijo',
           langGroupLabel: 'Idioma del menú de soporte',
           greetingLabel: 'Mensaje de bienvenida',
           greetingText: 'Hola. Te damos la bienvenida a Example Studio (empresa ficticia). Elige una opción para ver respuestas frecuentes, el horario o una vista previa clara de derivación a una persona.',
@@ -536,7 +596,7 @@
           scopeTitle: 'Servicios y alcance de la simulación',
           scopeBody: 'Example Studio (ficticia) revisa primero cada consulta web o de automatización, confirma el alcance por escrito y evita recopilar datos personales en la fase inicial.',
           scopeNoteLabel: 'Alcance real distinto',
-          scopeNote: 'Este menú es solo un ejemplo en navegador. Daniel Vazquez ofrece por separado un servicio de alcance fijo de $350 USD en n8n para cualificación y seguimiento de contactos; no vende configuración ni alta de la API de WhatsApp.',
+          scopeNote: 'Este menú es solo un ejemplo en navegador. Daniel Vazquez ofrece por separado un servicio de alcance fijo de $350 USD en n8n para cualificación y seguimiento de contactos; no incluye acceso, alta ni configuración de la API de WhatsApp.',
           scopeContext: 'Servicios y alcance: Solicitud de confirmación de alcance',
           handoffTitle: 'Vista previa de derivación humana',
           handoffIntro: 'Elige el motivo que mejor describa tu consulta. Este resumen es solo una vista previa para revisar contexto, estado y siguiente paso antes de contactar con un equipo real.',
@@ -544,7 +604,7 @@
           handoffReasons: [
             { id: 'general', label: 'Soporte general', context: 'Consulta general de soporte para revisión humana' },
             { id: 'hours', label: 'Horario o disponibilidad', context: 'Consulta de disponibilidad y horario laboral' },
-            { id: 'scope', label: 'Alcance del servicio', context: 'Aclaración de alcance antes de reservar' },
+            { id: 'scope', label: 'Alcance del servicio', context: 'Aclaración de alcance antes de contratar' },
             { id: 'after', label: 'Consulta urgente', context: 'El cliente necesita que una persona revise una consulta urgente.' },
           ],
           badgeWeekday: 'Solo vista previa · No enviado',
@@ -561,8 +621,8 @@
           scopeBarSafetyTitle: 'Aviso de seguridad:',
           scopeBarSafety: 'Simulación de Example Studio (ficticia). No envía ni guarda datos. Nunca compartas datos personales, contraseñas ni claves de API.',
           scopeBarPriceTitle: 'Servicio real de alcance distinto:',
-          scopeBarPrice: 'Daniel Vazquez ofrece aparte un flujo n8n de cualificación y seguimiento de contactos a precio fijo de $350 USD (entrega en 72 horas tras recibir datos y accesos; nodos nativos, IA opcional). No incluye configuración de la API de WhatsApp.',
-          contraCta: 'Reservar servicio n8n de $350 en Contra',
+          scopeBarPrice: 'Daniel Vazquez ofrece aparte un flujo n8n de cualificación y seguimiento de contactos a precio fijo de $350 USD (entrega en 72 horas tras recibir datos y accesos; nodos nativos, IA opcional). No incluye acceso, alta ni configuración de la API de WhatsApp.',
+          contraCta: 'Contactar a Daniel en Contra (servicio n8n $350)',
           statusReady: (langLabel) => `Idioma cambiado a ${langLabel}.`,
           statusClock: (mode) => `Horario simulado: ${mode}.`,
           statusSelected: (label) => `Mostrando ${label}.`,
@@ -577,6 +637,8 @@
       const eyebrow = section.querySelector('#sup-eyebrow');
       const title = section.querySelector('#support-title');
       const subtitle = section.querySelector('#sup-subtitle');
+      const headerNote = section.querySelector('#sup-header-note');
+      const headerContraLink = section.querySelector('#sup-header-contra-link');
       const langGroup = section.querySelector('#sup-lang-group');
       const langButtons = [...section.querySelectorAll('.sup-lang-btn')];
       const greetingLabel = section.querySelector('#sup-greeting-label');
@@ -592,7 +654,9 @@
       const response = section.querySelector('#sup-response');
       const scopeCopy = section.querySelector('#sup-scope-copy');
       const contraLink = section.querySelector('#sup-contra-link');
+      const servicesLink = section.querySelector('#sup-services-link');
 
+      headerContraLink.href = CONTRA_URL;
       contraLink.href = CONTRA_URL;
       body.hidden = false;
       scopeBar.hidden = false;
@@ -639,6 +703,15 @@
         if (target) target.focus();
       }
 
+      function buildContraLink(t, className, label) {
+        const link = el('a', className, label);
+        link.href = CONTRA_URL;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.append(el('span', 'sr-only', t.newTabNote));
+        return link;
+      }
+
       function buildActionRow(t, onBack, onHandoff) {
         const row = el('div', 'sup-actions-bar');
         if (onHandoff) {
@@ -647,6 +720,7 @@
           hBtn.addEventListener('click', onHandoff);
           row.append(hBtn);
         }
+        row.append(buildContraLink(t, 'sup-btn sup-btn-primary', t.inlineContraCta));
         const bBtn = el('button', 'sup-btn', onBack ? t.backToMenu : t.changeTopic);
         bBtn.type = 'button';
         bBtn.addEventListener('click', () => {
@@ -779,6 +853,7 @@
         dl.append(dlRow(t.dlBoundary, t.boundaryText));
         response.append(dl);
         response.append(buildActionRow(t, false));
+        response.append(el('p', 'sup-inline-note', t.inlineContraNote));
       }
 
       function render() {
@@ -787,6 +862,11 @@
         eyebrow.textContent = t.eyebrow;
         title.textContent = t.title;
         subtitle.textContent = t.subtitle;
+        headerNote.textContent = t.headerNote;
+        headerContraLink.replaceChildren(
+          document.createTextNode(t.headerContraCta),
+          el('span', 'sr-only', t.newTabNote),
+        );
         langGroup.setAttribute('aria-label', t.langGroupLabel);
         for (const btn of langButtons) {
           btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.lang));
@@ -845,7 +925,11 @@
         const priceLine = el('p');
         priceLine.append(el('strong', '', t.scopeBarPriceTitle + ' '), document.createTextNode(t.scopeBarPrice));
         scopeCopy.append(safetyLine, priceLine);
-        contraLink.textContent = t.contraCta;
+        contraLink.replaceChildren(
+          document.createTextNode(t.contraCta),
+          el('span', 'sr-only', t.newTabNote),
+        );
+        servicesLink.textContent = t.servicesLink;
       }
 
       for (const btn of langButtons) {

@@ -163,6 +163,7 @@ pre,
   text-underline-offset: 0.2em;
   display: inline-flex;
   align-items: center;
+  min-height: 28px;
 }
 
 .proof-link:hover {
@@ -183,7 +184,14 @@ pre,
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 10px;
+  gap: 8px;
+}
+
+.header-secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .header-meta {
@@ -742,6 +750,54 @@ pre,
   font-variant-numeric: tabular-nums;
 }
 
+.pilot-next-step {
+  margin-block: 14px;
+  padding: 12px 14px;
+  border: 1px solid #b4d4d2;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-accent-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.pilot-next-step-compact {
+  margin-top: 4px;
+}
+
+.pilot-next-step-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  flex: 1 1 280px;
+}
+
+.pilot-next-step-link {
+  flex: none;
+  white-space: normal;
+  text-align: center;
+}
+
+.inspector-footer {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-page);
+}
+
+.inspector-footer .proof-note {
+  margin: 0;
+  flex: 1 1 240px;
+}
+
 .run-log-box {
   padding: 10px 13px;
   border-radius: var(--radius-sm);
@@ -749,7 +805,7 @@ pre,
   color: var(--ink-primary);
   border: 1px solid #b4d4d2;
   font-size: 0.87rem;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 /* Optional verified-contact planning panel */
@@ -1089,6 +1145,11 @@ pre,
   color: var(--ink-primary);
 }
 
+.inspector-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .inspector-dialog::backdrop {
   background: rgba(20, 32, 43, 0.52);
 }
@@ -1119,6 +1180,8 @@ pre,
 }
 
 .inspector-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 18px 20px 22px;
   overflow-y: auto;
   display: flex;
@@ -1190,6 +1253,19 @@ pre,
   .header-meta {
     align-items: flex-start;
     width: 100%;
+  }
+
+  .header-secondary-actions {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .header-actions .btn,
+  .pilot-next-step-link,
+  .inspector-footer .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
   .kpi-grid {
@@ -1324,7 +1400,9 @@ pre,
 }
 
 @media (pointer: coarse), (max-width: 820px) {
-  .proof-link {
+  .proof-link,
+  .btn,
+  .seg-btn {
     min-height: 44px;
   }
 }
