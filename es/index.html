@@ -1,0 +1,2706 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Servicios digitales de alcance cerrado en español: revisión de tarifas con Excel (149 €), piloto de WhatsApp con n8n (150 €) y web móvil con captación por WhatsApp en 48 horas (290 € a 490 €).">
+  <title>Servicios digitales de alcance cerrado | Daniel Vázquez</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23192420'/%3E%3Cpath d='M9 26V16a9 9 0 0 1 18 0v10' fill='none' stroke='%23f6f1e7' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M13.5 26v-5.5h9V26' fill='none' stroke='%239be0b5' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='2.1' fill='%23e58d63'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --sand: #ece4d4;
+      --card: #fffdf8;
+      --ink: #192420;
+      --ink-deep: #141e1a;
+      --body: #2c3934;
+      --muted: #4b5952;
+      --rule: #d3c8b4;
+      --rule-strong: #7d725f;
+      --clay: #9e381d;
+      --clay-soft: #f5e5dc;
+      --pine: #1b5c43;
+      --pine-hover: #144734;
+      --pine-soft: #e2eee7;
+      --mint: #9be0b5;
+      --ochre: #e4b86c;
+      --focus: #8f3015;
+      --focus-dark: #f7cf86;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, Cambria, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 36px rgba(25, 36, 32, 0.06);
+      --shadow-phone: 0 22px 54px rgba(20, 30, 26, 0.14);
+      --max: 74rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.62;
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      overflow-wrap: break-word;
+    }
+
+    h4 {
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--pine);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.22em;
+    }
+
+    a:hover {
+      color: var(--clay);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .dark-surface :focus-visible {
+      outline-color: var(--focus-dark);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--card);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1.1rem;
+      overflow: visible;
+      clip-path: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - clamp(2rem, 5vw, 4rem)));
+      margin-inline: auto;
+    }
+
+    /* Cabecera */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: rgba(246, 241, 231, 0.94);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .brand-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.25;
+      margin-top: 0.1rem;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.65rem;
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .site-nav a.nav-cta {
+      background: var(--ink);
+      color: var(--card);
+      padding-inline: 1rem;
+    }
+
+    .site-nav a.nav-cta:hover {
+      background: var(--pine);
+      color: var(--card);
+    }
+
+    /* Botones reutilizables */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.72rem 1.2rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:not(:disabled):hover {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--card);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:not(:disabled):hover {
+      background: var(--sand);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: var(--card);
+      border-color: var(--pine);
+    }
+
+    .btn-pine:not(:disabled):hover {
+      background: var(--pine-hover);
+      border-color: var(--pine-hover);
+      color: var(--card);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #10241b;
+      border-color: var(--mint);
+    }
+
+    .btn-mint:not(:disabled):hover {
+      background: #b5ecd0;
+      border-color: #b5ecd0;
+      color: #10241b;
+    }
+
+    .btn-ghost-dark {
+      background: transparent;
+      color: var(--card);
+      border-color: rgba(246, 241, 231, 0.45);
+    }
+
+    .btn-ghost-dark:not(:disabled):hover {
+      background: rgba(246, 241, 231, 0.12);
+      border-color: var(--card);
+      color: var(--card);
+    }
+
+    /* Eyebrows y encabezados de sección */
+    .eyebrow {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      color: var(--clay);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-top: 0.28em;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+
+    .section {
+      padding-block: clamp(3rem, 6vw, 5.25rem);
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-sand {
+      background: var(--sand);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.25rem 3rem;
+      align-items: end;
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4.1vw, 3.25rem);
+      margin-top: 0.55rem;
+    }
+
+    .section-head p {
+      font-size: 1.02rem;
+      color: var(--body);
+      max-width: 52ch;
+    }
+
+    /* Hero editorial */
+    .hero {
+      padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(2.75rem, 5vw, 4.5rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+      gap: clamp(2rem, 4.5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.45rem, 5.2vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.032em;
+      margin-top: 0.75rem;
+      max-width: 14ch;
+    }
+
+    .hero-lead {
+      margin-top: 1.25rem;
+      font-size: clamp(1.04rem, 1.55vw, 1.18rem);
+      line-height: 1.62;
+      color: var(--body);
+      max-width: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 2.15rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero-fact dt {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-fact dd {
+      margin-top: 0.25rem;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-plate {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-plate svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .hero-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      padding: 0.85rem 0.35rem 0.25rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hero-caption strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Paquetes */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .package-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .package-card.featured {
+      border-color: var(--pine);
+      box-shadow: 0 18px 44px rgba(27, 92, 67, 0.11);
+    }
+
+    .package-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .package-top > div {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.35rem;
+    }
+
+    .package-num {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clay);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .package-badge {
+      display: inline-block;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .package-badge.clay {
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+
+    .package-icon {
+      width: 56px;
+      height: 56px;
+      flex: none;
+    }
+
+    .package-card h3 {
+      font-size: clamp(1.5rem, 2.3vw, 1.88rem);
+      line-height: 1.14;
+    }
+
+    .package-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.6rem;
+      margin-top: 0.85rem;
+      padding-bottom: 0.95rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .price-amount {
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 2.8vw, 2.25rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .price-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .package-desc {
+      margin-top: 0.95rem;
+      font-size: 0.95rem;
+      color: var(--body);
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0;
+      display: grid;
+      gap: 0.52rem;
+      font-size: 0.92rem;
+      color: var(--body);
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.35rem;
+      line-height: 1.45;
+    }
+
+    .check-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 0.58rem;
+      height: 0.58rem;
+      border-radius: 50%;
+      background: var(--pine);
+    }
+
+    .scope-note {
+      margin-top: 1.1rem;
+      padding: 0.8rem 0.92rem;
+      border-radius: 12px;
+      background: var(--sand);
+      border-left: 3.5px solid var(--clay);
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    .scope-note strong {
+      font-weight: 700;
+    }
+
+    .demo-links {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+      margin-top: 1.05rem;
+    }
+
+    .demo-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.3;
+    }
+
+    .demo-link:hover {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+      color: var(--ink);
+    }
+
+    .demo-link small {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .demo-arrow {
+      color: var(--pine);
+      font-weight: 700;
+      flex: none;
+    }
+
+    .package-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+      margin-top: auto;
+      padding-top: 1.35rem;
+    }
+
+    .package-contra-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.38;
+    }
+
+    /* Banda aclaratoria */
+    .clarity-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.65rem;
+    }
+
+    .clarity-box {
+      padding: 1.25rem 1.4rem;
+      border-radius: 16px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+    }
+
+    .clarity-box h3 {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-bottom: 0.4rem;
+    }
+
+    .clarity-box p {
+      font-size: 0.9rem;
+      line-height: 1.54;
+      color: var(--body);
+    }
+
+    /* Muestrario interactivo de sectores */
+    .sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sector-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sector-tab:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .sector-tab[aria-selected="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+
+    .sector-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      flex: none;
+    }
+
+    .sector-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 390px) minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 26px;
+      padding: clamp(1.25rem, 3vw, 2.35rem);
+      box-shadow: var(--shadow-card);
+    }
+
+    .sector-panel[hidden] {
+      display: none;
+    }
+
+    /* Marco de teléfono móvil sintético */
+    .phone-frame {
+      width: 100%;
+      max-width: 380px;
+      margin-inline: auto;
+      padding: 0.72rem;
+      border-radius: 34px;
+      background: #1b221f;
+      box-shadow: var(--shadow-phone);
+    }
+
+    .phone-screen {
+      overflow: hidden;
+      border-radius: 26px;
+      background: #ffffff;
+      color: #1c2722;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.62rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .phone-notch {
+      width: 58px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      flex: none;
+    }
+
+    .phone-hero {
+      padding: 1.05rem 1.15rem 1.15rem;
+      color: #ffffff;
+    }
+
+    .phone-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .phone-logo {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px;
+    }
+
+    .phone-brand-name {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .phone-brand-zone {
+      display: block;
+      font-size: 0.76rem;
+      opacity: 0.92;
+      margin-top: 0.1rem;
+    }
+
+    .phone-headline {
+      margin-top: 0.9rem;
+      font-family: var(--serif);
+      font-size: 1.38rem;
+      font-weight: 600;
+      line-height: 1.14;
+      color: #ffffff;
+    }
+
+    .phone-sub {
+      margin-top: 0.42rem;
+      font-size: 0.84rem;
+      line-height: 1.44;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .phone-body {
+      padding: 1.05rem 1.15rem 1.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    .phone-group-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .phone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .phone-chip {
+      min-height: 44px;
+      padding: 0.45rem 0.78rem;
+      border-radius: 10px;
+      border: 1.5px solid #7e8b84;
+      background: #ffffff;
+      color: #1c2722;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .phone-chip:hover {
+      background: #f3f6f4;
+    }
+
+    .phone-meta-box {
+      padding: 0.68rem 0.82rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.42;
+    }
+
+    .phone-wa-preview {
+      padding: 0.82rem 0.9rem;
+      border-radius: 14px;
+      background: #e7f3ea;
+      border: 1.5px solid #7aa68b;
+      color: #18271f;
+    }
+
+    .phone-wa-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #16442c;
+      margin-bottom: 0.32rem;
+    }
+
+    .phone-wa-text {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #17261e;
+    }
+
+    .phone-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 46px;
+      padding: 0.62rem 0.9rem;
+      border: 0;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .phone-disclaimer {
+      font-size: 0.74rem;
+      color: #46544e;
+      text-align: center;
+      line-height: 1.38;
+    }
+
+    /* Tema Fisioterapia */
+    .theme-fisio .phone-topbar,
+    .theme-fisio .phone-hero,
+    .theme-fisio .phone-cta {
+      background: #184638;
+    }
+    .theme-fisio .phone-cta:hover { background: #12362b; }
+    .theme-fisio .phone-group-label { color: #184638; }
+    .theme-fisio .phone-chip[aria-pressed="true"] {
+      background: #e2efe8;
+      border-color: #184638;
+      color: #113328;
+    }
+    .theme-fisio .phone-meta-box {
+      background: #f3f8f5;
+      border: 1px solid #c6dcd0;
+      color: #1e332b;
+    }
+
+    /* Tema Reformas */
+    .theme-reformas .phone-topbar,
+    .theme-reformas .phone-hero,
+    .theme-reformas .phone-cta {
+      background: #6e2c15;
+    }
+    .theme-reformas .phone-cta:hover { background: #56210f; }
+    .theme-reformas .phone-group-label { color: #6e2c15; }
+    .theme-reformas .phone-chip[aria-pressed="true"] {
+      background: #f4e5d9;
+      border-color: #6e2c15;
+      color: #4f1d0b;
+    }
+    .theme-reformas .phone-meta-box {
+      background: #faf5ef;
+      border: 1px solid #dfc9b7;
+      color: #362219;
+    }
+
+    /* Tema Asesoría */
+    .theme-asesoria .phone-topbar,
+    .theme-asesoria .phone-hero,
+    .theme-asesoria .phone-cta {
+      background: #1b3148;
+    }
+    .theme-asesoria .phone-cta:hover { background: #132334; }
+    .theme-asesoria .phone-group-label { color: #1b3148; }
+    .theme-asesoria .phone-chip[aria-pressed="true"] {
+      background: #e3ebf3;
+      border-color: #1b3148;
+      color: #102030;
+    }
+    .theme-asesoria .phone-meta-box {
+      background: #f3f6fa;
+      border: 1px solid #c5d3e2;
+      color: #1d2c3c;
+    }
+
+    .sector-info {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+      min-width: 0;
+    }
+
+    .sector-info h3 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      margin-top: 0.45rem;
+    }
+
+    .sector-info .sector-intro {
+      font-size: 1rem;
+      color: var(--body);
+      max-width: 56ch;
+    }
+
+    .sector-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .sector-detail-box {
+      padding: 1rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+
+    .sector-detail-box h4 {
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--clay);
+      margin-bottom: 0.45rem;
+    }
+
+    .sector-detail-box ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      color: var(--body);
+    }
+
+    .sector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sector-honesty {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.48;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .phone-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #16442c;
+      min-height: 1.2em;
+    }
+
+    /* Proceso y formas de contratación */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: 1.45rem;
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--clay);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-card h3 {
+      font-family: var(--sans);
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 0.75rem;
+    }
+
+    .step-card p {
+      margin-top: 0.45rem;
+      font-size: 0.92rem;
+      color: var(--body);
+    }
+
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    .route-card {
+      border-radius: 22px;
+      padding: clamp(1.4rem, 2.8vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .route-contra {
+      background: var(--ink-deep);
+      color: #f6f1e7;
+    }
+
+    .route-contra h3 {
+      color: #ffffff;
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    }
+
+    .route-contra p {
+      color: #e4ddd0;
+      font-size: 0.95rem;
+    }
+
+    .route-contra .eyebrow {
+      color: var(--mint);
+    }
+
+    .route-direct {
+      background: var(--card);
+      border: 1.5px solid var(--rule-strong);
+      border-top: 5px solid var(--clay);
+    }
+
+    .route-direct h3 {
+      font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    }
+
+    .route-direct p {
+      font-size: 0.95rem;
+      color: var(--body);
+    }
+
+    .route-actions {
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    /* Generador local de resumen */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
+      align-items: start;
+    }
+
+    .brief-form {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: clamp(1.35rem, 3vw, 2rem);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.4rem;
+      min-width: 0;
+    }
+
+    .field > * {
+      min-width: 0;
+    }
+
+    .field label,
+    .field legend {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      min-width: 0;
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .field input[type="text"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: #ffffff;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .field textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #5b6862;
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible,
+    .field textarea:focus-visible {
+      border-color: var(--focus);
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.35rem;
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-height: 52px;
+      padding: 0.72rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper);
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .radio-card:hover {
+      border-color: var(--ink);
+    }
+
+    .radio-card:has(:checked) {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .radio-card input {
+      width: 18px;
+      height: 18px;
+      margin: 0.15rem 0 0;
+      accent-color: var(--pine);
+      flex: none;
+    }
+
+    .radio-card strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .radio-card small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 0.15rem;
+    }
+
+    .contra-payment-lock {
+      padding: 0.78rem 0.92rem;
+      border-radius: 12px;
+      background: var(--pine-soft);
+      border: 1px solid #9ec2ae;
+      color: var(--ink);
+      font-size: 0.86rem;
+      line-height: 1.46;
+    }
+
+    .form-error {
+      padding: 0.82rem 0.95rem;
+      border-radius: 12px;
+      background: var(--clay-soft);
+      border: 1.5px solid var(--clay);
+      color: #5e1d0d;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      padding-top: 0.25rem;
+    }
+
+    .privacy-box {
+      padding: 0.82rem 0.95rem;
+      border-radius: 12px;
+      background: var(--sand);
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    /* Panel de salida */
+    .brief-output {
+      background: var(--ink-deep);
+      color: #f6f1e7;
+      border-radius: 22px;
+      padding: clamp(1.35rem, 3vw, 1.95rem);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .brief-output h3 {
+      color: #ffffff;
+      font-size: 1.55rem;
+    }
+
+    .brief-output-lead {
+      font-size: 0.9rem;
+      color: #dfd8ca;
+      line-height: 1.5;
+    }
+
+    .brief-badge {
+      display: inline-block;
+      justify-self: start;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(155, 224, 181, 0.16);
+      border: 1px solid rgba(155, 224, 181, 0.45);
+      color: var(--mint);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brief-preview {
+      width: 100%;
+      min-height: 310px;
+      padding: 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(246, 241, 231, 0.45);
+      background: #101916;
+      color: #f7f3eb;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      line-height: 1.56;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      resize: vertical;
+    }
+
+    .brief-preview::placeholder {
+      color: #b9c3bc;
+      opacity: 1;
+    }
+
+    .output-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .output-status {
+      min-height: 1.35em;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--mint);
+    }
+
+    .output-note {
+      font-size: 0.82rem;
+      color: #d8d0c1;
+      line-height: 1.48;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(246, 241, 231, 0.2);
+    }
+
+    .output-contra-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+    }
+
+    .output-contra-wrap[hidden] {
+      display: none;
+    }
+
+    /* Pie */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 2rem 2.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.3rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-links a:hover {
+      color: var(--clay);
+    }
+
+    .noscript-banner {
+      margin: 1rem 0 0;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--clay);
+      background: var(--clay-soft);
+      color: #5e1d0d;
+      font-size: 0.92rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 1020px) {
+      .packages-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-grid,
+      .section-head,
+      .sector-panel,
+      .contact-grid,
+      .routes-grid,
+      .clarity-strip,
+      .steps-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero h1 {
+        max-width: 16ch;
+      }
+
+      .sector-panel {
+        justify-items: stretch;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(var(--max), calc(100% - 1.5rem));
+      }
+
+      .header-inner {
+        padding-block: 0.8rem;
+      }
+
+      .site-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.15rem;
+      }
+
+      .site-nav a {
+        font-size: 0.85rem;
+        padding-inline: 0.5rem;
+      }
+
+      .site-nav a.nav-cta {
+        padding-inline: 0.8rem;
+      }
+
+      .hero-facts,
+      .sector-meta-grid,
+      .radio-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-actions .btn,
+      .sector-actions .btn,
+      .form-actions .btn,
+      .output-actions .btn {
+        width: 100%;
+      }
+
+      .sector-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+
+      .phone-frame {
+        padding: 0.52rem;
+        border-radius: 26px;
+      }
+
+      .phone-screen {
+        border-radius: 20px;
+      }
+    }
+  </style>
+  <noscript>
+    <style>
+      .sector-panel[hidden] { display: grid; margin-top: 1.25rem; }
+      .sector-tabs { display: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#contenido">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#192420"/>
+          <path d="M9 26V16a9 9 0 0 1 18 0v10" stroke="#f6f1e7" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13.5 26v-5.5h9V26" stroke="#9be0b5" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="18" cy="12.5" r="2.1" fill="#e58d63"/>
+        </svg>
+        <span>
+          <span class="brand-title">Daniel Vázquez</span>
+          <span class="brand-sub">Web, datos y automatización</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#muestrario">Muestrario</a>
+        <a href="#como-funciona">Proceso</a>
+        <a class="nav-cta" href="#contacto">Consulta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Alcance cerrado · Atención en español</p>
+          <h1 id="titulo-principal">Soluciones claras para precios, WhatsApp y tu web móvil.</h1>
+          <p class="hero-lead">Tres paquetes concretos pensados para pymes y profesionales en España: sin cuotas ocultas, con entregables claros desde el primer mensaje y pruebas interactivas que puedes explorar ahora mismo en tu navegador.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#servicios">Ver los tres paquetes</a>
+            <a class="btn btn-secondary" href="#contacto">Preparar resumen de encargo</a>
+          </div>
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt>Precios cerrados</dt>
+              <dd>149 €, 150 € y <span class="nowrap">290 € a 490 €</span></dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Demos reales</dt>
+              <dd>Sin registro ni descargas</dd>
+            </div>
+            <div class="hero-fact">
+              <dt>Contratación</dt>
+              <dd>Contra o acuerdo directo</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-plate">
+          <svg viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración editorial de tres piezas: hoja de comparación de tarifas, flujo de mensajes de WhatsApp y pantalla móvil de captación">
+            <rect width="560" height="440" fill="#efe6d5"/>
+            <!-- Retícula sutil editorial -->
+            <g stroke="#d7cab4" stroke-width="1">
+              <line x1="0" y1="88" x2="560" y2="88"/>
+              <line x1="0" y1="176" x2="560" y2="176"/>
+              <line x1="0" y1="264" x2="560" y2="264"/>
+              <line x1="0" y1="352" x2="560" y2="352"/>
+              <line x1="112" y1="0" x2="112" y2="440"/>
+              <line x1="224" y1="0" x2="224" y2="440"/>
+              <line x1="336" y1="0" x2="336" y2="440"/>
+              <line x1="448" y1="0" x2="448" y2="440"/>
+            </g>
+
+            <!-- Fondo geométrico cálido -->
+            <circle cx="430" cy="126" r="98" fill="#e5c894" opacity="0.58"/>
+            <path d="M52 380a168 168 0 0 1 252-145v145Z" fill="#d3e3d8"/>
+            <rect x="44" y="44" width="136" height="10" rx="5" fill="#9e381d" opacity="0.82"/>
+
+            <!-- Tarjeta 1: Comparación de tarifas -->
+            <g transform="translate(42, 86)">
+              <rect width="218" height="170" rx="16" fill="#fffdf8" stroke="#192420" stroke-width="2"/>
+              <rect x="16" y="16" width="66" height="22" rx="11" fill="#e2eee7"/>
+              <text x="49" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b5c43" text-anchor="middle">149 €</text>
+              <text x="94" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#192420">Tarifas Excel</text>
+              <line x1="16" y1="50" x2="202" y2="50" stroke="#d3c8b4" stroke-width="1.5"/>
+              <rect x="16" y="64" width="76" height="10" rx="4" fill="#c7d4cb"/>
+              <rect x="108" y="64" width="42" height="10" rx="4" fill="#c7d4cb"/>
+              <rect x="162" y="64" width="40" height="10" rx="4" fill="#1b5c43"/>
+              <rect x="16" y="88" width="186" height="28" rx="7" fill="#f5e5dc" stroke="#9e381d" stroke-width="1.2"/>
+              <rect x="26" y="97" width="64" height="9" rx="4" fill="#9e381d"/>
+              <rect x="108" y="97" width="38" height="9" rx="4" fill="#d3a08d"/>
+              <circle cx="178" cy="102" r="7" fill="#9e381d"/>
+              <path d="M175 102h6M178 99v6" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round"/>
+              <rect x="16" y="130" width="84" height="10" rx="4" fill="#c7d4cb"/>
+              <rect x="116" y="130" width="34" height="10" rx="4" fill="#c7d4cb"/>
+              <rect x="162" y="130" width="40" height="10" rx="4" fill="#192420" opacity="0.25"/>
+              <rect x="16" y="149" width="54" height="7" rx="3.5" fill="#4b5952" opacity="0.35"/>
+            </g>
+
+            <!-- Tarjeta 2: Flujo n8n de WhatsApp -->
+            <g transform="translate(88, 250)">
+              <rect width="234" height="148" rx="16" fill="#192420"/>
+              <rect x="16" y="16" width="60" height="22" rx="11" fill="#9be0b5"/>
+              <text x="46" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#10241b" text-anchor="middle">150 €</text>
+              <text x="88" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#f6f1e7">Piloto WhatsApp n8n</text>
+              <circle cx="48" cy="84" r="19" fill="#2c443a" stroke="#9be0b5" stroke-width="2"/>
+              <path d="M40 84h16M48 77v14" stroke="#9be0b5" stroke-width="2" stroke-linecap="round"/>
+              <path d="M68 84h26" stroke="#9be0b5" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="96" y="64" width="54" height="40" rx="10" fill="#2c443a" stroke="#e4b86c" stroke-width="2"/>
+              <line x1="108" y1="79" x2="138" y2="79" stroke="#e4b86c" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="108" y1="90" x2="128" y2="90" stroke="#f6f1e7" stroke-width="2" stroke-linecap="round"/>
+              <path d="M150 84h22" stroke="#9be0b5" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M174 68h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-18l-10 8v-8h-8a6 6 0 0 1-6-6V74a6 6 0 0 1 6-6Z" fill="#9be0b5"/>
+              <circle cx="184" cy="83" r="2.8" fill="#10241b"/>
+              <circle cx="193" cy="83" r="2.8" fill="#10241b"/>
+              <circle cx="202" cy="83" r="2.8" fill="#10241b"/>
+              <text x="16" y="130" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d8d0c1">Flujo acotado · API WhatsApp aparte</text>
+            </g>
+
+            <!-- Tarjeta 3: Web móvil -->
+            <g transform="translate(338, 62)">
+              <rect width="178" height="316" rx="28" fill="#1b221f"/>
+              <rect x="10" y="10" width="158" height="296" rx="20" fill="#fffdf8"/>
+              <rect x="10" y="10" width="158" height="106" rx="20" fill="#1b5c43"/>
+              <rect x="10" y="88" width="158" height="28" fill="#1b5c43"/>
+              <rect x="64" y="21" width="50" height="5" rx="2.5" fill="#9be0b5" opacity="0.65"/>
+              <rect x="26" y="42" width="68" height="18" rx="9" fill="#f6f1e7" opacity="0.18"/>
+              <text x="60" y="55" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">48 horas</text>
+              <rect x="26" y="72" width="118" height="11" rx="4" fill="#ffffff"/>
+              <rect x="26" y="90" width="90" height="8" rx="4" fill="#d9ede1"/>
+              <rect x="24" y="132" width="130" height="44" rx="10" fill="#f6f1e7" stroke="#d3c8b4"/>
+              <rect x="36" y="146" width="76" height="8" rx="4" fill="#192420"/>
+              <rect x="36" y="160" width="98" height="6" rx="3" fill="#4b5952" opacity="0.5"/>
+              <rect x="24" y="188" width="130" height="44" rx="10" fill="#f6f1e7" stroke="#d3c8b4"/>
+              <rect x="36" y="202" width="68" height="8" rx="4" fill="#192420"/>
+              <rect x="36" y="216" width="92" height="6" rx="3" fill="#4b5952" opacity="0.5"/>
+              <rect x="24" y="248" width="130" height="38" rx="12" fill="#9e381d"/>
+              <text x="89" y="271" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#fffdf8" text-anchor="middle">Pedir por WhatsApp</text>
+              <rect x="24" y="294" width="130" height="6" rx="3" fill="#d3c8b4"/>
+            </g>
+
+            <!-- Líneas de unión editorial -->
+            <path d="M260 156c24 0 38 6 72 6" fill="none" stroke="#192420" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="260" cy="156" r="4" fill="#9e381d"/>
+            <circle cx="332" cy="162" r="4" fill="#1b5c43"/>
+          </svg>
+          <figcaption class="hero-caption">
+            <strong>Tres soluciones independientes</strong>
+            <span>Elige una sola pieza o combínalas según lo que necesites hoy.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Paquetes de alcance fijo</p>
+            <h2 id="servicios-titulo">Qué puedo resolver por ti y cuánto cuesta.</h2>
+          </div>
+          <p>Cada paquete indica con claridad qué incluye, qué queda fuera y en qué idioma están las pruebas interactivas enlazadas. Así sabes exactamente qué contratas antes de escribirme.</p>
+        </div>
+
+        <div class="packages-grid">
+          <!-- Paquete 01 -->
+          <article class="package-card" id="paquete-excel">
+            <div class="package-top">
+              <div>
+                <span class="package-num">Paquete 01</span>
+                <span class="package-badge clay">Revisión humana incluida</span>
+              </div>
+              <svg class="package-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect width="56" height="56" rx="14" fill="#f5e5dc"/>
+                <rect x="12" y="13" width="32" height="30" rx="5" fill="#fffdf8" stroke="#9e381d" stroke-width="2"/>
+                <line x1="12" y1="22" x2="44" y2="22" stroke="#9e381d" stroke-width="2"/>
+                <line x1="25" y1="22" x2="25" y2="43" stroke="#d5a694" stroke-width="1.6"/>
+                <line x1="12" y1="32" x2="44" y2="32" stroke="#d5a694" stroke-width="1.6"/>
+                <circle cx="34.5" cy="27" r="2.6" fill="#9e381d"/>
+              </svg>
+            </div>
+            <h3>Revisión de tarifas con Excel</h3>
+            <div class="package-price">
+              <span class="price-amount">149 €</span>
+              <span class="price-meta">precio cerrado por dos archivos</span>
+            </div>
+            <p class="package-desc">Comparación precisa entre dos exportaciones de precios o catálogo en Excel o CSV, con revisión humana de cada discrepancia para que no se cuelen subidas, bajas ni referencias duplicadas.</p>
+            <ul class="check-list">
+              <li>Cruce de dos archivos por clave acordada (SKU o referencia).</li>
+              <li>Revisión humana de cambios, códigos duplicados y celdas vacías.</li>
+              <li>Informe legible con filas de origen y resumen ejecutivo de impacto.</li>
+              <li>Entrega en dos días laborables tras confirmar alcance y recibir ambos archivos válidos.</li>
+            </ul>
+            <div class="scope-note">
+              <strong>Alcance transparente:</strong> la muestra gratuita enlazada abajo es solo para probar archivos CSV pequeños en el navegador. En Contra este servicio se lista y factura en dólares (149 USD); en acuerdo directo en España se presupuesta en euros (149 €).
+            </div>
+            <div class="demo-links">
+              <a class="demo-link" href="../price-diff/">
+                <span>
+                  Probar demo de comparación
+                  <small>Herramienta gratuita en inglés (CSV de ejemplo)</small>
+                </span>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="package-actions">
+              <a class="btn btn-primary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> para revisión de tarifas con Excel (se abre en una pestaña nueva)</span>
+              </a>
+              <button class="btn btn-secondary" type="button" data-select-package="excel">
+                Preparar consulta aquí<span class="sr-only"> para revisión de tarifas con Excel</span>
+              </button>
+              <p class="package-contra-note">Perfil en inglés: pulsa <span lang="en">Message</span> para acordar el paquete y pagar dentro de Contra.</p>
+            </div>
+          </article>
+
+          <!-- Paquete 02 -->
+          <article class="package-card featured" id="paquete-n8n">
+            <div class="package-top">
+              <div>
+                <span class="package-num">Paquete 02</span>
+                <span class="package-badge">Piloto acotado</span>
+              </div>
+              <svg class="package-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect width="56" height="56" rx="14" fill="#e2eee7"/>
+                <circle cx="17" cy="28" r="6" fill="#fffdf8" stroke="#1b5c43" stroke-width="2"/>
+                <circle cx="39" cy="20" r="6" fill="#1b5c43"/>
+                <circle cx="39" cy="36" r="6" fill="#fffdf8" stroke="#1b5c43" stroke-width="2"/>
+                <path d="M23 26l10-4M23 30l10 4" stroke="#1b5c43" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Automatización de WhatsApp con n8n</h3>
+            <div class="package-price">
+              <span class="price-amount">150 €</span>
+              <span class="price-meta">piloto inicial acotado</span>
+            </div>
+            <p class="package-desc">Primer flujo práctico y pequeño en n8n para validar cómo recibir consultas, mostrar respuestas de bienvenida y ordenar la derivación a una persona antes de invertir en un sistema completo.</p>
+            <ul class="check-list">
+              <li>Un flujo inicial acotado: bienvenida, clasificación básica y registro.</li>
+              <li>Mensajes aprobados por ti y vista clara de derivación fuera de horario.</li>
+              <li>Pruebas con datos de ejemplo y guía breve para operar el flujo.</li>
+              <li>Pensado para comprobar valor rápido sin sobredimensionar el arranque.</li>
+            </ul>
+            <div class="scope-note">
+              <strong>Distinto del servicio completo de 350 USD:</strong> este piloto de 150 € no es la integración completa con IA publicada en Contra por 350 USD (entrega en 72 horas). Se entrega para tu propia instancia de n8n; no incluye alojamiento ni la API oficial de WhatsApp Business.
+            </div>
+            <div class="demo-links">
+              <a class="demo-link" href="../whatsapp-qualifier/?lang=es#support">
+                <span>
+                  Ver menú de soporte WhatsApp
+                  <small>Abre en español (selector EN y ES)</small>
+                </span>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="demo-link" href="../voice-agent-demo/">
+                <span>
+                  Probar laboratorio de citas por voz
+                  <small>Demostración independiente de voz (no incluida en el piloto WhatsApp); abre en inglés con selector a español</small>
+                </span>
+                <span class="demo-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="package-actions">
+              <a class="btn btn-pine" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> para piloto WhatsApp con n8n (se abre en una pestaña nueva)</span>
+              </a>
+              <button class="btn btn-secondary" type="button" data-select-package="n8n">
+                Preparar consulta aquí<span class="sr-only"> para piloto WhatsApp con n8n</span>
+              </button>
+              <p class="package-contra-note">Perfil en inglés: pulsa <span lang="en">Message</span> para acordar el paquete y pagar dentro de Contra.</p>
+            </div>
+          </article>
+
+          <!-- Paquete 03 -->
+          <article class="package-card" id="paquete-web">
+            <div class="package-top">
+              <div>
+                <span class="package-num">Paquete 03</span>
+                <span class="package-badge">Entrega en 48 horas</span>
+              </div>
+              <svg class="package-icon" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+                <rect width="56" height="56" rx="14" fill="#ece4d4"/>
+                <rect x="18" y="10" width="20" height="36" rx="5" fill="#192420"/>
+                <rect x="21" y="14" width="14" height="28" rx="2.5" fill="#fffdf8"/>
+                <rect x="23" y="17" width="10" height="8" rx="1.5" fill="#1b5c43"/>
+                <rect x="23" y="28" width="10" height="3" rx="1.5" fill="#c7d4cb"/>
+                <rect x="23" y="34" width="10" height="5" rx="1.5" fill="#9e381d"/>
+              </svg>
+            </div>
+            <h3>Web móvil con captación por WhatsApp</h3>
+            <div class="package-price">
+              <span class="price-amount nowrap">290 € a 490 €</span>
+              <span class="price-meta">según número de secciones</span>
+            </div>
+            <p class="package-desc">Página rápida, legible y pensada primero para el móvil, diseñada para explicar tu servicio sin rodeos y abrir una consulta clara por WhatsApp con los datos que tú necesitas.</p>
+            <ul class="check-list">
+              <li>290 €: página única compacta (propuesta, servicios, horario y botón de WhatsApp).</li>
+              <li>Hasta 490 €: tabla de tarifas, preguntas frecuentes, varias sedes o versión bilingüe.</li>
+              <li>Diseño adaptable, accesible y ligero, sin constructores pesados ni cuotas obligatorias.</li>
+              <li>Entrega en 48 horas una vez confirmado el alcance y recibidos los materiales acordados.</li>
+            </ul>
+            <div class="scope-note">
+              <strong>Qué necesitas aportar:</strong> textos base de servicios, horarios, forma de contacto real y fotografías propias autorizadas (o ilustraciones vectoriales limpias). Dominio y alojamiento se definen por separado si todavía no los tienes.
+            </div>
+            <div class="demo-links">
+              <a class="demo-link" href="#muestrario">
+                <span>
+                  Explorar 3 maquetas por sector
+                  <small>Muestras sintéticas interactivas en español</small>
+                </span>
+                <span class="demo-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div class="package-actions">
+              <a class="btn btn-primary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> para web móvil con WhatsApp (se abre en una pestaña nueva)</span>
+              </a>
+              <button class="btn btn-secondary" type="button" data-select-package="web">
+                Preparar consulta aquí<span class="sr-only"> para web móvil con WhatsApp</span>
+              </button>
+              <p class="package-contra-note">Perfil en inglés: pulsa <span lang="en">Message</span> para acordar el paquete y pagar dentro de Contra.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="clarity-strip">
+          <div class="clarity-box">
+            <h3>Piloto de 150 € frente al servicio de 350 USD</h3>
+            <p>El piloto valida un flujo breve de entrada, respuestas y registro en n8n. El servicio de 350 USD en Contra abarca cualificación completa, seguimiento y alertas con IA opcional. Ninguno incluye alta ni cuota de la API de WhatsApp Business.</p>
+          </div>
+          <div class="clarity-box">
+            <h3>Pagos e impuestos según el canal</h3>
+            <p>En Contra el acuerdo y el pago permanecen dentro de la plataforma (servicios listados en USD). Si ya hablas con Daniel por un canal directo fuera de Contra, puedes proponer Bizum o transferencia por escrito. El importe total y los impuestos aplicables según el canal se confirman por escrito antes de empezar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="muestrario" aria-labelledby="muestrario-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Muestrario anónimo e interactivo</p>
+            <h2 id="muestrario-titulo">Así se siente una web móvil pensada para captar consultas.</h2>
+          </div>
+          <p>Tres diseños sintéticos para sectores habituales en España. No corresponden a clientes reales, no muestran testimonios ni cifras inventadas y no envían mensajes: sirven para probar el recorrido interactivo antes de encargar la tuya.</p>
+        </div>
+
+        <div class="sector-tabs" role="tablist" aria-label="Sectores de ejemplo">
+          <button class="sector-tab" type="button" role="tab" id="tab-fisio" aria-selected="true" aria-controls="panel-fisio" data-sector="fisio">
+            <span class="sector-dot" style="background:#184638" aria-hidden="true"></span>
+            Fisioterapia
+          </button>
+          <button class="sector-tab" type="button" role="tab" id="tab-reformas" aria-selected="false" aria-controls="panel-reformas" tabindex="-1" data-sector="reformas">
+            <span class="sector-dot" style="background:#6e2c15" aria-hidden="true"></span>
+            Reformas del hogar
+          </button>
+          <button class="sector-tab" type="button" role="tab" id="tab-asesoria" aria-selected="false" aria-controls="panel-asesoria" tabindex="-1" data-sector="asesoria">
+            <span class="sector-dot" style="background:#1b3148" aria-hidden="true"></span>
+            Asesoría para autónomos
+          </button>
+        </div>
+
+        <!-- Panel 1: Fisioterapia -->
+        <div class="sector-panel" id="panel-fisio" role="tabpanel" aria-labelledby="tab-fisio">
+          <div class="phone-frame theme-fisio">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span>Muestra local</span>
+                <span class="phone-notch" aria-hidden="true"></span>
+                <span>01 / 03</span>
+              </div>
+              <div class="phone-hero">
+                <div class="phone-brand-row">
+                  <svg class="phone-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 26C10 21 8 15 11 9c5 1 9 5 9 11" stroke="#c8e7d6" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M16 26c6-5 8-11 5-17-5 1-9 5-9 11" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                  <div>
+                    <span class="phone-brand-name">Clínica de fisioterapia</span>
+                    <span class="phone-brand-zone">Diseño de ejemplo anónimo</span>
+                  </div>
+                </div>
+                <p class="phone-headline">Pide tu primera valoración en menos de un minuto.</p>
+                <p class="phone-sub">Atención individual con cita previa. Elige motivo y franja para preparar tu mensaje de consulta.</p>
+              </div>
+              <div class="phone-body">
+                <div>
+                  <span class="phone-group-label" id="fisio-srv-label">Motivo de la sesión</span>
+                  <div class="phone-chips" role="group" aria-labelledby="fisio-srv-label">
+                    <button class="phone-chip" type="button" data-mock="fisio" data-key="service" data-val="valoración inicial (50 min)" aria-pressed="true">Valoración inicial</button>
+                    <button class="phone-chip" type="button" data-mock="fisio" data-key="service" data-val="terapia manual (45 min)" aria-pressed="false">Terapia manual</button>
+                    <button class="phone-chip" type="button" data-mock="fisio" data-key="service" data-val="ejercicio terapéutico (45 min)" aria-pressed="false">Ejercicio terapéutico</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="phone-group-label" id="fisio-time-label">Preferencia de horario</span>
+                  <div class="phone-chips" role="group" aria-labelledby="fisio-time-label">
+                    <button class="phone-chip" type="button" data-mock="fisio" data-key="slot" data-val="por la mañana" aria-pressed="true">Mañana</button>
+                    <button class="phone-chip" type="button" data-mock="fisio" data-key="slot" data-val="por la tarde" aria-pressed="false">Tarde</button>
+                  </div>
+                </div>
+                <div class="phone-meta-box" id="fisio-note">Duración orientativa de ejemplo: 50 minutos. En la web real se muestran tu tarifa, dirección y horario exactos.</div>
+                <div class="phone-wa-preview">
+                  <span class="phone-wa-label">Vista previa del mensaje de WhatsApp</span>
+                  <p class="phone-wa-text" id="fisio-wa">Hola. Quiero consultar disponibilidad para una sesión de valoración inicial (50 min) por la mañana. Gracias.</p>
+                </div>
+                <button class="phone-cta" type="button" data-mock-action="fisio">Probar vista previa de consulta</button>
+                <p class="phone-status" id="fisio-status" role="status" aria-live="polite"></p>
+                <p class="phone-disclaimer">Simulación sintética: no hay número real ni se envía ningún mensaje.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sector-info">
+            <div>
+              <p class="eyebrow">Ejemplo 01 · Salud y bienestar</p>
+              <h3>Fisioterapia y consulta con cita previa</h3>
+            </div>
+            <p class="sector-intro">Pensada para pacientes que buscan desde el móvil un horario claro y no quieren rellenar un formulario largo. La selección previa filtra el tipo de sesión antes de abrir la conversación real por WhatsApp.</p>
+            <div class="sector-meta-grid">
+              <div class="sector-detail-box">
+                <h4>Qué resuelve</h4>
+                <ul>
+                  <li>Evita mensajes incompletos del tipo «tenéis hueco».</li>
+                  <li>Ordena servicios y franjas en dos toques claros.</li>
+                  <li>Muestra límites de cita y preparación sin ruido visual.</li>
+                </ul>
+              </div>
+              <div class="sector-detail-box">
+                <h4>Materiales para 48 horas</h4>
+                <ul>
+                  <li>Lista de sesiones, duración y tarifas públicas.</li>
+                  <li>Horario real, barrio o zona y reglas de cancelación.</li>
+                  <li>Logotipo propio y fotos autorizadas si quieres incluirlas.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="sector-actions">
+              <button class="btn btn-primary" type="button" data-select-package="web" data-select-sector="Fisioterapia y bienestar">Usar esta estructura en mi resumen</button>
+              <a class="btn btn-secondary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            </div>
+            <p class="sector-honesty">Nota de transparencia: ejemplo anónimo creado solo para mostrar la estructura de una entrega del paquete de 290 € a 490 €. No representa a ninguna clínica real ni incluye reseñas ni promesas de resultados.</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Reformas -->
+        <div class="sector-panel" id="panel-reformas" role="tabpanel" aria-labelledby="tab-reformas" hidden>
+          <div class="phone-frame theme-reformas">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span>Muestra local</span>
+                <span class="phone-notch" aria-hidden="true"></span>
+                <span>02 / 03</span>
+              </div>
+              <div class="phone-hero">
+                <div class="phone-brand-row">
+                  <svg class="phone-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M7 25V13l9-6 9 6v12" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="13" y="17" width="6" height="8" fill="#f3d2be"/>
+                  </svg>
+                  <div>
+                    <span class="phone-brand-name">Estudio de reformas</span>
+                    <span class="phone-brand-zone">Diseño de ejemplo anónimo</span>
+                  </div>
+                </div>
+                <p class="phone-headline">Cuéntanos la estancia y recibe una orientación inicial.</p>
+                <p class="phone-sub">Reformas de vivienda con presupuesto por partidas. Prepara los datos básicos antes de escribirnos.</p>
+              </div>
+              <div class="phone-body">
+                <div>
+                  <span class="phone-group-label" id="reformas-srv-label">Tipo de trabajo</span>
+                  <div class="phone-chips" role="group" aria-labelledby="reformas-srv-label">
+                    <button class="phone-chip" type="button" data-mock="reformas" data-key="service" data-val="reforma de baño" aria-pressed="true">Baño</button>
+                    <button class="phone-chip" type="button" data-mock="reformas" data-key="service" data-val="reforma de cocina" aria-pressed="false">Cocina</button>
+                    <button class="phone-chip" type="button" data-mock="reformas" data-key="service" data-val="pintura y suelos" aria-pressed="false">Pintura y suelos</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="phone-group-label" id="reformas-time-label">Punto de partida</span>
+                  <div class="phone-chips" role="group" aria-labelledby="reformas-time-label">
+                    <button class="phone-chip" type="button" data-mock="reformas" data-key="slot" data-val="ya tengo medidas o plano" aria-pressed="true">Tengo medidas</button>
+                    <button class="phone-chip" type="button" data-mock="reformas" data-key="slot" data-val="necesito una visita técnica" aria-pressed="false">Necesito visita</button>
+                  </div>
+                </div>
+                <div class="phone-meta-box" id="reformas-note">Lista sugerida antes de escribir: metros aproximados, tres fotos con luz natural y código postal de la obra.</div>
+                <div class="phone-wa-preview">
+                  <span class="phone-wa-label">Vista previa del mensaje de WhatsApp</span>
+                  <p class="phone-wa-text" id="reformas-wa">Hola. Quiero orientar un presupuesto para reforma de baño. En mi caso ya tengo medidas o plano y puedo compartir fotos de referencia.</p>
+                </div>
+                <button class="phone-cta" type="button" data-mock-action="reformas">Probar vista previa de consulta</button>
+                <p class="phone-status" id="reformas-status" role="status" aria-live="polite"></p>
+                <p class="phone-disclaimer">Simulación sintética: no hay número real ni se envía ningún mensaje.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sector-info">
+            <div>
+              <p class="eyebrow">Ejemplo 02 · Gremios y vivienda</p>
+              <h3>Reformas y mantenimiento por zonas</h3>
+            </div>
+            <p class="sector-intro">Ideal para empresas pequeñas que pierden horas pidiendo por chat fotos, barrio y si el propietario ya tiene medidas. La propia página prepara la información útil antes de la primera respuesta.</p>
+            <div class="sector-meta-grid">
+              <div class="sector-detail-box">
+                <h4>Qué resuelve</h4>
+                <ul>
+                  <li>Separa reparaciones rápidas de reformas completas.</li>
+                  <li>Indica qué fotos o medidas aceleran el presupuesto.</li>
+                  <li>Clarifica la zona de trabajo desde el primer vistazo.</li>
+                </ul>
+              </div>
+              <div class="sector-detail-box">
+                <h4>Materiales para 48 horas</h4>
+                <ul>
+                  <li>Lista de trabajos aceptados y municipios cubiertos.</li>
+                  <li>Proceso real de visita y entrega de presupuesto.</li>
+                  <li>Imágenes propias de obra terminada, si existen.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="sector-actions">
+              <button class="btn btn-primary" type="button" data-select-package="web" data-select-sector="Reformas y mantenimiento">Usar esta estructura en mi resumen</button>
+              <a class="btn btn-secondary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            </div>
+            <p class="sector-honesty">Nota de transparencia: ejemplo anónimo creado solo para mostrar la estructura de una entrega del paquete de 290 € a 490 €. No referencia ninguna empresa real ni publica precios de obra inventados.</p>
+          </div>
+        </div>
+
+        <!-- Panel 3: Asesoría -->
+        <div class="sector-panel" id="panel-asesoria" role="tabpanel" aria-labelledby="tab-asesoria" hidden>
+          <div class="phone-frame theme-asesoria">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span>Muestra local</span>
+                <span class="phone-notch" aria-hidden="true"></span>
+                <span>03 / 03</span>
+              </div>
+              <div class="phone-hero">
+                <div class="phone-brand-row">
+                  <svg class="phone-logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M8 24h16M10 24V12M16 24V12M22 24V12M7 12l9-5 9 5" stroke="#d5e2f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <div>
+                    <span class="phone-brand-name">Asesoría fiscal y laboral</span>
+                    <span class="phone-brand-zone">Diseño de ejemplo anónimo</span>
+                  </div>
+                </div>
+                <p class="phone-headline">Ordena tus trimestres con trato directo y claro.</p>
+                <p class="phone-sub">Sin documentos sensibles en el primer mensaje. Selecciona el motivo y te mostramos qué conviene comentar.</p>
+              </div>
+              <div class="phone-body">
+                <div>
+                  <span class="phone-group-label" id="asesoria-srv-label">Motivo de contacto</span>
+                  <div class="phone-chips" role="group" aria-labelledby="asesoria-srv-label">
+                    <button class="phone-chip" type="button" data-mock="asesoria" data-key="service" data-val="alta de autónomo" aria-pressed="true">Alta autónomo</button>
+                    <button class="phone-chip" type="button" data-mock="asesoria" data-key="service" data-val="impuestos trimestrales" aria-pressed="false">Trimestrales</button>
+                    <button class="phone-chip" type="button" data-mock="asesoria" data-key="service" data-val="gestión de pyme" aria-pressed="false">Contabilidad pyme</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="phone-group-label" id="asesoria-time-label">Perfil actual</span>
+                  <div class="phone-chips" role="group" aria-labelledby="asesoria-time-label">
+                    <button class="phone-chip" type="button" data-mock="asesoria" data-key="slot" data-val="actividad individual" aria-pressed="true">Autónomo</button>
+                    <button class="phone-chip" type="button" data-mock="asesoria" data-key="slot" data-val="equipo pequeño con nóminas" aria-pressed="false">Equipo pequeño</button>
+                  </div>
+                </div>
+                <div class="phone-meta-box" id="asesoria-note">Primera conversación segura: indica actividad y fecha aproximada de inicio. Nunca envíes DNI, claves ni extractos por WhatsApp.</div>
+                <div class="phone-wa-preview">
+                  <span class="phone-wa-label">Vista previa del mensaje de WhatsApp</span>
+                  <p class="phone-wa-text" id="asesoria-wa">Hola. Busco orientación sobre alta de autónomo para actividad individual. Prefiero confirmar alcance y documentación en una llamada breve.</p>
+                </div>
+                <button class="phone-cta" type="button" data-mock-action="asesoria">Probar vista previa de consulta</button>
+                <p class="phone-status" id="asesoria-status" role="status" aria-live="polite"></p>
+                <p class="phone-disclaimer">Simulación sintética: no hay número real ni se envía ningún mensaje.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sector-info">
+            <div>
+              <p class="eyebrow">Ejemplo 03 · Servicios profesionales</p>
+              <h3>Asesoría para autónomos y pequeñas empresas</h3>
+            </div>
+            <p class="sector-intro">Una página serena y sobria que transmite rigor sin prometer ahorro fiscal irreal. Incorpora un aviso claro de privacidad para que ningún cliente envíe documentación confidencial en el primer contacto.</p>
+            <div class="sector-meta-grid">
+              <div class="sector-detail-box">
+                <h4>Qué resuelve</h4>
+                <ul>
+                  <li>Clasifica consultas habituales antes de agendar llamada.</li>
+                  <li>Recuerda no enviar DNI ni datos bancarios por chat.</li>
+                  <li>Presenta el método de trabajo con claridad desde el móvil.</li>
+                </ul>
+              </div>
+              <div class="sector-detail-box">
+                <h4>Materiales para 48 horas</h4>
+                <ul>
+                  <li>Servicios fiscales, laborales o contables que prestas.</li>
+                  <li>Horario de atención y canal real de respuesta.</li>
+                  <li>Aviso legal y política de privacidad propios del despacho.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="sector-actions">
+              <button class="btn btn-primary" type="button" data-select-package="web" data-select-sector="Asesoría para autónomos y pymes">Usar esta estructura en mi resumen</button>
+              <a class="btn btn-secondary" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Consultar en Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+            </div>
+            <p class="sector-honesty">Nota de transparencia: ejemplo anónimo creado solo para mostrar la estructura de una entrega del paquete de 290 € a 490 €. No presta asesoramiento fiscal real ni corresponde a ningún despacho.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona" aria-labelledby="proceso-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cómo trabajamos</p>
+            <h2 id="proceso-titulo">Tres pasos sencillos, sin reuniones innecesarias.</h2>
+          </div>
+          <p>Primero confirmamos si el paquete encaja con tu caso y qué necesitas preparar. No se empieza ningún trabajo ni se asume ningún compromiso económico hasta que el alcance esté escrito y aceptado.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <p class="step-num">01</p>
+            <h3>Resumen breve y seguro</h3>
+            <p>Me indicas el paquete, tu sector y el objetivo en pocas líneas. Sin datos personales de clientes, sin contraseñas y sin archivos confidenciales en este primer paso.</p>
+          </article>
+          <article class="step-card">
+            <p class="step-num">02</p>
+            <h3>Alcance y plazo por escrito</h3>
+            <p>Confirmamos por escrito qué entra, qué queda fuera, el importe final (con los impuestos aplicables y la moneda según el canal) y los materiales necesarios dentro del mismo canal de contacto; solo entonces empieza a contar el plazo.</p>
+          </article>
+          <article class="step-card">
+            <p class="step-num">03</p>
+            <h3>Entrega probada y clara</h3>
+            <p>Recibes el informe Excel revisado, el flujo n8n validado con casos de ejemplo o la web móvil lista para publicar, junto con indicaciones claras para su uso.</p>
+          </article>
+        </div>
+
+        <div class="routes-grid">
+          <article class="route-card route-contra dark-surface">
+            <p class="eyebrow">Opción recomendada para nuevos visitantes</p>
+            <h3>Contratar dentro de Contra</h3>
+            <p>Pulsa <span lang="en">Message</span> en mi perfil en inglés de Contra para enviarme tu consulta. La propuesta, el seguimiento y el pago se gestionan dentro de Contra.</p>
+            <p>En Contra no se solicita ni se propone ningún pago fuera de la plataforma.</p>
+            <div class="route-actions">
+              <a class="btn btn-mint" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Abrir perfil en Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="route-card route-direct">
+            <p class="eyebrow">Solo para conversaciones ya abiertas fuera de Contra</p>
+            <h3>Acuerdo directo (Bizum o transferencia)</h3>
+            <p>Si ya estás hablando directamente con Daniel fuera de Contra, puedes preparar aquí el resumen para pegarlo en ese hilo y acordar por escrito Bizum o transferencia bancaria antes de empezar. Si llegas por primera vez desde esta página, usa Contra (<span lang="en">Message</span>).</p>
+            <p>Aquí no hay ningún cobro activado ni se publican correos, teléfonos ni datos bancarios.</p>
+            <div class="route-actions">
+              <a class="btn btn-secondary" href="#contacto" id="jump-direct-brief">Preparar resumen para acuerdo directo</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Borrador de consulta en tu navegador</p>
+            <h2 id="contacto-titulo">Prepara tu resumen de encargo en un minuto.</h2>
+          </div>
+          <p>Valida los campos y genera un mensaje limpio para copiar o descargar. No envía nada automáticamente: tú revisas el texto y decides dónde pegarlo.</p>
+        </div>
+
+        <noscript>
+          <p class="noscript-banner">Sin JavaScript el generador automático está desactivado, pero puedes abrir directamente <a href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">mi perfil en Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span></a> e indicar el paquete (149 €, 150 € o 290 € a 490 €) y tu objetivo general sin datos confidenciales.</p>
+        </noscript>
+
+        <div class="contact-grid">
+          <form class="brief-form" id="brief-form" novalidate>
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+
+            <div class="field">
+              <label for="pkg-select">Paquete de interés</label>
+              <select id="pkg-select" name="package">
+                <option value="excel">Revisión de tarifas con Excel (149 €)</option>
+                <option value="n8n">Piloto WhatsApp con n8n (150 €, acotado)</option>
+                <option value="web">Web móvil con WhatsApp en 48 h (290 € a 490 €)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <fieldset>
+                <legend>Canal de contratación previsto</legend>
+                <div class="radio-grid">
+                  <label class="radio-card">
+                    <input type="radio" name="channel" value="contra" checked>
+                    <span>
+                      <strong>Contra (<span lang="en">Message</span>)</strong>
+                      <small>Nuevos visitantes: gestión y pago en la plataforma</small>
+                    </span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="channel" value="directo">
+                    <span>
+                      <strong>Acuerdo directo</strong>
+                      <small>Solo si ya hablas con Daniel fuera de Contra</small>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field" id="payment-field">
+              <div class="contra-payment-lock" id="contra-payment-lock">
+                Contra: propuesta y pago solo dentro de la plataforma.
+              </div>
+              <div id="direct-payment-wrap" hidden>
+                <label for="payment-select">Preferencia de pago (acuerdo directo)</label>
+                <select id="payment-select" name="payment">
+                  <option value="Por definir por escrito">Por definir por escrito antes de empezar</option>
+                  <option value="Bizum (a acordar directamente por escrito)">Bizum (a acordar directamente por escrito)</option>
+                  <option value="Transferencia bancaria (a acordar directamente por escrito)">Transferencia bancaria (a acordar directamente por escrito)</option>
+                </select>
+                <p class="field-hint">Solo indica tu preferencia; no hay cobros activados ni se piden datos bancarios aquí.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="sector-input">Sector o tipo de negocio (opcional)</label>
+              <input id="sector-input" name="sector" type="text" maxlength="90" autocomplete="off" placeholder="Ejemplo: clínica, reformas, distribución, asesoría">
+            </div>
+
+            <div class="field">
+              <label for="timeline-select">Plazo orientativo</label>
+              <select id="timeline-select" name="timeline">
+                <option value="Sin urgencia concreta">Sin urgencia concreta</option>
+                <option value="Esta semana">Esta semana</option>
+                <option value="Próximos 15 días">Próximos 15 días</option>
+                <option value="Fecha concreta por acordar">Fecha concreta por acordar</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="goal-input">Qué necesitas resolver (obligatorio)</label>
+              <textarea id="goal-input" name="goal" maxlength="700" required aria-describedby="goal-hint" placeholder="Ejemplo: necesito comparar dos listas de proveedor de unas 800 filas y detectar subidas y códigos repetidos."></textarea>
+              <p class="field-hint" id="goal-hint">Describe solo el objetivo general. No incluyas contraseñas, claves de API, DNI, IBAN ni datos personales de clientes.</p>
+            </div>
+
+            <div class="privacy-box">
+              <strong>Formulario local en tu navegador:</strong> esta página no envía el formulario a ningún servidor, no instala cookies propias ni guarda lo que escribes.
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="generate-btn">Generar resumen</button>
+              <button class="btn btn-secondary" type="button" id="reset-btn">Limpiar formulario</button>
+            </div>
+          </form>
+
+          <div class="brief-output dark-surface">
+            <span class="brief-badge">Vista previa local · No enviado</span>
+            <h3 id="resumen-titulo">Tu resumen listo para copiar</h3>
+            <p class="brief-output-lead">Pulsa Generar resumen para obtener un texto ordenado que puedes copiar o descargar.</p>
+            <label class="sr-only" for="brief-preview">Texto del resumen generado</label>
+            <textarea class="brief-preview" id="brief-preview" readonly placeholder="Completa el objetivo y pulsa Generar resumen para obtener tu texto listo para pegar."></textarea>
+            <div class="output-actions">
+              <button class="btn btn-mint" type="button" id="copy-btn" disabled>Copiar resumen</button>
+              <button class="btn btn-ghost-dark" type="button" id="download-btn" disabled>Descargar .txt</button>
+            </div>
+            <p class="output-status" id="output-status" role="status" aria-live="polite"></p>
+            <div class="output-contra-wrap" id="output-contra-wrap">
+              <a class="btn btn-ghost-dark" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Abrir Contra y usar <span lang="en">Message</span><span class="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+            <p class="output-note" id="output-note">Contra: copia el resumen, abre el perfil y pégalo en <span lang="en">Message</span>. El acuerdo y el pago se gestionan dentro de Contra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong style="color:var(--ink)">Daniel Vázquez</strong> · Desarrollo independiente, datos y automatización</p>
+        <p>Página estática sin cookies propias ni envío automático de formularios.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Contra (<span lang="en">Message</span>)<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        <a href="../">Otros recursos públicos (en inglés)</a>
+        <a href="#contenido">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const sectorTabs = Array.from(document.querySelectorAll('[role="tab"][data-sector]'));
+      const sectorPanels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateSector(targetSector, focusTab) {
+        for (const tab of sectorTabs) {
+          const active = tab.dataset.sector === targetSector;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          if (active && focusTab) tab.focus();
+        }
+        for (const panel of sectorPanels) {
+          panel.hidden = panel.id !== `panel-${targetSector}`;
+        }
+      }
+
+      sectorTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => activateSector(tab.dataset.sector, false));
+        tab.addEventListener('keydown', (event) => {
+          let nextIndex = -1;
+          if (event.key === 'ArrowRight') nextIndex = (index + 1) % sectorTabs.length;
+          if (event.key === 'ArrowLeft') nextIndex = (index - 1 + sectorTabs.length) % sectorTabs.length;
+          if (event.key === 'Home') nextIndex = 0;
+          if (event.key === 'End') nextIndex = sectorTabs.length - 1;
+          if (nextIndex >= 0) {
+            event.preventDefault();
+            activateSector(sectorTabs[nextIndex].dataset.sector, true);
+          }
+        });
+      });
+
+      const mockState = {
+        fisio: {
+          service: 'valoración inicial (50 min)',
+          slot: 'por la mañana',
+        },
+        reformas: {
+          service: 'reforma de baño',
+          slot: 'ya tengo medidas o plano',
+        },
+        asesoria: {
+          service: 'alta de autónomo',
+          slot: 'actividad individual',
+        },
+      };
+
+      const mockMeta = {
+        fisio: {
+          note: (s) => {
+            if (s.service.includes('50 min')) {
+              return 'Duración orientativa de ejemplo: 50 minutos. En la web real se muestran tu tarifa, dirección y horario exactos.';
+            }
+            if (s.service.includes('manual')) {
+              return 'Duración orientativa de ejemplo: 45 minutos. Recomendación: acudir con ropa cómoda y sin enviar informes médicos por chat.';
+            }
+            return 'Duración orientativa de ejemplo: 45 minutos. En la web real se detalla el material necesario y la disponibilidad semanal.';
+          },
+          wa: (s) => `Hola. Quiero consultar disponibilidad para una sesión de ${s.service} ${s.slot}. Gracias.`,
+        },
+        reformas: {
+          note: (s) => {
+            if (s.service.includes('baño')) {
+              return 'Lista sugerida antes de escribir: metros aproximados, tres fotos con luz natural y código postal de la obra.';
+            }
+            if (s.service.includes('cocina')) {
+              return 'Lista sugerida antes de escribir: distribución actual, si mantienes puntos de agua y cuándo te gustaría empezar.';
+            }
+            return 'Lista sugerida antes de escribir: metros aproximados, estado actual del suelo o pared y zona de la vivienda.';
+          },
+          wa: (s) => `Hola. Quiero orientar un presupuesto para ${s.service}. En mi caso ${s.slot} y puedo compartir fotos de referencia.`,
+        },
+        asesoria: {
+          note: (s) => {
+            if (s.service.includes('alta')) {
+              return 'Primera conversación segura: indica actividad y fecha aproximada de inicio. Nunca envíes DNI, claves ni extractos por WhatsApp.';
+            }
+            if (s.service.includes('impuestos')) {
+              return 'Primera conversación segura: indica volumen aproximado de facturas por trimestre, sin adjuntar PDF fiscales ni datos de clientes.';
+            }
+            return 'Primera conversación segura: comenta el sector y número aproximado de personas en plantilla antes de agendar una llamada.';
+          },
+          wa: (s) => `Hola. Busco orientación sobre ${s.service} para ${s.slot}. Prefiero confirmar alcance y documentación en una llamada breve.`,
+        },
+      };
+
+      function updateMock(mockId) {
+        const state = mockState[mockId];
+        const cfg = mockMeta[mockId];
+        const noteEl = document.getElementById(`${mockId}-note`);
+        const waEl = document.getElementById(`${mockId}-wa`);
+        if (noteEl) noteEl.textContent = cfg.note(state);
+        if (waEl) waEl.textContent = cfg.wa(state);
+      }
+
+      document.querySelectorAll('.phone-chip[data-mock]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mockId = btn.dataset.mock;
+          const key = btn.dataset.key;
+          const val = btn.dataset.val;
+          mockState[mockId][key] = val;
+          const siblings = document.querySelectorAll(`.phone-chip[data-mock="${mockId}"][data-key="${key}"]`);
+          for (const sib of siblings) {
+            sib.setAttribute('aria-pressed', String(sib === btn));
+          }
+          const statusEl = document.getElementById(`${mockId}-status`);
+          if (statusEl) statusEl.textContent = '';
+          updateMock(mockId);
+        });
+      });
+
+      document.querySelectorAll('[data-mock-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mockId = btn.dataset.mockAction;
+          const statusEl = document.getElementById(`${mockId}-status`);
+          if (statusEl) {
+            statusEl.textContent = 'Vista previa actualizada en local. No se ha enviado ningún mensaje real.';
+          }
+        });
+      });
+
+      /* Generador local de resumen */
+      const form = document.getElementById('brief-form');
+      const pkgSelect = document.getElementById('pkg-select');
+      const channelRadios = Array.from(document.querySelectorAll('input[name="channel"]'));
+      const contraLock = document.getElementById('contra-payment-lock');
+      const directPaymentWrap = document.getElementById('direct-payment-wrap');
+      const paymentSelect = document.getElementById('payment-select');
+      const sectorInput = document.getElementById('sector-input');
+      const timelineSelect = document.getElementById('timeline-select');
+      const goalInput = document.getElementById('goal-input');
+      const formError = document.getElementById('form-error');
+      const previewEl = document.getElementById('brief-preview');
+      const copyBtn = document.getElementById('copy-btn');
+      const downloadBtn = document.getElementById('download-btn');
+      const resetBtn = document.getElementById('reset-btn');
+      const outputStatus = document.getElementById('output-status');
+      const outputContraWrap = document.getElementById('output-contra-wrap');
+      const outputNote = document.getElementById('output-note');
+      const jumpDirectBrief = document.getElementById('jump-direct-brief');
+
+      const PACKAGE_LABELS = {
+        excel: 'Revisión de tarifas con Excel (149 € cerrado, dos archivos)',
+        n8n: 'Piloto de automatización de WhatsApp con n8n (150 €, alcance acotado, sin API de WhatsApp incluida)',
+        web: 'Web móvil con captación por WhatsApp en 48 horas (290 € a 490 € tras alcance y materiales)',
+      };
+
+      function getSelectedChannel() {
+        const checked = channelRadios.find((r) => r.checked);
+        return checked ? checked.value : 'contra';
+      }
+
+      function makeEnMessage() {
+        const span = document.createElement('span');
+        span.lang = 'en';
+        span.textContent = 'Message';
+        return span;
+      }
+
+      function invalidatePreview(message) {
+        const hadPreview = previewEl.value.trim().length > 0;
+        previewEl.value = '';
+        copyBtn.disabled = true;
+        downloadBtn.disabled = true;
+        if (hadPreview && message) {
+          outputStatus.textContent = message;
+        }
+        return hadPreview;
+      }
+
+      function syncChannelUI(invalidateMessage) {
+        const isDirect = getSelectedChannel() === 'directo';
+        contraLock.hidden = isDirect;
+        directPaymentWrap.hidden = !isDirect;
+        outputContraWrap.hidden = isDirect;
+        if (isDirect) {
+          outputNote.replaceChildren(
+            'Solo si ya tienes una conversación directa abierta con Daniel fuera de Contra: copia o descarga este resumen para compartirlo en ese hilo. Si llegas por primera vez desde esta página, usa Contra (',
+            makeEnMessage(),
+            '), donde el acuerdo y el pago permanecen dentro de la plataforma.'
+          );
+        } else {
+          outputNote.replaceChildren(
+            'Contra: copia el resumen, abre el perfil y pégalo en ',
+            makeEnMessage(),
+            '. El acuerdo y el pago se gestionan dentro de Contra.'
+          );
+        }
+        invalidatePreview(invalidateMessage);
+      }
+
+      channelRadios.forEach((radio) => {
+        radio.addEventListener('change', () => {
+          syncChannelUI('Vista previa descartada al cambiar el canal. Pulsa Generar resumen para actualizarla.');
+        });
+      });
+      syncChannelUI();
+
+      function clearError() {
+        formError.hidden = true;
+        formError.textContent = '';
+        goalInput.removeAttribute('aria-invalid');
+        goalInput.setAttribute('aria-describedby', 'goal-hint');
+      }
+
+      form.addEventListener('input', (event) => {
+        if (event.target === goalInput && !formError.hidden && goalInput.value.trim().length >= 10) {
+          clearError();
+        }
+        invalidatePreview('Vista previa descartada tras editar el formulario. Pulsa Generar resumen para actualizarla.');
+      });
+
+      form.addEventListener('change', (event) => {
+        if (event.target && event.target.name === 'channel') return;
+        invalidatePreview('Vista previa descartada tras cambiar una opción. Pulsa Generar resumen para actualizarla.');
+      });
+
+      function buildBriefText() {
+        const pkgKey = pkgSelect.value;
+        const channel = getSelectedChannel();
+        const sector = sectorInput.value.trim();
+        const timeline = timelineSelect.value;
+        const goal = goalInput.value.trim();
+
+        const lines = [
+          'Hola Daniel,',
+          '',
+          'Te comparto un primer resumen sin datos confidenciales:',
+          `Paquete: ${PACKAGE_LABELS[pkgKey] || PACKAGE_LABELS.excel}`,
+          `Canal: ${channel === 'directo' ? 'Acuerdo directo fuera de Contra (conversación ya abierta)' : 'Contra (Message, gestión y pago dentro de la plataforma)'}`,
+        ];
+
+        if (channel === 'directo') {
+          lines.push(`Preferencia de pago: ${paymentSelect.value}`);
+        }
+
+        if (sector) {
+          lines.push(`Sector: ${sector}`);
+        }
+
+        lines.push(`Plazo orientativo: ${timeline}`);
+        lines.push(`Objetivo: ${goal}`);
+        lines.push('');
+        lines.push('Quedo a la espera para confirmar alcance, materiales necesarios y plazo por escrito.');
+
+        return lines.join('\n');
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearError();
+        const goal = goalInput.value.trim();
+        if (goal.length < 10) {
+          invalidatePreview();
+          formError.textContent = 'Describe brevemente qué necesitas resolver (al menos 10 caracteres) para generar un resumen útil.';
+          formError.hidden = false;
+          goalInput.setAttribute('aria-invalid', 'true');
+          goalInput.setAttribute('aria-describedby', 'form-error goal-hint');
+          outputStatus.textContent = '';
+          goalInput.focus();
+          return;
+        }
+
+        previewEl.value = buildBriefText();
+        previewEl.scrollTop = 0;
+        copyBtn.disabled = false;
+        downloadBtn.disabled = false;
+        outputStatus.textContent = 'Resumen generado en tu navegador. No se ha enviado nada todavía.';
+        previewEl.focus({ preventScroll: false });
+        previewEl.setSelectionRange(0, 0);
+        previewEl.scrollTop = 0;
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = previewEl.value.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            previewEl.focus();
+            previewEl.select();
+            if (!document.execCommand('copy')) {
+              throw new Error('copy-failed');
+            }
+          }
+          outputStatus.textContent = 'Resumen copiado al portapapeles. Aún no se ha enviado nada.';
+        } catch (err) {
+          previewEl.focus();
+          previewEl.select();
+          outputStatus.textContent = 'Texto seleccionado para que puedas copiarlo manualmente. No se ha enviado nada.';
+        }
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        const text = previewEl.value.trim();
+        if (!text) return;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'resumen_encargo.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        outputStatus.textContent = 'Archivo de texto descargado en tu equipo. No se ha enviado nada.';
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        clearError();
+        invalidatePreview();
+        syncChannelUI();
+        outputStatus.textContent = 'Formulario y vista previa limpiados.';
+        pkgSelect.focus();
+      });
+
+      document.querySelectorAll('[data-select-package]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pkgSelect.value = btn.dataset.selectPackage;
+          if (btn.dataset.selectSector) {
+            sectorInput.value = btn.dataset.selectSector;
+          }
+          clearError();
+          const hadPreview = invalidatePreview();
+          outputStatus.textContent = hadPreview
+            ? `Paquete seleccionado: ${PACKAGE_LABELS[pkgSelect.value]}. Vista previa anterior descartada; pulsa Generar resumen para actualizarla.`
+            : `Paquete seleccionado: ${PACKAGE_LABELS[pkgSelect.value]}.`;
+          document.getElementById('contacto').scrollIntoView({ behavior: 'auto' });
+          pkgSelect.focus();
+        });
+      });
+
+      if (jumpDirectBrief) {
+        jumpDirectBrief.addEventListener('click', (event) => {
+          event.preventDefault();
+          const directRadio = channelRadios.find((r) => r.value === 'directo');
+          if (directRadio) {
+            directRadio.checked = true;
+            const hadPreview = previewEl.value.trim().length > 0;
+            syncChannelUI();
+            outputStatus.textContent = hadPreview
+              ? 'Canal ajustado a acuerdo directo. Vista previa anterior descartada; pulsa Generar resumen para actualizarla.'
+              : 'Canal ajustado a acuerdo directo (solo para conversaciones ya abiertas fuera de Contra).';
+          }
+          document.getElementById('contacto').scrollIntoView({ behavior: 'auto' });
+          paymentSelect.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
