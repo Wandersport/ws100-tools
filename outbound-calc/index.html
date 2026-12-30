@@ -1,0 +1,3211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Interactive local outbound email infrastructure calculator for US and UK corporate B2B outreach by Daniel Vazquez. Capacity ceiling math, 14 day warmup timeline, itemized costs, margin ROI, break even, DNS checklist, and downloadable setup brief.">
+  <title>US and UK B2B Outbound Calculator | Daniel Vazquez</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%23192420'/%3E%3Cpath d='M9 26V16a9 9 0 0 1 18 0v10' fill='none' stroke='%23f6f1e7' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M13.5 26v-5.5h9V26' fill='none' stroke='%239be0b5' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='2.1' fill='%23e58d63'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --sand: #ece4d4;
+      --card: #fffdf8;
+      --ink: #192420;
+      --ink-deep: #141e1a;
+      --body: #2c3934;
+      --muted: #4b5952;
+      --rule: #d3c8b4;
+      --rule-strong: #7d725f;
+      --clay: #9e381d;
+      --clay-soft: #f5e5dc;
+      --pine: #1b5c43;
+      --pine-hover: #144734;
+      --pine-soft: #e2eee7;
+      --mint: #9be0b5;
+      --ochre: #e4b86c;
+      --focus: #8f3015;
+      --focus-dark: #f7cf86;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, Cambria, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --shadow-card: 0 14px 36px rgba(25, 36, 32, 0.06);
+      --max: 76rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    img, svg {
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      overflow-wrap: break-word;
+    }
+
+    h4 {
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    a {
+      color: var(--pine);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 0.22em;
+    }
+
+    a:hover {
+      color: var(--clay);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      padding: 0.12em 0.35em;
+      border-radius: 5px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .dark-surface code {
+      background: rgba(246, 241, 231, 0.14);
+      color: var(--mint);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .dark-surface :focus-visible {
+      outline-color: var(--focus-dark);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      opacity: 0;
+      pointer-events: none;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--card);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1.1rem;
+      overflow: visible;
+      clip-path: none;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - clamp(2rem, 5vw, 4rem)));
+      margin-inline: auto;
+    }
+
+    .nums {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: rgba(246, 241, 231, 0.94);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .brand-title {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.25;
+      margin-top: 0.1rem;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.4rem;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 0.65rem;
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .site-nav a:hover {
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .site-nav a.nav-cta {
+      background: var(--ink);
+      color: var(--card);
+      padding-inline: 1rem;
+    }
+
+    .site-nav a.nav-cta:hover {
+      background: var(--pine);
+      color: var(--card);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 48px;
+      padding: 0.7rem 1.18rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      font-size: 0.93rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease;
+    }
+
+    .btn:not(:disabled):active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.84rem;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:not(:disabled):hover {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--card);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--ink);
+      border-color: var(--rule-strong);
+    }
+
+    .btn-secondary:not(:disabled):hover {
+      background: var(--sand);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-pine {
+      background: var(--pine);
+      color: var(--card);
+      border-color: var(--pine);
+    }
+
+    .btn-pine:not(:disabled):hover {
+      background: var(--pine-hover);
+      border-color: var(--pine-hover);
+      color: var(--card);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #10241b;
+      border-color: var(--mint);
+    }
+
+    .btn-mint:not(:disabled):hover {
+      background: #b5ecd0;
+      border-color: #b5ecd0;
+      color: #10241b;
+    }
+
+    .btn-ghost-dark {
+      background: transparent;
+      color: var(--card);
+      border-color: rgba(246, 241, 231, 0.52);
+    }
+
+    .btn-ghost-dark:not(:disabled):hover {
+      background: rgba(246, 241, 231, 0.12);
+      border-color: var(--card);
+      color: var(--card);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      color: var(--clay);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-top: 0.28em;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+
+    .dark-surface .eyebrow {
+      color: var(--mint);
+    }
+
+    .section {
+      padding-block: clamp(2.8rem, 5.5vw, 4.75rem);
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-sand {
+      background: var(--sand);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.15rem 3rem;
+      align-items: end;
+      margin-bottom: clamp(1.6rem, 3vw, 2.5rem);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.95rem, 3.8vw, 3rem);
+      margin-top: 0.55rem;
+    }
+
+    .section-head p {
+      font-size: 1rem;
+      color: var(--body);
+      max-width: 54ch;
+    }
+
+    .hero {
+      padding-block: clamp(2.15rem, 4.6vw, 4.1rem) clamp(2.25rem, 4.2vw, 3.4rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.92fr);
+      gap: clamp(2rem, 4.5vw, 3.8rem);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.9vw, 4.2rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      margin-top: 0.72rem;
+      max-width: 15ch;
+    }
+
+    .hero-lead {
+      margin-top: 1.2rem;
+      font-size: clamp(1.02rem, 1.45vw, 1.14rem);
+      line-height: 1.6;
+      color: var(--body);
+      max-width: 52ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.6rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.9rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .hero-fact dt {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .hero-fact dd {
+      margin-top: 0.25rem;
+      color: var(--ink);
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .hero-plate {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-plate svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .hero-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      padding: 0.82rem 0.35rem 0.2rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .hero-caption strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .compliance-bar {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .compliance-pill {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pine);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+    }
+
+    .compliance-pill.boundary {
+      border-left-color: var(--clay);
+    }
+
+    .compliance-pill h3 {
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      color: var(--ink);
+    }
+
+    .compliance-pill p {
+      margin-top: 0.28rem;
+      font-size: 0.82rem;
+      line-height: 1.44;
+      color: var(--body);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .preset-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 0.3rem;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--ink);
+      background: var(--paper);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(1.35rem, 3vw, 2.35rem);
+      align-items: start;
+    }
+
+    .calc-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.2rem;
+      min-width: 0;
+    }
+
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: clamp(1.2rem, 2.4vw, 1.65rem);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .input-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 0.72rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .input-card-head h3 {
+      font-size: 1.32rem;
+      line-height: 1.15;
+    }
+
+    .input-card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem 1rem;
+    }
+
+    .field-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.32rem;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    .field input[type="number"],
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      min-width: 0;
+      min-height: 46px;
+      padding: 0.58rem 0.78rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1.3;
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      min-height: 32px;
+      accent-color: var(--pine);
+      cursor: pointer;
+    }
+
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 118px;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0.1rem 0 0;
+      accent-color: var(--pine);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .checkbox-row strong {
+      display: block;
+      font-size: 0.87rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .checkbox-row small {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+      margin-top: 0.12rem;
+    }
+
+    .tier-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-chip {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .mini-chip:hover {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .mini-chip[aria-pressed="true"] {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: var(--card);
+    }
+
+    .results-panel {
+      background: var(--ink-deep);
+      color: #f6f1e7;
+      border-radius: 24px;
+      padding: clamp(1.3rem, 2.7vw, 1.85rem);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+      min-width: 0;
+      position: sticky;
+      top: 1.25rem;
+    }
+
+    .results-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(155, 224, 181, 0.16);
+      border: 1px solid rgba(155, 224, 181, 0.45);
+      color: var(--mint);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-badge.warn {
+      background: rgba(228, 184, 108, 0.18);
+      border-color: rgba(228, 184, 108, 0.6);
+      color: #f7d99c;
+    }
+
+    .results-panel h3 {
+      color: #ffffff;
+      font-size: 1.5rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .kpi-box {
+      background: rgba(246, 241, 231, 0.07);
+      border: 1px solid rgba(246, 241, 231, 0.2);
+      border-radius: 16px;
+      padding: 0.92rem 1rem;
+      min-width: 0;
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #d8d0c1;
+    }
+
+    .kpi-value {
+      display: block;
+      margin-top: 0.28rem;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.08;
+      font-variant-numeric: tabular-nums lining-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-value.mint {
+      color: var(--mint);
+    }
+
+    .kpi-value.ochre {
+      color: #f7cf86;
+    }
+
+    .kpi-sub {
+      display: block;
+      margin-top: 0.28rem;
+      font-size: 0.79rem;
+      color: #d8d0c1;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .math-box {
+      background: #101916;
+      border: 1px solid rgba(246, 241, 231, 0.24);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .math-box h4 {
+      color: var(--mint);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.15rem;
+    }
+
+    .math-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      color: #f2ece0;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .math-line span:first-child {
+      color: #d1c9ba;
+    }
+
+    .math-line strong {
+      color: #ffffff;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .alert-box {
+      padding: 0.78rem 0.92rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    .alert-box.warn {
+      background: rgba(228, 184, 108, 0.15);
+      border: 1px solid rgba(228, 184, 108, 0.55);
+      color: #fae3b2;
+    }
+
+    .alert-box.error {
+      background: #f5e5dc;
+      border: 1.5px solid #9e381d;
+      color: #5e1d0d;
+    }
+
+    .alert-box[hidden] {
+      display: none;
+    }
+
+    .results-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+
+    .results-actions-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .live-status {
+      min-height: 1.3em;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--mint);
+    }
+
+    .panel-note {
+      font-size: 0.8rem;
+      color: #d8d0c1;
+      line-height: 1.45;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(246, 241, 231, 0.2);
+    }
+
+    .phase-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .phase-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .phase-card.warmup {
+      border-top: 5px solid var(--ochre);
+    }
+
+    .phase-card.transition {
+      border-top: 5px solid var(--clay);
+    }
+
+    .phase-card.steady {
+      border-top: 5px solid var(--pine);
+    }
+
+    .phase-tag {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    .phase-card h3 {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      margin-top: 0.35rem;
+    }
+
+    .phase-card p {
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      line-height: 1.46;
+      color: var(--body);
+    }
+
+    .warmup-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+    }
+
+    .card h3 {
+      font-size: 1.42rem;
+    }
+
+    .card-lead {
+      margin-top: 0.45rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .ramp-chart {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 0.38rem;
+      align-items: end;
+      min-height: 190px;
+      padding: 0.9rem 0.6rem 0.6rem;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      list-style: none;
+    }
+
+    .ramp-col {
+      display: grid;
+      grid-template-rows: auto 132px auto;
+      gap: 0.32rem;
+      justify-items: center;
+      align-items: end;
+      min-width: 0;
+    }
+
+    .ramp-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums lining-nums;
+      line-height: 1;
+    }
+
+    .ramp-track {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .ramp-bar {
+      width: 100%;
+      max-width: 34px;
+      min-height: 8px;
+      border-radius: 7px 7px 3px 3px;
+      background: var(--pine);
+      transition: height 180ms ease;
+    }
+
+    .ramp-bar.phase-start {
+      background: #b87c24;
+    }
+
+    .ramp-bar.phase-mid {
+      background: #9e381d;
+    }
+
+    .ramp-bar.phase-peak {
+      background: #1b5c43;
+    }
+
+    .ramp-day {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .ramp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin-top: 0.9rem;
+      font-size: 0.82rem;
+      color: var(--body);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      flex: none;
+    }
+
+    details.table-toggle {
+      margin-top: 1rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 0.85rem;
+    }
+
+    details.table-toggle summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details.table-toggle summary:hover {
+      border-color: var(--ink);
+      background: var(--sand);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 0.85rem;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 0.66rem 0.82rem;
+      text-align: left;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--sand);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.data-table .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    table.data-table tr.total-row td {
+      background: var(--pine-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    table.data-table tr.base-row td {
+      background: var(--pine-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .gate-card {
+      background: var(--card);
+      border: 1.5px solid var(--pine);
+      border-radius: 22px;
+      padding: 1.35rem 1.45rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .gate-card h3 {
+      font-size: 1.3rem;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--sand);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pine);
+      transition: width 180ms ease;
+    }
+
+    .milestone-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.58rem;
+      font-size: 0.86rem;
+    }
+
+    .milestone-list li {
+      padding: 0.58rem 0.72rem;
+      border-radius: 10px;
+      background: var(--paper);
+      border-left: 3.5px solid var(--pine);
+      color: var(--body);
+      line-height: 1.4;
+    }
+
+    .milestone-list strong {
+      color: var(--ink);
+    }
+
+    .econ-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .bar-compare {
+      margin-top: 1.1rem;
+      display: grid;
+      gap: 0.72rem;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 0.28rem;
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .bar-row-head strong {
+      color: var(--ink);
+    }
+
+    .bar-bg {
+      height: 12px;
+      border-radius: 999px;
+      background: var(--sand);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--pine);
+      transition: width 180ms ease;
+    }
+
+    .bar-fill.clay {
+      background: var(--clay);
+    }
+
+    .bar-fill.ochre {
+      background: #b87c24;
+    }
+
+    .bar-fill.ink {
+      background: var(--ink);
+    }
+
+    .sensitivity-card {
+      margin-top: 1.35rem;
+    }
+
+    .disclaimer-strip {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--clay-soft);
+      border-left: 4px solid var(--clay);
+      font-size: 0.85rem;
+      color: #4d1b0d;
+      line-height: 1.48;
+    }
+
+    .checklist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+      margin-bottom: 1.35rem;
+      padding: 1rem 1.25rem;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+    }
+
+    .readiness-summary {
+      display: grid;
+      gap: 0.45rem;
+      min-width: min(100%, 300px);
+      flex: 1 1 300px;
+    }
+
+    .readiness-summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 0.9rem;
+    }
+
+    .readiness-score {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .readiness-badge {
+      display: inline-block;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: var(--pine-soft);
+      color: var(--pine);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .readiness-badge.pending {
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    .check-group-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 1rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .check-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--rule);
+      background: var(--paper);
+      cursor: pointer;
+      min-height: 54px;
+    }
+
+    .check-item label:hover {
+      border-color: var(--ink);
+    }
+
+    .check-item input[type="checkbox"]:checked + span strong {
+      color: var(--pine);
+    }
+
+    .check-item label:has(input:checked) {
+      border-color: var(--pine);
+      background: var(--pine-soft);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 0.14rem;
+      accent-color: var(--pine);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .check-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .check-item small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--body);
+      line-height: 1.4;
+      margin-top: 0.16rem;
+    }
+
+    .core-tag {
+      display: inline-block;
+      margin-left: 0.35rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--clay-soft);
+      color: var(--clay);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .dns-preview-box {
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      border-radius: 14px;
+      background: var(--ink-deep);
+      color: #f6f1e7;
+    }
+
+    .dns-preview-box h4 {
+      color: var(--mint);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.55rem;
+    }
+
+    .dns-rows {
+      display: grid;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+
+    .dns-row {
+      padding: 0.42rem 0.55rem;
+      border-radius: 8px;
+      background: rgba(246, 241, 231, 0.07);
+    }
+
+    .dns-type {
+      color: #f7cf86;
+      font-weight: 700;
+    }
+
+    .brief-section {
+      background: var(--ink-deep);
+      color: #f6f1e7;
+      border-top: 1px solid #2b3a34;
+    }
+
+    .brief-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+
+    .brief-section h2 {
+      color: #ffffff;
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      margin-top: 0.55rem;
+    }
+
+    .brief-copy {
+      margin-top: 0.95rem;
+      font-size: 0.98rem;
+      color: #e4ddd0;
+      line-height: 1.58;
+    }
+
+    .tier-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 1.25rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.89rem;
+      color: #efe9dd;
+    }
+
+    .tier-list li {
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(246, 241, 231, 0.07);
+      border: 1px solid rgba(246, 241, 231, 0.18);
+    }
+
+    .tier-list strong {
+      color: var(--mint);
+    }
+
+    .brief-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.68rem;
+      margin-top: 1.45rem;
+    }
+
+    .brief-preview {
+      width: 100%;
+      min-height: 410px;
+      padding: 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(246, 241, 231, 0.42);
+      background: #0e1613;
+      color: #f7f3eb;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.52;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      resize: vertical;
+    }
+
+    .brief-safe-note {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: #d8d0c1;
+      line-height: 1.46;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 1.9rem 2.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.3rem;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .noscript-banner {
+      margin-bottom: 1.25rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      border: 1.5px solid var(--clay);
+      background: var(--clay-soft);
+      color: #5e1d0d;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1080px) {
+      .results-panel {
+        position: static;
+      }
+
+      .hero-grid,
+      .section-head,
+      .calc-grid,
+      .warmup-layout,
+      .econ-grid,
+      .checklist-grid,
+      .brief-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .compliance-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .phase-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(var(--max), calc(100% - 1.5rem));
+      }
+
+      .site-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.1rem;
+      }
+
+      .site-nav a {
+        font-size: 0.84rem;
+        padding-inline: 0.48rem;
+      }
+
+      .hero-facts,
+      .compliance-bar,
+      .field-grid-2,
+      .field-grid-3,
+      .kpi-grid,
+      .results-actions-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .range-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ramp-chart {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        row-gap: 0.8rem;
+      }
+
+      .hero-actions .btn,
+      .brief-cta-group .btn,
+      .toolbar-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#main-content">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#192420"/>
+          <path d="M9 26V16a9 9 0 0 1 18 0v10" stroke="#f6f1e7" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13.5 26v-5.5h9V26" stroke="#9be0b5" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="18" cy="12.5" r="2.1" fill="#e58d63"/>
+        </svg>
+        <span>
+          <span class="brand-title">Daniel Vazquez</span>
+          <span class="brand-sub">US and UK B2B Email Infrastructure</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#warmup">Warmup</a>
+        <a href="#economics">Costs and ROI</a>
+        <a href="#checklist">Checklist</a>
+        <a class="nav-cta" href="#brief">Setup Brief</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">US and UK corporate B2B only</p>
+            <h1 id="hero-title">Plan your cold email capacity before you launch.</h1>
+            <p class="hero-lead">Model conservative sending ceilings, a 14 day warmup window, realistic itemized infrastructure costs, illustrative margin ROI, and break even requirements. Complete the DNS and lawful review checklist, then download a local setup brief to review on Contra.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#calculator">Open calculator</a>
+              <button class="btn btn-secondary" type="button" id="hero-download-btn">Download setup brief (.txt)</button>
+              <a class="btn btn-pine" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+                Message on Contra<span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <dl class="hero-facts">
+              <div class="hero-fact">
+                <dt>Geography</dt>
+                <dd>US and UK corporate B2B only</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Setup band</dt>
+                <dd>$299 to $600 one-time</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Optional ongoing</dt>
+                <dd>$600/mo + $300/held meeting</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-plate">
+            <svg viewBox="0 0 560 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Editorial diagram of client owned cold email infrastructure: secondary domains with SPF DKIM DMARC, a 14 day warmup ramp before full month volume, and reply routing with global opt out suppression">
+              <rect width="560" height="432" fill="#efe6d5"/>
+              <g stroke="#d7cab4" stroke-width="1">
+                <line x1="0" y1="86" x2="560" y2="86"/>
+                <line x1="0" y1="172" x2="560" y2="172"/>
+                <line x1="0" y1="258" x2="560" y2="258"/>
+                <line x1="0" y1="344" x2="560" y2="344"/>
+                <line x1="112" y1="0" x2="112" y2="432"/>
+                <line x1="224" y1="0" x2="224" y2="432"/>
+                <line x1="336" y1="0" x2="336" y2="432"/>
+                <line x1="448" y1="0" x2="448" y2="432"/>
+              </g>
+              <circle cx="442" cy="116" r="94" fill="#e5c894" opacity="0.56"/>
+              <path d="M40 374a170 170 0 0 1 258-140v140Z" fill="#d3e3d8"/>
+              <rect x="38" y="34" width="174" height="24" rx="12" fill="#192420"/>
+              <text x="125" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#9be0b5" text-anchor="middle">CLIENT OWNED INFRA</text>
+
+              <g transform="translate(38, 78)">
+                <rect width="244" height="148" rx="16" fill="#fffdf8" stroke="#192420" stroke-width="2"/>
+                <rect x="16" y="16" width="84" height="22" rx="11" fill="#e2eee7"/>
+                <text x="58" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#1b5c43" text-anchor="middle">DNS AUTH</text>
+                <text x="112" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#192420">Per domain</text>
+                <line x1="16" y1="48" x2="228" y2="48" stroke="#d3c8b4" stroke-width="1.5"/>
+                <g font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">
+                  <rect x="16" y="60" width="98" height="30" rx="8" fill="#f6f1e7" stroke="#1b5c43" stroke-width="1.4"/>
+                  <text x="65" y="79" fill="#1b5c43" text-anchor="middle">SPF TXT</text>
+                  <rect x="130" y="60" width="98" height="30" rx="8" fill="#f6f1e7" stroke="#1b5c43" stroke-width="1.4"/>
+                  <text x="179" y="79" fill="#1b5c43" text-anchor="middle">DKIM 2048</text>
+                  <rect x="16" y="100" width="98" height="30" rx="8" fill="#f6f1e7" stroke="#9e381d" stroke-width="1.4"/>
+                  <text x="65" y="119" fill="#9e381d" text-anchor="middle">DMARC</text>
+                  <rect x="130" y="100" width="98" height="30" rx="8" fill="#f6f1e7" stroke="#192420" stroke-width="1.4"/>
+                  <text x="179" y="119" fill="#192420" text-anchor="middle">TRACKING</text>
+                </g>
+              </g>
+
+              <g transform="translate(302, 86)">
+                <rect width="220" height="176" rx="16" fill="#192420"/>
+                <rect x="16" y="16" width="102" height="22" rx="11" fill="#e4b86c"/>
+                <text x="67" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#192420" text-anchor="middle">DAYS 1 TO 14</text>
+                <text x="16" y="59" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#f6f1e7">Warmup before cold sends</text>
+                <g transform="translate(18, 76)">
+                  <rect x="0" y="54" width="14" height="18" rx="3" fill="#e4b86c"/>
+                  <rect x="20" y="47" width="14" height="25" rx="3" fill="#e4b86c"/>
+                  <rect x="40" y="39" width="14" height="33" rx="3" fill="#e58d63"/>
+                  <rect x="60" y="32" width="14" height="40" rx="3" fill="#e58d63"/>
+                  <rect x="80" y="25" width="14" height="47" rx="3" fill="#e58d63"/>
+                  <rect x="100" y="18" width="14" height="54" rx="3" fill="#9be0b5"/>
+                  <rect x="120" y="11" width="14" height="61" rx="3" fill="#9be0b5"/>
+                  <rect x="140" y="5" width="14" height="67" rx="3" fill="#9be0b5"/>
+                  <rect x="160" y="0" width="22" height="72" rx="4" fill="#f6f1e7"/>
+                </g>
+                <text x="16" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d8d0c1">0 cold sends in warmup · Cap starts Day 15+</text>
+              </g>
+
+              <g transform="translate(76, 260)">
+                <rect width="414" height="128" rx="16" fill="#fffdf8" stroke="#1b5c43" stroke-width="2"/>
+                <rect x="18" y="16" width="124" height="22" rx="11" fill="#f5e5dc"/>
+                <text x="80" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#9e381d" text-anchor="middle">COMPLIANCE GATE</text>
+                <text x="158" y="31" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#192420">No EU or Spain bulk mail</text>
+                <rect x="18" y="52" width="118" height="56" rx="11" fill="#e2eee7"/>
+                <text x="77" y="75" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1b5c43" text-anchor="middle">US and UK</text>
+                <text x="77" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#192420" text-anchor="middle">Corporate B2B</text>
+                <path d="M138 80h18" stroke="#192420" stroke-width="2" stroke-linecap="round"/>
+                <rect x="158" y="52" width="118" height="56" rx="11" fill="#f6f1e7" stroke="#7d725f"/>
+                <text x="217" y="75" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#192420" text-anchor="middle">Opt Out Sync</text>
+                <text x="217" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#4b5952" text-anchor="middle">Global suppression</text>
+                <path d="M278 80h18" stroke="#192420" stroke-width="2" stroke-linecap="round"/>
+                <rect x="298" y="52" width="98" height="56" rx="11" fill="#192420"/>
+                <text x="347" y="75" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#9be0b5" text-anchor="middle">Brief .txt</text>
+                <text x="347" y="92" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#f6f1e7" text-anchor="middle">Ready for review</text>
+              </g>
+            </svg>
+            <figcaption class="hero-caption">
+              <strong>Operational planning tool</strong>
+              <span>Zero external scripts, zero tracking, zero live sends.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <h2 class="sr-only">Scope and compliance boundaries</h2>
+        <div class="compliance-bar">
+          <div class="compliance-pill">
+            <h3>US and UK corporate B2B only</h3>
+            <p>Built around CAN-SPAM, UK PECR (corporate subscribers), and UK GDPR lawful review templates. Not formal legal advice.</p>
+          </div>
+          <div class="compliance-pill boundary">
+            <h3>No EU or Spain bulk mail</h3>
+            <p>EU and Spain bulk outreach, consumer lists, scraped databases, and purchased contacts are strictly excluded.</p>
+          </div>
+          <div class="compliance-pill">
+            <h3>Real opt out suppression</h3>
+            <p>Global unsubscribe lists and stop reply routing configured inside your sending platform and CRM or sheet.</p>
+          </div>
+          <div class="compliance-pill boundary">
+            <h3>Client owned, no guarantees</h3>
+            <p>Your domains, inboxes, DNS, and n8n workspace. No guarantees on inbox placement, replies, meetings, or revenue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="calculator" aria-labelledby="calc-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Interactive capacity and cost model</p>
+            <h2 id="calc-title">Edit volume, limits, costs, and assumptions.</h2>
+          </div>
+          <p>Every figure updates live in your browser using conservative daily caps per inbox. Adjust any line item to match your actual domain registrar, mailbox provider, sending tool, and deal economics.</p>
+        </div>
+
+        <noscript>
+          <p class="noscript-banner">JavaScript is disabled, so live calculation and local file export are paused. You can review the compliance boundaries here or contact Daniel directly at <a href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">contra.com/daniel_vazquez_oqpny466/work</a>.</p>
+        </noscript>
+
+        <div class="preset-row" role="group" aria-label="Quick volume presets">
+          <span class="preset-label">Presets:</span>
+          <button class="preset-btn" type="button" data-preset="starter" aria-pressed="false">Starter (2,000/mo)</button>
+          <button class="preset-btn" type="button" data-preset="standard" aria-pressed="false">Standard (3,000/mo)</button>
+          <button class="preset-btn" type="button" data-preset="growth" aria-pressed="true">Growth (6,000/mo)</button>
+          <button class="preset-btn" type="button" data-preset="scale" aria-pressed="false">Scale (10,000/mo)</button>
+        </div>
+
+        <div class="calc-grid">
+          <form class="calc-form" id="calc-form" novalidate>
+            <div class="input-card">
+              <div class="input-card-head">
+                <h3>1. Volume and conservative caps</h3>
+                <span class="input-card-tag">Ceiling math</span>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-platform">Preferred sending platform</label>
+                  <select id="in-platform">
+                    <option value="Instantly">Instantly</option>
+                    <option value="Smartlead">Smartlead</option>
+                    <option value="Undecided">Undecided (review together)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="in-domain-label">Sample domain label (optional)</label>
+                  <input id="in-domain-label" type="text" maxlength="80" autocomplete="off" placeholder="mail.yourcompany.com">
+                  <span class="field-hint">Local preview only. Never queried online.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="in-monthly-emails">Steady state monthly cold emails</label>
+                <div class="range-pair">
+                  <input id="range-monthly-emails" type="range" min="500" max="30000" step="250" value="6000" aria-label="Slider for monthly cold emails">
+                  <input id="in-monthly-emails" type="number" min="100" max="100000" step="100" value="6000">
+                </div>
+                <span class="field-hint">Post warmup full month target across all connected secondary inboxes.</span>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-target-meetings">Target held qualified meetings / mo</label>
+                  <input id="in-target-meetings" type="number" min="1" max="200" step="1" value="6">
+                  <span class="field-hint">Attended calls matching written ICP criteria.</span>
+                </div>
+                <div class="field">
+                  <label for="in-daily-cap">Conservative daily cap / inbox</label>
+                  <input id="in-daily-cap" type="number" min="5" max="40" step="1" value="25">
+                  <span class="field-hint">Cold sends only, excluding warmup traffic.</span>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-sending-days">Sending business days / month</label>
+                  <input id="in-sending-days" type="number" min="1" max="26" step="1" value="20">
+                  <span class="field-hint">Typically 20 weekday sending days.</span>
+                </div>
+                <div class="field">
+                  <label for="in-boxes-per-domain">Inboxes per secondary domain</label>
+                  <input id="in-boxes-per-domain" type="number" min="1" max="5" step="1" value="3">
+                  <span class="field-hint">Conservative practice: 2 to 3 inboxes/domain.</span>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input id="in-fill-domains" type="checkbox">
+                <span>
+                  <strong>Provision full domains (fill spare inbox slots)</strong>
+                  <small>When enabled, monthly mailbox cost reflects every slot across required secondary domains instead of only minimum inboxes needed.</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="input-card">
+              <div class="input-card-head">
+                <h3>2. Realistic itemized costs (USD)</h3>
+                <button class="btn btn-secondary btn-sm" type="button" id="reset-costs-btn">Reset offer defaults</button>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-domain-annual">Secondary domain ($ / year)</label>
+                  <input id="in-domain-annual" type="number" min="0" max="200" step="1" value="12">
+                  <span class="field-hint">Annual registrar cost, amortized monthly.</span>
+                </div>
+                <div class="field">
+                  <label for="in-mailbox-monthly">Mailbox ($ / inbox / month)</label>
+                  <input id="in-mailbox-monthly" type="number" min="0" max="30" step="0.5" value="7">
+                  <span class="field-hint">Google Workspace or Microsoft 365 seat.</span>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-software-monthly">Sending software ($ / month)</label>
+                  <input id="in-software-monthly" type="number" min="0" max="1000" step="1" value="97">
+                  <span class="field-hint">Instantly or Smartlead plan (editable).</span>
+                </div>
+                <div class="field">
+                  <label for="in-routing-monthly">Reply routing / n8n ($ / month)</label>
+                  <input id="in-routing-monthly" type="number" min="0" max="500" step="1" value="0">
+                  <span class="field-hint">$0 self hosted, or add cloud hosting fee.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="in-setup-fee">One-time technical setup fee ($299 to $600)</label>
+                <div class="range-pair">
+                  <input id="range-setup-fee" type="range" min="299" max="600" step="1" value="599" aria-label="Slider for one-time setup fee">
+                  <input id="in-setup-fee" type="number" min="299" max="600" step="1" value="599">
+                </div>
+                <div class="tier-chip-row" role="group" aria-label="Setup fee quick picks">
+                  <button class="mini-chip" type="button" data-setup="299" aria-pressed="false">$299 Standard (2 dom / 6 box)</button>
+                  <button class="mini-chip" type="button" data-setup="450" aria-pressed="false">$450 Mid</button>
+                  <button class="mini-chip" type="button" data-setup="599" aria-pressed="true">$599 Full (5 dom / 15 box)</button>
+                  <button class="mini-chip" type="button" data-setup="600" aria-pressed="false">$600 Cap</button>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="in-retainer-monthly">Ongoing monthly retainer ($)</label>
+                  <input id="in-retainer-monthly" type="number" min="0" max="10000" step="25" value="600">
+                  <span class="field-hint">Default $600/mo health and routing oversight.</span>
+                </div>
+                <div class="field">
+                  <label for="in-meeting-fee">Fee per held qualified meeting ($)</label>
+                  <input id="in-meeting-fee" type="number" min="0" max="5000" step="25" value="300">
+                  <span class="field-hint">Default $300 only for verified attended calls.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="input-card">
+              <div class="input-card-head">
+                <h3>3. Conversion and margin assumptions</h3>
+                <span class="input-card-tag">Illustrative only</span>
+              </div>
+
+              <div class="field-grid-3">
+                <div class="field">
+                  <label for="in-deal-value">Avg deal value ($)</label>
+                  <input id="in-deal-value" type="number" min="100" max="500000" step="100" value="4500">
+                </div>
+                <div class="field">
+                  <label for="in-gross-margin">Gross margin (%)</label>
+                  <input id="in-gross-margin" type="number" min="1" max="100" step="1" value="70">
+                </div>
+                <div class="field">
+                  <label for="in-close-rate">Close rate (%)</label>
+                  <input id="in-close-rate" type="number" min="0.5" max="100" step="0.5" value="20">
+                </div>
+              </div>
+              <span class="field-hint">Close rate applies to held qualified meetings. These are your planning inputs, never promised results.</span>
+            </div>
+          </form>
+
+          <aside class="results-panel dark-surface" aria-labelledby="results-title">
+            <div class="results-top">
+              <span class="status-badge" id="results-tier-badge">Full Suite band ($599)</span>
+              <span class="nums" id="results-rate-badge" style="font-size:0.8rem;color:#d8d0c1;">0.10% email to meeting</span>
+            </div>
+            <h3 id="results-title">Live capacity and margin snapshot</h3>
+
+            <div class="alert-box warn" id="capacity-warning" role="alert" hidden></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <span class="kpi-label">Infrastructure needed</span>
+                <span class="kpi-value" id="kpi-inboxes">12 boxes</span>
+                <span class="kpi-sub" id="kpi-domains">4 secondary domains (100% utilized)</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Steady state cost / mo</span>
+                <span class="kpi-value" id="kpi-monthly-cost">$2,585</span>
+                <span class="kpi-sub" id="kpi-cost-per-meeting">$431 / held meeting</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Est. net margin / mo</span>
+                <span class="kpi-value mint" id="kpi-net-margin">+$1,195</span>
+                <span class="kpi-sub" id="kpi-roi">46.2% gross margin ROI</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Break even meetings</span>
+                <span class="kpi-value ochre" id="kpi-breakeven">3 / mo</span>
+                <span class="kpi-sub" id="kpi-breakeven-sub">Exact: 2.38 held meetings/mo</span>
+              </div>
+            </div>
+
+            <div class="math-box" aria-label="Capacity ceiling calculation breakdown">
+              <h4>Ceiling math breakdown</h4>
+              <div class="math-line">
+                <span>Max per inbox / month</span>
+                <strong id="math-per-inbox">25 × 20 = 500 emails</strong>
+              </div>
+              <div class="math-line">
+                <span>Minimum inboxes needed</span>
+                <strong id="math-min-boxes">ceil(6,000 / 500) = 12</strong>
+              </div>
+              <div class="math-line">
+                <span>Secondary domains needed</span>
+                <strong id="math-domains">ceil(12 / 3) = 4</strong>
+              </div>
+              <div class="math-line">
+                <span>Monthly ceiling (billed boxes)</span>
+                <strong id="math-ceiling">6,000 emails (0 spare)</strong>
+              </div>
+              <div class="math-line">
+                <span>Day 1 launch outlay (no meetings)</span>
+                <strong id="math-day1">$828 (+$600 if retainer M1)</strong>
+              </div>
+            </div>
+
+            <div class="results-actions">
+              <button class="btn btn-mint" type="button" id="results-download-btn">Download setup brief (.txt)</button>
+              <div class="results-actions-row">
+                <button class="btn btn-ghost-dark" type="button" id="results-copy-btn">Copy brief</button>
+                <a class="btn btn-ghost-dark" href="#brief">Inspect brief</a>
+              </div>
+            </div>
+
+            <p class="live-status" id="results-status" role="status" aria-live="polite"></p>
+
+            <p class="panel-note">A held qualified meeting means an agreed US or UK corporate B2B prospect matching written ICP criteria who attends the booked call. All numbers are illustrative planning math with zero performance guarantees.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="warmup" aria-labelledby="warmup-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Day 1 through Day 14 before full month</p>
+            <h2 id="warmup-title">Warm up authentication first, then launch steady state.</h2>
+          </div>
+          <p>Zero cold prospect emails are sent during Days 1 to 14. Setup tiers configure DNS, warmup schedules, reply routing, suppression, and internal authentication tests only. You decide when to launch after legal review.</p>
+        </div>
+
+        <div class="phase-strip">
+          <div class="phase-card warmup">
+            <span class="phase-tag">Phase 1 · Days 1 to 14</span>
+            <h3>Warmup only (0 cold sends)</h3>
+            <p id="phase1-copy">Gradual automated warmup across 12 inboxes on 4 secondary domains, paired with DNS checks and internal routing tests.</p>
+          </div>
+          <div class="phase-card transition">
+            <span class="phase-tag">Phase 2 · Day 15 onward</span>
+            <h3>Controlled launch ramp</h3>
+            <p>After your legal review and checklist pass, start cold sending conservatively and scale toward your daily cap while monitoring bounces.</p>
+          </div>
+          <div class="phase-card steady">
+            <span class="phase-tag">Phase 3 · First full month</span>
+            <h3>Steady state monthly cap</h3>
+            <p id="phase3-copy">Target 6,000 cold emails across 20 sending days at up to 25 cold emails per inbox per day. Warmup remains low in the background.</p>
+          </div>
+        </div>
+
+        <div class="warmup-layout">
+          <div class="card">
+            <h3>14 day warmup ramp per inbox</h3>
+            <p class="card-lead" id="warmup-subtitle">Scaled to your conservative cap of 25 emails/inbox/day. Total warmup traffic across 12 inboxes rises gently from 36 to 300 emails/day by Day 14 while cold prospect sends remain 0.</p>
+
+            <ol class="ramp-chart" id="ramp-chart" aria-label="Warmup emails per inbox from Day 1 to Day 14"></ol>
+
+            <div class="ramp-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:#b87c24"></span>Days 1 to 3: Verify DNS and start</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#9e381d"></span>Days 4 to 9: Mid ramp and checks</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#1b5c43"></span>Days 10 to 14: Peak and review gate</span>
+            </div>
+
+            <details class="table-toggle">
+              <summary>Show exact Day 1 to Day 14 table</summary>
+              <div class="table-scroll" tabindex="0">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Day</th>
+                      <th scope="col" class="num">Warmup / box</th>
+                      <th scope="col" class="num">Total warmup</th>
+                      <th scope="col" class="num">Cold sends</th>
+                      <th scope="col">Operational focus</th>
+                    </tr>
+                  </thead>
+                  <tbody id="warmup-table-body"></tbody>
+                </table>
+              </div>
+            </details>
+          </div>
+
+          <aside class="gate-card" aria-labelledby="gate-title">
+            <h3 id="gate-title">Day 14 launch gate</h3>
+            <p class="card-lead" style="margin-top:0">Synced directly with your interactive checklist below.</p>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.35rem;">
+                <strong class="nums" id="gate-score-text" style="color:var(--ink)">0 / 12 checks complete</strong>
+                <span class="nums" id="gate-dns-text" style="font-size:0.82rem;color:var(--clay);font-weight:700;">Core DNS: 0 / 4</span>
+              </div>
+              <div class="meter-track" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="gate-meter">
+                <div class="meter-fill" id="gate-meter-fill"></div>
+              </div>
+            </div>
+            <ul class="milestone-list">
+              <li><strong>Days 1 to 3:</strong> Confirm SPF, DKIM, DMARC, custom tracking CNAME, and MX records.</li>
+              <li><strong>Day 7:</strong> Check warmup placement, sender reputation, and bounce thresholds.</li>
+              <li><strong>Day 10:</strong> Test reply classification and global unsubscribe suppression using internal inboxes only.</li>
+              <li><strong>Day 14:</strong> Complete baseline blacklist check and client legal sign off for US and UK B2B only.</li>
+            </ul>
+            <a class="btn btn-secondary btn-sm" href="#checklist">Complete checklist</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="economics" aria-labelledby="econ-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transparent unit economics</p>
+            <h2 id="econ-title">Itemized costs, conversion ROI, and break even.</h2>
+          </div>
+          <p>Fixed monthly costs and variable per meeting fees are separated explicitly so break even reflects the real cost of every additional held qualified meeting.</p>
+        </div>
+
+        <div class="econ-grid">
+          <div class="card">
+            <h3>Itemized cost breakdown</h3>
+            <p class="card-lead">Annual domain fees are shown as both Day 1 cash and monthly amortized cost (annual divided by 12).</p>
+            <div class="table-scroll" tabindex="0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Line item</th>
+                    <th scope="col">Cadence</th>
+                    <th scope="col" class="num">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="cost-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Conversion, margin ROI, and break even</h3>
+            <p class="card-lead" id="roi-lead">Illustrative steady state month assuming 6 held qualified meetings, 20% close rate, $4,500 deal value, and 70% gross margin.</p>
+
+            <div class="table-scroll" tabindex="0">
+              <table class="data-table">
+                <tbody id="roi-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="bar-compare" aria-label="Visual comparison of revenue, gross profit, and cost">
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span>Estimated monthly revenue</span>
+                  <strong id="bar-rev-val">$5,400</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill ink" id="bar-rev-fill" style="width:100%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span>Gross profit (margin contribution)</span>
+                  <strong id="bar-gp-val">$3,780</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" id="bar-gp-fill" style="width:70%"></div></div>
+              </div>
+              <div class="bar-row">
+                <div class="bar-row-head">
+                  <span>Total steady state cost</span>
+                  <strong id="bar-cost-val">$2,585</strong>
+                </div>
+                <div class="bar-bg"><div class="bar-fill clay" id="bar-cost-fill" style="width:48%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card sensitivity-card">
+          <h3>Sensitivity across three meeting outcomes</h3>
+          <p class="card-lead">Same email volume and fixed infrastructure, showing how variable per meeting fees shift total cost and net margin if actual held meetings are 50%, 100%, or 150% of target.</p>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Scenario</th>
+                  <th scope="col" class="num">Emails</th>
+                  <th scope="col" class="num">Held meetings</th>
+                  <th scope="col" class="num">Variable fees</th>
+                  <th scope="col" class="num">Total cost / mo</th>
+                  <th scope="col" class="num">Gross profit</th>
+                  <th scope="col" class="num">Net margin</th>
+                  <th scope="col" class="num">Margin ROI</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivity-table-body"></tbody>
+            </table>
+          </div>
+          <p class="disclaimer-strip"><strong>No performance guarantees:</strong> Deliverability, reply rates, held meetings, close rates, and revenue depend on domain history, mailbox provider rules, offer fit, copy quality, and audience relevance. These figures are planning math only, never promises or forecasts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Operational readiness checklist</p>
+            <h2 id="checklist-title">Verify DNS records and US or UK compliance items.</h2>
+          </div>
+          <p>Check off each item as you prepare your client owned workspace. Progress flows straight into your Day 14 launch gate and downloaded setup brief. No live DNS or network requests are made.</p>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="readiness-summary">
+            <div class="readiness-summary-top">
+              <span class="readiness-score" id="checklist-score">0 / 12 complete</span>
+              <span class="readiness-badge pending" id="checklist-status-badge">Not started</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-label="Overall DNS and compliance readiness" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="checklist-meter">
+              <div class="meter-fill" id="checklist-meter-fill"></div>
+            </div>
+          </div>
+          <div class="toolbar-actions">
+            <button class="btn btn-secondary btn-sm" type="button" id="mark-dns-btn">Check core DNS (4)</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="reset-checklist-btn">Reset checklist</button>
+          </div>
+        </div>
+
+        <div class="checklist-grid">
+          <div class="card">
+            <h3>Core DNS and domain hygiene</h3>
+            <p class="card-lead">All 4 core records are configured per client owned secondary domain before warmup starts.</p>
+            <ul class="check-group-list" id="dns-checklist">
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="spf" data-core="true">
+                  <span>
+                    <strong>SPF record (TXT) <span class="core-tag">Core</span></strong>
+                    <small>Single TXT record authorizing only approved sender includes, staying under the 10 DNS lookup limit.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="dkim" data-core="true">
+                  <span>
+                    <strong>DKIM record (TXT or CNAME) <span class="core-tag">Core</span></strong>
+                    <small>2048 bit signing key published per sending domain with selector verified in provider settings.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="dmarc" data-core="true">
+                  <span>
+                    <strong>DMARC record (TXT at _dmarc) <span class="core-tag">Core</span></strong>
+                    <small>Start at <code>p=none</code> with a monitored <code>rua=</code> mailbox aligned to the From domain; tighten after review.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="tracking" data-core="true">
+                  <span>
+                    <strong>Custom tracking domain (CNAME) <span class="core-tag">Core</span></strong>
+                    <small>Brand matched subdomain pointing to your sending platform with valid SSL, or click tracking disabled for plain text.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="mx">
+                  <span>
+                    <strong>MX and forwarding hygiene</strong>
+                    <small>Valid MX records receive replies cleanly; secondary domain root redirects politely to main company website.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="blacklist">
+                  <span>
+                    <strong>Domain history and baseline blacklist check</strong>
+                    <small>Verify secondary domains are clean before warmup and recheck before Day 15 cold launch.</small>
+                  </span>
+                </label>
+              </li>
+            </ul>
+
+            <div class="dns-preview-box dark-surface" aria-label="Illustrative DNS record hostnames">
+              <h4 id="dns-preview-title">Sample record hosts for mail.yourcompany.com</h4>
+              <div class="dns-rows" id="dns-preview-rows"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Compliance and client owned controls</h3>
+            <p class="card-lead">Operational checklist for US and UK corporate B2B review. Always confirm legal decisions with qualified counsel.</p>
+            <ul class="check-group-list" id="compliance-checklist">
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="client_owned">
+                  <span>
+                    <strong>Client owned infrastructure and delegated access</strong>
+                    <small>Your domains, inboxes, DNS, sending account, and n8n workspace. Delegated invites only; never send passwords in chat.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="us_uk_only">
+                  <span>
+                    <strong>US and UK corporate B2B scope confirmed</strong>
+                    <small>Explicit rule excluding consumer lists, scraped contacts, and all EU or Spain bulk mail from sending sequences.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="can_spam">
+                  <span>
+                    <strong>CAN-SPAM operational checklist</strong>
+                    <small>Accurate sender identity, honest subject lines, physical business postal address field, and working opt out mechanism.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="pecr_gdpr">
+                  <span>
+                    <strong>UK PECR and UK GDPR lawful review items</strong>
+                    <small>Corporate subscribers only, legitimate interest record template, privacy notice URL, and prompt removal workflow.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="suppression">
+                  <span>
+                    <strong>Real opt out and stop reply suppression synced</strong>
+                    <small>Global unsubscribe list inside sending tool plus reply routing syncing stop requests to your sheet or CRM.</small>
+                  </span>
+                </label>
+              </li>
+              <li class="check-item">
+                <label>
+                  <input type="checkbox" data-check-id="internal_tests">
+                  <span>
+                    <strong>Internal authentication tests and sign off</strong>
+                    <small>Test routing branches using internal client addresses only. No live campaigns sent before your written approval.</small>
+                  </span>
+                </label>
+              </li>
+            </ul>
+            <p class="disclaimer-strip" style="margin-top:1rem"><strong>Not legal advice:</strong> This checklist organizes technical and operational setup items for your review. No live DNS lookup or network check is performed by this page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section brief-section dark-surface" id="brief" aria-labelledby="brief-title">
+      <div class="wrap brief-grid">
+        <div>
+          <p class="eyebrow">Ready to share · Local .txt download</p>
+          <h2 id="brief-title">Take this setup brief into your Contra message.</h2>
+          <p class="brief-copy">Your downloadable <code>.txt</code> brief captures every input, capacity ceiling, warmup schedule, itemized cost, margin ROI estimate, break even point, checklist status, and compliance boundary in clean plain text.</p>
+          <ul class="tier-list">
+            <li><strong>$299 Standard Setup:</strong> Up to 2 client owned domains, 6 inboxes, SPF/DKIM/DMARC, tracking domain, warmup, 1 n8n reply router, US and UK checklist.</li>
+            <li><strong>$599 Full Infrastructure Suite:</strong> Up to 5 domains, 15 inboxes, advanced n8n routing, CRM/alert hooks, blacklist check, technical runbook.</li>
+            <li><strong>Optional Ongoing Oversight:</strong> $600/month plus $300 per held qualified meeting, agreed inside platform milestones with zero guarantees.</li>
+          </ul>
+          <div class="brief-cta-group">
+            <a class="btn btn-mint" href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">
+              Message Daniel on Contra<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+            <button class="btn btn-ghost-dark" type="button" id="brief-download-btn">Download setup brief (.txt)</button>
+            <button class="btn btn-ghost-dark" type="button" id="brief-copy-btn">Copy brief</button>
+          </div>
+          <p class="live-status" id="brief-status" role="status" aria-live="polite" style="margin-top:0.8rem"></p>
+          <p class="brief-safe-note">Contact URL: <a href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer" style="color:var(--mint)">https://contra.com/daniel_vazquez_oqpny466/work</a>. Never share passwords, private keys, or personal prospect lists in initial inquiries.</p>
+        </div>
+
+        <div>
+          <label class="sr-only" for="brief-preview">Generated plain text setup brief</label>
+          <textarea class="brief-preview" id="brief-preview" readonly aria-live="polite"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p><strong style="color:var(--ink)">Daniel Vazquez</strong> · Independent US and UK B2B email infrastructure and automation</p>
+        <p>Static local planner. No external scripts, no cookies, no network requests, and no automated sending.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://contra.com/daniel_vazquez_oqpny466/work" target="_blank" rel="noopener noreferrer">Contra profile<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="#calculator">Calculator</a>
+        <a href="#checklist">Checklist</a>
+        <a href="#main-content">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const CONTRA_URL = 'https://contra.com/daniel_vazquez_oqpny466/work';
+      const WARMUP_PCTS = [
+        { day: 1, pct: 0.10, phase: 'start', focus: 'Verify SPF, DKIM, DMARC, and start warmup pool' },
+        { day: 2, pct: 0.14, phase: 'start', focus: 'Confirm custom tracking CNAME and SSL status' },
+        { day: 3, pct: 0.20, phase: 'start', focus: 'Check MX reply receipt and domain forwarding' },
+        { day: 4, pct: 0.28, phase: 'mid', focus: 'Monitor early warmup replies and folder placement' },
+        { day: 5, pct: 0.36, phase: 'mid', focus: 'Review bounce logs and spam rescue rate' },
+        { day: 6, pct: 0.44, phase: 'mid', focus: 'Confirm sender profile names and plain signatures' },
+        { day: 7, pct: 0.52, phase: 'mid', focus: 'Week 1 health review across all secondary domains' },
+        { day: 8, pct: 0.60, phase: 'mid', focus: 'Draft US and UK corporate B2B ICP suppression rules' },
+        { day: 9, pct: 0.68, phase: 'mid', focus: 'Confirm EU and Spain exclusion filter is active' },
+        { day: 10, pct: 0.76, phase: 'peak', focus: 'Internal test of reply routing and opt out sync' },
+        { day: 11, pct: 0.84, phase: 'peak', focus: 'Confirm postal address and privacy URL placeholders' },
+        { day: 12, pct: 0.90, phase: 'peak', focus: 'Review UK PECR and UK GDPR documentation template' },
+        { day: 13, pct: 0.96, phase: 'peak', focus: 'Baseline blacklist check on every sending domain' },
+        { day: 14, pct: 1.00, phase: 'peak', focus: 'Client legal review gate before Day 15 launch ramp' },
+      ];
+
+      const PRESETS = {
+        starter: { monthlyEmails: 2000, targetMeetings: 2, dailyCap: 25, sendingDays: 20, boxesPerDomain: 2, setupFee: 299, softwareMonthly: 47 },
+        standard: { monthlyEmails: 3000, targetMeetings: 3, dailyCap: 25, sendingDays: 20, boxesPerDomain: 3, setupFee: 299, softwareMonthly: 47 },
+        growth: { monthlyEmails: 6000, targetMeetings: 6, dailyCap: 25, sendingDays: 20, boxesPerDomain: 3, setupFee: 599, softwareMonthly: 97 },
+        scale: { monthlyEmails: 10000, targetMeetings: 10, dailyCap: 25, sendingDays: 20, boxesPerDomain: 3, setupFee: 600, softwareMonthly: 97 },
+      };
+
+      const CHECK_LABELS = {
+        spf: 'SPF record (TXT, single record, under 10 DNS lookups)',
+        dkim: 'DKIM record (TXT or CNAME, 2048 bit key verified)',
+        dmarc: 'DMARC record (TXT at _dmarc, p=none with rua=)',
+        tracking: 'Custom tracking domain (CNAME with SSL, or disabled)',
+        mx: 'MX records and root domain forwarding hygiene',
+        blacklist: 'Domain history and baseline blacklist check',
+        client_owned: 'Client owned domains, inboxes, DNS, and n8n workspace',
+        us_uk_only: 'US and UK corporate B2B only (EU and Spain excluded)',
+        can_spam: 'CAN-SPAM operational checklist (identity, address, opt out)',
+        pecr_gdpr: 'UK PECR and UK GDPR lawful review template items',
+        suppression: 'Real opt out and stop reply suppression synced',
+        internal_tests: 'Internal authentication tests and written sign off',
+      };
+
+      const el = (id) => document.getElementById(id);
+      const inputs = {
+        platform: el('in-platform'),
+        domainLabel: el('in-domain-label'),
+        monthlyEmailsRange: el('range-monthly-emails'),
+        monthlyEmails: el('in-monthly-emails'),
+        targetMeetings: el('in-target-meetings'),
+        dailyCap: el('in-daily-cap'),
+        sendingDays: el('in-sending-days'),
+        boxesPerDomain: el('in-boxes-per-domain'),
+        fillDomains: el('in-fill-domains'),
+        domainAnnual: el('in-domain-annual'),
+        mailboxMonthly: el('in-mailbox-monthly'),
+        softwareMonthly: el('in-software-monthly'),
+        routingMonthly: el('in-routing-monthly'),
+        setupFeeRange: el('range-setup-fee'),
+        setupFee: el('in-setup-fee'),
+        retainerMonthly: el('in-retainer-monthly'),
+        meetingFee: el('in-meeting-fee'),
+        dealValue: el('in-deal-value'),
+        grossMargin: el('in-gross-margin'),
+        closeRate: el('in-close-rate'),
+      };
+
+      const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+      const setupChips = Array.from(document.querySelectorAll('.mini-chip[data-setup]'));
+      const checkboxes = Array.from(document.querySelectorAll('input[data-check-id]'));
+
+      function clampNum(value, min, max, fallback) {
+        const parsed = Number(value);
+        if (!Number.isFinite(parsed)) return fallback;
+        return Math.min(max, Math.max(min, parsed));
+      }
+
+      function fmtUSD(amount, decimals = 0) {
+        const abs = Math.abs(amount);
+        const formatted = abs.toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals,
+        });
+        return `${amount < 0 ? '-' : ''}$${formatted}`;
+      }
+
+      function fmtSignedUSD(amount) {
+        if (amount > 0) return `+${fmtUSD(amount)}`;
+        return fmtUSD(amount);
+      }
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtPct(n, decimals = 1) {
+        if (!Number.isFinite(n)) return 'N/A';
+        return `${n.toFixed(decimals)}%`;
+      }
+
+      function cleanDomainLabel(raw) {
+        const trimmed = raw.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].replace(/[^a-z0-9.-]/g, '');
+        return trimmed || 'mail.yourcompany.com';
+      }
+
+      function getSetupBandLabel(domains, boxes) {
+        if (domains <= 1 && boxes <= 2) {
+          return { label: 'Core DNS or Standard ($299)', short: 'Within Standard band', custom: false };
+        }
+        if (domains <= 2 && boxes <= 6) {
+          return { label: 'Standard Setup ($299)', short: 'Standard band ($299)', custom: false };
+        }
+        if (domains <= 5 && boxes <= 15) {
+          return { label: 'Full Infrastructure Suite ($599)', short: 'Full Suite band ($599)', custom: false };
+        }
+        return { label: 'Custom scoped setup (above 5 dom / 15 box)', short: 'Above $599 tier cap', custom: true };
+      }
+
+      function readState() {
+        const monthlyEmails = clampNum(inputs.monthlyEmails.value, 100, 100000, 6000);
+        const targetMeetings = Math.round(clampNum(inputs.targetMeetings.value, 1, 200, 6));
+        const dailyCap = Math.round(clampNum(inputs.dailyCap.value, 5, 40, 25));
+        const sendingDays = Math.round(clampNum(inputs.sendingDays.value, 1, 26, 20));
+        const boxesPerDomain = Math.round(clampNum(inputs.boxesPerDomain.value, 1, 5, 3));
+        const fillDomains = Boolean(inputs.fillDomains.checked);
+
+        const domainAnnual = clampNum(inputs.domainAnnual.value, 0, 200, 12);
+        const mailboxMonthly = clampNum(inputs.mailboxMonthly.value, 0, 30, 7);
+        const softwareMonthly = clampNum(inputs.softwareMonthly.value, 0, 1000, 97);
+        const routingMonthly = clampNum(inputs.routingMonthly.value, 0, 500, 0);
+        const setupFee = Math.round(clampNum(inputs.setupFee.value, 299, 600, 599));
+        const retainerMonthly = clampNum(inputs.retainerMonthly.value, 0, 10000, 600);
+        const meetingFee = clampNum(inputs.meetingFee.value, 0, 5000, 300);
+
+        const dealValue = clampNum(inputs.dealValue.value, 100, 500000, 4500);
+        const grossMarginPct = clampNum(inputs.grossMargin.value, 1, 100, 70);
+        const closeRatePct = clampNum(inputs.closeRate.value, 0.5, 100, 20);
+
+        const platform = inputs.platform.value;
+        const domainSample = cleanDomainLabel(inputs.domainLabel.value);
+
+        const maxPerInbox = dailyCap * sendingDays;
+        const minInboxes = Math.ceil(monthlyEmails / maxPerInbox);
+        const domainsNeeded = Math.ceil(minInboxes / boxesPerDomain);
+        const fullDomainSlots = domainsNeeded * boxesPerDomain;
+        const billedInboxes = fillDomains ? fullDomainSlots : minInboxes;
+        const spareSlots = fullDomainSlots - billedInboxes;
+        const capacityCeiling = billedInboxes * maxPerInbox;
+        const utilizationPct = (monthlyEmails / capacityCeiling) * 100;
+
+        const domainAnnualTotal = domainsNeeded * domainAnnual;
+        const domainMonthlyAmortized = domainAnnualTotal / 12;
+        const mailboxMonthlyTotal = billedInboxes * mailboxMonthly;
+        const infraMonthly = domainMonthlyAmortized + mailboxMonthlyTotal + softwareMonthly + routingMonthly;
+        const fixedMonthly = infraMonthly + retainerMonthly;
+        const variableMeetingTotal = targetMeetings * meetingFee;
+        const totalMonthlyCost = fixedMonthly + variableMeetingTotal;
+
+        const day1InfraAndSetup = setupFee + domainAnnualTotal + mailboxMonthlyTotal + softwareMonthly + routingMonthly;
+        const year1Total = setupFee + domainAnnualTotal + (mailboxMonthlyTotal + softwareMonthly + routingMonthly + retainerMonthly + variableMeetingTotal) * 12;
+
+        const costPerEmail = totalMonthlyCost / monthlyEmails;
+        const costPerMeeting = totalMonthlyCost / targetMeetings;
+
+        const emailToMeetingPct = (targetMeetings / monthlyEmails) * 100;
+        const emailsPerMeeting = monthlyEmails / targetMeetings;
+        const expectedClients = targetMeetings * (closeRatePct / 100);
+        const estRevenue = expectedClients * dealValue;
+        const estGrossProfit = estRevenue * (grossMarginPct / 100);
+        const netMargin = estGrossProfit - totalMonthlyCost;
+        const roiPct = totalMonthlyCost > 0 ? (netMargin / totalMonthlyCost) * 100 : 0;
+
+        const profitPerClient = dealValue * (grossMarginPct / 100);
+        const profitPerMeeting = profitPerClient * (closeRatePct / 100);
+        const contributionPerMeeting = profitPerMeeting - meetingFee;
+        const breakEvenExact = contributionPerMeeting > 0 ? fixedMonthly / contributionPerMeeting : null;
+        const breakEvenWhole = breakEvenExact !== null ? Math.ceil(breakEvenExact) : null;
+        const breakEvenRevenue = (grossMarginPct > 0) ? totalMonthlyCost / (grossMarginPct / 100) : null;
+        const setupPaybackMonths = netMargin > 0 ? setupFee / netMargin : null;
+
+        const tierInfo = getSetupBandLabel(domainsNeeded, billedInboxes);
+
+        const checkState = {};
+        let checkedTotal = 0;
+        let coreChecked = 0;
+        for (const cb of checkboxes) {
+          const id = cb.dataset.checkId;
+          checkState[id] = cb.checked;
+          if (cb.checked) {
+            checkedTotal += 1;
+            if (cb.dataset.core === 'true') coreChecked += 1;
+          }
+        }
+
+        const warmupRows = WARMUP_PCTS.map((w) => {
+          const perBox = Math.max(1, Math.round(dailyCap * w.pct));
+          return {
+            day: w.day,
+            perBox,
+            totalWarmup: perBox * billedInboxes,
+            phase: w.phase,
+            focus: w.focus,
+          };
+        });
+
+        return {
+          platform,
+          domainSample,
+          monthlyEmails,
+          targetMeetings,
+          dailyCap,
+          sendingDays,
+          boxesPerDomain,
+          fillDomains,
+          domainAnnual,
+          mailboxMonthly,
+          softwareMonthly,
+          routingMonthly,
+          setupFee,
+          retainerMonthly,
+          meetingFee,
+          dealValue,
+          grossMarginPct,
+          closeRatePct,
+          maxPerInbox,
+          minInboxes,
+          domainsNeeded,
+          fullDomainSlots,
+          billedInboxes,
+          spareSlots,
+          capacityCeiling,
+          utilizationPct,
+          domainAnnualTotal,
+          domainMonthlyAmortized,
+          mailboxMonthlyTotal,
+          infraMonthly,
+          fixedMonthly,
+          variableMeetingTotal,
+          totalMonthlyCost,
+          day1InfraAndSetup,
+          year1Total,
+          costPerEmail,
+          costPerMeeting,
+          emailToMeetingPct,
+          emailsPerMeeting,
+          expectedClients,
+          estRevenue,
+          estGrossProfit,
+          netMargin,
+          roiPct,
+          profitPerClient,
+          profitPerMeeting,
+          contributionPerMeeting,
+          breakEvenExact,
+          breakEvenWhole,
+          breakEvenRevenue,
+          setupPaybackMonths,
+          tierInfo,
+          checkState,
+          checkedTotal,
+          coreChecked,
+          warmupRows,
+        };
+      }
+
+      function readinessText(checkedTotal, coreChecked) {
+        if (checkedTotal === 0) return { label: 'Not started', pending: true };
+        if (checkedTotal === 12) return { label: 'Ready for legal review and Day 14 gate', pending: false };
+        if (coreChecked === 4) return { label: 'Core DNS complete; finish compliance items', pending: true };
+        return { label: 'In progress', pending: true };
+      }
+
+      function setText(id, text) {
+        const node = el(id);
+        if (node) node.textContent = text;
+      }
+
+      function makeCell(text, className) {
+        const td = document.createElement('td');
+        td.textContent = text;
+        if (className) td.className = className;
+        return td;
+      }
+
+      function buildDnsPreview(domain) {
+        const rows = el('dns-preview-rows');
+        setText('dns-preview-title', `Sample record hosts for ${domain}`);
+        rows.replaceChildren();
+        const items = [
+          { type: 'TXT  @', val: `${domain} (single SPF record, under 10 DNS lookups)` },
+          { type: 'TXT  selector._domainkey', val: `${domain} (2048 bit DKIM key from ${inputs.platform.value})` },
+          { type: 'TXT  _dmarc', val: `${domain} (v=DMARC1; p=none; rua=mailto:dmarc@${domain})` },
+          { type: 'CNAME track', val: `${domain} (custom tracking host, SSL enabled)` },
+        ];
+        for (const item of items) {
+          const div = document.createElement('div');
+          div.className = 'dns-row';
+          const tag = document.createElement('span');
+          tag.className = 'dns-type';
+          tag.textContent = item.type;
+          div.appendChild(tag);
+          div.appendChild(document.createTextNode(`  ${item.val}`));
+          rows.appendChild(div);
+        }
+      }
+
+      function buildWarmupVisual(s) {
+        const chart = el('ramp-chart');
+        const tbody = el('warmup-table-body');
+        chart.replaceChildren();
+        tbody.replaceChildren();
+
+        const maxVal = Math.max(1, s.dailyCap);
+        for (const row of s.warmupRows) {
+          const li = document.createElement('li');
+          li.className = 'ramp-col';
+          li.title = `Day ${row.day}: ${row.perBox} warmup/box, ${fmtInt(row.totalWarmup)} total, 0 cold`;
+
+          const val = document.createElement('span');
+          val.className = 'ramp-val';
+          val.textContent = String(row.perBox);
+
+          const track = document.createElement('div');
+          track.className = 'ramp-track';
+          const bar = document.createElement('div');
+          bar.className = `ramp-bar phase-${row.phase}`;
+          bar.style.height = `${Math.max(8, Math.round((row.perBox / maxVal) * 100))}%`;
+          track.appendChild(bar);
+
+          const dayLabel = document.createElement('span');
+          dayLabel.className = 'ramp-day';
+          dayLabel.textContent = `D${row.day}`;
+
+          li.appendChild(val);
+          li.appendChild(track);
+          li.appendChild(dayLabel);
+          chart.appendChild(li);
+
+          const tr = document.createElement('tr');
+          tr.appendChild(makeCell(`Day ${row.day}`));
+          tr.appendChild(makeCell(String(row.perBox), 'num'));
+          tr.appendChild(makeCell(fmtInt(row.totalWarmup), 'num'));
+          tr.appendChild(makeCell('0', 'num'));
+          tr.appendChild(makeCell(row.focus));
+          tbody.appendChild(tr);
+        }
+      }
+
+      function buildCostAndRoiTables(s) {
+        const costBody = el('cost-table-body');
+        costBody.replaceChildren();
+        const costRows = [
+          ['One-time technical setup', 'One-time', fmtUSD(s.setupFee), false],
+          [`Secondary domains (${s.domainsNeeded} × ${fmtUSD(s.domainAnnual)})`, 'Annual cash', fmtUSD(s.domainAnnualTotal), false],
+          ['Secondary domains (amortized)', 'Monthly equiv.', fmtUSD(s.domainMonthlyAmortized, 2), false],
+          [`Mailboxes (${s.billedInboxes} × ${fmtUSD(s.mailboxMonthly, 2)})`, 'Monthly', fmtUSD(s.mailboxMonthlyTotal, 2), false],
+          [`Sending software (${s.platform})`, 'Monthly', fmtUSD(s.softwareMonthly, 2), false],
+          ['Reply routing / n8n workspace', 'Monthly', fmtUSD(s.routingMonthly, 2), false],
+          ['Subtotal: infrastructure run-rate', 'Monthly', fmtUSD(s.infraMonthly, 2), true],
+          ['Ongoing management retainer', 'Monthly', fmtUSD(s.retainerMonthly, 2), false],
+          [`Held qualified meetings (${s.targetMeetings} × ${fmtUSD(s.meetingFee)})`, 'Variable / mo', fmtUSD(s.variableMeetingTotal, 2), false],
+          ['Total steady state cost', 'Monthly', fmtUSD(s.totalMonthlyCost, 2), true],
+          ['Launch outlay (setup + annual domains + M1 infra)', 'Day 1 cash', fmtUSD(s.day1InfraAndSetup, 2), false],
+          ['Estimated Year 1 total (steady state × 12 + setup)', '12 months', fmtUSD(s.year1Total, 0), false],
+        ];
+        for (const [item, cadence, amount, isTotal] of costRows) {
+          const tr = document.createElement('tr');
+          if (isTotal) tr.className = 'total-row';
+          tr.appendChild(makeCell(item));
+          tr.appendChild(makeCell(cadence));
+          tr.appendChild(makeCell(amount, 'num'));
+          costBody.appendChild(tr);
+        }
+
+        const roiBody = el('roi-table-body');
+        roiBody.replaceChildren();
+        const rateNote = s.emailToMeetingPct > 0.5
+          ? ' (aggressive assumption)'
+          : (s.emailToMeetingPct >= 0.1 ? ' (illustrative planning range)' : ' (conservative assumption)');
+        const breakEvenStr = s.breakEvenExact !== null
+          ? `${s.breakEvenExact.toFixed(2)} (${s.breakEvenWhole} whole)`
+          : 'Unreachable at current inputs';
+        const paybackStr = s.setupPaybackMonths !== null
+          ? `${s.setupPaybackMonths.toFixed(1)} months (post warmup)`
+          : 'No payback (net margin <= $0)';
+        const roiRows = [
+          ['Implied email to meeting rate', `${s.emailToMeetingPct.toFixed(2)}%${rateNote}`],
+          ['Emails per held qualified meeting', fmtInt(s.emailsPerMeeting)],
+          ['Effective cost per email sent', fmtUSD(s.costPerEmail, 3)],
+          ['Effective cost per held meeting', fmtUSD(s.costPerMeeting, 2)],
+          ['Estimated new clients / month', s.expectedClients.toFixed(2)],
+          ['Gross profit per closed client', fmtUSD(s.profitPerClient, 0)],
+          ['Gross profit per held meeting', fmtUSD(s.profitPerMeeting, 0)],
+          ['Net contribution / meeting after fee', fmtSignedUSD(Math.round(s.contributionPerMeeting))],
+          ['Steady state break even meetings', breakEvenStr],
+          ['Revenue needed to cover monthly cost', s.breakEvenRevenue !== null ? fmtUSD(s.breakEvenRevenue, 0) : 'N/A'],
+          ['One-time setup payback estimate', paybackStr],
+        ];
+        for (const [label, val] of roiRows) {
+          const tr = document.createElement('tr');
+          tr.appendChild(makeCell(label));
+          tr.appendChild(makeCell(val, 'num'));
+          roiBody.appendChild(tr);
+        }
+
+        const maxBar = Math.max(1, s.estRevenue, s.estGrossProfit, s.totalMonthlyCost);
+        setText('bar-rev-val', fmtUSD(s.estRevenue, 0));
+        setText('bar-gp-val', fmtUSD(s.estGrossProfit, 0));
+        setText('bar-cost-val', fmtUSD(s.totalMonthlyCost, 0));
+        el('bar-rev-fill').style.width = `${Math.min(100, Math.round((s.estRevenue / maxBar) * 100))}%`;
+        el('bar-gp-fill').style.width = `${Math.min(100, Math.round((s.estGrossProfit / maxBar) * 100))}%`;
+        el('bar-cost-fill').style.width = `${Math.min(100, Math.round((s.totalMonthlyCost / maxBar) * 100))}%`;
+
+        const sensBody = el('sensitivity-table-body');
+        sensBody.replaceChildren();
+        const scenarios = [
+          { name: 'Conservative (50% of target)', factor: 0.5, base: false },
+          { name: 'Base plan (100% of target)', factor: 1.0, base: true },
+          { name: 'Upside (150% of target)', factor: 1.5, base: false },
+        ];
+        for (const sc of scenarios) {
+          const meetings = Math.max(0, Math.round(s.targetMeetings * sc.factor));
+          const varFee = meetings * s.meetingFee;
+          const totalCost = s.fixedMonthly + varFee;
+          const gp = meetings * s.profitPerMeeting;
+          const net = gp - totalCost;
+          const roi = totalCost > 0 ? (net / totalCost) * 100 : 0;
+          const tr = document.createElement('tr');
+          if (sc.base) tr.className = 'base-row';
+          tr.appendChild(makeCell(sc.name));
+          tr.appendChild(makeCell(fmtInt(s.monthlyEmails), 'num'));
+          tr.appendChild(makeCell(String(meetings), 'num'));
+          tr.appendChild(makeCell(fmtUSD(varFee, 0), 'num'));
+          tr.appendChild(makeCell(fmtUSD(totalCost, 0), 'num'));
+          tr.appendChild(makeCell(fmtUSD(gp, 0), 'num'));
+          tr.appendChild(makeCell(fmtSignedUSD(Math.round(net)), 'num'));
+          tr.appendChild(makeCell(fmtPct(roi), 'num'));
+          sensBody.appendChild(tr);
+        }
+      }
+
+      function buildBriefText(s) {
+        const today = new Date().toISOString().slice(0, 10);
+        const ready = readinessText(s.checkedTotal, s.coreChecked);
+        const beLine = s.breakEvenExact !== null
+          ? `${s.breakEvenExact.toFixed(2)} held meetings/mo (${s.breakEvenWhole} whole)`
+          : 'Unreachable at current deal/margin/close assumptions';
+        const paybackLine = s.setupPaybackMonths !== null
+          ? `${s.setupPaybackMonths.toFixed(1)} months post warmup`
+          : 'No payback at current net margin';
+
+        const lines = [
+          'US AND UK CORPORATE B2B OUTBOUND SETUP BRIEF',
+          '============================================',
+          `Prepared locally: ${today}`,
+          `Contact Daniel Vazquez on Contra: ${CONTRA_URL}`,
+          '',
+          '1. SCOPE AND COMPLIANCE BOUNDARIES',
+          '==================================',
+          'Target geography: US and UK corporate B2B recipients only.',
+          'Excluded: EU and Spain bulk mail, consumer lists, scraped or purchased lists.',
+          'Review framework: CAN-SPAM, UK PECR (corporate subscribers), and UK GDPR lawful review checklist.',
+          'Note: Operational setup only, not formal legal advice.',
+          'Infrastructure: Client owned domains, inboxes, DNS, sending tool, and n8n workspace.',
+          'Suppression: Global unsubscribe list and stop reply routing required.',
+          'Guarantees: None. Setup includes internal tests only; no live campaigns sent during setup.',
+          '',
+          '2. TARGETS AND CAPACITY CEILING MATH',
+          '====================================',
+          `Preferred sending platform: ${s.platform}`,
+          `Sample domain label (placeholder): ${s.domainSample}`,
+          `Steady state monthly emails: ${fmtInt(s.monthlyEmails)}`,
+          `Target held qualified meetings / month: ${s.targetMeetings}`,
+          `Conservative daily cap per inbox: ${s.dailyCap} cold emails/day (excluding warmup)`,
+          `Sending days per month: ${s.sendingDays} business days`,
+          `Inboxes per secondary domain: ${s.boxesPerDomain}`,
+          `Max per inbox per month: ${s.dailyCap} x ${s.sendingDays} = ${fmtInt(s.maxPerInbox)} emails`,
+          `Minimum inboxes required: ${s.minInboxes}`,
+          `Secondary domains required: ${s.domainsNeeded}`,
+          `Billed inboxes (${s.fillDomains ? 'full domains filled' : 'minimum required'}): ${s.billedInboxes} (${s.spareSlots} spare slot${s.spareSlots === 1 ? '' : 's'} on domains)`,
+          `Monthly ceiling capacity: ${fmtInt(s.capacityCeiling)} emails (${s.utilizationPct.toFixed(1)}% utilized)`,
+          `Recommended setup band: ${s.tierInfo.label}`,
+          '',
+          '3. WARMUP TIMELINE (BEFORE FULL MONTH)',
+          '======================================',
+          'Days 1 to 14: Automated warmup only, 0 cold prospect emails sent.',
+          `Day 1 warmup: ${s.warmupRows[0].perBox} / inbox (${fmtInt(s.warmupRows[0].totalWarmup)} total)`,
+          `Day 7 warmup: ${s.warmupRows[6].perBox} / inbox (${fmtInt(s.warmupRows[6].totalWarmup)} total)`,
+          `Day 14 warmup: ${s.warmupRows[13].perBox} / inbox (${fmtInt(s.warmupRows[13].totalWarmup)} total)`,
+          'Day 15 onward: Gradual cold launch only after checklist and client legal sign off.',
+          '',
+          '4. ITEMIZED COSTS (USD, EDITABLE ESTIMATES)',
+          '===========================================',
+          `One-time technical setup fee: ${fmtUSD(s.setupFee)} (band: $299 to $600)`,
+          `Annual secondary domains: ${s.domainsNeeded} x ${fmtUSD(s.domainAnnual)} = ${fmtUSD(s.domainAnnualTotal)} / year (${fmtUSD(s.domainMonthlyAmortized, 2)} / mo amortized)`,
+          `Monthly mailboxes: ${s.billedInboxes} x ${fmtUSD(s.mailboxMonthly, 2)} = ${fmtUSD(s.mailboxMonthlyTotal, 2)} / mo`,
+          `Sending software: ${fmtUSD(s.softwareMonthly, 2)} / mo`,
+          `Reply routing / n8n: ${fmtUSD(s.routingMonthly, 2)} / mo`,
+          `Monthly infrastructure run-rate (amortized): ${fmtUSD(s.infraMonthly, 2)} / mo`,
+          `Ongoing monthly retainer (optional): ${fmtUSD(s.retainerMonthly, 2)} / mo`,
+          `Variable held meeting fee (optional): ${s.targetMeetings} x ${fmtUSD(s.meetingFee)} = ${fmtUSD(s.variableMeetingTotal, 2)} / mo`,
+          `Total steady state monthly cost: ${fmtUSD(s.totalMonthlyCost, 2)} / mo`,
+          `Day 1 launch outlay (setup + annual domains + M1 infra): ${fmtUSD(s.day1InfraAndSetup, 2)}`,
+          `Estimated Year 1 total (setup + 12 steady months): ${fmtUSD(s.year1Total, 0)}`,
+          `Effective cost per email: ${fmtUSD(s.costPerEmail, 3)}`,
+          `Effective cost per held meeting: ${fmtUSD(s.costPerMeeting, 2)}`,
+          '',
+          '5. ILLUSTRATIVE CONVERSION, MARGIN ROI, AND BREAK EVEN',
+          '======================================================',
+          `Average deal value: ${fmtUSD(s.dealValue, 0)}`,
+          `Gross margin: ${s.grossMarginPct}%`,
+          `Close rate from held qualified meeting: ${s.closeRatePct}%`,
+          `Implied email to meeting rate: ${s.emailToMeetingPct.toFixed(2)}% (${fmtInt(s.emailsPerMeeting)} emails / meeting)`,
+          `Expected new clients / mo (illustrative): ${s.expectedClients.toFixed(2)}`,
+          `Estimated monthly revenue: ${fmtUSD(s.estRevenue, 0)}`,
+          `Estimated monthly gross profit: ${fmtUSD(s.estGrossProfit, 0)}`,
+          `Net monthly margin after all costs: ${fmtSignedUSD(Math.round(s.netMargin))}`,
+          `Gross margin ROI: ${fmtPct(s.roiPct)}`,
+          `Break even held meetings (steady state): ${beLine}`,
+          `One-time setup payback estimate: ${paybackLine}`,
+          'Disclaimer: Illustrative assumptions only. Zero performance guarantees.',
+          '',
+          '6. DNS AND COMPLIANCE READINESS CHECKLIST',
+          '=========================================',
+          `Overall readiness: ${s.checkedTotal} / 12 (${ready.label})`,
+          `Core DNS records: ${s.coreChecked} / 4`,
+          '',
+          ...Object.keys(CHECK_LABELS).map((id) => `[${s.checkState[id] ? 'x' : ' '}] ${CHECK_LABELS[id]}`),
+          '',
+          '7. NEXT STEPS AND CONTACT',
+          '=========================',
+          `Open Contra and click Message: ${CONTRA_URL}`,
+          'Please do not send passwords, API keys, or personal contact lists in initial messages.',
+          'Once scope is agreed, share delegated provider invites inside your client owned tools.',
+          'For Contra inquiries, scope approval and billing stay strictly inside Contra.',
+        ];
+        return lines.join('\n');
+      }
+
+      let currentBriefText = '';
+
+      function syncSetupChips(fee) {
+        for (const chip of setupChips) {
+          chip.setAttribute('aria-pressed', String(Number(chip.dataset.setup) === fee));
+        }
+      }
+
+      function render() {
+        const s = readState();
+        currentBriefText = buildBriefText(s);
+
+        const tierBadge = el('results-tier-badge');
+        tierBadge.textContent = s.tierInfo.short;
+        tierBadge.classList.toggle('warn', s.tierInfo.custom);
+
+        setText('results-rate-badge', `${s.emailToMeetingPct.toFixed(2)}% email to meeting`);
+        setText('kpi-inboxes', `${s.billedInboxes} box${s.billedInboxes === 1 ? '' : 'es'}`);
+        setText('kpi-domains', `${s.domainsNeeded} domain${s.domainsNeeded === 1 ? '' : 's'} (${s.utilizationPct.toFixed(0)}% utilized)`);
+        setText('kpi-monthly-cost', fmtUSD(s.totalMonthlyCost, 0));
+        setText('kpi-cost-per-meeting', `${fmtUSD(s.costPerMeeting, 0)} / held meeting`);
+
+        const netEl = el('kpi-net-margin');
+        netEl.textContent = fmtSignedUSD(Math.round(s.netMargin));
+        netEl.classList.toggle('mint', s.netMargin >= 0);
+        netEl.classList.toggle('ochre', s.netMargin < 0);
+        setText('kpi-roi', `${fmtPct(s.roiPct)} gross margin ROI`);
+
+        if (s.breakEvenExact !== null) {
+          setText('kpi-breakeven', `${s.breakEvenWhole} / mo`);
+          setText('kpi-breakeven-sub', `Exact: ${s.breakEvenExact.toFixed(2)} held meetings/mo`);
+        } else {
+          setText('kpi-breakeven', 'N/A');
+          setText('kpi-breakeven-sub', 'Profit/meeting <= meeting fee');
+        }
+
+        setText('math-per-inbox', `${s.dailyCap} x ${s.sendingDays} = ${fmtInt(s.maxPerInbox)} emails`);
+        setText('math-min-boxes', `ceil(${fmtInt(s.monthlyEmails)} / ${fmtInt(s.maxPerInbox)}) = ${s.minInboxes}`);
+        setText('math-domains', `ceil(${s.minInboxes} / ${s.boxesPerDomain}) = ${s.domainsNeeded}`);
+        setText('math-ceiling', `${fmtInt(s.capacityCeiling)} emails (${s.spareSlots} spare)`);
+        setText('math-day1', `${fmtUSD(s.day1InfraAndSetup, 0)} (+${fmtUSD(s.retainerMonthly, 0)} if M1 retainer)`);
+
+        const warnings = [];
+        if (s.tierInfo.custom) {
+          warnings.push(`This volume needs ${s.domainsNeeded} domains and ${s.billedInboxes} inboxes, which exceeds the 5 domain / 15 inbox Full Suite ($599). Request a custom scope quote.`);
+        }
+        if (s.dailyCap > 30) {
+          warnings.push(`Daily cap of ${s.dailyCap}/inbox is above a conservative 25 to 30 range for cold email. Monitor bounces closely.`);
+        }
+        if (s.boxesPerDomain > 3) {
+          warnings.push(`${s.boxesPerDomain} inboxes per domain concentrates reputation risk. Conservative practice is 2 to 3.`);
+        }
+        if (s.emailToMeetingPct > 0.5) {
+          warnings.push(`Implied ${s.emailToMeetingPct.toFixed(2)}% email to meeting rate is aggressive. Cold B2B outcomes vary widely.`);
+        }
+        if (s.contributionPerMeeting <= 0) {
+          warnings.push(`Gross profit per held meeting (${fmtUSD(s.profitPerMeeting, 0)}) does not exceed the ${fmtUSD(s.meetingFee, 0)} variable fee.`);
+        }
+
+        const warnBox = el('capacity-warning');
+        if (warnings.length > 0) {
+          warnBox.textContent = warnings.join(' ');
+          warnBox.hidden = false;
+        } else {
+          warnBox.hidden = true;
+          warnBox.textContent = '';
+        }
+
+        setText('phase1-copy', `Gradual automated warmup across ${s.billedInboxes} inbox${s.billedInboxes === 1 ? '' : 'es'} on ${s.domainsNeeded} secondary domain${s.domainsNeeded === 1 ? '' : 's'}, paired with DNS checks and internal routing tests.`);
+        setText('phase3-copy', `Target ${fmtInt(s.monthlyEmails)} cold emails across ${s.sendingDays} sending days at up to ${s.dailyCap} cold emails per inbox per day. Warmup remains low in the background.`);
+        setText('warmup-subtitle', `Scaled to your conservative cap of ${s.dailyCap} emails/inbox/day. Total warmup traffic across ${s.billedInboxes} inbox${s.billedInboxes === 1 ? '' : 'es'} rises gently from ${fmtInt(s.warmupRows[0].totalWarmup)} to ${fmtInt(s.warmupRows[13].totalWarmup)} emails/day by Day 14 while cold prospect sends remain 0.`);
+
+        setText('roi-lead', `Illustrative steady state month assuming ${s.targetMeetings} held qualified meeting${s.targetMeetings === 1 ? '' : 's'}, ${s.closeRatePct}% close rate, ${fmtUSD(s.dealValue, 0)} deal value, and ${s.grossMarginPct}% gross margin.`);
+
+        const ready = readinessText(s.checkedTotal, s.coreChecked);
+        const pctReady = Math.round((s.checkedTotal / 12) * 100);
+        setText('gate-score-text', `${s.checkedTotal} / 12 checks complete`);
+        setText('gate-dns-text', `Core DNS: ${s.coreChecked} / 4`);
+        el('gate-meter').setAttribute('aria-valuenow', String(s.checkedTotal));
+        el('gate-meter-fill').style.width = `${pctReady}%`;
+
+        setText('checklist-score', `${s.checkedTotal} / 12 complete`);
+        const statusBadge = el('checklist-status-badge');
+        statusBadge.textContent = ready.label;
+        statusBadge.classList.toggle('pending', ready.pending);
+        el('checklist-meter').setAttribute('aria-valuenow', String(s.checkedTotal));
+        el('checklist-meter-fill').style.width = `${pctReady}%`;
+
+        buildWarmupVisual(s);
+        buildCostAndRoiTables(s);
+        buildDnsPreview(s.domainSample);
+        el('brief-preview').value = currentBriefText;
+        syncSetupChips(s.setupFee);
+      }
+
+      function announce(msg) {
+        setText('results-status', msg);
+        setText('brief-status', msg);
+      }
+
+      function downloadBrief() {
+        const blob = new Blob([currentBriefText], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'us_uk_outbound_setup_brief.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        announce('Setup brief downloaded locally as us_uk_outbound_setup_brief.txt.');
+      }
+
+      async function copyBrief() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(currentBriefText);
+          } else {
+            const box = el('brief-preview');
+            box.focus();
+            box.select();
+            if (!document.execCommand('copy')) throw new Error('copy-failed');
+          }
+          announce('Setup brief copied to clipboard.');
+        } catch (err) {
+          const box = el('brief-preview');
+          box.focus();
+          box.select();
+          announce('Brief selected in preview box. Copy manually with Ctrl+C or Cmd+C.');
+        }
+      }
+
+      inputs.monthlyEmailsRange.addEventListener('input', () => {
+        inputs.monthlyEmails.value = inputs.monthlyEmailsRange.value;
+        presetButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        render();
+      });
+
+      inputs.monthlyEmails.addEventListener('input', () => {
+        const val = Number(inputs.monthlyEmails.value);
+        if (Number.isFinite(val)) {
+          inputs.monthlyEmailsRange.value = String(Math.min(30000, Math.max(500, val)));
+        }
+        presetButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        render();
+      });
+
+      inputs.setupFeeRange.addEventListener('input', () => {
+        inputs.setupFee.value = inputs.setupFeeRange.value;
+        render();
+      });
+
+      inputs.setupFee.addEventListener('input', () => {
+        const val = Number(inputs.setupFee.value);
+        if (Number.isFinite(val)) {
+          inputs.setupFeeRange.value = String(Math.min(600, Math.max(299, val)));
+        }
+        render();
+      });
+
+      Object.values(inputs).forEach((node) => {
+        if (node === inputs.monthlyEmailsRange || node === inputs.monthlyEmails || node === inputs.setupFeeRange || node === inputs.setupFee) {
+          return;
+        }
+        node.addEventListener('input', render);
+        node.addEventListener('change', render);
+      });
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          inputs.monthlyEmails.value = String(p.monthlyEmails);
+          inputs.monthlyEmailsRange.value = String(Math.min(30000, p.monthlyEmails));
+          inputs.targetMeetings.value = String(p.targetMeetings);
+          inputs.dailyCap.value = String(p.dailyCap);
+          inputs.sendingDays.value = String(p.sendingDays);
+          inputs.boxesPerDomain.value = String(p.boxesPerDomain);
+          inputs.setupFee.value = String(p.setupFee);
+          inputs.setupFeeRange.value = String(p.setupFee);
+          inputs.softwareMonthly.value = String(p.softwareMonthly);
+          presetButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          render();
+          announce(`Preset applied: ${btn.textContent}.`);
+        });
+      });
+
+      setupChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const fee = chip.dataset.setup;
+          inputs.setupFee.value = fee;
+          inputs.setupFeeRange.value = fee;
+          render();
+        });
+      });
+
+      el('reset-costs-btn').addEventListener('click', () => {
+        inputs.domainAnnual.value = '12';
+        inputs.mailboxMonthly.value = '7';
+        inputs.softwareMonthly.value = '97';
+        inputs.routingMonthly.value = '0';
+        inputs.setupFee.value = '599';
+        inputs.setupFeeRange.value = '599';
+        inputs.retainerMonthly.value = '600';
+        inputs.meetingFee.value = '300';
+        render();
+        announce('Costs reset to standard offer defaults ($599 setup, $600/mo + $300/held meeting).');
+      });
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', render));
+
+      el('mark-dns-btn').addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          if (cb.dataset.core === 'true') cb.checked = true;
+        });
+        render();
+        announce('All 4 core DNS records checked locally.');
+      });
+
+      el('reset-checklist-btn').addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        render();
+        announce('Checklist reset.');
+      });
+
+      el('hero-download-btn').addEventListener('click', downloadBrief);
+      el('results-download-btn').addEventListener('click', downloadBrief);
+      el('brief-download-btn').addEventListener('click', downloadBrief);
+      el('results-copy-btn').addEventListener('click', copyBrief);
+      el('brief-copy-btn').addEventListener('click', copyBrief);
+
+      render();
+    })();
+  </script>
+</body>
+</html>
