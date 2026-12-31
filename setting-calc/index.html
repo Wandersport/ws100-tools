@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B2C Lead Reactivation &amp; Speed-to-Lead ROI Calculator | Daniel</title>
+    <meta
+      name="description"
+      content="Client-side bilingual planning calculator comparing incremental appointments and estimated value against a €250 14-day pilot and €500 monthly plan. No personal data stored."
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#F6F3EC" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2317332A'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='600' fill='%23FCFBF7'%3ED%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to calculator</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <div class="brand-text">
+            <span class="brand-name" data-i18n="brandName">Daniel</span>
+            <span class="brand-role" data-i18n="brandRole">B2C Appointment Setting</span>
+          </div>
+        </div>
+
+        <div class="lang-switch" role="group" data-i18n-aria="langGroupLabel" aria-label="Language selector">
+          <button type="button" class="lang-btn" id="lang-en" data-lang="en" aria-pressed="true" data-i18n="langEn">EN</button>
+          <button type="button" class="lang-btn" id="lang-es" data-lang="es" aria-pressed="false" data-i18n="langEs">ES</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow" data-i18n="eyebrow">Bilingual planning model · Client-side only</p>
+        <h1 id="hero-title" class="hero-title" data-i18n="heroTitle">
+          Estimate what faster replies and opt-in reactivation could recover.
+        </h1>
+        <p class="hero-lede" data-i18n="heroLede">
+          Model incremental appointments and expected value from fresh inbound speed-to-lead plus a one-time dormant opt-in pool against a €250 14-day pilot and a €500 monthly plan.
+        </p>
+        <p class="hero-note" data-i18n="heroPrivacyNote">
+          Illustrative planning model. Editable assumptions, zero guarantees, no personal data collected or sent.
+        </p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel-column" aria-labelledby="inputs-heading">
+          <div class="card inputs-card">
+            <div class="card-head">
+              <div class="card-head-top">
+                <h2 id="inputs-heading" class="card-title" data-i18n="inputsHeading">Your lead flow</h2>
+                <button type="button" id="reset-btn" class="text-btn" data-i18n="resetBtn">Reset defaults</button>
+              </div>
+              <p class="card-sub" data-i18n="inputsHint">
+                Keep fresh monthly leads and dormant opt-in leads separate so no contact is counted twice.
+              </p>
+            </div>
+
+            <form id="calc-form" class="field-stack" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="input-monthly-leads" data-i18n="labelMonthlyLeads">
+                  Monthly fresh inbound leads
+                </label>
+                <input
+                  id="input-monthly-leads"
+                  name="monthlyLeads"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="100000"
+                  step="1"
+                  value="80"
+                  aria-describedby="help-monthly-leads err-monthly-leads"
+                />
+                <p id="help-monthly-leads" class="field-help" data-i18n="helpMonthlyLeads">
+                  New inquiries per 30-day month (forms, WhatsApp, DMs, calls). Prorated to 14/30 for the pilot.
+                </p>
+                <p id="err-monthly-leads" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <div class="label-row">
+                  <label class="field-label" for="input-client-value" data-i18n="labelClientValue">
+                    Average paying client value (EUR)
+                  </label>
+                  <span class="value-chip" id="client-value-chip">€900</span>
+                </div>
+                <div class="input-with-prefix">
+                  <span class="prefix" aria-hidden="true">€</span>
+                  <input
+                    id="input-client-value"
+                    name="clientValue"
+                    type="number"
+                    inputmode="decimal"
+                    min="300"
+                    max="3000"
+                    step="50"
+                    value="900"
+                    aria-describedby="help-client-value err-client-value"
+                  />
+                </div>
+                <input
+                  id="range-client-value"
+                  class="range-input"
+                  type="range"
+                  min="300"
+                  max="3000"
+                  step="10"
+                  value="900"
+                  data-i18n-aria="labelClientValueRange"
+                  aria-label="Adjust average paying client value slider"
+                />
+                <div class="range-ticks" aria-hidden="true">
+                  <span>€300</span>
+                  <span>€3,000</span>
+                </div>
+                <p id="help-client-value" class="field-help" data-i18n="helpClientValue">
+                  Supported model range: €300 to €3,000 per paying client.
+                </p>
+                <p id="err-client-value" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-delay-value" data-i18n="labelDelay">
+                  Current average response delay
+                </label>
+                <div class="split-row">
+                  <input
+                    id="input-delay-value"
+                    name="delayValue"
+                    type="number"
+                    inputmode="decimal"
+                    min="0"
+                    step="any"
+                    value="4"
+                    aria-describedby="help-delay err-delay-value"
+                  />
+                  <div class="select-wrap">
+                    <label class="sr-only" for="select-delay-unit" data-i18n="labelDelayUnit">Delay unit</label>
+                    <select id="select-delay-unit" name="delayUnit">
+                      <option value="minutes" data-i18n="unitMinutes">Minutes</option>
+                      <option value="hours" selected data-i18n="unitHours">Hours</option>
+                    </select>
+                  </div>
+                </div>
+                <p id="help-delay" class="field-help" data-i18n="helpDelay">
+                  Typical time before a first reply during working hours. Target fast response in this model is 5 minutes.
+                </p>
+                <p id="err-delay-value" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-dormant-leads" data-i18n="labelDormantLeads">
+                  Dormant unconverted opt-in leads
+                </label>
+                <input
+                  id="input-dormant-leads"
+                  name="dormantLeads"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="500000"
+                  step="1"
+                  value="300"
+                  aria-describedby="help-dormant-leads err-dormant-leads"
+                />
+                <p id="help-dormant-leads" class="field-help" data-i18n="helpDormantLeads">
+                  Older CRM or WhatsApp opt-in contacts excluded from your monthly queue. Worked once, never repeated monthly.
+                </p>
+                <p id="err-dormant-leads" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <details class="assumptions-card" open>
+                <summary class="assumptions-summary">
+                  <span class="summary-title" data-i18n="assumptionsSummary">Editable assumptions</span>
+                  <span class="summary-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="assumptions-body">
+                  <p class="card-sub" data-i18n="assumptionsSub">
+                    Illustrative planning inputs, not cited industry averages. Adjust every figure to reflect your offer.
+                  </p>
+
+                  <div class="assumption-grid">
+                    <div class="field-group">
+                      <label class="field-label" for="input-baseline-booking" data-i18n="labelBaselineBooking">
+                        Baseline fresh booking rate (%)
+                      </label>
+                      <input
+                        id="input-baseline-booking"
+                        name="baselineBookingRate"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="12"
+                        aria-describedby="help-baseline-booking err-baseline-booking"
+                      />
+                      <p id="help-baseline-booking" class="field-help" data-i18n="helpBaselineBooking">
+                        Share of fresh leads that already book at your current delay. Incremental uplift sits on top of this baseline.
+                      </p>
+                      <p id="err-baseline-booking" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="input-delay-sensitivity" data-i18n="labelDelaySensitivity">
+                        Response delay sensitivity (%)
+                      </label>
+                      <input
+                        id="input-delay-sensitivity"
+                        name="delaySensitivity"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="65"
+                        aria-describedby="help-delay-sensitivity err-delay-sensitivity"
+                      />
+                      <p id="help-delay-sensitivity" class="field-help" data-i18n="helpDelaySensitivity">
+                        How strongly slow replies reduce bookings for your service (0% disables speed-to-lead uplift).
+                      </p>
+                      <p class="field-meta">
+                        <span data-i18n="readoutDelayExposure">Current delay exposure factor</span>:
+                        <strong id="readout-exposure-detail">73%</strong>
+                      </p>
+                      <p id="err-delay-sensitivity" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="input-uplift" data-i18n="labelUplift">
+                        Max appointment uplift (percentage points)
+                      </label>
+                      <input
+                        id="input-uplift"
+                        name="appointmentUpliftPp"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="40"
+                        step="0.5"
+                        value="8"
+                        aria-describedby="help-uplift err-uplift"
+                      />
+                      <p id="help-uplift" class="field-help" data-i18n="helpUplift">
+                        Upper-bound fresh booking-rate gain when moving from very slow replies to 5 minutes at 100% sensitivity.
+                      </p>
+                      <p class="field-meta" id="uplift-meta">
+                        <span data-i18n="readoutEffectiveUplift">Effective fresh uplift</span>:
+                        <strong id="readout-effective-uplift">+3.8 pp</strong>
+                        ·
+                        <span data-i18n="readoutProjectedRate">Projected fresh rate</span>:
+                        <strong id="readout-projected-rate">15.8%</strong>
+                      </p>
+                      <p id="readout-capped-note" class="field-note-copper" hidden data-i18n="readoutCappedNote">
+                        Capped at 100% total booking rate.
+                      </p>
+                      <p id="err-uplift" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="input-dormant-recovery" data-i18n="labelDormantRecovery">
+                        Dormant opt-in recovery rate (%)
+                      </label>
+                      <input
+                        id="input-dormant-recovery"
+                        name="dormantRecoveryRate"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="30"
+                        step="0.5"
+                        value="3"
+                        aria-describedby="help-dormant-recovery err-dormant-recovery"
+                      />
+                      <p id="help-dormant-recovery" class="field-help" data-i18n="helpDormantRecovery">
+                        Share of the one-time dormant opt-in pool expected to book an appointment.
+                      </p>
+                      <p id="err-dormant-recovery" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="input-close-rate" data-i18n="labelCloseRate">
+                        Booking-to-client conversion (%)
+                      </label>
+                      <input
+                        id="input-close-rate"
+                        name="bookingToClientRate"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="25"
+                        aria-describedby="help-close-rate err-close-rate"
+                      />
+                      <p id="help-close-rate" class="field-help" data-i18n="helpCloseRate">
+                        Share of booked appointments that show up and become paying clients.
+                      </p>
+                      <p id="err-close-rate" class="field-error" role="alert" hidden></p>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="input-pilot-share" data-i18n="labelPilotDormantShare">
+                        Dormant pool worked in 14-day pilot (%)
+                      </label>
+                      <input
+                        id="input-pilot-share"
+                        name="pilotDormantShare"
+                        type="number"
+                        inputmode="decimal"
+                        min="0"
+                        max="100"
+                        step="5"
+                        value="50"
+                        aria-describedby="help-pilot-share err-pilot-share"
+                      />
+                      <p id="help-pilot-share" class="field-help" data-i18n="helpPilotDormantShare">
+                        Initial batch contacted during the pilot. Remaining untouched contacts carry over only if you continue.
+                      </p>
+                      <p class="field-meta">
+                        <span data-i18n="readoutPilotSplit">Pilot split</span>:
+                        <strong id="readout-pilot-split">150 / 150</strong>
+                      </p>
+                      <p id="err-pilot-share" class="field-error" role="alert" hidden></p>
+                    </div>
+                  </div>
+
+                  <div class="margin-toggle-box">
+                    <label class="checkbox-label" for="toggle-margin">
+                      <input id="toggle-margin" name="useMargin" type="checkbox" />
+                      <span data-i18n="labelUseMargin">Evaluate ROI on gross margin instead of revenue</span>
+                    </label>
+                    <p class="field-help" data-i18n="helpUseMargin">
+                      Off by default (gross revenue basis). Enable to deduct delivery costs before comparing against plan fees.
+                    </p>
+                    <div class="field-group margin-input-wrap" id="margin-field-wrap" hidden>
+                      <label class="field-label" for="input-margin-rate" data-i18n="labelMarginRate">
+                        Gross margin (%)
+                      </label>
+                      <input
+                        id="input-margin-rate"
+                        name="grossMarginRate"
+                        type="number"
+                        inputmode="decimal"
+                        min="1"
+                        max="100"
+                        step="1"
+                        value="60"
+                        aria-describedby="help-margin-rate err-margin-rate"
+                      />
+                      <p id="help-margin-rate" class="field-help" data-i18n="helpMarginRate">
+                        Share of client value remaining after direct delivery costs.
+                      </p>
+                      <p id="err-margin-rate" class="field-error" role="alert" hidden></p>
+                    </div>
+                  </div>
+
+                  <div class="formula-box">
+                    <p class="formula-title" data-i18n="formulaBoxTitle">How the math works</p>
+                    <p class="formula-line" data-i18n="formulaLine1">
+                      Delay exposure = 1 - exp(-max(0, delay min - 5) / 180). Effective fresh uplift = max uplift × sensitivity × exposure, capped so baseline + uplift stays at or below 100%.
+                    </p>
+                    <p class="formula-line" data-i18n="formulaLine2">
+                      Pilot fresh volume = monthly leads × (14 / 30). Dormant leads are split once and never counted again in ongoing months (Months 2+).
+                    </p>
+                  </div>
+                </div>
+              </details>
+            </form>
+          </div>
+        </section>
+
+        <section class="results-column" aria-labelledby="results-heading">
+          <div class="results-header">
+            <div>
+              <h2 id="results-heading" class="section-title" data-i18n="resultsHeading">Live scenario breakdown</h2>
+              <p class="results-basis" id="basis-readout">Basis: Gross revenue (100% of client value)</p>
+            </div>
+            <p class="rounding-note" data-i18n="roundingNote">
+              Rounded planning estimates (not forecasts or guarantees).
+            </p>
+          </div>
+
+          <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+            <p id="status-banner-title" class="status-banner-title"></p>
+            <p id="status-banner-body" class="status-banner-body"></p>
+          </div>
+
+          <div class="scenario-grid" id="scenario-cards">
+            <article class="scenario-card scenario-card-pilot" data-scenario="pilot">
+              <div class="scenario-top">
+                <div>
+                  <h3 class="scenario-title" data-i18n="cardPilotTitle">14-day pilot</h3>
+                  <p class="scenario-meta" data-i18n="cardPilotMeta">€250 EUR fee · 14/30 prorated fresh + pilot batch</p>
+                </div>
+                <span class="status-pill" id="pilot-status">Above fee</span>
+              </div>
+              <p class="scenario-value-label" data-i18n="metricEstValue">Est. incremental value</p>
+              <p class="scenario-value" id="pilot-value">€1,331</p>
+              <dl class="scenario-stats">
+                <div class="stat-row">
+                  <dt data-i18n="metricNetVsFee">Net vs fee</dt>
+                  <dd id="pilot-net">+€1,081</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricRoi">ROI / multiple</dt>
+                  <dd id="pilot-roi">+432% · 5.3x</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricFreshAppts">Fresh appts</dt>
+                  <dd id="pilot-fresh-appts">1.4</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricDormantAppts">Dormant appts</dt>
+                  <dd id="pilot-dormant-appts">4.5</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricClients">Est. clients</dt>
+                  <dd id="pilot-clients">1.5</dd>
+                </div>
+                <div class="stat-row stat-row-breakeven">
+                  <dt data-i18n="metricBreakEven">Break-even</dt>
+                  <dd id="pilot-breakeven">1 client (1.1 appts)</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="scenario-card scenario-card-month1" data-scenario="monthOne">
+              <div class="scenario-top">
+                <div>
+                  <h3 class="scenario-title" data-i18n="cardMonthOneTitle">Month 1 direct</h3>
+                  <p class="scenario-meta" data-i18n="cardMonthOneMeta">€500 EUR fee · 30 days fresh + full dormant pool once</p>
+                </div>
+                <span class="status-pill" id="month1-status">Above fee</span>
+              </div>
+              <p class="scenario-value-label" data-i18n="metricEstValue">Est. incremental value</p>
+              <p class="scenario-value" id="month1-value">€2,707</p>
+              <dl class="scenario-stats">
+                <div class="stat-row">
+                  <dt data-i18n="metricNetVsFee">Net vs fee</dt>
+                  <dd id="month1-net">+€2,207</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricRoi">ROI / multiple</dt>
+                  <dd id="month1-roi">+441% · 5.4x</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricFreshAppts">Fresh appts</dt>
+                  <dd id="month1-fresh-appts">3.0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricDormantAppts">Dormant appts</dt>
+                  <dd id="month1-dormant-appts">9.0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricClients">Est. clients</dt>
+                  <dd id="month1-clients">3.0</dd>
+                </div>
+                <div class="stat-row stat-row-breakeven">
+                  <dt data-i18n="metricBreakEven">Break-even</dt>
+                  <dd id="month1-breakeven">1 client (2.2 appts)</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="scenario-card scenario-card-ongoing" data-scenario="ongoingMonth">
+              <div class="scenario-top">
+                <div>
+                  <h3 class="scenario-title" data-i18n="cardOngoingTitle">Ongoing month (2+)</h3>
+                  <p class="scenario-meta" data-i18n="cardOngoingMeta">€500 EUR/mo · Fresh inbound only, no dormant repeat</p>
+                </div>
+                <span class="status-pill" id="ongoing-status">Above fee</span>
+              </div>
+              <p class="scenario-value-label" data-i18n="metricEstValue">Est. incremental value</p>
+              <p class="scenario-value" id="ongoing-value">€682</p>
+              <dl class="scenario-stats">
+                <div class="stat-row">
+                  <dt data-i18n="metricNetVsFee">Net vs fee</dt>
+                  <dd id="ongoing-net">+€182</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricRoi">ROI / multiple</dt>
+                  <dd id="ongoing-roi">+36% · 1.4x</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricFreshAppts">Fresh appts</dt>
+                  <dd id="ongoing-fresh-appts">3.0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricDormantAppts">Dormant appts</dt>
+                  <dd id="ongoing-dormant-appts">0</dd>
+                </div>
+                <div class="stat-row">
+                  <dt data-i18n="metricClients">Est. clients</dt>
+                  <dd id="ongoing-clients">0.8</dd>
+                </div>
+                <div class="stat-row stat-row-breakeven">
+                  <dt data-i18n="metricBreakEven">Break-even</dt>
+                  <dd id="ongoing-breakeven">1 client (2.2 appts)</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="card breakeven-strip" aria-live="polite">
+            <span class="breakeven-label" data-i18n="breakEvenFreshLeadsLabel">
+              Estimated monthly fresh leads needed to break even on €500/mo (fresh only)
+            </span>
+            <strong class="breakeven-value" id="breakeven-fresh-leads">59 leads</strong>
+          </div>
+
+          <div class="card bars-card">
+            <div class="card-head-tight">
+              <div>
+                <h3 class="card-title" data-i18n="barsHeading">Fresh vs dormant value mix</h3>
+                <p class="card-sub" data-i18n="barsSub">Visual comparison against each plan fee (not guarantees).</p>
+              </div>
+              <ul class="bar-legend">
+                <li><span class="swatch swatch-fresh" aria-hidden="true"></span><span data-i18n="barFreshLegend">Fresh speed-to-lead</span></li>
+                <li><span class="swatch swatch-dormant" aria-hidden="true"></span><span data-i18n="barDormantLegend">Dormant opt-in (one-time)</span></li>
+                <li><span class="swatch swatch-fee" aria-hidden="true"></span><span data-i18n="barFeeLegend">Plan fee marker</span></li>
+              </ul>
+            </div>
+
+            <div class="bar-list" id="bars-container">
+              <div class="bar-item">
+                <div class="bar-row-head">
+                  <span class="bar-label" data-i18n="colPilot">14-day pilot (€250)</span>
+                  <span class="bar-total" id="bar-pilot-total">€1,331</span>
+                </div>
+                <div class="bar-track" id="bar-pilot-track" role="img" aria-label="14-day pilot fresh vs dormant value bar">
+                  <div class="bar-fill bar-fill-fresh" id="bar-pilot-fresh"></div>
+                  <div class="bar-fill bar-fill-dormant" id="bar-pilot-dormant"></div>
+                  <div class="bar-fee-marker" id="bar-pilot-fee"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-row-head">
+                  <span class="bar-label" data-i18n="colMonthOne">Month 1 direct (€500)</span>
+                  <span class="bar-total" id="bar-month1-total">€2,707</span>
+                </div>
+                <div class="bar-track" id="bar-month1-track" role="img" aria-label="Month 1 direct fresh vs dormant value bar">
+                  <div class="bar-fill bar-fill-fresh" id="bar-month1-fresh"></div>
+                  <div class="bar-fill bar-fill-dormant" id="bar-month1-dormant"></div>
+                  <div class="bar-fee-marker" id="bar-month1-fee"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-row-head">
+                  <span class="bar-label" data-i18n="colOngoing">Ongoing mo. (€500)</span>
+                  <span class="bar-total" id="bar-ongoing-total">€682</span>
+                </div>
+                <div class="bar-track" id="bar-ongoing-track" role="img" aria-label="Ongoing monthly fresh-only value bar">
+                  <div class="bar-fill bar-fill-fresh" id="bar-ongoing-fresh"></div>
+                  <div class="bar-fill bar-fill-dormant" id="bar-ongoing-dormant"></div>
+                  <div class="bar-fee-marker" id="bar-ongoing-fee"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card continuity-note" id="continuity-note">
+            <h3 class="continuity-title" data-i18n="continuityTitle">No double counting after the pilot</h3>
+            <p class="continuity-body" id="continuity-body"></p>
+          </div>
+
+          <div class="card ledger-card">
+            <h3 class="card-title" data-i18n="ledgerHeading">Complete scenario ledger</h3>
+            <table class="ledger-table">
+              <caption class="sr-only" data-i18n="ledgerCaption">
+                Comparison of 14-day pilot, Month 1 direct, post-pilot Month 1, and ongoing monthly fresh-only scenarios
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="colMetric">Line item</th>
+                  <th scope="col" data-i18n="colPilot">14-day pilot (€250)</th>
+                  <th scope="col" data-i18n="colMonthOne">Month 1 direct (€500)</th>
+                  <th scope="col" data-i18n="colPostPilot">Month 1 after pilot (€500)</th>
+                  <th scope="col" data-i18n="colOngoing">Ongoing mo. (€500)</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="action-band" aria-labelledby="cta-heading">
+        <div class="card cta-card">
+          <h2 id="cta-heading" class="card-title" data-i18n="ctaHeading">
+            Take these numbers into a plain-text scope brief
+          </h2>
+          <p class="card-sub" data-i18n="ctaBody">
+            Download a bilingual plain-text summary containing your selected inputs, editable assumptions, calculations, scope boundaries, consent checklist, and booking links. No personal data is added.
+          </p>
+          <div class="cta-actions">
+            <button type="button" id="download-btn" class="primary-btn" data-i18n="downloadBtn">
+              Download scope brief (.txt)
+            </button>
+            <p id="download-status" class="download-status" role="status" aria-live="polite"></p>
+          </div>
+          <p id="download-disabled-note" class="field-error" hidden data-i18n="downloadDisabledNote">
+            Fix invalid inputs above to enable scope brief download.
+          </p>
+          <details class="preview-details" id="preview-details">
+            <summary class="preview-summary" data-i18n="previewSummary">
+              Preview brief text before downloading
+            </summary>
+            <pre id="brief-preview" class="brief-preview" tabindex="0"></pre>
+          </details>
+        </div>
+
+        <div class="card links-card" aria-labelledby="pricing-card-title">
+          <h2 id="pricing-card-title" class="card-title" data-i18n="pricingCardTitle">
+            Separate platform pricing &amp; links
+          </h2>
+          <p class="card-sub" data-i18n="pricingEurNote">
+            Calculator scenarios above are direct EUR planning benchmarks (€250 14-day pilot / €500 monthly plan).
+          </p>
+
+          <div class="platform-item">
+            <div class="platform-head">
+              <h3 class="platform-title" data-i18n="fiverrTitle">Fiverr Gig 5 (separate USD pricing)</h3>
+              <span class="usd-badge" data-i18n="fiverrPricing">$150 / $350 / $500 USD</span>
+            </div>
+            <p class="platform-desc" data-i18n="fiverrDesc">
+              Order bilingual English and Spanish inbound appointment setting directly on Fiverr. USD packages are separate from the EUR scenarios above (no currency conversion applied).
+            </p>
+            <a
+              class="platform-link"
+              href="https://www.fiverr.com/wandersport/provide-bilingual-english-and-spanish-inbound-appointment-setting"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="fiverrLinkLabel"
+            >
+              View Fiverr Gig 5
+            </a>
+          </div>
+
+          <div class="platform-item">
+            <div class="platform-head">
+              <h3 class="platform-title" data-i18n="contraTitle">Contra portfolio &amp; inquiries</h3>
+            </div>
+            <p class="platform-desc" data-i18n="contraDesc">
+              Review selected work and discuss a scoped bilingual appointment-setting engagement.
+            </p>
+            <a
+              class="platform-link"
+              href="https://contra.com/daniel_vazquez_oqpny466/work"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="contraLinkLabel"
+            >
+              Visit Contra profile
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h2 class="footer-title" data-i18n="footerMethodTitle">Methodology &amp; proration</h2>
+          <p class="footer-copy" data-i18n="footerMethodBody">
+            Fresh monthly leads are prorated linearly (14/30) for the 14-day pilot. Baseline booking rate ensures only incremental gains are counted. Dormant opt-in leads are modeled strictly once and never repeated across ongoing months. All default figures are illustrative placeholders, not factual benchmarks.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footerConsentTitle">Consent &amp; privacy</h2>
+          <p class="footer-copy" data-i18n="footerConsentBody">
+            Use only opted-in CRM or WhatsApp contacts who may legally be contacted in your jurisdiction, honoring opt-outs immediately. This calculator runs 100% locally in your browser with zero external requests, cookies, analytics, or personal data collection.
+          </p>
+        </div>
+        <div>
+          <h2 class="footer-title" data-i18n="footerDisclaimerTitle">Boundaries &amp; no guarantees</h2>
+          <p class="footer-copy" data-i18n="footerDisclaimerBody">
+            All outputs are non-guaranteed planning estimates prepared for initial scoping with Daniel. Actual bookings and revenue depend on lead quality, offer fit, show-up rates, seasonality, and channel compliance. EUR plan scenarios and Fiverr USD packages ($150/$350/$500) are priced separately.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

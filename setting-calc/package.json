@@ -1,0 +1,13 @@
+{
+  "name": "setting-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-side bilingual (EN/ES) B2C lead reactivation and speed-to-lead ROI planning calculator.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
