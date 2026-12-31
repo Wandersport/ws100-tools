@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Dayton Pain Center Scheduling Intake Preview (Independent Demo)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #F4F7F9;
+  color: #16262E;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0E3A47;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+  border: 2px solid #FFFFFF;
+  outline: 3px solid #F6C5A4;
+  outline-offset: 2px;
+}
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #8C4314;
+  outline-offset: 3px;
+}
+.teal-surface a:focus-visible, .teal-surface button:focus-visible, .teal-surface pre:focus-visible, .json-mini:focus-visible {
+  outline: 3px solid #F6C5A4;
+  outline-offset: 3px;
+}
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.demo-top {
+  background: #0B2D37;
+  color: #EDF4F6;
+  font-size: 0.85rem;
+}
+.demo-top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 9px 0;
+}
+.demo-flag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #8C4314;
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 6px;
+}
+.header {
+  background: #FFFFFF;
+  border-bottom: 1px solid #C8D4DA;
+}
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 0;
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-title {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #0E3A47;
+  letter-spacing: -0.01em;
+}
+.brand-sub {
+  font-size: 0.8rem;
+  color: #3D5560;
+}
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.header-nav a {
+  color: #0E3A47;
+  font-weight: 600;
+  font-size: 0.89rem;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+.header-nav a:hover { background: #E6EFF2; }
+.loc-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E6EFF2;
+  color: #0E3A47;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid #B5C8D0;
+}
+.hero {
+  padding: 44px 0 50px;
+  border-bottom: 1px solid #CBD6DC;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 34px;
+  align-items: center;
+}
+.eyebrow {
+  margin: 0 0 10px;
+  color: #8C4314;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #0E3A47;
+}
+.hero-desc {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  color: #324954;
+  max-width: 58ch;
+}
+.quote-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid #BDD0D8;
+  border-left: 5px solid #0E3A47;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+.quote-amt {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #0E3A47;
+  line-height: 1;
+}
+.quote-hrs {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8C4314;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.quote-bar p {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 0.92rem;
+  color: #213742;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  background: #0E3A47;
+  color: #FFFFFF;
+  border: 2px solid #0E3A47;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-teal:hover { background: #164F60; }
+.btn-outline-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 20px;
+  background: #FFFFFF;
+  color: #0E3A47;
+  border: 2px solid #0E3A47;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-outline-teal:hover:not(:disabled) { background: #E6EFF2; }
+.btn-outline-teal:disabled {
+  background: #E9EFF2;
+  color: #495C65;
+  border-color: #B1C2CA;
+  cursor: not-allowed;
+}
+.map-card {
+  background: #FFFFFF;
+  border: 1px solid #C2D0D7;
+  border-radius: 12px;
+  padding: 18px;
+}
+.map-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map-caption {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: #3D5560;
+  border-top: 1px solid #DCE5E9;
+  padding-top: 10px;
+}
+.section {
+  padding: 48px 0;
+  border-bottom: 1px solid #CBD6DC;
+}
+.section h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+  font-weight: 800;
+  color: #0E3A47;
+  letter-spacing: -0.015em;
+}
+.section-lead {
+  margin: 0 0 24px;
+  max-width: 66ch;
+  color: #364E59;
+}
+.intake-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 26px;
+  align-items: start;
+}
+.panel-card {
+  background: #FFFFFF;
+  border: 1px solid #C2D0D7;
+  border-radius: 12px;
+  padding: 24px;
+}
+.safety-banner {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: #FDF3EC;
+  border: 1px solid #DFB599;
+  border-left: 4px solid #8C4314;
+  border-radius: 6px;
+  font-size: 0.87rem;
+  color: #4A240B;
+}
+.steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.step-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid #B8C8D0;
+  border-radius: 8px;
+  background: #F4F7F9;
+  color: #213842;
+  font-family: inherit;
+  cursor: pointer;
+}
+.step-btn.active {
+  background: #0E3A47;
+  border-color: #0E3A47;
+  color: #FFFFFF;
+}
+.step-btn.visited {
+  background: #E4EEF2;
+  border-color: #0E3A47;
+  color: #0E3A47;
+}
+.step-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.step-name {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.clean-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.clean-legend {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0E3A47;
+  margin-bottom: 4px;
+}
+.clean-helper {
+  margin: 0 0 15px;
+  font-size: 0.9rem;
+  color: #3D5560;
+}
+.choice-list {
+  display: grid;
+  gap: 10px;
+}
+.choice-tile {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 15px;
+  border: 1px solid #B8C8D0;
+  border-radius: 8px;
+  background: #F9FBFC;
+  cursor: pointer;
+  min-height: 54px;
+}
+.choice-tile:hover {
+  border-color: #0E3A47;
+  background: #ECF2F5;
+}
+.choice-tile.selected {
+  border: 2px solid #0E3A47;
+  background: #E5EFF3;
+  padding: 13px 14px;
+}
+.choice-tile input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 2px solid #35525E;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+.choice-tile input[type="radio"]:checked {
+  border-color: #0E3A47;
+  background: #0E3A47;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+.ct-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0E3A47;
+}
+.ct-desc {
+  display: block;
+  font-size: 0.85rem;
+  color: #374E59;
+  margin-top: 2px;
+}
+.prep-label {
+  margin: 18px 0 8px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #543D2D;
+}
+.prep-label.is-first {
+  margin-top: 0;
+}
+.prep-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.prep-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid #B8C8D0;
+  border-radius: 8px;
+  background: #F9FBFC;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #0E3A47;
+  cursor: pointer;
+}
+.prep-opt.selected {
+  border: 2px solid #0E3A47;
+  background: #E5EFF3;
+}
+.prep-opt input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #35525E;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+.prep-opt input[type="radio"]:checked {
+  border-color: #0E3A47;
+  background: #0E3A47;
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+.panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #DCE5E9;
+}
+.nav-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-reset-amber {
+  min-height: 46px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  color: #7A380E;
+  border: 2px solid #8C4314;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-reset-amber:hover { background: #FDF3EC; }
+.dispatch-card {
+  background: #0E3A47;
+  color: #F2F7F9;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #082832;
+}
+.dispatch-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2A5B6B;
+  margin-bottom: 14px;
+}
+.dispatch-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F7C9AA;
+}
+.dispatch-badge {
+  background: #1B5465;
+  border: 1px solid #6BA2B3;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.dispatch-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.32rem;
+  color: #FFFFFF;
+}
+.dispatch-sub {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: #D4E4EA;
+}
+.spec-box {
+  background: #134655;
+  border: 1px solid #356B7C;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #245C6E;
+  font-size: 0.87rem;
+}
+.spec-row:last-child { border-bottom: none; }
+.spec-key { color: #C2D9E2; font-weight: 600; }
+.spec-val { color: #FFFFFF; overflow-wrap: anywhere; }
+.json-mini {
+  margin: 0 0 14px;
+  padding: 12px;
+  background: #08232B;
+  border: 1px solid #285665;
+  border-radius: 8px;
+  color: #E5F1F5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+}
+.safe-footer-note {
+  background: #194C5C;
+  border-left: 4px solid #F0AE82;
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.89rem;
+  color: #F4F9FA;
+}
+.fix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.fix-card {
+  background: #FFFFFF;
+  border: 1px solid #C2D0D7;
+  border-radius: 12px;
+  padding: 22px;
+}
+.fix-card.is-bad { border-top: 4px solid #8C4314; }
+.fix-card.is-good { border-top: 4px solid #0E3A47; }
+.fix-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.12rem;
+  color: #0E3A47;
+}
+.fix-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.92rem;
+  color: #324954;
+}
+.fix-card li { margin-bottom: 6px; }
+.dest-drawer {
+  margin-top: 18px;
+  background: #FFFFFF;
+  border: 2px solid #0E3A47;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.dest-drawer:focus, .dest-drawer:focus-visible {
+  outline: 3px solid #8C4314;
+  outline-offset: 3px;
+}
+.dest-drawer h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: #0E3A47;
+}
+.dest-drawer p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #2F4651;
+}
+.live-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.site-footer {
+  background: #0E3A47;
+  color: #DCE9EE;
+  padding: 42px 0 36px;
+  font-size: 0.89rem;
+}
+.footer-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 0.75fr));
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #2A5B6B;
+  margin-bottom: 18px;
+}
+.footer-cols h2 {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+}
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.footer-links a, .footer-dest-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 4px;
+  color: #F7C9AA;
+  background: transparent;
+  border: none;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.footer-links a:hover, .footer-dest-btn:hover { color: #FFFFFF; }
+.social-slot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid #2A5B6B;
+  margin-bottom: 18px;
+}
+.social-slot-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-right: 4px;
+}
+.social-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #6BA2B3;
+  background: #134655;
+  color: #F7C9AA;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.social-slot-btn:hover {
+  background: #1B5465;
+  color: #FFFFFF;
+}
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
+  color: #C7DCE3;
+  font-size: 0.83rem;
+}
+@media (max-width: 960px) {
+  .hero-grid, .intake-layout, .fix-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .steps-row, .prep-grid, .footer-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spec-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .panel-card, .dispatch-card { padding: 18px; }
+  .btn-teal, .btn-outline-teal, .btn-reset-amber { width: 100%; }
+  .nav-pair { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="demo-top teal-surface" role="region" aria-label="Independent demo notice">
+  <div class="container demo-top-inner">
+    <div><span class="demo-flag">Independent Demo</span> Illustrative concept only. Not affiliated with Dayton Pain Center; no live telephony, live data, or actual scheduling.</div>
+    <div>Pilot Quote: <strong>$350 in 48 hours</strong></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="brand-row">
+      <svg width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Regional two-node care routing emblem">
+        <rect x="1" y="1" width="38" height="38" rx="8" fill="#0E3A47"/>
+        <line x1="12" y1="28" x2="28" y2="12" stroke="#F0AE82" stroke-width="2.5"/>
+        <circle cx="12" cy="28" r="4.5" fill="#FFFFFF"/>
+        <circle cx="28" cy="12" r="4.5" fill="#F0AE82"/>
+      </svg>
+      <div>
+        <div class="brand-title">Dayton Pain Center Preview</div>
+        <div class="brand-sub">Dayton &amp; Sidney Corridor | Independent Concept</div>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Main sections">
+      <a href="#scheduling-pilot">Scheduling Pilot</a>
+      <a href="#footer-fix">Footer Audit</a>
+      <a href="#site-footer">Footer Preview</a>
+      <span class="loc-chip">Dayton &amp; Sidney</span>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Multi-Site Scheduling &amp; Footer Integrity</p>
+        <h1 id="hero-heading">Clear location routing and real destinations across Dayton and Sidney.</h1>
+        <p class="hero-desc">Try routing a sample request to Dayton or Sidney and see how four social icons without links could become useful destinations. The 48-hour pilot starts after access and approval. This demo gives no medical advice, makes no calls and books no appointments.</p>
+
+        <div class="quote-bar">
+          <div>
+            <div class="quote-amt">$350</div>
+            <div class="quote-hrs">48-hour pilot</div>
+          </div>
+          <p><strong>Illustrative pilot quote:</strong> $350 for a 48-hour pilot after access and approval covering the four href-less footer social icons, this location-routing intake prototype, and a non-PHI payload specification for Dayton Pain Center.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-teal" href="#scheduling-pilot">Test Location Routing</a>
+          <a class="btn-outline-teal" href="#footer-fix">Inspect Footer Fix</a>
+        </div>
+      </div>
+
+      <figure class="map-card" style="margin:0;">
+        <svg id="corridorSvg" viewBox="0 0 420 260" role="img" aria-describedby="mapCaption" aria-label="Illustrative corridor schematic showing Dayton Hub active and Sidney Hub on standby">
+          <rect width="420" height="260" rx="8" fill="#F0F5F7"/>
+          <g stroke="#D5E2E7" stroke-width="1">
+            <line x1="0" y1="52" x2="420" y2="52"/>
+            <line x1="0" y1="104" x2="420" y2="104"/>
+            <line x1="0" y1="156" x2="420" y2="156"/>
+            <line x1="0" y1="208" x2="420" y2="208"/>
+            <line x1="84" y1="0" x2="84" y2="260"/>
+            <line x1="168" y1="0" x2="168" y2="260"/>
+            <line x1="252" y1="0" x2="252" y2="260"/>
+            <line x1="336" y1="0" x2="336" y2="260"/>
+          </g>
+          <path d="M126 80 C188 104, 184 146, 280 180" fill="none" stroke="#0E3A47" stroke-width="5" stroke-dasharray="10 6"/>
+          <rect x="152" y="114" width="76" height="24" rx="12" fill="#0E3A47"/>
+          <text x="190" y="130" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">I-75 REF</text>
+
+          <g id="nodeSidney">
+            <circle cx="126" cy="80" r="24" fill="#FFFFFF" stroke="#0E3A47" stroke-width="3"/>
+            <circle cx="126" cy="80" r="9" fill="#0E3A47"/>
+            <rect x="24" y="16" width="204" height="30" rx="6" fill="#FFFFFF" stroke="#9CB5BF" stroke-width="1.5"/>
+            <text x="126" y="35" text-anchor="middle" fill="#0E3A47" font-family="sans-serif" font-size="11" font-weight="700">SIDNEY HUB</text>
+          </g>
+
+          <g id="nodeDayton">
+            <circle cx="280" cy="180" r="26" fill="#8C4314" stroke="#FFFFFF" stroke-width="3"/>
+            <circle cx="280" cy="180" r="10" fill="#FFFFFF"/>
+            <rect x="200" y="216" width="204" height="30" rx="6" fill="#0E3A47"/>
+            <text x="302" y="235" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">DAYTON HUB (ACTIVE)</text>
+          </g>
+
+          <rect x="14" y="216" width="172" height="30" rx="6" fill="#FFFFFF" stroke="#CBD8DD" stroke-width="1"/>
+          <text x="100" y="235" text-anchor="middle" fill="#364E59" font-family="sans-serif" font-size="9.5" font-weight="600">Schematic only, no addresses</text>
+        </svg>
+        <figcaption class="map-caption" id="mapCaption">Sample route: <strong>Dayton Office</strong>.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="scheduling-pilot" aria-labelledby="sched-h2">
+    <div class="container">
+      <p class="eyebrow">Interactive Intake Flow</p>
+      <h2 id="sched-h2">Location-specific scheduling intake pilot</h2>
+      <p class="section-lead">Choose Dayton, Sidney or Flexible to update the map, the next set of options and the sample ticket. No request leaves this page.</p>
+
+      <div class="intake-layout">
+        <div class="panel-card">
+          <div class="safety-banner"><strong>Non-clinical preview &amp; HIPAA note:</strong> Never enter symptoms, clinical histories, birth dates, insurance numbers, phone numbers, or names. Only preset labels are used. Live pain-clinic appointment routing involves potential PHI and requires HIPAA and BAA compliance review before connecting.</div>
+
+          <ol class="steps-row" aria-label="Scheduling flow steps">
+            <li>
+              <button type="button" class="step-btn active" id="dpcTab1" aria-current="step">
+                <span class="step-kicker">Step 1</span>
+                <span class="step-name">Office Hub</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-btn" id="dpcTab2">
+                <span class="step-kicker">Step 2</span>
+                <span class="step-name">Visit Type</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-btn" id="dpcTab3">
+                <span class="step-kicker">Step 3</span>
+                <span class="step-name">Timing &amp; Prep</span>
+              </button>
+            </li>
+          </ol>
+
+          <div id="dpcPanel1">
+            <fieldset class="clean-fieldset">
+              <legend class="clean-legend">1. Select preferred clinic location</legend>
+              <p class="clean-helper">Highlights the regional corridor node and loads location-specific Step 2 options.</p>
+              <div class="choice-list" id="dpcLocList"></div>
+            </fieldset>
+          </div>
+
+          <div id="dpcPanel2" hidden>
+            <fieldset class="clean-fieldset">
+              <legend class="clean-legend" id="dpcStep2Legend">2. Select scheduling topic</legend>
+              <p class="clean-helper" id="dpcStep2Helper">Options adapt to the selected clinic location.</p>
+              <div class="choice-list" id="dpcBranchList"></div>
+            </fieldset>
+          </div>
+
+          <div id="dpcPanel3" hidden>
+            <fieldset class="clean-fieldset">
+              <legend class="clean-legend">3. Preferred scheduling block and readiness</legend>
+              <p class="clean-helper">Builds an illustrative non-personal intake ticket for the selected office desk.</p>
+              <div class="prep-label is-first" id="dpcTimeLabel">Preferred scheduling block</div>
+              <div class="choice-list" role="radiogroup" aria-labelledby="dpcTimeLabel" id="dpcTimeList"></div>
+              <div class="prep-label" id="dpcPrepLabel">Preparation status flag (no uploads)</div>
+              <div class="prep-grid" role="radiogroup" aria-labelledby="dpcPrepLabel" id="dpcPrepList"></div>
+            </fieldset>
+          </div>
+
+          <div class="panel-actions">
+            <div class="nav-pair">
+              <button type="button" class="btn-outline-teal" id="dpcBack" disabled>Back</button>
+              <button type="button" class="btn-teal" id="dpcNext">Continue</button>
+            </div>
+            <button type="button" class="btn-reset-amber" id="dpcReset">Reset preview</button>
+          </div>
+        </div>
+
+        <aside class="dispatch-card teal-surface" aria-labelledby="dpcOutTitle">
+          <div class="dispatch-top">
+            <span class="dispatch-kicker">Illustrative Scheduling Ticket</span>
+            <span class="dispatch-badge" id="dpcOutBadge">Step 1/3 | Not Sent</span>
+          </div>
+          <h3 id="dpcOutTitle">New patient scheduling slot</h3>
+          <p class="dispatch-sub" id="dpcOutSub">Preview only. No appointment request, SMS, email, or automated trigger runs in this offline file.</p>
+
+          <div class="spec-box">
+            <div class="spec-row">
+              <div class="spec-key">Target Desk</div>
+              <div class="spec-val" id="dpcRowDesk">Dayton Scheduling Desk</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-key">Ticket Subject</div>
+              <div class="spec-val" id="dpcRowSubject">[Dayton] New patient slot inquiry</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-key">Preferred Block</div>
+              <div class="spec-val" id="dpcRowBlock">Weekday morning</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-key">Office Line</div>
+              <div class="spec-val">[Verified office line slot, disabled offline]</div>
+            </div>
+          </div>
+
+          <div class="dispatch-kicker" style="margin-bottom:6px;">Illustrative Automation Payload (Offline Spec)</div>
+          <pre class="json-mini" id="dpcOutJson" tabindex="0" role="region" aria-label="Illustrative automation payload">{}</pre>
+
+          <div class="safe-footer-note">
+            <strong>Safe next step (no medical advice):</strong> <span id="dpcRowNext">Confirm office hours and referral requirements directly with the Dayton desk once verified contact details are connected.</span>
+          </div>
+        </aside>
+      </div>
+      <div class="live-sr" id="dpcLive" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="footer-fix" aria-labelledby="footerfix-h2">
+    <div class="container">
+      <p class="eyebrow">Footer Integrity Audit</p>
+      <h2 id="footerfix-h2">Fixing empty footer destinations</h2>
+      <p class="section-lead">Dead or empty footer links break navigation and accessibility. Below is the proposed pattern implemented in the live interactive footer at the bottom of this page.</p>
+
+      <div class="fix-grid">
+        <article class="fix-card is-bad">
+          <h3>Before: Four Social Icons Without href</h3>
+          <ul>
+            <li>Verified finding: four footer social icons have no <code>href</code> attribute attached.</li>
+            <li>Anchor elements without <code>href</code> are inert: clicks do nothing and keyboard users cannot focus or activate them (unlike <code>href=&quot;#&quot;</code>, they do not jump to the top of the page).</li>
+            <li>Visitors expecting working social destinations receive no feedback or clear label.</li>
+          </ul>
+        </article>
+        <article class="fix-card is-good">
+          <h3>After: Working, Labeled Destinations</h3>
+          <ul>
+            <li>Four footer social icon slots below demonstrate accessible, focusable controls waiting for clinic-approved URLs (or clean removal if unused).</li>
+            <li>Every footer link or button targets a real in-page section, hub selector, or disclosure preview panel.</li>
+            <li>Concise offline notes replace placeholder stubs until approved destinations and HIPAA-compliant routes are confirmed.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="dest-drawer" id="footerPreviewDrawer" tabindex="-1">
+        <h3 id="drawerTitle">Interactive footer destination preview</h3>
+        <p id="drawerBody">Activate any destination button in the structured footer below (such as Hours &amp; Arrival Notes, Referral Paperwork Guide, Zero-Data Preview Policy, or Social Icon Slots 1 to 4) to preview accessible offline destinations with zero broken links.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer teal-surface" id="site-footer">
+  <div class="container">
+    <div class="footer-cols">
+      <div>
+        <h2>Independent Demo Notice</h2>
+        <p style="margin:0 0 8px;">Independent concept for Dayton Pain Center. Not affiliated with or endorsed by the clinic. Quote: <strong>$350 for a 48-hour pilot after access and approval</strong> covering four footer link fixes, this routing prototype and a notification format without patient information.</p>
+        <p style="margin:0;color:#C7DCE3;">Offline standalone preview. Zero live telephony, live data, actual scheduling, working phone numbers, clinical histories, testimonials, or medical advice. Live routing requires HIPAA and BAA compliance review.</p>
+      </div>
+      <div>
+        <h2>Office Routing</h2>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-dest-btn" data-jump-loc="dayton">Select Dayton Office</button></li>
+          <li><button type="button" class="footer-dest-btn" data-jump-loc="sidney">Select Sidney Office</button></li>
+          <li><button type="button" class="footer-dest-btn" data-jump-loc="flexible">Select Nearest Available</button></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Page Sections</h2>
+        <ul class="footer-links">
+          <li><a href="#scheduling-pilot">Scheduling intake pilot</a></li>
+          <li><a href="#footer-fix">Empty footer fix audit</a></li>
+          <li><a href="#main-content">Back to top</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Preview Disclosures</h2>
+        <ul class="footer-links">
+          <li><button type="button" class="footer-dest-btn" data-drawer="hours">Hours &amp; Arrival Notes</button></li>
+          <li><button type="button" class="footer-dest-btn" data-drawer="referral">Referral Paperwork Guide</button></li>
+          <li><button type="button" class="footer-dest-btn" data-drawer="privacy">Zero-Data Preview Policy</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="social-slot-bar" role="group" aria-label="Illustrative social icon destination slots">
+      <span class="social-slot-label">Social Icon Fix Slots (4 of 4):</span>
+      <button type="button" class="social-slot-btn" data-drawer="social1">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <span>Social Slot 1</span>
+      </button>
+      <button type="button" class="social-slot-btn" data-drawer="social2">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+        <span>Social Slot 2</span>
+      </button>
+      <button type="button" class="social-slot-btn" data-drawer="social3">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14,13 2,13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Social Slot 3</span>
+      </button>
+      <button type="button" class="social-slot-btn" data-drawer="social4">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5 L8 2.5 L13.5 5.5 L13.5 10.5 L8 13.5 L2.5 10.5 Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span>Social Slot 4</span>
+      </button>
+    </div>
+    <div class="footer-base">
+      <span>Zero empty links. Every footer item (including the 4 social icon slots) routes to a real section, hub selector, or disclosure preview.</span>
+      <span>Standalone offline HTML | No external requests</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LOCATIONS = {
+    dayton: {
+      id: "dayton",
+      title: "Dayton Office",
+      desc: "Routes scheduling tags to the primary Dayton front-desk preview queue.",
+      desk: "Dayton Scheduling Desk",
+      mapNote: "Sample route: Dayton Office.",
+      branches: {
+        new_patient: {
+          title: "New patient scheduling slot",
+          desc: "Non-clinical request tag for first-visit office coordination in Dayton.",
+          subject: "[Dayton] New patient slot inquiry",
+          next: "Confirm verified Dayton office hours and check-in preferences with human staff once live links are connected."
+        },
+        followup_note: {
+          title: "Follow-up coordination note",
+          desc: "Separates return scheduling logistics from new-patient orientation.",
+          subject: "[Dayton] Follow-up coordination tag",
+          next: "Ask the Dayton scheduling coordinator to align follow-up dates during standard weekday hours."
+        },
+        referral_check: {
+          title: "Referral paperwork status check",
+          desc: "Administrative status flag without uploading records or patient identifiers.",
+          subject: "[Dayton] Referral paperwork check",
+          next: "Do not transmit private documents through this preview. Confirm approved fax or portal delivery offline with the office."
+        }
+      }
+    },
+    sidney: {
+      id: "sidney",
+      title: "Sidney Office",
+      desc: "Routes regional scheduling requests directly to the Sidney clinic preview desk.",
+      desk: "Sidney Regional Desk",
+      mapNote: "Sample route: Sidney Office.",
+      branches: {
+        regional_slot: {
+          title: "Regional new patient slot",
+          desc: "Tags an initial appointment planning request for the Sidney location.",
+          subject: "[Sidney] Regional new patient slot",
+          next: "Review confirmed Sidney clinic days directly with staff once official contact routes are configured."
+        },
+        day_alignment: {
+          title: "Follow-up day alignment",
+          desc: "Helps regional visitors match recurring office-visit windows.",
+          subject: "[Sidney] Follow-up day alignment",
+          next: "Keep clinical details offline; request preferred weekday block confirmation through verified clinic staff."
+        },
+        record_transfer: {
+          title: "Record transfer timing check",
+          desc: "Flags administrative coordination before an upcoming visit.",
+          subject: "[Sidney] Transfer timing check",
+          next: "Confirm approved transfer instructions offline with the clinic desk before sending any records."
+        }
+      }
+    },
+    flexible: {
+      id: "flexible",
+      title: "Nearest Available / Flexible",
+      desc: "Compares scheduling availability notes across both Dayton and Sidney hubs.",
+      desk: "Regional Corridor Coordinator",
+      mapNote: "Sample route: either Dayton or Sidney.",
+      branches: {
+        first_open: {
+          title: "First open regional block",
+          desc: "Allows coordinators to check either office without forcing an early guess.",
+          subject: "[Regional] First open block request",
+          next: "A human coordinator compares confirmed Dayton and Sidney availability once connected to live scheduling tools."
+        },
+        pref_note: {
+          title: "Dayton vs Sidney preference note",
+          desc: "Captures travel-flexibility preference as a simple non-personal tag.",
+          subject: "[Regional] Hub preference coordination",
+          next: "Verify driving distance and office hours independently using official confirmed addresses after launch."
+        },
+        orientation: {
+          title: "Care-coordinator orientation",
+          desc: "Routes general scheduling questions before an office is selected.",
+          subject: "[Regional] Scheduling orientation note",
+          next: "Use this tag solely for logistics guidance. Zero medical advice or symptom triage happens in this preview."
+        }
+      }
+    }
+  };
+
+  var TIMES = [
+    { id: "weekday_am", title: "Weekday morning", desc: "Illustrative morning callback and scheduling window tag." },
+    { id: "weekday_pm", title: "Weekday afternoon", desc: "Illustrative afternoon scheduling block tag." },
+    { id: "coordinator_block", title: "Coordinator callback block", desc: "Flags an administrative orientation call slot." }
+  ];
+
+  var PREPS = [
+    { id: "referral_hand", label: "Referral on hand" },
+    { id: "summary_ready", label: "Prior summary ready" },
+    { id: "general_q", label: "General question" }
+  ];
+
+  var DRAWER_COPY = {
+    hours: {
+      title: "Hours & Arrival Notes (Offline Placeholder Destination)",
+      body: "Replaces an empty footer stub with a structured summary panel. Once connected for launch, verified Dayton and Sidney office hours, arrival check-in notes, and confirmed accessibility entrances live here."
+    },
+    referral: {
+      title: "Referral Paperwork Guide (Offline Placeholder Destination)",
+      body: "Explains the approved administrative handoff checklist without asking visitors to upload private clinical histories on a marketing page."
+    },
+    privacy: {
+      title: "Zero-Data Preview Policy (Offline Placeholder Destination)",
+      body: "This standalone concept stores zero cookies, runs zero analytics, sends zero network requests, and accepts zero personal health information. Independent demo only."
+    },
+    social1: {
+      title: "Social Icon Slot 1 (Approved URL Pending)",
+      body: "Demonstrates fixing 1 of the 4 verified footer social icons that lack an href attribute. After access and approval, link this button to the clinic-verified profile URL with a descriptive aria-label, or remove it if unused."
+    },
+    social2: {
+      title: "Social Icon Slot 2 (Approved URL Pending)",
+      body: "Demonstrates fixing 2 of the 4 verified footer social icons that lack an href attribute. No social handle is assumed or linked in this offline demo."
+    },
+    social3: {
+      title: "Social Icon Slot 3 (Approved URL Pending)",
+      body: "Demonstrates fixing 3 of the 4 verified footer social icons that lack an href attribute. Replacing inert anchors with verified links or removing unused icons restores predictable keyboard navigation."
+    },
+    social4: {
+      title: "Social Icon Slot 4 (Approved URL Pending)",
+      body: "Demonstrates fixing 4 of the 4 verified footer social icons that lack an href attribute. Zero external requests occur in this preview."
+    }
+  };
+
+  var state = {
+    step: 1,
+    visited: { 1: true, 2: false, 3: false },
+    loc: "dayton",
+    branch: "new_patient",
+    time: "weekday_am",
+    prep: "referral_hand"
+  };
+
+  var STEP_TITLES = {
+    1: "Office Hub",
+    2: "Visit Type",
+    3: "Timing and Prep"
+  };
+
+  var locListEl = document.getElementById("dpcLocList");
+  var branchListEl = document.getElementById("dpcBranchList");
+  var timeListEl = document.getElementById("dpcTimeList");
+  var prepListEl = document.getElementById("dpcPrepList");
+  var liveEl = document.getElementById("dpcLive");
+  var renderedBranchLoc = null;
+
+  function clearChildren(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function announce(msg) {
+    liveEl.textContent = "";
+    window.setTimeout(function () { liveEl.textContent = msg; }, 20);
+  }
+
+  function getScrollBehavior() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return "auto";
+    }
+    return "smooth";
+  }
+
+  function updateMap() {
+    var svg = document.getElementById("corridorSvg");
+    var sNode = document.getElementById("nodeSidney");
+    var dNode = document.getElementById("nodeDayton");
+    var sCircles = sNode.querySelectorAll("circle");
+    var dCircles = dNode.querySelectorAll("circle");
+    var sRect = sNode.querySelector("rect");
+    var sTxt = sNode.querySelector("text");
+    var dRect = dNode.querySelector("rect");
+    var dTxt = dNode.querySelector("text");
+
+    if (state.loc === "dayton") {
+      dCircles[0].setAttribute("fill", "#8C4314");
+      dCircles[1].setAttribute("fill", "#FFFFFF");
+      dRect.setAttribute("fill", "#0E3A47");
+      dTxt.setAttribute("fill", "#FFFFFF");
+      dTxt.textContent = "DAYTON HUB (ACTIVE)";
+
+      sCircles[0].setAttribute("fill", "#FFFFFF");
+      sCircles[1].setAttribute("fill", "#0E3A47");
+      sRect.setAttribute("fill", "#FFFFFF");
+      sTxt.setAttribute("fill", "#0E3A47");
+      sTxt.textContent = "SIDNEY HUB";
+      svg.setAttribute("aria-label", "Illustrative corridor schematic showing Dayton Hub active and Sidney Hub on standby");
+    } else if (state.loc === "sidney") {
+      sCircles[0].setAttribute("fill", "#8C4314");
+      sCircles[1].setAttribute("fill", "#FFFFFF");
+      sRect.setAttribute("fill", "#0E3A47");
+      sTxt.setAttribute("fill", "#FFFFFF");
+      sTxt.textContent = "SIDNEY HUB (ACTIVE)";
+
+      dCircles[0].setAttribute("fill", "#FFFFFF");
+      dCircles[1].setAttribute("fill", "#0E3A47");
+      dRect.setAttribute("fill", "#FFFFFF");
+      dTxt.setAttribute("fill", "#0E3A47");
+      dTxt.textContent = "DAYTON HUB";
+      svg.setAttribute("aria-label", "Illustrative corridor schematic showing Sidney Hub active and Dayton Hub on standby");
+    } else {
+      sCircles[0].setAttribute("fill", "#8C4314");
+      sCircles[1].setAttribute("fill", "#FFFFFF");
+      sRect.setAttribute("fill", "#0E3A47");
+      sTxt.setAttribute("fill", "#FFFFFF");
+      sTxt.textContent = "SIDNEY (OPEN)";
+
+      dCircles[0].setAttribute("fill", "#8C4314");
+      dCircles[1].setAttribute("fill", "#FFFFFF");
+      dRect.setAttribute("fill", "#0E3A47");
+      dTxt.setAttribute("fill", "#FFFFFF");
+      dTxt.textContent = "DAYTON (OPEN)";
+      svg.setAttribute("aria-label", "Illustrative corridor schematic showing both Sidney and Dayton hubs open");
+    }
+    document.getElementById("mapCaption").textContent = LOCATIONS[state.loc].mapNote;
+  }
+
+  function buildTiles(container, name, items, chosen, cb) {
+    clearChildren(container);
+    items.forEach(function (it) {
+      var lbl = document.createElement("label");
+      lbl.className = "choice-tile" + (it.id === chosen ? " selected" : "");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = name;
+      inp.value = it.id;
+      inp.checked = it.id === chosen;
+      inp.addEventListener("change", function () { cb(it.id); });
+      var wrap = document.createElement("span");
+      var t = document.createElement("span");
+      t.className = "ct-title";
+      t.textContent = it.title;
+      var d = document.createElement("span");
+      d.className = "ct-desc";
+      d.textContent = it.desc;
+      wrap.appendChild(t);
+      wrap.appendChild(d);
+      lbl.appendChild(inp);
+      lbl.appendChild(wrap);
+      container.appendChild(lbl);
+    });
+  }
+
+  function syncRadios(container, chosen) {
+    var labels = container.querySelectorAll("label");
+    labels.forEach(function (lbl) {
+      var inp = lbl.querySelector("input[type=\"radio\"]");
+      if (!inp) { return; }
+      var isSelected = inp.value === chosen;
+      inp.checked = isSelected;
+      lbl.classList.toggle("selected", isSelected);
+    });
+  }
+
+  function initLocs() {
+    buildTiles(
+      locListEl,
+      "dpcLoc",
+      Object.keys(LOCATIONS).map(function (k) { return LOCATIONS[k]; }),
+      state.loc,
+      function (val) {
+        state.loc = val;
+        state.branch = Object.keys(LOCATIONS[val].branches)[0];
+        syncRadios(locListEl, state.loc);
+        syncBranches();
+        renderSummary();
+        updateMap();
+        announce("Clinic location set to " + LOCATIONS[val].title + ".");
+      }
+    );
+  }
+
+  function syncBranches() {
+    var lObj = LOCATIONS[state.loc];
+    document.getElementById("dpcStep2Legend").textContent = "2. " + lObj.title + " scheduling topic";
+    document.getElementById("dpcStep2Helper").textContent = "Illustrative routing topics configured for " + lObj.title + ".";
+    if (renderedBranchLoc !== state.loc) {
+      buildTiles(
+        branchListEl,
+        "dpcBranch",
+        Object.keys(lObj.branches).map(function (k) {
+          return { id: k, title: lObj.branches[k].title, desc: lObj.branches[k].desc };
+        }),
+        state.branch,
+        function (val) {
+          state.branch = val;
+          syncRadios(branchListEl, state.branch);
+          renderSummary();
+          announce("Selected topic: " + LOCATIONS[state.loc].branches[val].title + ".");
+        }
+      );
+      renderedBranchLoc = state.loc;
+    } else {
+      syncRadios(branchListEl, state.branch);
+    }
+  }
+
+  function initTimes() {
+    buildTiles(timeListEl, "dpcTime", TIMES, state.time, function (val) {
+      state.time = val;
+      syncRadios(timeListEl, state.time);
+      renderSummary();
+      var chosen = TIMES.find(function (t) { return t.id === val; });
+      announce("Preferred block set to " + chosen.title + ".");
+    });
+  }
+
+  function initPreps() {
+    clearChildren(prepListEl);
+    PREPS.forEach(function (p) {
+      var lbl = document.createElement("label");
+      lbl.className = "prep-opt" + (p.id === state.prep ? " selected" : "");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "dpcPrep";
+      inp.value = p.id;
+      inp.checked = p.id === state.prep;
+      inp.addEventListener("change", function () {
+        state.prep = p.id;
+        syncRadios(prepListEl, state.prep);
+        renderSummary();
+        announce("Preparation status set to " + p.label + ".");
+      });
+      var sp = document.createElement("span");
+      sp.textContent = p.label;
+      lbl.appendChild(inp);
+      lbl.appendChild(sp);
+      prepListEl.appendChild(lbl);
+    });
+  }
+
+  function renderSteps() {
+    [1, 2, 3].forEach(function (n) {
+      document.getElementById("dpcPanel" + n).hidden = state.step !== n;
+      var tab = document.getElementById("dpcTab" + n);
+      tab.classList.remove("active", "visited");
+      tab.removeAttribute("aria-current");
+      if (state.step === n) {
+        tab.classList.add("active");
+        tab.setAttribute("aria-current", "step");
+      } else if (state.visited[n]) {
+        tab.classList.add("visited");
+      }
+    });
+    document.getElementById("dpcBack").disabled = state.step === 1;
+    document.getElementById("dpcNext").textContent = state.step < 3 ? "Continue" : "Back to Step 1";
+  }
+
+  function renderSummary() {
+    var lObj = LOCATIONS[state.loc];
+    var bObj = lObj.branches[state.branch];
+    var tObj = TIMES.find(function (t) { return t.id === state.time; });
+    var pObj = PREPS.find(function (p) { return p.id === state.prep; });
+
+    document.getElementById("dpcOutBadge").textContent = "Step " + state.step + "/3 | Not Sent";
+    document.getElementById("dpcOutTitle").textContent = bObj.title;
+    document.getElementById("dpcOutSub").textContent = "Preparation tag: " + pObj.label + ". Illustrative scheduling ticket only; no live telephony, live data, or actual scheduling.";
+    document.getElementById("dpcRowDesk").textContent = lObj.desk;
+    document.getElementById("dpcRowSubject").textContent = bObj.subject;
+    document.getElementById("dpcRowBlock").textContent = tObj.title;
+    document.getElementById("dpcRowNext").textContent = bObj.next;
+
+    document.getElementById("dpcOutJson").textContent = JSON.stringify({
+      demo: "independent_offline_preview",
+      live_dispatch: false,
+      live_telephony: false,
+      office_labels_status: "public_office_names",
+      office_hub: state.loc,
+      scheduling_branch: state.branch,
+      preferred_block: state.time,
+      prep_flag: state.prep,
+      phi_collected: false,
+      pilot_quote: "$350_in_48_hours_after_access_and_approval"
+    }, null, 2);
+  }
+
+  function goToStep(stepNum, msg) {
+    state.step = stepNum;
+    state.visited[stepNum] = true;
+    renderSteps();
+    renderSummary();
+    announce(msg || ("Step " + stepNum + " of 3: " + STEP_TITLES[stepNum] + "."));
+  }
+
+  document.getElementById("dpcTab1").addEventListener("click", function () { goToStep(1); });
+  document.getElementById("dpcTab2").addEventListener("click", function () { goToStep(2); });
+  document.getElementById("dpcTab3").addEventListener("click", function () { goToStep(3); });
+  document.getElementById("dpcBack").addEventListener("click", function () {
+    if (state.step > 1) { goToStep(state.step - 1); }
+  });
+  document.getElementById("dpcNext").addEventListener("click", function () {
+    goToStep(state.step < 3 ? state.step + 1 : 1);
+  });
+  document.getElementById("dpcReset").addEventListener("click", function () {
+    state.step = 1;
+    state.visited = { 1: true, 2: false, 3: false };
+    state.loc = "dayton";
+    state.branch = "new_patient";
+    state.time = "weekday_am";
+    state.prep = "referral_hand";
+    syncRadios(locListEl, state.loc);
+    syncBranches();
+    syncRadios(timeListEl, state.time);
+    syncRadios(prepListEl, state.prep);
+    renderSteps();
+    renderSummary();
+    updateMap();
+    document.getElementById("dpcTab1").focus();
+    announce("Scheduling intake preview reset to defaults.");
+  });
+
+  var footerJumpButtons = document.querySelectorAll("[data-jump-loc]");
+  footerJumpButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-jump-loc");
+      state.loc = target;
+      state.branch = Object.keys(LOCATIONS[target].branches)[0];
+      syncRadios(locListEl, state.loc);
+      syncBranches();
+      updateMap();
+      goToStep(2, "Jumped to " + LOCATIONS[target].title + " scheduling options.");
+      document.getElementById("scheduling-pilot").scrollIntoView({ behavior: getScrollBehavior() });
+      document.getElementById("dpcTab2").focus({ preventScroll: true });
+    });
+  });
+
+  var drawerButtons = document.querySelectorAll("[data-drawer]");
+  drawerButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-drawer");
+      var entry = DRAWER_COPY[key];
+      var drawer = document.getElementById("footerPreviewDrawer");
+      document.getElementById("drawerTitle").textContent = entry.title;
+      document.getElementById("drawerBody").textContent = entry.body;
+      drawer.scrollIntoView({ behavior: getScrollBehavior(), block: "center" });
+      drawer.focus({ preventScroll: true });
+      announce("Opened preview destination: " + entry.title + ".");
+    });
+  });
+
+  initLocs();
+  syncBranches();
+  initTimes();
+  initPreps();
+  renderSteps();
+  renderSummary();
+  updateMap();
+}());
+</script>
+</body>
+</html>

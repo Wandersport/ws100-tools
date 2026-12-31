@@ -1,0 +1,1410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Mills Schmitz Halstead &amp; Zaloudek Routing Preview (Independent Demo)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #F2F0EB;
+  color: #1A2220;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #16332D;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+  border: 2px solid #F2F0EB;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #96381F;
+  outline-offset: 3px;
+}
+.spruce-zone a:focus-visible, .spruce-zone button:focus-visible, .spruce-zone pre:focus-visible, .payload-pre:focus-visible {
+  outline: 3px solid #F3C4B4;
+  outline-offset: 3px;
+}
+.scope-table-wrap:focus-visible {
+  outline: 3px solid #96381F;
+  outline-offset: 3px;
+}
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.notice-strip {
+  background: #96381F;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+}
+.notice-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 9px 0;
+}
+.masthead {
+  background: #FFFFFF;
+  border-bottom: 2px solid #16332D;
+}
+.masthead-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px 0;
+}
+.wordmark-group {
+  border-left: 5px solid #16332D;
+  padding-left: 14px;
+}
+.wordmark {
+  font-family: Baskerville, "Palatino Linotype", Georgia, "Times New Roman", serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: #16332D;
+  line-height: 1.15;
+}
+.wordmark-meta {
+  font-size: 0.82rem;
+  color: #46524E;
+  margin-top: 3px;
+  letter-spacing: 0.03em;
+}
+.index-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.index-nav a {
+  color: #16332D;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+}
+.index-nav a span {
+  color: #96381F;
+  font-family: ui-monospace, Menlo, monospace;
+  margin-right: 4px;
+}
+.index-nav a:hover { border-bottom-color: #96381F; }
+.hero {
+  padding: 50px 0 56px;
+  border-bottom: 1px solid #C6C0B5;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 40px;
+  align-items: start;
+}
+.idx-tag {
+  display: inline-block;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #96381F;
+  margin-bottom: 10px;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-family: Baskerville, "Palatino Linotype", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #16332D;
+}
+.hero-copy {
+  margin: 0 0 24px;
+  font-size: 1.02rem;
+  color: #36413D;
+  max-width: 56ch;
+}
+.quote-ledger {
+  background: #FFFFFF;
+  border: 1px solid #BFC4BF;
+  border-top: 4px solid #16332D;
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: 3px;
+}
+.quote-ledger-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #DDD8CF;
+  margin-bottom: 10px;
+}
+.quote-figure {
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 700;
+  color: #16332D;
+}
+.quote-time {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #96381F;
+  text-transform: uppercase;
+}
+.quote-ledger p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: #2E3834;
+}
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-spruce {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: #16332D;
+  color: #FFFFFF;
+  border: 2px solid #16332D;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-spruce:hover { background: #214B42; }
+.btn-rust-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: #FFFFFF;
+  color: #16332D;
+  border: 2px solid #16332D;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-rust-outline:hover:not(:disabled) { background: #E5E9E6; }
+.btn-rust-outline:disabled {
+  background: #EAECE9;
+  color: #4E5B57;
+  border-color: #B2BBB7;
+  cursor: not-allowed;
+}
+.monograph-card {
+  background: #FFFFFF;
+  border: 1px solid #C2BEB5;
+  padding: 18px;
+  border-radius: 3px;
+}
+.monograph-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.monograph-caption {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: #46524E;
+  border-top: 1px solid #DFDAD0;
+  padding-top: 10px;
+}
+.section {
+  padding: 54px 0;
+  border-bottom: 1px solid #C6C0B5;
+}
+.section-head-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.section h2 {
+  margin: 0 0 8px;
+  font-family: Baskerville, "Palatino Linotype", Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: #16332D;
+  line-height: 1.18;
+}
+.section-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: #3D4945;
+  font-size: 0.98rem;
+}
+.alt-switcher {
+  display: inline-flex;
+  border: 2px solid #16332D;
+  border-radius: 3px;
+  background: #FFFFFF;
+  padding: 3px;
+  gap: 4px;
+}
+.alt-btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: #16332D;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.alt-btn[aria-pressed="true"] {
+  background: #16332D;
+  color: #FFFFFF;
+}
+.plates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.plate-card {
+  background: #FFFFFF;
+  border: 1px solid #C2BEB5;
+  padding: 16px;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.plate-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #DDD8CF;
+}
+.plate-title {
+  margin: 0;
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.08rem;
+  color: #16332D;
+}
+.alt-readout {
+  padding: 12px;
+  border-radius: 3px;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  border: 1px solid #16332D;
+  background: #ECF2EF;
+  color: #132C26;
+}
+.alt-readout.is-gap {
+  border-color: #96381F;
+  background: #FBEEE9;
+  color: #5E1D0E;
+}
+.routing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+.intake-box {
+  background: #FFFFFF;
+  border: 1px solid #C2BEB5;
+  padding: 24px;
+  border-radius: 3px;
+}
+.non-pii-banner {
+  margin: 0 0 20px;
+  padding: 11px 14px;
+  background: #F2F0EB;
+  border-left: 4px solid #96381F;
+  font-size: 0.87rem;
+  color: #242E2A;
+}
+.step-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.step-tab {
+  width: 100%;
+  min-height: 50px;
+  padding: 8px 10px;
+  text-align: left;
+  background: #F2F0EB;
+  border: 1px solid #BDB8AE;
+  border-radius: 3px;
+  color: #26312D;
+  cursor: pointer;
+  font-family: inherit;
+}
+.step-tab.active {
+  background: #16332D;
+  border-color: #16332D;
+  color: #FFFFFF;
+}
+.step-tab.done {
+  background: #E2EBE7;
+  border-color: #16332D;
+  color: #122924;
+}
+.step-num {
+  display: block;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.step-txt {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.fieldset-clean {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.legend-serif {
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #16332D;
+  margin-bottom: 4px;
+}
+.helper-txt {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: #46524E;
+}
+.radio-stack {
+  display: grid;
+  gap: 10px;
+}
+.radio-card {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 15px;
+  border: 1px solid #BBB5AA;
+  background: #FAF9F6;
+  border-radius: 3px;
+  cursor: pointer;
+  min-height: 54px;
+}
+.radio-card:hover {
+  border-color: #16332D;
+  background: #EEF3F0;
+}
+.radio-card.selected {
+  border: 2px solid #16332D;
+  background: #E5EEEA;
+  padding: 13px 14px;
+}
+.radio-card input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 2px solid #354742;
+  border-radius: 3px;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+.radio-card input[type="radio"]:checked {
+  border-color: #16332D;
+  background: #16332D;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+.rc-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #16332D;
+}
+.rc-desc {
+  display: block;
+  font-size: 0.86rem;
+  color: #3D4945;
+  margin-top: 2px;
+}
+.queue-label {
+  margin: 20px 0 10px;
+  font-size: 0.78rem;
+  font-family: ui-monospace, Menlo, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #54453E;
+}
+.queue-label.is-first {
+  margin-top: 0;
+}
+.compact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.compact-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px;
+  border: 1px solid #BBB5AA;
+  background: #FAF9F6;
+  border-radius: 3px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #16332D;
+  cursor: pointer;
+}
+.compact-option.selected {
+  border: 2px solid #16332D;
+  background: #E5EEEA;
+}
+.compact-option input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #354742;
+  border-radius: 3px;
+  background: #FFFFFF;
+}
+.compact-option input[type="radio"]:checked {
+  border-color: #16332D;
+  background: #16332D;
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #DAD5CB;
+}
+.nav-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-reset-rust {
+  min-height: 46px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  color: #822F19;
+  border: 2px solid #96381F;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-reset-rust:hover { background: #FBEEE9; }
+.triage-sheet {
+  background: #16332D;
+  color: #F4F6F4;
+  border: 2px solid #0E221E;
+  padding: 24px;
+  border-radius: 3px;
+}
+.triage-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #385B53;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.triage-kicker {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #F3C4B4;
+  font-weight: 700;
+}
+.triage-pill {
+  padding: 4px 10px;
+  background: #274D44;
+  border: 1px solid #6E998E;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 2px;
+  color: #FFFFFF;
+}
+.triage-sheet h3 {
+  margin: 0 0 8px;
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.4rem;
+  color: #FFFFFF;
+}
+.triage-summary {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #D7E3DF;
+}
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 0.87rem;
+}
+.rule-table th, .rule-table td {
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 1px solid #31524B;
+  vertical-align: top;
+}
+.rule-table th {
+  width: 34%;
+  color: #C7DBD5;
+  font-weight: 600;
+}
+.rule-table td {
+  color: #FFFFFF;
+  overflow-wrap: anywhere;
+}
+.payload-pre {
+  margin: 0 0 16px;
+  padding: 13px;
+  background: #0B1D19;
+  border: 1px solid #355A51;
+  color: #E7F2EE;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  border-radius: 2px;
+}
+.safe-callout {
+  background: #20443C;
+  border-left: 4px solid #E29B84;
+  padding: 13px 15px;
+  border-radius: 2px;
+}
+.safe-callout-label {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #F6CAB9;
+  margin-bottom: 4px;
+}
+.safe-callout p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: #F5F8F7;
+}
+.scope-table-wrap {
+  background: #FFFFFF;
+  border: 1px solid #C2BEB5;
+  border-radius: 3px;
+  overflow-x: auto;
+}
+.scope-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+.scope-table th, .scope-table td {
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid #DDD8CE;
+  font-size: 0.92rem;
+}
+.scope-table thead th {
+  background: #16332D;
+  color: #FFFFFF;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.scope-table tbody tr:last-child td { border-bottom: none; }
+.sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.footer {
+  background: #16332D;
+  color: #DCE7E3;
+  padding: 38px 0;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 24px;
+}
+.footer h2 {
+  margin: 0 0 8px;
+  font-family: Baskerville, Georgia, serif;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+}
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.footer-list a {
+  color: #F6CAB9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-list a:hover { color: #FFFFFF; }
+@media (max-width: 940px) {
+  .hero-grid, .routing-grid, .plates-grid, .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .step-tabs, .compact-grid { grid-template-columns: minmax(0, 1fr); }
+  .intake-box, .triage-sheet { padding: 18px; }
+  .btn-spruce, .btn-rust-outline, .btn-reset-rust { width: 100%; }
+  .nav-pair { width: 100%; }
+  .scope-table { min-width: 0; }
+  .scope-table thead { display: none; }
+  .scope-table, .scope-table tbody, .scope-table tr, .scope-table td { display: block; width: 100%; }
+  .scope-table tr { padding: 14px 16px; border-bottom: 1px solid #DDD8CE; }
+  .scope-table tbody tr:last-child { border-bottom: none; }
+  .scope-table td { padding: 4px 0; border: none; }
+  .scope-table td::before {
+    content: attr(data-label) ": ";
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #96381F;
+    text-transform: uppercase;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="notice-strip" role="region" aria-label="Independent demo notice">
+  <div class="container notice-inner">
+    <span><strong>Independent Demo Preview:</strong> Not affiliated with Mills Schmitz Halstead &amp; Zaloudek. Illustrative only; no live telephony, live data, or actual scheduling.</span>
+    <span>Quote Reference: <strong>$450 in 48 hours</strong></span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="container masthead-inner">
+    <div class="wordmark-group">
+      <div class="wordmark">Mills Schmitz Halstead &amp; Zaloudek Preview</div>
+      <div class="wordmark-meta">Denver, Colorado | Accessibility &amp; Practice Routing Concept</div>
+    </div>
+    <nav class="index-nav" aria-label="Primary sections">
+      <a href="#alt-text-lab"><span>01</span>Alt Text</a>
+      <a href="#routing-simulator"><span>02</span>Routing Pilot</a>
+      <a href="#scope-ledger"><span>03</span>48-Hour Scope</a>
+      <a href="#demo-footer"><span>04</span>Notice</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <span class="idx-tag">Section 00 | Civic Editorial Concept</span>
+        <h1 id="hero-title">Accessible visuals paired with commercial litigation and real estate routing.</h1>
+        <p class="hero-copy">This offline preview shows how replacing filename-style slideshow alternative text (such as the verified slide1.jpg exposed in captured markup) pairs with an illustrative commercial litigation vs real estate routing prototype. A 48-hour pilot is offered only after access and approval. No live telephony, live data, automation, or actual scheduling runs here.</p>
+
+        <div class="quote-ledger">
+          <div class="quote-ledger-row">
+            <span class="quote-figure">$450</span>
+            <span class="quote-time">48-hour pilot</span>
+          </div>
+          <p><strong>Illustrative pilot quote:</strong> $450 for a 48-hour pilot after access and approval covering an accessible homepage alt-text map, this routing prototype, and a non-personal payload specification for Mills Schmitz Halstead &amp; Zaloudek. Independent concept preview only.</p>
+        </div>
+
+        <div class="hero-btns">
+          <a class="btn-spruce" href="#routing-simulator">Try Practice Routing</a>
+          <a class="btn-rust-outline" href="#alt-text-lab">Inspect Alt Text Samples</a>
+        </div>
+      </div>
+
+      <figure class="monograph-card" style="margin:0;">
+        <svg viewBox="0 0 460 310" role="img" aria-label="Geometric Front Range mountain ridgeline behind minimalist Denver civic column lines representing legal structure and real estate clarity">
+          <rect x="0" y="0" width="460" height="310" fill="#F6F4EF"/>
+          <rect x="18" y="18" width="424" height="274" fill="none" stroke="#16332D" stroke-width="1.5"/>
+          <polygon points="34,234 128,118 192,188 258,92 346,184 426,136 426,234" fill="#D5E0DC"/>
+          <polygon points="258,92 316,234 192,234" fill="#B5CAC2"/>
+          <polygon points="34,234 128,118 166,234" fill="#9BB5AC"/>
+          <rect x="64" y="198" width="332" height="12" fill="#16332D"/>
+          <rect x="86" y="210" width="22" height="62" fill="#16332D"/>
+          <rect x="150" y="210" width="22" height="62" fill="#16332D"/>
+          <rect x="219" y="210" width="22" height="62" fill="#16332D"/>
+          <rect x="288" y="210" width="22" height="62" fill="#16332D"/>
+          <rect x="352" y="210" width="22" height="62" fill="#16332D"/>
+          <line x1="50" y1="272" x2="410" y2="272" stroke="#96381F" stroke-width="3"/>
+          <rect x="36" y="34" width="144" height="38" fill="#16332D"/>
+          <text x="48" y="57" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">DENVER GRID SPEC</text>
+          <rect x="314" y="34" width="110" height="38" fill="#FFFFFF" stroke="#96381F" stroke-width="1.5"/>
+          <text x="328" y="57" fill="#96381F" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">WCAG 2.1 AA</text>
+        </svg>
+        <figcaption class="monograph-caption">Original inline SVG artwork depicting Front Range geometry and civic column cadence. Every meaningful visual carries purposeful alternative text.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="alt-text-lab" aria-labelledby="alt-lab-heading">
+    <div class="container">
+      <div class="section-head-split">
+        <div>
+          <span class="idx-tag">Section 01 | Accessibility Demonstration</span>
+          <h2 id="alt-lab-heading">Homepage alternative text comparison</h2>
+          <p class="section-lead">Toggle the readout text below between illustrative gap examples (matching the verified slide1.jpg filename issue) and screen-reader-ready descriptions for three illustrative SVG plates. Each SVG keeps its real visual description so this demo stays accessible in both modes.</p>
+        </div>
+        <div class="alt-switcher" role="group" aria-label="Alternative text mode">
+          <button type="button" class="alt-btn" id="btnAltGap" aria-pressed="false">Generic / Missing Alt</button>
+          <button type="button" class="alt-btn" id="btnAltFixed" aria-pressed="true">Accessible Descriptive Alt</button>
+        </div>
+      </div>
+
+      <div class="plates-grid">
+        <article class="plate-card">
+          <svg id="plateSvg1" viewBox="0 0 320 180" role="img" aria-label="Stylized courthouse facade columns symbolizing structured commercial litigation">
+            <rect width="320" height="180" fill="#E8EEEC"/>
+            <polygon points="40,68 160,26 280,68" fill="#16332D"/>
+            <rect x="52" y="68" width="216" height="10" fill="#96381F"/>
+            <rect x="68" y="78" width="18" height="72" fill="#16332D"/>
+            <rect x="116" y="78" width="18" height="72" fill="#16332D"/>
+            <rect x="186" y="78" width="18" height="72" fill="#16332D"/>
+            <rect x="234" y="78" width="18" height="72" fill="#16332D"/>
+            <rect x="44" y="150" width="232" height="10" fill="#16332D"/>
+          </svg>
+          <h3 class="plate-title">Plate A: Litigation Practice Visual</h3>
+          <div class="alt-readout" id="altRead1"><strong>Accessible alt:</strong> "Stylized courthouse facade columns symbolizing structured commercial litigation."</div>
+        </article>
+
+        <article class="plate-card">
+          <svg id="plateSvg2" viewBox="0 0 320 180" role="img" aria-label="Minimalist commercial parcel blueprint highlighting connected real estate lots and easement line">
+            <rect width="320" height="180" fill="#F6F2EB"/>
+            <rect x="34" y="34" width="110" height="62" fill="#FFFFFF" stroke="#16332D" stroke-width="2"/>
+            <rect x="144" y="34" width="142" height="62" fill="#DCE5E1" stroke="#16332D" stroke-width="2"/>
+            <rect x="34" y="96" width="174" height="54" fill="#EEDFD7" stroke="#96381F" stroke-width="2"/>
+            <rect x="208" y="96" width="78" height="54" fill="#FFFFFF" stroke="#16332D" stroke-width="2"/>
+            <line x1="20" y1="96" x2="300" y2="96" stroke="#96381F" stroke-width="3" stroke-dasharray="6 4"/>
+          </svg>
+          <h3 class="plate-title">Plate B: Real Estate Parcel Diagram</h3>
+          <div class="alt-readout" id="altRead2"><strong>Accessible alt:</strong> "Minimalist commercial parcel blueprint highlighting connected real estate lots and easement line."</div>
+        </article>
+
+        <article class="plate-card">
+          <svg id="plateSvg3" viewBox="0 0 320 180" role="img" aria-label="Editorial document icon showing structured heading bars and verified checklist marks">
+            <rect width="320" height="180" fill="#E8EEEC"/>
+            <rect x="82" y="20" width="156" height="140" fill="#FFFFFF" stroke="#16332D" stroke-width="2"/>
+            <rect x="102" y="42" width="116" height="10" fill="#16332D"/>
+            <rect x="102" y="66" width="90" height="6" fill="#6F827B"/>
+            <rect x="102" y="84" width="116" height="6" fill="#6F827B"/>
+            <rect x="102" y="102" width="84" height="6" fill="#6F827B"/>
+            <rect x="102" y="122" width="58" height="18" fill="#96381F"/>
+          </svg>
+          <h3 class="plate-title">Plate C: Intake Summary Card</h3>
+          <div class="alt-readout" id="altRead3"><strong>Accessible alt:</strong> "Editorial document icon showing structured heading bars and verified checklist marks."</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="routing-simulator" aria-labelledby="routing-heading">
+    <div class="container">
+      <span class="idx-tag">Section 02 | Interactive Routing Pilot</span>
+      <h2 id="routing-heading">Commercial litigation vs real estate branching</h2>
+      <p class="section-lead" style="margin-bottom:24px;">Test an illustrative intake sequence separating litigation and property paths, desk ownership tags, and a non-personal payload specification. Zero live telephony, live data, or actual scheduling runs in this preview.</p>
+
+      <div class="routing-grid">
+        <div class="intake-box">
+          <div class="non-pii-banner"><strong>Demo safeguard:</strong> Only preset categorical tags are selectable. Never enter party names, docket numbers, property addresses, or privileged legal details.</div>
+
+          <ol class="step-tabs" aria-label="Routing wizard progress">
+            <li>
+              <button type="button" class="step-tab active" id="mhzTab1" aria-current="step">
+                <span class="step-num">01 / Track</span>
+                <span class="step-txt">Practice Area</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-tab" id="mhzTab2">
+                <span class="step-num">02 / Topic</span>
+                <span class="step-txt">Matter Branch</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-tab" id="mhzTab3">
+                <span class="step-num">03 / Handoff</span>
+                <span class="step-txt">Readiness</span>
+              </button>
+            </li>
+          </ol>
+
+          <div id="mhzPanel1">
+            <fieldset class="fieldset-clean">
+              <legend class="legend-serif">01. Select primary practice track</legend>
+              <p class="helper-txt">Step 2 choices and the assigned queue table change immediately based on this pick.</p>
+              <div class="radio-stack" id="mhzTrackList"></div>
+            </fieldset>
+          </div>
+
+          <div id="mhzPanel2" hidden>
+            <fieldset class="fieldset-clean">
+              <legend class="legend-serif" id="mhzStep2Legend">02. Select sub-topic</legend>
+              <p class="helper-txt" id="mhzStep2Helper">Tailored sub-topics for the selected practice area.</p>
+              <div class="radio-stack" id="mhzBranchList"></div>
+            </fieldset>
+          </div>
+
+          <div id="mhzPanel3" hidden>
+            <fieldset class="fieldset-clean">
+              <legend class="legend-serif">03. Supporting readiness and queue desk</legend>
+              <p class="helper-txt">Flags preparation level so coordinators review an illustrative summary without collecting documents here.</p>
+              <div class="queue-label is-first" id="mhzReadyLabel">Supporting readiness option</div>
+              <div class="radio-stack" role="radiogroup" aria-labelledby="mhzReadyLabel" id="mhzReadyList"></div>
+              <div class="queue-label" id="mhzQueueLabel">Preferred routing desk preview</div>
+              <div class="compact-grid" role="radiogroup" aria-labelledby="mhzQueueLabel" id="mhzDeskList"></div>
+            </fieldset>
+          </div>
+
+          <div class="controls-row">
+            <div class="nav-pair">
+              <button type="button" class="btn-rust-outline" id="mhzBack" disabled>Previous</button>
+              <button type="button" class="btn-spruce" id="mhzNext">Next Step</button>
+            </div>
+            <button type="button" class="btn-reset-rust" id="mhzReset">Reset preview</button>
+          </div>
+        </div>
+
+        <aside class="triage-sheet spruce-zone" aria-labelledby="mhzOutTitle">
+          <div class="triage-header">
+            <span class="triage-kicker">Illustrative Routing Notification</span>
+            <span class="triage-pill" id="mhzOutBadge">Offline Preview</span>
+          </div>
+          <h3 id="mhzOutTitle">Contract or vendor disagreement</h3>
+          <p class="triage-summary" id="mhzOutSummary">Simulated internal notification preview. No live email, CRM entry, or automation executes.</p>
+
+          <table class="rule-table">
+            <tbody>
+              <tr>
+                <th scope="row">Practice Route</th>
+                <td id="mhzRowTrack">Commercial Litigation</td>
+              </tr>
+              <tr>
+                <th scope="row">Alert Header</th>
+                <td id="mhzRowSubject">[Litigation] Contract disagreement check</td>
+              </tr>
+              <tr>
+                <th scope="row">Assigned Queue</th>
+                <td id="mhzRowDesk">Litigation Triage Queue</td>
+              </tr>
+              <tr>
+                <th scope="row">Accessibility Note</th>
+                <td id="mhzRowAlt">Descriptive alt verified on paired visual plate</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="triage-kicker" style="margin-bottom:6px;">Preview Routing Payload (Not Transmitted)</div>
+          <pre class="payload-pre" id="mhzOutJson" tabindex="0" role="region" aria-label="Preview routing payload">{}</pre>
+
+          <div class="safe-callout">
+            <div class="safe-callout-label">Safe Next Step (No Legal Advice)</div>
+            <p id="mhzOutNext">Keep sensitive materials offline until a licensed firm coordinator confirms formal intake and conflict clearance steps.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="sr-status" id="mhzLive" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="scope-ledger" aria-labelledby="ledger-heading">
+    <div class="container">
+      <span class="idx-tag">Section 03 | Delivery Ledger</span>
+      <h2 id="ledger-heading">Quoted 48-hour pilot breakdown</h2>
+      <p class="section-lead" style="margin-bottom:20px;">Illustrative proposal scope valued at <strong>$450 for a 48-hour pilot after access and approval</strong>. Live automation connections occur only after formal engagement, access, and firm sign-off; no live telephony, live data, or actual scheduling exists in this preview.</p>
+      <div class="scope-table-wrap" tabindex="0" role="region" aria-label="Quoted 48-hour pilot breakdown table">
+        <table class="scope-table">
+          <thead>
+            <tr>
+              <th scope="col">Item</th>
+              <th scope="col">Deliverable</th>
+              <th scope="col">Verification</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Item"><strong>01</strong></td>
+              <td data-label="Deliverable">Accessible homepage alternative text map addressing the verified slide1.jpg slideshow alt text and decorative vs meaningful visuals.</td>
+              <td data-label="Verification">WCAG 2.1 AA review and screen-reader wording check</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>02</strong></td>
+              <td data-label="Deliverable">Illustrative commercial litigation vs real estate branching intake prototype with keyboard-accessible controls.</td>
+              <td data-label="Verification">Desktop 1440px and mobile 390px layout check</td>
+            </tr>
+            <tr>
+              <td data-label="Item"><strong>03</strong></td>
+              <td data-label="Deliverable">Structured non-personal routing payload specification ready for firm-approved tooling after access and approval.</td>
+              <td data-label="Verification">Zero live data capture or scheduling in this concept preview</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer spruce-zone" id="demo-footer">
+  <div class="container footer-grid">
+    <div>
+      <h2>Independent Demo &amp; Non-Affiliation Statement</h2>
+      <p style="margin:0 0 8px;">Illustrative routing concept referencing Mills Schmitz Halstead &amp; Zaloudek (Denver). Not affiliated with, sponsored by, or connected to the firm. Illustrative quote: <strong>$450 for a 48-hour pilot after access and approval</strong> for the alt-text map, routing prototype, and non-personal payload specification.</p>
+      <p style="margin:0;color:#C8DBD5;">Standalone offline HTML. All tracks, desks, plates, and payloads are illustrative. No external fonts, trackers, forms, phone numbers, live telephony, live data, actual scheduling, testimonials, or legal advice.</p>
+    </div>
+    <div>
+      <h2>Quick Index</h2>
+      <ul class="footer-list">
+        <li><a href="#alt-text-lab">01 Alternative text lab</a></li>
+        <li><a href="#routing-simulator">02 Branching routing pilot</a></li>
+        <li><a href="#scope-ledger">03 Delivery ledger</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var liveEl = document.getElementById("mhzLive");
+  function announce(text) {
+    liveEl.textContent = "";
+    window.setTimeout(function () { liveEl.textContent = text; }, 20);
+  }
+
+  function clearChildren(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  var altGapBtn = document.getElementById("btnAltGap");
+  var altFixedBtn = document.getElementById("btnAltFixed");
+  var plates = [
+    {
+      box: document.getElementById("altRead1"),
+      good: "Stylized courthouse facade columns symbolizing structured commercial litigation.",
+      bad: "slide1.jpg (filename-style alt text matching verified captured markup, zero context for screen-reader visitors)"
+    },
+    {
+      box: document.getElementById("altRead2"),
+      good: "Minimalist commercial parcel blueprint highlighting connected real estate lots and easement line.",
+      bad: "Missing alt attribute (illustrative gap example: visual parcel distinction omitted)"
+    },
+    {
+      box: document.getElementById("altRead3"),
+      good: "Editorial document icon showing structured heading bars and verified checklist marks.",
+      bad: "graphic (illustrative gap example: vague one-word label offers no meaning)"
+    }
+  ];
+
+  function setReadout(box, isGap, labelText, bodyText) {
+    box.classList.toggle("is-gap", isGap);
+    clearChildren(box);
+    var strong = document.createElement("strong");
+    strong.textContent = labelText;
+    box.appendChild(strong);
+    box.appendChild(document.createTextNode(" " + bodyText));
+  }
+
+  function setAltMode(isFixed, shouldAnnounce) {
+    altFixedBtn.setAttribute("aria-pressed", isFixed ? "true" : "false");
+    altGapBtn.setAttribute("aria-pressed", isFixed ? "false" : "true");
+    plates.forEach(function (p) {
+      if (isFixed) {
+        setReadout(p.box, false, "Accessible alt:", "\"" + p.good + "\"");
+      } else {
+        setReadout(p.box, true, "Gap example:", p.bad);
+      }
+    });
+    if (shouldAnnounce) {
+      announce(isFixed ? "Showing accessible descriptive alt-text readouts." : "Showing generic and missing alt-text gap examples.");
+    }
+  }
+
+  altGapBtn.addEventListener("click", function () { setAltMode(false, true); });
+  altFixedBtn.addEventListener("click", function () { setAltMode(true, true); });
+
+  var TRACKS = {
+    litigation: {
+      id: "litigation",
+      title: "Commercial Litigation",
+      desc: "Routes business disputes, governance checks, and calendar flags to the litigation desk.",
+      defaultDesk: "lit_queue",
+      plateNote: "Paired with Plate A descriptive courthouse alt specification",
+      branches: {
+        contract_disagreement: {
+          title: "Contract or vendor disagreement",
+          desc: "Non-confidential routing tag for commercial agreement questions.",
+          subject: "[Litigation] Contract disagreement triage",
+          next: "Hold factual narratives offline. Confirm firm conflict-check steps through a licensed coordinator before sharing any agreement copies."
+        },
+        governance: {
+          title: "Partnership or governance inquiry",
+          desc: "Categorizes internal ownership or entity dispute scheduling.",
+          subject: "[Litigation] Governance inquiry routing",
+          next: "Assign to a dedicated partner-review slot note once formal intake instructions are delivered by the firm."
+        },
+        calendar_check: {
+          title: "Demand or court calendar check",
+          desc: "Marks timing-sensitive administrative scheduling without giving deadline advice.",
+          subject: "[Litigation] Calendar window alert",
+          next: "Promptly surface to the human triage desk so scheduling availability is checked during normal business hours. No legal advice is provided."
+        }
+      }
+    },
+    realestate: {
+      id: "realestate",
+      title: "Real Estate",
+      desc: "Routes commercial leasing, title logistics, and land-use coordination to the property desk.",
+      defaultDesk: "re_queue",
+      plateNote: "Paired with Plate B descriptive parcel blueprint alt specification",
+      branches: {
+        lease_acq: {
+          title: "Commercial lease or acquisition",
+          desc: "Tags transaction pacing and term-sheet readiness without street addresses.",
+          subject: "[Real Estate] Lease or acquisition routing",
+          next: "Keep property files offline until the real estate desk provides a verified secure transfer link."
+        },
+        title_boundary: {
+          title: "Title, easement, or boundary",
+          desc: "Flags survey and recorded-instrument review coordination.",
+          subject: "[Real Estate] Title and easement review",
+          next: "Queue for property-desk review and confirm whether an existing survey index will be ready later."
+        },
+        zoning_dev: {
+          title: "Development or zoning logistics",
+          desc: "Routes municipal scheduling and project-milestone planning.",
+          subject: "[Real Estate] Zoning logistics alert",
+          next: "Direct to the real estate planning queue with a neutral checklist of non-sensitive timeline dates to discuss."
+        }
+      }
+    },
+    cross: {
+      id: "cross",
+      title: "Unsure / Cross-practice",
+      desc: "Coordinates matters spanning both commercial disputes and property holdings.",
+      defaultDesk: "dual_queue",
+      plateNote: "Paired with Plate C descriptive intake summary alt specification",
+      branches: {
+        property_contract: {
+          title: "Property contract dispute",
+          desc: "Flags overlap between commercial litigation and real estate desks.",
+          subject: "[Dual Review] Property dispute triage",
+          next: "Route a neutral dual-review note so both desks coordinate internally without asking visitors to guess departments."
+        },
+        portfolio_compliance: {
+          title: "Portfolio compliance question",
+          desc: "Organizes recurring multi-property advisory planning requests.",
+          subject: "[Dual Review] Portfolio planning alert",
+          next: "Prepare a short introductory orientation call slot confirmed by human staff."
+        },
+        scope_routing: {
+          title: "Initial scope routing",
+          desc: "Helps first-time inquiries reach the right Denver desk quickly.",
+          subject: "[Dual Review] General scope check",
+          next: "Have the intake coordinator confirm topic alignment before any records or legal details are requested."
+        }
+      }
+    }
+  };
+
+  var READINESS = [
+    { id: "timeline_ready", title: "Summary timeline ready", desc: "Key dates noted offline for later discussion." },
+    { id: "doc_index", title: "Document index prepared", desc: "Titles organized offline without uploading files here." },
+    { id: "initial_only", title: "Initial question only", desc: "Exploratory routing check before gathering records." }
+  ];
+
+  var DESKS = [
+    { id: "lit_queue", label: "Litigation Queue" },
+    { id: "re_queue", label: "Real Estate Desk" },
+    { id: "dual_queue", label: "Dual-Review Note" }
+  ];
+
+  var state = {
+    step: 1,
+    visited: { 1: true, 2: false, 3: false },
+    track: "litigation",
+    branch: "contract_disagreement",
+    readiness: "timeline_ready",
+    desk: "lit_queue"
+  };
+
+  var STEP_TITLES = {
+    1: "Practice Area",
+    2: "Matter Branch",
+    3: "Readiness"
+  };
+
+  var trackListEl = document.getElementById("mhzTrackList");
+  var branchListEl = document.getElementById("mhzBranchList");
+  var readyListEl = document.getElementById("mhzReadyList");
+  var deskListEl = document.getElementById("mhzDeskList");
+  var renderedBranchTrack = null;
+
+  function buildRadios(container, name, items, chosen, onChange) {
+    clearChildren(container);
+    items.forEach(function (item) {
+      var label = document.createElement("label");
+      label.className = "radio-card" + (item.id === chosen ? " selected" : "");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = name;
+      input.value = item.id;
+      input.checked = item.id === chosen;
+      input.addEventListener("change", function () { onChange(item.id); });
+      var wrap = document.createElement("span");
+      var t = document.createElement("span");
+      t.className = "rc-title";
+      t.textContent = item.title;
+      var d = document.createElement("span");
+      d.className = "rc-desc";
+      d.textContent = item.desc;
+      wrap.appendChild(t);
+      wrap.appendChild(d);
+      label.appendChild(input);
+      label.appendChild(wrap);
+      container.appendChild(label);
+    });
+  }
+
+  function syncRadios(container, chosen) {
+    var labels = container.querySelectorAll("label");
+    labels.forEach(function (label) {
+      var input = label.querySelector("input[type=\"radio\"]");
+      if (!input) { return; }
+      var isSelected = input.value === chosen;
+      input.checked = isSelected;
+      label.classList.toggle("selected", isSelected);
+    });
+  }
+
+  function initTracks() {
+    var trackItems = Object.keys(TRACKS).map(function (k) { return TRACKS[k]; });
+    buildRadios(trackListEl, "mhzTrack", trackItems, state.track, function (val) {
+      state.track = val;
+      state.branch = Object.keys(TRACKS[val].branches)[0];
+      state.desk = TRACKS[val].defaultDesk;
+      syncRadios(trackListEl, state.track);
+      syncBranches();
+      syncRadios(deskListEl, state.desk);
+      renderSummary();
+      announce("Practice track set to " + TRACKS[val].title + ".");
+    });
+  }
+
+  function syncBranches() {
+    var tObj = TRACKS[state.track];
+    document.getElementById("mhzStep2Legend").textContent = "02. " + tObj.title + " branch";
+    document.getElementById("mhzStep2Helper").textContent = "Illustrative choices belonging to the " + tObj.title + " routing lane.";
+    if (renderedBranchTrack !== state.track) {
+      var branchItems = Object.keys(tObj.branches).map(function (k) {
+        return { id: k, title: tObj.branches[k].title, desc: tObj.branches[k].desc };
+      });
+      buildRadios(branchListEl, "mhzBranch", branchItems, state.branch, function (val) {
+        state.branch = val;
+        syncRadios(branchListEl, state.branch);
+        renderSummary();
+        announce("Selected topic: " + TRACKS[state.track].branches[val].title + ".");
+      });
+      renderedBranchTrack = state.track;
+    } else {
+      syncRadios(branchListEl, state.branch);
+    }
+  }
+
+  function initReadiness() {
+    buildRadios(readyListEl, "mhzReady", READINESS, state.readiness, function (val) {
+      state.readiness = val;
+      syncRadios(readyListEl, state.readiness);
+      renderSummary();
+      var chosen = READINESS.find(function (r) { return r.id === val; });
+      announce("Readiness set to " + chosen.title + ".");
+    });
+  }
+
+  function initDesks() {
+    clearChildren(deskListEl);
+    DESKS.forEach(function (d) {
+      var lbl = document.createElement("label");
+      lbl.className = "compact-option" + (d.id === state.desk ? " selected" : "");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "mhzDesk";
+      inp.value = d.id;
+      inp.checked = d.id === state.desk;
+      inp.addEventListener("change", function () {
+        state.desk = d.id;
+        syncRadios(deskListEl, state.desk);
+        renderSummary();
+        announce("Queue desk set to " + d.label + ".");
+      });
+      var sp = document.createElement("span");
+      sp.textContent = d.label;
+      lbl.appendChild(inp);
+      lbl.appendChild(sp);
+      deskListEl.appendChild(lbl);
+    });
+  }
+
+  function renderSteps() {
+    [1, 2, 3].forEach(function (n) {
+      var p = document.getElementById("mhzPanel" + n);
+      var tb = document.getElementById("mhzTab" + n);
+      p.hidden = state.step !== n;
+      tb.classList.remove("active", "done");
+      tb.removeAttribute("aria-current");
+      if (state.step === n) {
+        tb.classList.add("active");
+        tb.setAttribute("aria-current", "step");
+      } else if (state.visited[n]) {
+        tb.classList.add("done");
+      }
+    });
+    document.getElementById("mhzBack").disabled = state.step === 1;
+    document.getElementById("mhzNext").textContent = state.step < 3 ? "Next Step" : "Back to Step 1";
+  }
+
+  function renderSummary() {
+    var tObj = TRACKS[state.track];
+    var bObj = tObj.branches[state.branch];
+    var deskObj = DESKS.find(function (d) { return d.id === state.desk; });
+    var readyObj = READINESS.find(function (r) { return r.id === state.readiness; });
+
+    document.getElementById("mhzOutBadge").textContent = "Step " + state.step + "/3 | Not Sent";
+    document.getElementById("mhzOutTitle").textContent = bObj.title;
+    document.getElementById("mhzOutSummary").textContent = "Readiness: " + readyObj.title + ". Illustrative triage card only; no live telephony, live data, or automation runs here.";
+    document.getElementById("mhzRowTrack").textContent = tObj.title;
+    document.getElementById("mhzRowSubject").textContent = bObj.subject;
+    document.getElementById("mhzRowDesk").textContent = deskObj.label;
+    document.getElementById("mhzRowAlt").textContent = tObj.plateNote;
+    document.getElementById("mhzOutNext").textContent = bObj.next;
+
+    document.getElementById("mhzOutJson").textContent = JSON.stringify({
+      demo: "independent_offline_preview",
+      automation_connected: false,
+      live_telephony: false,
+      practice_lane: state.track,
+      matter_branch: state.branch,
+      readiness_flag: state.readiness,
+      target_queue: state.desk,
+      alt_text_spec: "illustrative_preview",
+      live_site_modified: false,
+      quote_scope: "$450_in_48_hours_after_access_and_approval"
+    }, null, 2);
+  }
+
+  function goToStep(stepNum) {
+    state.step = stepNum;
+    state.visited[stepNum] = true;
+    renderSteps();
+    renderSummary();
+    announce("Step " + stepNum + " of 3: " + STEP_TITLES[stepNum] + ".");
+  }
+
+  document.getElementById("mhzTab1").addEventListener("click", function () { goToStep(1); });
+  document.getElementById("mhzTab2").addEventListener("click", function () { goToStep(2); });
+  document.getElementById("mhzTab3").addEventListener("click", function () { goToStep(3); });
+
+  document.getElementById("mhzBack").addEventListener("click", function () {
+    if (state.step > 1) { goToStep(state.step - 1); }
+  });
+  document.getElementById("mhzNext").addEventListener("click", function () {
+    goToStep(state.step < 3 ? state.step + 1 : 1);
+  });
+  document.getElementById("mhzReset").addEventListener("click", function () {
+    state.step = 1;
+    state.visited = { 1: true, 2: false, 3: false };
+    state.track = "litigation";
+    state.branch = "contract_disagreement";
+    state.readiness = "timeline_ready";
+    state.desk = "lit_queue";
+    syncRadios(trackListEl, state.track);
+    syncBranches();
+    syncRadios(readyListEl, state.readiness);
+    syncRadios(deskListEl, state.desk);
+    renderSteps();
+    renderSummary();
+    document.getElementById("mhzTab1").focus();
+    announce("Routing simulator reset to defaults.");
+  });
+
+  initTracks();
+  syncBranches();
+  initReadiness();
+  initDesks();
+  renderSteps();
+  renderSummary();
+}());
+</script>
+</body>
+</html>

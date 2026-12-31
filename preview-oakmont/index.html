@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Oakmont Dental Consultation Follow-Up Preview (Independent Demo)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #FBF9F4;
+  color: #1F2D27;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #1D352B;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  font-weight: 700;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #8A4024;
+  outline-offset: 3px;
+}
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.soft-banner {
+  background: #E7EFE8;
+  border-bottom: 1px solid #C6D5C8;
+  color: #1C3329;
+  font-size: 0.87rem;
+}
+.soft-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 10px 0;
+}
+.pill-tag {
+  display: inline-block;
+  background: #1D352B;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.site-header {
+  background: #FBF9F4;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid #E2DDD2;
+}
+.header-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-name {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #1D352B;
+}
+.brand-loc {
+  font-size: 0.82rem;
+  color: #46574C;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.nav-links a {
+  color: #1D352B;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+.nav-links a:hover {
+  background: #E7EFE8;
+}
+.hero {
+  padding: 46px 0 54px;
+}
+.hero-surface {
+  background: #FFFFFF;
+  border: 1px solid #D9D5C9;
+  border-radius: 24px;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 36px;
+  align-items: center;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  color: #8A4024;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(2rem, 3.8vw, 2.95rem);
+  line-height: 1.15;
+  color: #1D352B;
+}
+.hero-lead {
+  margin: 0 0 24px;
+  color: #3E4D44;
+  font-size: 1.02rem;
+  max-width: 56ch;
+}
+.quote-pill-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  background: #E7EFE8;
+  border: 1px solid #C2D2C4;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+.price-badge {
+  background: #1D352B;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 112px;
+}
+.price-badge strong {
+  display: block;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.65rem;
+  line-height: 1.05;
+}
+.price-badge span {
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #D7E7DA;
+}
+.quote-pill-box p {
+  margin: 0;
+  flex: 1 1 220px;
+  font-size: 0.92rem;
+  color: #20342A;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: #1D352B;
+  color: #FFFFFF;
+  border: 2px solid #1D352B;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-forest:hover { background: #2B4E3F; }
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: #FBF9F4;
+  color: #1D352B;
+  border: 2px solid #1D352B;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.93rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-soft:hover:not(:disabled) { background: #E7EFE8; }
+.btn-soft:disabled {
+  background: #EDF0EC;
+  color: #4D5C53;
+  border-color: #B8C4BA;
+  cursor: not-allowed;
+}
+.art-box {
+  background: #F1F5F0;
+  border: 1px solid #CFDACE;
+  border-radius: 20px;
+  padding: 18px;
+}
+.art-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.art-cap {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: #44554B;
+  text-align: center;
+}
+.section {
+  padding: 46px 0;
+}
+.section-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.section h2 {
+  margin: 0 0 8px;
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: #1D352B;
+  line-height: 1.2;
+}
+.section-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: #415147;
+}
+.pill-toggle {
+  display: inline-flex;
+  background: #E7EFE8;
+  border: 1px solid #BFCFC1;
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+.pill-toggle-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #1D352B;
+  font-weight: 700;
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+.pill-toggle-btn[aria-pressed="true"] {
+  background: #1D352B;
+  color: #FFFFFF;
+}
+.article-showcase {
+  background: #FFFFFF;
+  border: 1px solid #D9D5C9;
+  border-radius: 22px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.article-showcase.is-placeholder {
+  background: #F6EFEA;
+  border-color: #D9B7A7;
+}
+.edu-card {
+  background: #FBF9F4;
+  border: 1px solid #D8DFD7;
+  border-radius: 16px;
+  padding: 20px;
+}
+.article-showcase.is-placeholder .edu-card {
+  background: #FFFFFF;
+  border-color: #DFC5B8;
+}
+.edu-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8A4024;
+  margin-bottom: 6px;
+}
+.edu-card h3 {
+  margin: 0 0 8px;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  color: #1D352B;
+}
+.edu-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #3D4B42;
+}
+.pilot-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 26px;
+  align-items: start;
+}
+.planner-card {
+  background: #FFFFFF;
+  border: 1px solid #D9D5C9;
+  border-radius: 22px;
+  padding: 28px;
+}
+.gentle-note {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background: #F6EFEA;
+  border: 1px solid #DEC0B2;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: #4A2315;
+}
+.progress-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.prog-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 1px solid #C6CFC7;
+  background: #F6F8F5;
+  color: #263A30;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.prog-btn.is-current {
+  background: #1D352B;
+  border-color: #1D352B;
+  color: #FFFFFF;
+}
+.prog-btn.is-visited {
+  background: #E7EFE8;
+  border-color: #1D352B;
+  color: #1B3328;
+}
+.prog-step {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.prog-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.opt-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.opt-legend {
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1D352B;
+  margin-bottom: 4px;
+}
+.opt-help {
+  margin: 0 0 16px;
+  font-size: 0.91rem;
+  color: #46554B;
+}
+.opt-stack {
+  display: grid;
+  gap: 11px;
+}
+.opt-card {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 15px 16px;
+  border: 1px solid #C6CEC7;
+  background: #FBF9F4;
+  border-radius: 16px;
+  cursor: pointer;
+  min-height: 54px;
+}
+.opt-card:hover {
+  border-color: #1D352B;
+  background: #EEF4EE;
+}
+.opt-card.chosen {
+  border: 2px solid #1D352B;
+  background: #E7EFE8;
+  padding: 14px 15px;
+}
+.opt-card input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 2px solid #3C5245;
+  border-radius: 50%;
+  background: #FFFFFF;
+  cursor: pointer;
+}
+.opt-card input[type="radio"]:checked {
+  border-color: #1D352B;
+  background: #1D352B;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+.opt-title {
+  display: block;
+  font-weight: 700;
+  color: #1D352B;
+  font-size: 0.96rem;
+}
+.opt-desc {
+  display: block;
+  color: #405045;
+  font-size: 0.86rem;
+  margin-top: 2px;
+}
+.time-heading {
+  margin: 20px 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #5C3D2E;
+}
+.time-heading.is-first {
+  margin-top: 0;
+}
+.time-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.time-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #C6CEC7;
+  border-radius: 999px;
+  background: #FBF9F4;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1D352B;
+  cursor: pointer;
+}
+.time-pill.chosen {
+  border: 2px solid #1D352B;
+  background: #E7EFE8;
+}
+.time-pill input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #3C5245;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+.time-pill input[type="radio"]:checked {
+  border-color: #1D352B;
+  background: #1D352B;
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+.planner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid #E1DDD2;
+}
+.pair-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-reset-clay {
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid #8A4024;
+  background: #FFFFFF;
+  color: #7A351C;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-reset-clay:hover { background: #F8ECE6; }
+.followup-card {
+  background: #E7EFE8;
+  border: 1px solid #BDD0BF;
+  border-radius: 22px;
+  padding: 26px;
+}
+.followup-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.followup-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1D352B;
+}
+.followup-badge {
+  background: #FFFFFF;
+  border: 1px solid #7E9A82;
+  color: #1D352B;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.followup-card h3 {
+  margin: 0 0 8px;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.42rem;
+  color: #1D352B;
+}
+.followup-sub {
+  margin: 0 0 18px;
+  color: #32463A;
+  font-size: 0.93rem;
+}
+.letter-mock {
+  background: #FFFFFF;
+  border: 1px solid #C8D6C9;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.letter-line {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 6px 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid #E5ECE5;
+  font-size: 0.88rem;
+}
+.letter-line:last-child { border-bottom: none; }
+.letter-key {
+  font-weight: 700;
+  color: #3F5648;
+}
+.letter-val {
+  color: #182921;
+  overflow-wrap: anywhere;
+}
+.cadence-strip {
+  background: #1D352B;
+  color: #F2F6F2;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.cadence-strip h4 {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #EBC8B8;
+}
+.cadence-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+}
+.cadence-list li { margin-bottom: 4px; }
+.safe-pill-note {
+  background: #FFFFFF;
+  border-left: 4px solid #8A4024;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 0.89rem;
+  color: #2B3B31;
+}
+.delivery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.delivery-card {
+  background: #FFFFFF;
+  border: 1px solid #D9D5C9;
+  border-radius: 18px;
+  padding: 22px;
+}
+.delivery-card strong {
+  display: block;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  color: #1D352B;
+  margin-bottom: 6px;
+}
+.delivery-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #3E4D44;
+}
+.live-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.site-footer {
+  background: #1D352B;
+  color: #E3EDE5;
+  padding: 40px 0;
+  margin-top: 28px;
+  font-size: 0.9rem;
+}
+.footer-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 24px;
+}
+.footer-wrap h2 {
+  margin: 0 0 8px;
+  font-family: "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.18rem;
+  color: #FFFFFF;
+}
+.footer-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.footer-nav a {
+  color: #F4D2C1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-nav a:focus-visible { outline: 3px solid #F4D2C1; }
+.footer-nav a:hover { color: #FFFFFF; }
+@media (max-width: 920px) {
+  .hero-surface, .article-showcase, .pilot-wrap, .delivery-grid, .footer-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-surface { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .progress-pills, .time-pills { grid-template-columns: minmax(0, 1fr); }
+  .letter-line { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .planner-card, .followup-card, .article-showcase { padding: 18px; }
+  .btn-forest, .btn-soft, .btn-reset-clay { width: 100%; }
+  .pair-btns { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="soft-banner" role="region" aria-label="Independent demo notice">
+  <div class="container soft-banner-inner">
+    <div><span class="pill-tag">Independent Demo</span> Illustrative concept only. Not affiliated with Oakmont Dental; no live telephony, live data, or actual scheduling.</div>
+    <div>Illustrative Quote: <strong>$390 in 48 hours</strong></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-wrap">
+    <div class="brand-wrap">
+      <svg width="42" height="42" viewBox="0 0 42 42" role="img" aria-label="Minimal botanical olive leaf emblem">
+        <circle cx="21" cy="21" r="20" fill="#E7EFE8" stroke="#1D352B" stroke-width="1.5"/>
+        <path d="M12 29 C14 17, 23 11, 30 12 C29 21, 22 28, 12 29 Z" fill="#1D352B"/>
+        <path d="M12 29 C18 23, 24 18, 30 12" fill="none" stroke="#E7EFE8" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="brand-name">Oakmont Dental Concept</div>
+        <div class="brand-loc">Santa Rosa, Sonoma | Editorial &amp; Consultation Preview</div>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Page navigation">
+      <a href="#article-replacement">Article Replacement</a>
+      <a href="#followup-pilot">Consultation Pilot</a>
+      <a href="#pilot-outline">48-Hour Outline</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero" aria-labelledby="hero-h1">
+    <div class="container">
+      <div class="hero-surface">
+        <div>
+          <p class="eyebrow">Sonoma Wellness Editorial Concept</p>
+          <h1 id="hero-h1">Calm planning guides and thoughtful consultation follow-up routing.</h1>
+          <p class="hero-lead">This offline visual preview shows two separate illustrative pieces: a 3-card visit-planning article concept above (replacing the verified &quot;Aenean eu leo Quam&quot; empty-link summary and stock-filename image alt text) and a separate non-live consultation follow-up simulator below. A 48-hour pilot is offered only after access and approval. Zero medical advice, live telephony, live data, or actual scheduling exists here.</p>
+
+          <div class="quote-pill-box">
+            <div class="price-badge">
+              <strong>$390</strong>
+              <span>48-hour pilot</span>
+            </div>
+            <p><strong>Illustrative pilot quote:</strong> $390 for a 48-hour pilot after access and approval covering clinician-reviewable article replacement copy, this consultation follow-up preview, and non-clinical follow-up templates for Oakmont Dental (Santa Rosa, Sonoma).</p>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-forest" href="#followup-pilot">Try Follow-Up Pilot</a>
+            <a class="btn-soft" href="#article-replacement">View Article Upgrade</a>
+          </div>
+        </div>
+
+        <figure class="art-box" style="margin:0;">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Abstract sunlit Sonoma hills and stylized botanical eucalyptus leaves in soft sage and olive tones">
+            <rect width="420" height="300" rx="14" fill="#FBF9F4"/>
+            <circle cx="326" cy="78" r="38" fill="#E9CFC2"/>
+            <path d="M0 198 Q105 138 220 186 T420 164 L420 300 L0 300 Z" fill="#DAE6DB"/>
+            <path d="M0 226 Q140 168 270 214 T420 196 L420 300 L0 300 Z" fill="#B7CEBA"/>
+            <path d="M0 256 Q160 214 310 246 T420 232 L420 300 L0 300 Z" fill="#1D352B"/>
+            <path d="M98 258 C94 196, 108 134, 146 84" fill="none" stroke="#1D352B" stroke-width="3"/>
+            <ellipse cx="116" cy="176" rx="22" ry="10" transform="rotate(-32 116 176)" fill="#587A65"/>
+            <ellipse cx="142" cy="146" rx="20" ry="9" transform="rotate(24 142 146)" fill="#1D352B"/>
+            <ellipse cx="104" cy="134" rx="21" ry="9" transform="rotate(-28 104 134)" fill="#8A4024"/>
+            <ellipse cx="134" cy="106" rx="18" ry="8" transform="rotate(22 134 106)" fill="#587A65"/>
+            <rect x="234" y="26" width="154" height="36" rx="18" fill="#FFFFFF" stroke="#BDD0BF" stroke-width="1.5"/>
+            <text x="256" y="49" fill="#1D352B" font-family="sans-serif" font-size="11" font-weight="700">SONOMA EDITORIAL</text>
+          </svg>
+          <figcaption class="art-cap">Original inline SVG artwork depicting rolling Sonoma hills and botanical foliage. Zero external assets or third-party fonts.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="article-replacement" aria-labelledby="art-heading">
+    <div class="container">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">Content Structure Upgrade</p>
+          <h2 id="art-heading">Replacing filler article copy with visit-prep clarity</h2>
+          <p class="section-lead">Switch views to compare an illustrative summary of the verified markup findings (&quot;Aenean eu leo Quam&quot; empty link and stock-filename image alt text) against a calm, clinician-reviewable 3-card planning article concept.</p>
+        </div>
+        <div class="pill-toggle" role="group" aria-label="Article structure comparison">
+          <button type="button" class="pill-toggle-btn" id="btnArtBefore" aria-pressed="false">Filler Structure</button>
+          <button type="button" class="pill-toggle-btn" id="btnArtAfter" aria-pressed="true">Proposed Replacement</button>
+        </div>
+      </div>
+
+      <div class="article-showcase" id="articleGrid">
+        <article class="edu-card">
+          <div class="edu-kicker">Section 01</div>
+          <h3 id="eduH1">What to expect at a planning visit</h3>
+          <p id="eduP1">Outlines conversation steps, timeline checkpoints, and how questions are organized in advance with a licensed dental clinician. Purely informational, no clinical recommendations.</p>
+        </article>
+        <article class="edu-card">
+          <div class="edu-kicker">Section 02</div>
+          <h3 id="eduH2">Comparing consultation tracks</h3>
+          <p id="eduP2">Explains at a high level why implant planning visits and cosmetic consultation visits follow different scheduling blocks and preparation notes.</p>
+        </article>
+        <article class="edu-card">
+          <div class="edu-kicker">Section 03</div>
+          <h3 id="eduH3">Helpful questions to bring</h3>
+          <p id="eduP3">Suggests non-clinical logistics topics such as visit count, pacing preferences, and follow-up timing to ask directly at the office.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="followup-pilot" aria-labelledby="pilot-h2">
+    <div class="container">
+      <p class="eyebrow">Interactive Follow-Up Simulator</p>
+      <h2 id="pilot-h2">Implant vs cosmetic consultation follow-up pilot</h2>
+      <p class="section-lead" style="margin-bottom:24px;">Separate from the article cards above, this offline simulator shows illustrative implant vs cosmetic follow-up notes, checklists, and timing tags. No live messaging, live telephony, live data, or actual scheduling runs here.</p>
+
+      <div class="pilot-wrap">
+        <div class="planner-card">
+          <div class="gentle-note"><strong>Zero clinical data &amp; HIPAA note:</strong> This offline preview collects no names, contact details, symptoms, dental histories, or images, and offers no medical advice. Any future live follow-up messages referencing implant or cosmetic consultations can constitute PHI and require HIPAA and BAA compliance review before connecting.</div>
+
+          <ol class="progress-pills" aria-label="Consultation simulator steps">
+            <li>
+              <button type="button" class="prog-btn is-current" id="oakTab1" aria-current="step">
+                <span class="prog-step">Step 1</span>
+                <span class="prog-name">Visit Focus</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="prog-btn" id="oakTab2">
+                <span class="prog-step">Step 2</span>
+                <span class="prog-name">Planning Path</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="prog-btn" id="oakTab3">
+                <span class="prog-step">Step 3</span>
+                <span class="prog-name">Follow-Up Pace</span>
+              </button>
+            </li>
+          </ol>
+
+          <div id="oakPanel1">
+            <fieldset class="opt-fieldset">
+              <legend class="opt-legend">1. Choose consultation focus</legend>
+              <p class="opt-help">Step 2 options and the illustrative follow-up letter update dynamically.</p>
+              <div class="opt-stack" id="oakTrackList"></div>
+            </fieldset>
+          </div>
+
+          <div id="oakPanel2" hidden>
+            <fieldset class="opt-fieldset">
+              <legend class="opt-legend" id="oakStep2Legend">2. Narrow the planning conversation</legend>
+              <p class="opt-help" id="oakStep2Help">Options match your selected consultation focus.</p>
+              <div class="opt-stack" id="oakBranchList"></div>
+            </fieldset>
+          </div>
+
+          <div id="oakPanel3" hidden>
+            <fieldset class="opt-fieldset">
+              <legend class="opt-legend">3. Preferred follow-up cadence and window</legend>
+              <p class="opt-help">Demonstrates illustrative scheduling follow-up without collecting personal info.</p>
+              <div class="time-heading is-first" id="oakCadenceLabel">Follow-up cadence option</div>
+              <div class="opt-stack" role="radiogroup" aria-labelledby="oakCadenceLabel" id="oakCadenceList"></div>
+              <div class="time-heading" id="oakWindowLabel">Illustrative preferred visit window</div>
+              <div class="time-pills" role="radiogroup" aria-labelledby="oakWindowLabel" id="oakWindowList"></div>
+            </fieldset>
+          </div>
+
+          <div class="planner-actions">
+            <div class="pair-btns">
+              <button type="button" class="btn-soft" id="oakBack" disabled>Back</button>
+              <button type="button" class="btn-forest" id="oakNext">Continue</button>
+            </div>
+            <button type="button" class="btn-reset-clay" id="oakReset">Reset preview</button>
+          </div>
+        </div>
+
+        <aside class="followup-card" aria-labelledby="oakOutHeading">
+          <div class="followup-top">
+            <span class="followup-kicker">Illustrative Follow-Up Note Preview</span>
+            <span class="followup-badge" id="oakOutBadge">Demo | Not Sent</span>
+          </div>
+          <h3 id="oakOutHeading">Single-tooth replacement overview</h3>
+          <p class="followup-sub" id="oakOutSub">Simulated scheduling follow-up layout. No email, text message, or booking request is transmitted.</p>
+
+          <div class="letter-mock">
+            <div class="letter-line">
+              <div class="letter-key">Track</div>
+              <div class="letter-val" id="oakValTrack">Implant Consultation</div>
+            </div>
+            <div class="letter-line">
+              <div class="letter-key">Draft Subject</div>
+              <div class="letter-val" id="oakValSubject">Your implant planning visit overview</div>
+            </div>
+            <div class="letter-line">
+              <div class="letter-key">Prep Guide</div>
+              <div class="letter-val" id="oakValGuide">Questions list plus timeline checklist</div>
+            </div>
+            <div class="letter-line">
+              <div class="letter-key">Visit Window</div>
+              <div class="letter-val" id="oakValWindow">Morning block</div>
+            </div>
+          </div>
+
+          <div class="cadence-strip">
+            <h4>Illustrative Follow-Up Sequence (Blueprint)</h4>
+            <ol class="cadence-list" id="oakCadenceSteps"></ol>
+          </div>
+
+          <div class="safe-pill-note">
+            <strong>Safe next step (no medical advice):</strong> <span id="oakValNext">Review non-clinical questions to bring, and speak directly with a licensed dental professional for any clinical evaluation.</span>
+          </div>
+        </aside>
+      </div>
+      <div class="live-sr" id="oakLive" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pilot-outline" aria-labelledby="outline-h2">
+    <div class="container">
+      <p class="eyebrow">Scope Overview</p>
+      <h2 id="outline-h2">What the $390 / 48-hour pilot covers (after access and approval)</h2>
+      <div class="delivery-grid">
+        <article class="delivery-card">
+          <strong>01. Article Replacement</strong>
+          <p>Clinician-reviewable planning article copy designed to replace the verified &quot;Aenean eu leo Quam&quot; empty-link summary and stock-filename image alt text.</p>
+        </article>
+        <article class="delivery-card">
+          <strong>02. Consultation Routing Preview</strong>
+          <p>Separate illustrative implant vs cosmetic consultation follow-up simulator with keyboard accessibility and calm mobile flow. No actual scheduling runs here.</p>
+        </article>
+        <article class="delivery-card">
+          <strong>03. Follow-Up Templates &amp; Compliance Gate</strong>
+          <p>Non-clinical follow-up cadence templates ready for review before connecting any messaging system. Live messages involving consult types require HIPAA and BAA compliance review.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-wrap">
+    <div>
+      <h2>Independent Demo &amp; Non-Clinical Notice</h2>
+      <p style="margin:0 0 8px;">Independent illustrative concept referencing Oakmont Dental (Santa Rosa, Sonoma). Not affiliated with or endorsed by the practice. Illustrative quote: <strong>$390 for a 48-hour pilot after access and approval</strong> for clinician-reviewable article replacement copy, this follow-up preview, and non-clinical templates.</p>
+      <p style="margin:0;color:#C8D8CB;">All cards, tracks, cadences, and windows are illustrative. No medical advice, no diagnoses, no patient data collection, no live telephony, no live data, no actual scheduling, no phone numbers, no fake testimonials, and zero external requests. Any future live consultation follow-up requires HIPAA and BAA review.</p>
+    </div>
+    <div>
+      <h2>Preview Sections</h2>
+      <ul class="footer-nav">
+        <li><a href="#article-replacement">Filler article replacement</a></li>
+        <li><a href="#followup-pilot">Implant vs cosmetic simulator</a></li>
+        <li><a href="#pilot-outline">48-hour scope outline</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var liveEl = document.getElementById("oakLive");
+  function announce(msg) {
+    liveEl.textContent = "";
+    window.setTimeout(function () { liveEl.textContent = msg; }, 20);
+  }
+
+  function clearChildren(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  var btnBefore = document.getElementById("btnArtBefore");
+  var btnAfter = document.getElementById("btnArtAfter");
+  var grid = document.getElementById("articleGrid");
+
+  function setArticleView(isProposed, shouldAnnounce) {
+    btnAfter.setAttribute("aria-pressed", isProposed ? "true" : "false");
+    btnBefore.setAttribute("aria-pressed", isProposed ? "false" : "true");
+    if (isProposed) {
+      grid.classList.remove("is-placeholder");
+      document.getElementById("eduH1").textContent = "What to expect at a planning visit";
+      document.getElementById("eduP1").textContent = "Outlines conversation steps, timeline checkpoints, and how questions are organized in advance with a licensed dental clinician. Purely informational, no clinical recommendations.";
+      document.getElementById("eduH2").textContent = "Comparing consultation tracks";
+      document.getElementById("eduP2").textContent = "Explains at a high level why implant planning visits and cosmetic consultation visits follow different scheduling blocks and preparation notes.";
+      document.getElementById("eduH3").textContent = "Helpful questions to bring";
+      document.getElementById("eduP3").textContent = "Suggests non-clinical logistics topics such as visit count, pacing preferences, and follow-up timing to ask directly at the office.";
+    } else {
+      grid.classList.add("is-placeholder");
+      document.getElementById("eduH1").textContent = "Empty link: \"Aenean eu leo Quam\"";
+      document.getElementById("eduP1").textContent = "Verified markup finding: the featured summary starts with \"Aenean eu leo Quam\" and points to an empty URL instead of a working destination.";
+      document.getElementById("eduH2").textContent = "Stock filename image alt text";
+      document.getElementById("eduP2").textContent = "Verified markup finding: image alternative text is set to a stock filename rather than a helpful visual description for visitors using screen readers.";
+      document.getElementById("eduH3").textContent = "No clear next step";
+      document.getElementById("eduP3").textContent = "Illustrative impact note: placeholder copy and an empty link do not guide visitors toward clinician-reviewed preparation notes or approved follow-up.";
+    }
+    if (shouldAnnounce) {
+      announce(isProposed ? "Showing proposed 3-card visit-prep article replacement." : "Showing verified filler structure findings.");
+    }
+  }
+  btnBefore.addEventListener("click", function () { setArticleView(false, true); });
+  btnAfter.addEventListener("click", function () { setArticleView(true, true); });
+
+  var TRACKS = {
+    implant: {
+      id: "implant",
+      title: "Implant Consultation",
+      desc: "Structured planning orientation for visitors exploring replacement-visit scheduling.",
+      branches: {
+        single_overview: {
+          title: "Single-tooth replacement overview",
+          desc: "Non-clinical visit timeline checklist for an introductory appointment.",
+          subject: "Planning guide: Single-tooth consultation prep",
+          guide: "Visit-pace overview plus questions checklist",
+          next: "Bring any non-urgent timing questions to a licensed dentist, who alone evaluates clinical suitability. This preview gives no medical advice."
+        },
+        multi_planning: {
+          title: "Multi-tooth planning conversation",
+          desc: "Allocates a longer conceptual orientation block in the scheduling preview.",
+          subject: "Planning guide: Extended consultation pacing",
+          guide: "Appointment sequence card plus logistics notes",
+          next: "Confirm appointment duration preferences directly with the office coordinator during regular hours."
+        },
+        restoration_logistics: {
+          title: "Existing restoration logistics",
+          desc: "Helps returning planners organize scheduling questions without sharing records here.",
+          subject: "Planning guide: Follow-up visit coordination",
+          guide: "Office check-in notes and pacing summary",
+          next: "Keep clinical records offline until the practice confirms its approved check-in procedure."
+        }
+      }
+    },
+    cosmetic: {
+      id: "cosmetic",
+      title: "Cosmetic Consultation",
+      desc: "Calm planning follow-up track for appearance-focused consultation conversations.",
+      branches: {
+        shade_planning: {
+          title: "Shade and brightening planning",
+          desc: "Shares an introductory expectation overview prior to booking.",
+          subject: "Cosmetic track: Brightening visit prep note",
+          guide: "Consultation prep notes and timing guide",
+          next: "Note personal timing preferences (such as upcoming events) offline to discuss with the clinician at your visit."
+        },
+        veneer_consult: {
+          title: "Veneer or shaping consultation",
+          desc: "Prepares a structured conversation outline covering process milestones.",
+          subject: "Cosmetic track: Design planning overview",
+          guide: "Milestone checklist and discussion prompts",
+          next: "Use the in-office consultation with a licensed clinician to review options, materials, and timelines safely."
+        },
+        smile_timeline: {
+          title: "Overall smile-plan timeline",
+          desc: "Groups general pacing questions into a serene planning block.",
+          subject: "Cosmetic track: Full timeline orientation",
+          guide: "Seasonal calendar checklist (non-clinical)",
+          next: "Request preferred office visit days once connected with the practice's verified scheduling desk."
+        }
+      }
+    },
+    general: {
+      id: "general",
+      title: "General Planning Visit",
+      desc: "Welcoming orientation path for visitors who have not chosen a consultation track.",
+      branches: {
+        first_visit: {
+          title: "First-time practice orientation",
+          desc: "Outlines parking, arrival cadence, and what happens at an initial conversation.",
+          subject: "Welcome guide: First planning visit overview",
+          guide: "Sonoma visit checklist (non-clinical)",
+          next: "Confirm office hours and check-in preferences through official practice channels before traveling."
+        },
+        second_opinion: {
+          title: "Second-opinion scheduling slot",
+          desc: "Flags a calm introductory conversation without collecting prior charts online.",
+          subject: "Orientation note: Second-opinion scheduling",
+          guide: "Preparation checklist for bringing questions",
+          next: "Ask the front desk how records are handled securely offline before sending any documentation."
+        },
+        plan_followup: {
+          title: "Treatment-plan follow-up timing",
+          desc: "Helps organize calendar follow-up reminders around a chosen horizon.",
+          subject: "Follow-up note: Scheduling pace check-in",
+          guide: "Calendar prompt card (not sent)",
+          next: "Coordinate actual appointment dates strictly with a licensed office team member."
+        }
+      }
+    }
+  };
+
+  var CADENCES = [
+    {
+      id: "same_week",
+      title: "Same-week scheduling note",
+      desc: "Illustrative quick check-in card with open window prompt.",
+      steps: [
+        "Day 0: Display calm confirmation summary (offline demo only).",
+        "Day 1: Prepare neutral visit-prep checklist matching selected track.",
+        "Day 3: Optional coordinator reminder if scheduling remains open."
+      ]
+    },
+    {
+      id: "prep_first",
+      title: "Pre-visit checklist preview",
+      desc: "Sends a gentle planning guide first so visitors feel unhurried.",
+      steps: [
+        "Day 0: Share non-clinical article replacement highlights.",
+        "Day 2: Provide question-planning prompts for the office visit.",
+        "Day 5: Offer open scheduling block preference note."
+      ]
+    },
+    {
+      id: "flexible",
+      title: "Flexible horizon follow-up",
+      desc: "Low-pressure check-in rhythm suited for exploratory planners.",
+      steps: [
+        "Day 0: Keep track summary visible on screen with reset option.",
+        "Day 7: Illustrative reminder referencing the chosen planning track.",
+        "Day 14: Final gentle opt-out friendly scheduling note."
+      ]
+    }
+  ];
+
+  var WINDOWS = [
+    { id: "morning", label: "Morning block" },
+    { id: "midday", label: "Midday block" },
+    { id: "afternoon", label: "Afternoon block" }
+  ];
+
+  var state = {
+    step: 1,
+    visited: { 1: true, 2: false, 3: false },
+    track: "implant",
+    branch: "single_overview",
+    cadence: "same_week",
+    window: "morning"
+  };
+
+  var STEP_TITLES = {
+    1: "Visit Focus",
+    2: "Planning Path",
+    3: "Follow-Up Pace"
+  };
+
+  var trackListEl = document.getElementById("oakTrackList");
+  var branchListEl = document.getElementById("oakBranchList");
+  var cadenceListEl = document.getElementById("oakCadenceList");
+  var winWrapEl = document.getElementById("oakWindowList");
+  var renderedBranchTrack = null;
+
+  function buildCards(container, name, items, activeId, cb) {
+    clearChildren(container);
+    items.forEach(function (it) {
+      var lbl = document.createElement("label");
+      lbl.className = "opt-card" + (it.id === activeId ? " chosen" : "");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = name;
+      inp.value = it.id;
+      inp.checked = it.id === activeId;
+      inp.addEventListener("change", function () { cb(it.id); });
+      var txt = document.createElement("span");
+      var t = document.createElement("span");
+      t.className = "opt-title";
+      t.textContent = it.title;
+      var d = document.createElement("span");
+      d.className = "opt-desc";
+      d.textContent = it.desc;
+      txt.appendChild(t);
+      txt.appendChild(d);
+      lbl.appendChild(inp);
+      lbl.appendChild(txt);
+      container.appendChild(lbl);
+    });
+  }
+
+  function syncGroup(container, activeId) {
+    var labels = container.querySelectorAll("label");
+    labels.forEach(function (lbl) {
+      var inp = lbl.querySelector("input[type=\"radio\"]");
+      if (!inp) { return; }
+      var isChosen = inp.value === activeId;
+      inp.checked = isChosen;
+      lbl.classList.toggle("chosen", isChosen);
+    });
+  }
+
+  function initTracks() {
+    buildCards(
+      trackListEl,
+      "oakTrack",
+      Object.keys(TRACKS).map(function (k) { return TRACKS[k]; }),
+      state.track,
+      function (val) {
+        state.track = val;
+        state.branch = Object.keys(TRACKS[val].branches)[0];
+        syncGroup(trackListEl, state.track);
+        syncBranches();
+        renderSummary();
+        announce("Consultation focus set to " + TRACKS[val].title + ".");
+      }
+    );
+  }
+
+  function syncBranches() {
+    var tObj = TRACKS[state.track];
+    document.getElementById("oakStep2Legend").textContent = "2. " + tObj.title + " path";
+    document.getElementById("oakStep2Help").textContent = "Illustrative planning topics for " + tObj.title + ".";
+    if (renderedBranchTrack !== state.track) {
+      buildCards(
+        branchListEl,
+        "oakBranch",
+        Object.keys(tObj.branches).map(function (k) {
+          return { id: k, title: tObj.branches[k].title, desc: tObj.branches[k].desc };
+        }),
+        state.branch,
+        function (val) {
+          state.branch = val;
+          syncGroup(branchListEl, state.branch);
+          renderSummary();
+          announce("Selected path: " + TRACKS[state.track].branches[val].title + ".");
+        }
+      );
+      renderedBranchTrack = state.track;
+    } else {
+      syncGroup(branchListEl, state.branch);
+    }
+  }
+
+  function initCadences() {
+    buildCards(cadenceListEl, "oakCadence", CADENCES, state.cadence, function (val) {
+      state.cadence = val;
+      syncGroup(cadenceListEl, state.cadence);
+      renderSummary();
+      var chosen = CADENCES.find(function (c) { return c.id === val; });
+      announce("Follow-up pace set to " + chosen.title + ".");
+    });
+  }
+
+  function initWindows() {
+    clearChildren(winWrapEl);
+    WINDOWS.forEach(function (w) {
+      var lbl = document.createElement("label");
+      lbl.className = "time-pill" + (w.id === state.window ? " chosen" : "");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "oakWin";
+      inp.value = w.id;
+      inp.checked = w.id === state.window;
+      inp.addEventListener("change", function () {
+        state.window = w.id;
+        syncGroup(winWrapEl, state.window);
+        renderSummary();
+        announce("Preferred window set to " + w.label + ".");
+      });
+      var sp = document.createElement("span");
+      sp.textContent = w.label;
+      lbl.appendChild(inp);
+      lbl.appendChild(sp);
+      winWrapEl.appendChild(lbl);
+    });
+  }
+
+  function renderSteps() {
+    [1, 2, 3].forEach(function (n) {
+      document.getElementById("oakPanel" + n).hidden = state.step !== n;
+      var tab = document.getElementById("oakTab" + n);
+      tab.classList.remove("is-current", "is-visited");
+      tab.removeAttribute("aria-current");
+      if (state.step === n) {
+        tab.classList.add("is-current");
+        tab.setAttribute("aria-current", "step");
+      } else if (state.visited[n]) {
+        tab.classList.add("is-visited");
+      }
+    });
+    document.getElementById("oakBack").disabled = state.step === 1;
+    document.getElementById("oakNext").textContent = state.step < 3 ? "Continue" : "Return to Step 1";
+  }
+
+  function renderSummary() {
+    var tObj = TRACKS[state.track];
+    var bObj = tObj.branches[state.branch];
+    var cObj = CADENCES.find(function (c) { return c.id === state.cadence; });
+    var wObj = WINDOWS.find(function (w) { return w.id === state.window; });
+
+    document.getElementById("oakOutBadge").textContent = "Step " + state.step + "/3 | Not Sent";
+    document.getElementById("oakOutHeading").textContent = bObj.title;
+    document.getElementById("oakOutSub").textContent = "Pace: " + cObj.title + ". Illustrative follow-up preview only; no live messaging, live data, or actual scheduling occurs.";
+    document.getElementById("oakValTrack").textContent = tObj.title;
+    document.getElementById("oakValSubject").textContent = bObj.subject;
+    document.getElementById("oakValGuide").textContent = bObj.guide;
+    document.getElementById("oakValWindow").textContent = wObj.label;
+    document.getElementById("oakValNext").textContent = bObj.next;
+
+    var seqEl = document.getElementById("oakCadenceSteps");
+    clearChildren(seqEl);
+    cObj.steps.forEach(function (s) {
+      var li = document.createElement("li");
+      li.textContent = s;
+      seqEl.appendChild(li);
+    });
+  }
+
+  function goToStep(stepNum) {
+    state.step = stepNum;
+    state.visited[stepNum] = true;
+    renderSteps();
+    renderSummary();
+    announce("Step " + stepNum + " of 3: " + STEP_TITLES[stepNum] + ".");
+  }
+
+  document.getElementById("oakTab1").addEventListener("click", function () { goToStep(1); });
+  document.getElementById("oakTab2").addEventListener("click", function () { goToStep(2); });
+  document.getElementById("oakTab3").addEventListener("click", function () { goToStep(3); });
+  document.getElementById("oakBack").addEventListener("click", function () {
+    if (state.step > 1) { goToStep(state.step - 1); }
+  });
+  document.getElementById("oakNext").addEventListener("click", function () {
+    goToStep(state.step < 3 ? state.step + 1 : 1);
+  });
+  document.getElementById("oakReset").addEventListener("click", function () {
+    state.step = 1;
+    state.visited = { 1: true, 2: false, 3: false };
+    state.track = "implant";
+    state.branch = "single_overview";
+    state.cadence = "same_week";
+    state.window = "morning";
+    syncGroup(trackListEl, state.track);
+    syncBranches();
+    syncGroup(cadenceListEl, state.cadence);
+    syncGroup(winWrapEl, state.window);
+    renderSteps();
+    renderSummary();
+    document.getElementById("oakTab1").focus();
+    announce("Consultation preview reset to initial defaults.");
+  });
+
+  initTracks();
+  syncBranches();
+  initCadences();
+  initWindows();
+  renderSteps();
+  renderSummary();
+}());
+</script>
+</body>
+</html>

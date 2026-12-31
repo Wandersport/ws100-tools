@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<title>Balance Law Firm Intake Routing Preview (Independent Demo)</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #F6F3EC;
+  color: #161C26;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0E1726;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  font-weight: 600;
+  z-index: 1000;
+  text-decoration: none;
+  border: 2px solid #D4B46F;
+}
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #835D1B;
+  outline-offset: 3px;
+}
+.dark-surface a:focus-visible, .dark-surface button:focus-visible, .dark-surface input:focus-visible, .dark-surface pre:focus-visible, .json-block:focus-visible {
+  outline: 3px solid #E5C882;
+  outline-offset: 3px;
+}
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.demo-ribbon {
+  background: #1B273A;
+  color: #F4EFE4;
+  border-bottom: 1px solid #33435C;
+  font-size: 0.875rem;
+}
+.demo-ribbon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 10px 0;
+}
+.ribbon-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid #D4B46F;
+  color: #EBD49E;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+.site-header {
+  background: #0E1726;
+  color: #F8F5EE;
+  border-bottom: 1px solid #26344B;
+}
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-title {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+}
+.brand-sub {
+  font-size: 0.8rem;
+  color: #CBD3DF;
+  letter-spacing: 0.04em;
+}
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.top-nav a {
+  color: #E5E9F0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 8px 2px;
+  border-bottom: 2px solid transparent;
+}
+.top-nav a:hover {
+  color: #EBD49E;
+  border-bottom-color: #D4B46F;
+}
+.hero {
+  background: #0E1726;
+  color: #F6F3EC;
+  padding: 52px 0 64px;
+  border-bottom: 4px solid #A47B31;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+.eyebrow {
+  margin: 0 0 14px;
+  color: #E5C882;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 18px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+.hero-lead {
+  margin: 0 0 26px;
+  max-width: 58ch;
+  color: #DCE2EC;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+.quote-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  background: #162338;
+  border: 1px solid #3C4F6E;
+  border-left: 4px solid #D4B46F;
+  padding: 18px 20px;
+  margin-bottom: 26px;
+  border-radius: 2px;
+}
+.quote-price {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #F2D898;
+  line-height: 1;
+}
+.quote-turnaround {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #CBD3DF;
+  margin-top: 4px;
+}
+.quote-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #F1F4F8;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: #D4B46F;
+  color: #0E1726;
+  border: 2px solid #D4B46F;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background: #E5C882;
+  border-color: #E5C882;
+}
+.btn-secondary-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: transparent;
+  color: #FFFFFF;
+  border: 2px solid #91A0B8;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-secondary-dark:hover {
+  border-color: #E5C882;
+  color: #EBD49E;
+}
+.hero-art-frame {
+  background: #131F33;
+  border: 1px solid #31435E;
+  padding: 20px;
+  border-radius: 2px;
+}
+.hero-art-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-art-caption {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: #C7D0DE;
+  border-top: 1px solid #2A3B54;
+  padding-top: 10px;
+}
+.section {
+  padding: 58px 0;
+  border-bottom: 1px solid #D5CEC0;
+}
+.section-eyebrow {
+  margin: 0 0 8px;
+  color: #7D5817;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.section-title {
+  margin: 0 0 12px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0E1726;
+}
+.section-intro {
+  margin: 0 0 28px;
+  max-width: 66ch;
+  color: #3E4652;
+  font-size: 1rem;
+}
+.scope-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.scope-card {
+  background: #FFFFFF;
+  border: 1px solid #CEC6B7;
+  border-top: 3px solid #0E1726;
+  padding: 22px;
+  border-radius: 2px;
+}
+.scope-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7D5817;
+  margin-bottom: 8px;
+}
+.scope-card h3 {
+  margin: 0 0 8px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.18rem;
+  color: #0E1726;
+}
+.scope-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #38404B;
+}
+.compare-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.mode-toggle {
+  display: inline-flex;
+  border: 1px solid #162338;
+  background: #FFFFFF;
+  border-radius: 2px;
+  padding: 3px;
+  gap: 4px;
+}
+.mode-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: #1A2433;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.mode-btn[aria-pressed="true"] {
+  background: #0E1726;
+  color: #FFFFFF;
+}
+.schematic-panel {
+  background: #FFFFFF;
+  border: 1px solid #C8BFB0;
+  padding: 26px;
+  border-radius: 2px;
+}
+.schematic-panel svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mobile-flow {
+  display: none;
+  gap: 10px;
+}
+.mf-step {
+  border: 1px solid #0E1726;
+  border-left: 4px solid #7D5817;
+  background: #FCFBF8;
+  padding: 12px 14px;
+  border-radius: 2px;
+}
+.mf-step.is-gap {
+  border-color: #8C2F1C;
+  border-left-color: #8C2F1C;
+  background: #FAF0ED;
+}
+.mf-tag {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7D5817;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mf-step.is-gap .mf-tag { color: #752212; }
+.mf-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #0E1726;
+  margin: 2px 0;
+}
+.mf-desc {
+  font-size: 0.86rem;
+  color: #36404D;
+  margin: 0;
+}
+.schematic-note {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  background: #EFEADF;
+  border-left: 4px solid #7D5817;
+  font-size: 0.94rem;
+  color: #1E2633;
+}
+.pilot-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 28px;
+  align-items: start;
+}
+.wizard-card {
+  background: #FFFFFF;
+  border: 1px solid #C8BFB0;
+  padding: 26px;
+  border-radius: 2px;
+}
+.privacy-strip {
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  background: #EFEADF;
+  border: 1px solid #CEC4B2;
+  border-left: 4px solid #0E1726;
+  font-size: 0.88rem;
+  color: #202833;
+}
+.step-tracker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+.step-pill {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: 10px 12px;
+  background: #F6F3EC;
+  border: 1px solid #C8BFB0;
+  border-radius: 2px;
+  color: #363E4A;
+  font-family: inherit;
+  cursor: pointer;
+}
+.step-pill.is-active {
+  background: #0E1726;
+  border-color: #0E1726;
+  color: #FFFFFF;
+}
+.step-pill.is-done {
+  background: #EAE2D0;
+  border-color: #835D1B;
+  color: #141C27;
+}
+.step-pill-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+.step-pill-name {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.step-fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.step-legend {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0E1726;
+  margin-bottom: 6px;
+}
+.step-helper {
+  margin: 0 0 18px;
+  font-size: 0.92rem;
+  color: #464E5A;
+}
+.choice-grid {
+  display: grid;
+  gap: 12px;
+}
+.choice-option {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 15px 16px;
+  border: 1px solid #BFB5A4;
+  background: #FCFBF8;
+  border-radius: 2px;
+  cursor: pointer;
+  min-height: 54px;
+}
+.choice-option:hover {
+  border-color: #0E1726;
+  background: #F4EFE4;
+}
+.choice-option.is-selected {
+  border: 2px solid #0E1726;
+  background: #EFE9DB;
+  padding: 14px 15px;
+}
+.choice-option input[type="radio"] {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  border: 2px solid #3C4655;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.choice-option input[type="radio"]:checked {
+  border-color: #0E1726;
+  background: #0E1726;
+  box-shadow: inset 0 0 0 4px #FFFFFF;
+}
+.choice-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #0E1726;
+}
+.choice-desc {
+  display: block;
+  font-size: 0.87rem;
+  color: #414954;
+  margin-top: 3px;
+}
+.sub-group-label {
+  margin: 22px 0 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #54452B;
+}
+.sub-group-label.is-first {
+  margin-top: 0;
+}
+.window-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.window-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #BFB5A4;
+  background: #FCFBF8;
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #161C26;
+  cursor: pointer;
+}
+.window-option.is-selected {
+  border: 2px solid #0E1726;
+  background: #EFE9DB;
+}
+.window-option input[type="radio"] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 2px solid #3C4655;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+.window-option input[type="radio"]:checked {
+  border-color: #0E1726;
+  background: #0E1726;
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+.wizard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #DDD5C6;
+}
+.wizard-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.btn-dark {
+  min-height: 46px;
+  padding: 10px 20px;
+  background: #0E1726;
+  color: #FFFFFF;
+  border: 2px solid #0E1726;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.btn-dark:hover {
+  background: #1E2E47;
+}
+.btn-outline {
+  min-height: 46px;
+  padding: 10px 18px;
+  background: #FFFFFF;
+  color: #0E1726;
+  border: 2px solid #3A4658;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.btn-outline:hover:not(:disabled) {
+  background: #F4EFE4;
+}
+.btn-outline:disabled {
+  background: #ECEAE4;
+  color: #525963;
+  border-color: #B4BCC6;
+  cursor: not-allowed;
+}
+.btn-reset {
+  min-height: 46px;
+  padding: 10px 16px;
+  background: transparent;
+  color: #7D2F1B;
+  border: 2px solid #9A4A36;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.btn-reset:hover {
+  background: #F8ECE8;
+}
+.preview-console {
+  background: #0E1726;
+  color: #F4F6FA;
+  border: 1px solid #2A3A52;
+  border-top: 4px solid #D4B46F;
+  padding: 24px;
+  border-radius: 2px;
+}
+.console-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #2B3B54;
+  margin-bottom: 16px;
+}
+.console-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EBD49E;
+  font-weight: 700;
+}
+.status-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 2px;
+  background: #24354F;
+  color: #FFFFFF;
+  border: 1px solid #5D7496;
+}
+.console-heading {
+  margin: 0 0 8px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.38rem;
+  color: #FFFFFF;
+}
+.console-summary {
+  margin: 0 0 18px;
+  font-size: 0.93rem;
+  color: #D5DCE6;
+}
+.alert-box {
+  background: #162338;
+  border: 1px solid #3C506E;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+}
+.alert-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #25364F;
+  font-size: 0.88rem;
+}
+.alert-row:last-child { border-bottom: none; }
+.alert-key {
+  color: #C4CFE0;
+  font-weight: 600;
+}
+.alert-val {
+  color: #FFFFFF;
+  overflow-wrap: anywhere;
+}
+.json-block {
+  margin: 0 0 16px;
+  padding: 14px;
+  background: #080E18;
+  border: 1px solid #2D3E58;
+  color: #E8F0F8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: auto;
+  border-radius: 2px;
+}
+.safe-step {
+  background: #1F2D42;
+  border-left: 4px solid #D4B46F;
+  padding: 14px 16px;
+  border-radius: 2px;
+}
+.safe-step-title {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #EBD49E;
+}
+.safe-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #F2F5F9;
+}
+.live-announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.note-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.note-card {
+  background: #FFFFFF;
+  border: 1px solid #CCC3B4;
+  padding: 22px;
+  border-radius: 2px;
+}
+.note-card h3 {
+  margin: 0 0 10px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  color: #0E1726;
+}
+.note-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #313946;
+  font-size: 0.93rem;
+}
+.note-card li { margin-bottom: 6px; }
+.site-footer {
+  background: #0E1726;
+  color: #DCE2EC;
+  padding: 40px 0;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+  gap: 28px;
+  align-items: start;
+}
+.footer-title {
+  margin: 0 0 8px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+}
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.footer-links a {
+  color: #EBD49E;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-links a:hover { color: #FFFFFF; }
+@media (max-width: 920px) {
+  .hero-grid, .pilot-layout, .scope-strip, .note-grid, .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero { padding: 38px 0 46px; }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 16px; }
+  .quote-callout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .step-tracker, .window-row { grid-template-columns: minmax(0, 1fr); }
+  .alert-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .wizard-card, .preview-console, .schematic-panel { padding: 18px; }
+  .btn-dark, .btn-outline, .btn-reset, .btn-primary, .btn-secondary-dark { width: 100%; }
+  .wizard-nav-group { width: 100%; }
+  .schematic-panel svg { display: none; }
+  .mobile-flow { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="demo-ribbon dark-surface" role="region" aria-label="Independent demo disclosure">
+  <div class="container demo-ribbon-inner">
+    <div><span class="ribbon-badge">Independent Demo</span> Illustrative concept preview only. Not affiliated with Balance Law Firm, and no live telephony, live data, or actual scheduling runs here.</div>
+    <div>Illustrative Quote: <strong>$450 in 48 hours</strong></div>
+  </div>
+</div>
+
+<header class="site-header dark-surface">
+  <div class="container header-bar">
+    <div class="brand-lockup">
+      <svg width="42" height="42" viewBox="0 0 42 42" role="img" aria-label="Geometric Lower Manhattan spire emblem">
+        <rect x="1" y="1" width="40" height="40" fill="#162338" stroke="#D4B46F" stroke-width="1.5"/>
+        <line x1="21" y1="6" x2="21" y2="34" stroke="#D4B46F" stroke-width="1.5"/>
+        <polygon points="12,34 21,11 30,34" fill="none" stroke="#F4EFE4" stroke-width="1.6"/>
+        <line x1="9" y1="34" x2="33" y2="34" stroke="#D4B46F" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <div class="brand-title">Balance Law Firm Preview</div>
+        <div class="brand-sub">One World Trade Center, Manhattan | Independent Concept</div>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#handoff-comparison">Handoff Flow</a>
+      <a href="#routing-pilot">Routing Pilot</a>
+      <a href="#deliverables">48-Hour Scope</a>
+      <a href="#disclosure">Notice</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+  <section class="hero dark-surface" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Manhattan Legal Intake Architecture</p>
+        <h1 id="hero-heading">Clean phone handoff and alert routing for high-trust inquiries.</h1>
+        <p class="hero-lead">This offline editorial preview shows how fixing verified contact-page label and call-control issues pairs with an illustrative intake rubric and n8n-ready JSON blueprint. A 48-hour pilot is offered only after access and approval. No live telephony, live data, active webhooks, or actual scheduling exist in this preview.</p>
+
+        <div class="quote-callout">
+          <div>
+            <div class="quote-price">$450</div>
+            <div class="quote-turnaround">48-hour pilot</div>
+          </div>
+          <p class="quote-desc"><strong>Illustrative pilot quote:</strong> $450 for a 48-hour pilot after access and approval covering the verified contact-page label and call-link fix plan, this intake prototype, an illustrative AI rubric, and an n8n JSON blueprint for Balance Law Firm (One World Trade Center).</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="#routing-pilot">Explore Interactive Pilot</a>
+          <a class="btn-secondary-dark" href="#handoff-comparison">Compare Handoff Paths</a>
+        </div>
+      </div>
+
+      <figure class="hero-art-frame" style="margin:0;">
+        <svg viewBox="0 0 420 340" role="img" aria-label="Abstract architectural elevation of a tapered glass tower in Lower Manhattan with brass drafting lines">
+          <rect x="0" y="0" width="420" height="340" fill="#0F192B"/>
+          <g stroke="#21324D" stroke-width="1">
+            <line x1="0" y1="68" x2="420" y2="68"/>
+            <line x1="0" y1="136" x2="420" y2="136"/>
+            <line x1="0" y1="204" x2="420" y2="204"/>
+            <line x1="0" y1="272" x2="420" y2="272"/>
+            <line x1="84" y1="0" x2="84" y2="340"/>
+            <line x1="168" y1="0" x2="168" y2="340"/>
+            <line x1="252" y1="0" x2="252" y2="340"/>
+            <line x1="336" y1="0" x2="336" y2="340"/>
+          </g>
+          <rect x="44" y="182" width="70" height="122" fill="#16253D" stroke="#3E5474" stroke-width="1.2"/>
+          <rect x="308" y="160" width="74" height="144" fill="#16253D" stroke="#3E5474" stroke-width="1.2"/>
+          <rect x="86" y="216" width="58" height="88" fill="#1A2D49" stroke="#4D6689" stroke-width="1"/>
+          <rect x="276" y="206" width="58" height="98" fill="#1A2D49" stroke="#4D6689" stroke-width="1"/>
+          <line x1="210" y1="16" x2="210" y2="64" stroke="#D4B46F" stroke-width="2"/>
+          <circle cx="210" cy="16" r="3" fill="#EBD49E"/>
+          <polygon points="184,78 210,64 236,78 256,304 164,304" fill="#182A44" stroke="#D4B46F" stroke-width="1.8"/>
+          <polygon points="210,64 256,304 164,304" fill="#213859" opacity="0.65"/>
+          <line x1="184" y1="78" x2="256" y2="304" stroke="#7A94B8" stroke-width="1" opacity="0.8"/>
+          <line x1="236" y1="78" x2="164" y2="304" stroke="#7A94B8" stroke-width="1" opacity="0.8"/>
+          <line x1="210" y1="64" x2="210" y2="304" stroke="#D4B46F" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="28" y1="304" x2="392" y2="304" stroke="#D4B46F" stroke-width="2"/>
+          <rect x="34" y="34" width="112" height="44" fill="#101B2E" stroke="#455B7C" stroke-width="1"/>
+          <text x="46" y="52" fill="#EBD49E" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">PILOT REF 01</text>
+          <text x="46" y="68" fill="#DCE4F0" font-family="sans-serif" font-size="10">Intake Desk Layer</text>
+          <rect x="274" y="88" width="112" height="44" fill="#101B2E" stroke="#455B7C" stroke-width="1"/>
+          <text x="286" y="106" fill="#EBD49E" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">OFFLINE DEMO</text>
+          <text x="286" y="122" fill="#DCE4F0" font-family="sans-serif" font-size="10">No Live Telephony</text>
+        </svg>
+        <figcaption class="hero-art-caption">Original geometric illustration referencing One World Trade Center area styling. Zero external images, fonts, or live endpoints.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="scope-strip-heading">
+    <div class="container">
+      <p class="section-eyebrow">Pilot Architecture</p>
+      <h2 class="section-title" id="scope-strip-heading">Three targeted fixes in one compact handoff.</h2>
+      <div class="scope-strip">
+        <article class="scope-card">
+          <div class="scope-num">STAGE 01</div>
+          <h3>Corrected Contact Label &amp; Call Controls</h3>
+          <p>Addresses the verified &quot;Telphone&quot; contact label typo and replaces both call controls pointing to a single digit with a trailing equals sign with a firm-verified target after access and approval.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">STAGE 02</div>
+          <h3>Illustrative AI Classification Rubric</h3>
+          <p>Maps preset non-personal inquiry tags into an illustrative matter track and timing tier so staff review clean context instead of raw fragments. No live AI call runs here.</p>
+        </article>
+        <article class="scope-card">
+          <div class="scope-num">STAGE 03</div>
+          <h3>n8n-Ready Alert Blueprint</h3>
+          <p>Outputs an illustrative JSON payload design intended for internal team notifications only after firm approval, access, and deployment inside the firm's own controlled environment.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="handoff-comparison" aria-labelledby="compare-heading">
+    <div class="container">
+      <div class="compare-header">
+        <div>
+          <p class="section-eyebrow">Visual Schematic</p>
+          <h2 class="section-title" id="compare-heading" style="margin-bottom:0;">Before and after phone handoff flow</h2>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Toggle handoff flow view">
+          <button type="button" class="mode-btn" id="btnModeBefore" aria-pressed="false">Legacy Gap View</button>
+          <button type="button" class="mode-btn" id="btnModeAfter" aria-pressed="true">Proposed Pilot View</button>
+        </div>
+      </div>
+
+      <div class="schematic-panel">
+        <svg id="handoffSvg" viewBox="0 0 920 220" role="img" aria-label="Proposed phone handoff and alert routing schematic showing visitor path through intake classification to desk alert">
+          <rect x="0" y="0" width="920" height="220" fill="#FCFBF8"/>
+          <g id="svgAfterLayer">
+            <rect x="24" y="54" width="176" height="108" rx="3" fill="#FFFFFF" stroke="#0E1726" stroke-width="2"/>
+            <rect x="24" y="54" width="176" height="28" fill="#0E1726"/>
+            <text x="38" y="72" fill="#EBD49E" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">1. VISITOR CHOICE</text>
+            <text x="38" y="106" fill="#0E1726" font-family="sans-serif" font-size="13" font-weight="700">Guided Category</text>
+            <text x="38" y="128" fill="#3B4554" font-family="sans-serif" font-size="11">Matter track plus window</text>
+            <text x="38" y="146" fill="#3B4554" font-family="sans-serif" font-size="11">No private facts entered</text>
+
+            <line x1="200" y1="108" x2="254" y2="108" stroke="#7D5817" stroke-width="3"/>
+            <polygon points="254,100 268,108 254,116" fill="#7D5817"/>
+
+            <rect x="268" y="54" width="184" height="108" rx="3" fill="#FFFFFF" stroke="#0E1726" stroke-width="2"/>
+            <rect x="268" y="54" width="184" height="28" fill="#0E1726"/>
+            <text x="282" y="72" fill="#EBD49E" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">2. PHONE HANDOFF</text>
+            <text x="282" y="106" fill="#0E1726" font-family="sans-serif" font-size="13" font-weight="700">Verified Line Slot</text>
+            <text x="282" y="128" fill="#3B4554" font-family="sans-serif" font-size="11">Hours check and fallback</text>
+            <text x="282" y="146" fill="#3B4554" font-family="sans-serif" font-size="11">Confirmed prior to launch</text>
+
+            <line x1="452" y1="108" x2="506" y2="108" stroke="#7D5817" stroke-width="3"/>
+            <polygon points="506,100 520,108 506,116" fill="#7D5817"/>
+
+            <rect x="520" y="54" width="176" height="108" rx="3" fill="#FFFFFF" stroke="#0E1726" stroke-width="2"/>
+            <rect x="520" y="54" width="176" height="28" fill="#7D5817"/>
+            <text x="534" y="72" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">3. AI + n8n SPEC</text>
+            <text x="534" y="106" fill="#0E1726" font-family="sans-serif" font-size="13" font-weight="700">Structured Payload</text>
+            <text x="534" y="128" fill="#3B4554" font-family="sans-serif" font-size="11">Tag validation and priority</text>
+            <text x="534" y="146" fill="#3B4554" font-family="sans-serif" font-size="11">Human review always kept</text>
+
+            <line x1="696" y1="108" x2="732" y2="108" stroke="#7D5817" stroke-width="3"/>
+            <polygon points="732,100 746,108 732,116" fill="#7D5817"/>
+
+            <rect x="746" y="54" width="150" height="108" rx="3" fill="#0E1726" stroke="#0E1726" stroke-width="2"/>
+            <text x="760" y="84" fill="#EBD49E" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">4. DESK ALERT</text>
+            <text x="760" y="112" fill="#FFFFFF" font-family="sans-serif" font-size="13" font-weight="700">Assigned Queue</text>
+            <text x="760" y="134" fill="#CBD5E4" font-family="sans-serif" font-size="11">Clear next step</text>
+            <text x="760" y="150" fill="#CBD5E4" font-family="sans-serif" font-size="11">Preview only</text>
+          </g>
+
+          <g id="svgBeforeLayer" style="display:none;">
+            <rect x="24" y="54" width="210" height="108" rx="3" fill="#FFFFFF" stroke="#5A4640" stroke-width="2"/>
+            <rect x="24" y="54" width="210" height="28" fill="#4A3C38"/>
+            <text x="38" y="72" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">1. UNGUIDED CLICK</text>
+            <text x="38" y="106" fill="#1F242C" font-family="sans-serif" font-size="13" font-weight="700">Single Call Link</text>
+            <text x="38" y="128" fill="#474E57" font-family="sans-serif" font-size="11">No inquiry topic captured</text>
+            <text x="38" y="146" fill="#474E57" font-family="sans-serif" font-size="11">No after-hours routing</text>
+
+            <line x1="234" y1="108" x2="310" y2="108" stroke="#8C2F1C" stroke-width="3" stroke-dasharray="8 6"/>
+            <circle cx="332" cy="108" r="20" fill="#8C2F1C"/>
+            <text x="326" y="114" fill="#FFFFFF" font-family="sans-serif" font-size="18" font-weight="700">!</text>
+
+            <rect x="372" y="54" width="230" height="108" rx="3" fill="#FAF0ED" stroke="#8C2F1C" stroke-width="2"/>
+            <rect x="372" y="54" width="230" height="28" fill="#8C2F1C"/>
+            <text x="386" y="72" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">2. HANDOFF FRICTION</text>
+            <text x="386" y="106" fill="#5A1C10" font-family="sans-serif" font-size="13" font-weight="700">Dropped Context Risk</text>
+            <text x="386" y="128" fill="#4D2A22" font-family="sans-serif" font-size="11">Unverified dial target risk</text>
+            <text x="386" y="146" fill="#4D2A22" font-family="sans-serif" font-size="11">Staff repeat triage questions</text>
+
+            <line x1="602" y1="108" x2="660" y2="108" stroke="#6E747D" stroke-width="2" stroke-dasharray="5 5"/>
+
+            <rect x="660" y="54" width="236" height="108" rx="3" fill="#F0EEEA" stroke="#6E747D" stroke-width="2"/>
+            <text x="676" y="88" fill="#3D444E" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">3. DELAYED ALERT</text>
+            <text x="676" y="116" fill="#1F242C" font-family="sans-serif" font-size="13" font-weight="700">Unstructured Voicemail</text>
+            <text x="676" y="138" fill="#474E57" font-family="sans-serif" font-size="11">No priority tag or owner note</text>
+          </g>
+        </svg>
+        <div class="mobile-flow" id="mobileFlowCards"></div>
+        <p class="schematic-note" id="schematicNote"><strong>Proposed pilot flow (illustrative):</strong> Visitor selects non-personal routing categories before reaching the verified phone handoff slot after access and approval, while an illustrative AI plus n8n alert schema prepares structured desk triage. No live telephony, live data, or actual scheduling runs in this offline preview.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="routing-pilot" aria-labelledby="pilot-heading">
+    <div class="container">
+      <p class="section-eyebrow">Interactive Preview</p>
+      <h2 class="section-title" id="pilot-heading">Branching intake routing simulator</h2>
+      <p class="section-intro">Step through three illustrative categorical decisions below. Choices in Step 1 change the illustrative sub-options in Step 2, and every change updates the preview alert card and JSON blueprint locally. No live telephony, live data, or actual scheduling occurs.</p>
+
+      <div class="pilot-layout">
+        <div class="wizard-card">
+          <div class="privacy-strip"><strong>No private data collected:</strong> Do not enter names, phone numbers, emails, account identifiers, or legal facts. This independent demo only uses preset routing labels.</div>
+
+          <ol class="step-tracker" aria-label="Routing simulator steps">
+            <li>
+              <button type="button" class="step-pill is-active" id="tabStep1" aria-current="step">
+                <span class="step-pill-label">Step 1</span>
+                <span class="step-pill-name">Inquiry Track</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-pill" id="tabStep2">
+                <span class="step-pill-label">Step 2</span>
+                <span class="step-pill-name">Specific Branch</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="step-pill" id="tabStep3">
+                <span class="step-pill-label">Step 3</span>
+                <span class="step-pill-name">Handoff Preference</span>
+              </button>
+            </li>
+          </ol>
+
+          <div id="stepPanel1">
+            <fieldset class="step-fieldset">
+              <legend class="step-legend">1. Choose an illustrative inquiry track</legend>
+              <p class="step-helper">Selecting a track unlocks matching Step 2 routing branches and updates the preview alert tier.</p>
+              <div class="choice-grid" id="trackChoices"></div>
+            </fieldset>
+          </div>
+
+          <div id="stepPanel2" hidden>
+            <fieldset class="step-fieldset">
+              <legend class="step-legend" id="step2Legend">2. Narrow the routing branch</legend>
+              <p class="step-helper" id="step2Helper">Options adapt to your Step 1 inquiry track.</p>
+              <div class="choice-grid" id="branchChoices"></div>
+            </fieldset>
+          </div>
+
+          <div id="stepPanel3" hidden>
+            <fieldset class="step-fieldset">
+              <legend class="step-legend">3. Select handoff channel and timing</legend>
+              <p class="step-helper">Illustrates how corrected phone handoff coordinates with an internal n8n alert blueprint.</p>
+              <div class="sub-group-label is-first" id="channelGroupLabel">Handoff channel option</div>
+              <div class="choice-grid" role="radiogroup" aria-labelledby="channelGroupLabel" id="channelChoices"></div>
+              <div class="sub-group-label" id="windowGroupLabel">Preferred desk review window</div>
+              <div class="window-row" role="radiogroup" aria-labelledby="windowGroupLabel" id="windowChoices"></div>
+            </fieldset>
+          </div>
+
+          <div class="wizard-actions">
+            <div class="wizard-nav-group">
+              <button type="button" class="btn-outline" id="btnBack" disabled>Back</button>
+              <button type="button" class="btn-dark" id="btnNext">Continue to Step 2</button>
+            </div>
+            <button type="button" class="btn-reset" id="btnReset">Reset preview</button>
+          </div>
+        </div>
+
+        <aside class="preview-console dark-surface" aria-labelledby="consoleHeading">
+          <div class="console-top">
+            <span class="console-label">Illustrative Desk Alert Preview</span>
+            <span class="status-chip" id="previewBadge">Simulated | Not Sent</span>
+          </div>
+          <h3 class="console-heading" id="consoleHeading">Select a track to inspect routing</h3>
+          <p class="console-summary" id="consoleSummary">This card reflects the preset choices made on the left. No automation, webhook, or phone call is executed.</p>
+
+          <div class="alert-box">
+            <div class="alert-row">
+              <div class="alert-key">Queue Desk</div>
+              <div class="alert-val" id="outDesk">Pending selection</div>
+            </div>
+            <div class="alert-row">
+              <div class="alert-key">Alert Subject</div>
+              <div class="alert-val" id="outSubject">Preview awaiting Step 1</div>
+            </div>
+            <div class="alert-row">
+              <div class="alert-key">Priority Tier</div>
+              <div class="alert-val" id="outPriority">Standard preview</div>
+            </div>
+            <div class="alert-row">
+              <div class="alert-key">Phone Handoff</div>
+              <div class="alert-val" id="outPhone">[Configured firm line slot, not active]</div>
+            </div>
+            <div class="alert-row">
+              <div class="alert-key">Review Window</div>
+              <div class="alert-val" id="outWindow">Next business block</div>
+            </div>
+          </div>
+
+          <div class="console-label" style="margin-bottom:8px;">Illustrative n8n JSON Payload (Offline Blueprint)</div>
+          <pre class="json-block" id="outJson" tabindex="0" role="region" aria-label="Illustrative n8n JSON payload">{}</pre>
+
+          <div class="safe-step">
+            <div class="safe-step-title">Safe Next Step (Non-Advisory)</div>
+            <p id="outNextStep">Choose an inquiry track and continue through Steps 2 and 3 to review the illustrative handoff checklist. This demo does not provide legal advice.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="live-announce" id="liveAnnounce" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </section>
+
+  <section class="section" id="deliverables" aria-labelledby="deliv-heading">
+    <div class="container">
+      <p class="section-eyebrow">Proposed 48-Hour Pilot</p>
+      <h2 class="section-title" id="deliv-heading">Clear scope boundary before any live connection</h2>
+      <div class="note-grid">
+        <article class="note-card">
+          <h3>Included in the $450 / 48-hour pilot (after access and approval)</h3>
+          <ul>
+            <li>Correcting the verified &quot;Telphone&quot; contact label and both contact-page call controls (currently pointing to a single digit with a trailing equals sign) using firm-confirmed contact details after access and approval.</li>
+            <li>Accessible branching intake prototype with zero unnecessary personal-data prompts.</li>
+            <li>Illustrative AI categorization rubric plus n8n-compatible JSON alert blueprint ready for firm review prior to any approved live connection.</li>
+            <li>Desktop and mobile layout verification with keyboard and contrast checks.</li>
+          </ul>
+        </article>
+        <article class="note-card">
+          <h3>Explicitly outside this preview</h3>
+          <ul>
+            <li>No live telephone routing, live data, active webhooks, external API calls, actual scheduling, or stored submissions.</li>
+            <li>No legal advice, guaranteed legal outcomes, conflict-check adjudication, attorney-client relationship, or case strategy.</li>
+            <li>No claims of endorsement, affiliation, or production integration with Balance Law Firm.</li>
+            <li>All tracks, desks, priority bands, and JSON payloads in this demo are illustrative only; no personal names, working phone numbers, emails, or testimonials are included.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer dark-surface" id="disclosure">
+  <div class="container footer-grid">
+    <div>
+      <h2 class="footer-title">Independent Demo &amp; Non-Affiliation Notice</h2>
+      <p style="margin:0 0 8px;">Prepared solely as an illustrative intake routing concept referencing Balance Law Firm (One World Trade Center). Not affiliated with, authorized by, or connected to the firm. Illustrative quote: <strong>$450 for a 48-hour pilot after access and approval</strong> covering contact-page label and call-control cleanup, this intake prototype, an illustrative AI rubric, and an n8n JSON blueprint.</p>
+      <p style="margin:0;color:#CBD3DF;">Offline standalone document. Zero cookies, zero tracking scripts, zero external requests, zero live telephony, zero live data, zero actual scheduling, and zero legal advice.</p>
+    </div>
+    <div>
+      <h2 class="footer-title">On This Preview</h2>
+      <ul class="footer-links">
+        <li><a href="#handoff-comparison">Before and after handoff schematic</a></li>
+        <li><a href="#routing-pilot">Interactive routing simulator</a></li>
+        <li><a href="#deliverables">48-hour pilot scope boundary</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TRACKS = {
+    billing: {
+      id: "billing",
+      title: "Billing or Contract Dispute",
+      desc: "Routes agreement, invoice, or vendor handoff requests into a structured commercial screening note.",
+      desk: "Commercial Screening Desk",
+      priority: "Elevated Review (Illustrative)",
+      branches: {
+        pre_dispute: {
+          title: "Pre-dispute notice routing",
+          desc: "Flags an early written notice inquiry without requesting confidential contract text.",
+          subject: "Commercial track: Pre-dispute routing check",
+          tier: "Priority Band B (Illustrative)",
+          next: "Confirm whether the sender prefers the verified firm callback slot during business hours, and prepare non-sensitive reference dates offline for human staff review."
+        },
+        invoice_review: {
+          title: "Active invoice or fee review",
+          desc: "Separates billing logistics from substantive matter intake.",
+          subject: "Commercial track: Invoice logistics alert",
+          tier: "Priority Band C (Illustrative)",
+          next: "Route directly to the billing coordination desk so intake attorneys are not interrupted with administrative ledger questions."
+        },
+        file_handoff: {
+          title: "Existing file handoff request",
+          desc: "Prepares a structured coordinator check for an active matter transfer.",
+          subject: "Commercial track: File handoff coordination",
+          tier: "Priority Band B (Illustrative)",
+          next: "Log the request tag only in the internal queue preview; a licensed staff member completes formal identity and conflict checks separately."
+        }
+      }
+    },
+    regulatory: {
+      id: "regulatory",
+      title: "Regulatory or Compliance Notice",
+      desc: "Separates time-sensitive notice coordination from general representation requests.",
+      desk: "Compliance Triage Queue",
+      priority: "Time-Window Flag (Illustrative)",
+      branches: {
+        deadline_window: {
+          title: "Scheduled deadline window",
+          desc: "Signals that a response window exists without capturing agency correspondence.",
+          subject: "Compliance track: Deadline window alert",
+          tier: "Priority Band A (Illustrative)",
+          next: "Escalate the categorical alert to a human coordinator for prompt callback scheduling via the firm's verified intake line. No legal deadline advice is given here."
+        },
+        document_request: {
+          title: "Document request clarification",
+          desc: "Prepares an administrative checklist step before any files are shared.",
+          subject: "Compliance track: Document checklist request",
+          tier: "Priority Band B (Illustrative)",
+          next: "Await secure firm instructions before transmitting any records. This preview never accepts uploads or private facts."
+        },
+        policy_review: {
+          title: "Internal policy review",
+          desc: "Routes proactive governance questions into a scheduled consultation slot.",
+          subject: "Compliance track: Policy review inquiry",
+          tier: "Priority Band C (Illustrative)",
+          next: "Hold in the standard planning queue and share a neutral pre-call agenda outline during the confirmed desk window."
+        }
+      }
+    },
+    general: {
+      id: "general",
+      title: "General Representation Inquiry",
+      desc: "Guides first-time inquiries, referrals, and logistics to the right reception handoff.",
+      desk: "Front Desk Intake Coordinator",
+      priority: "Standard Queue (Illustrative)",
+      branches: {
+        screening_slot: {
+          title: "New matter screening slot",
+          desc: "Routes initial availability inquiries cleanly away from dead-end extensions.",
+          subject: "General track: Screening slot request",
+          tier: "Priority Band C (Illustrative)",
+          next: "Display firm office hours and offer the confirmed intake phone handoff slot once validated by the firm."
+        },
+        referral_desk: {
+          title: "Referral desk coordination",
+          desc: "Tags professional referral handoffs for tidy attribution logging.",
+          subject: "General track: Referral coordination note",
+          tier: "Priority Band B (Illustrative)",
+          next: "Send a clean routing note to reception so the referring party receives a timely scheduling confirmation from human staff."
+        },
+        hours_logistics: {
+          title: "Hours and location logistics",
+          desc: "Answers office-visit preparation questions without filling attorney queues.",
+          subject: "General track: Visit logistics note",
+          tier: "Priority Band D (Illustrative)",
+          next: "Provide verified building check-in instructions and confirmed reception hours directly on the page after sign-off."
+        }
+      }
+    }
+  };
+
+  var CHANNELS = [
+    { id: "phone_slot", title: "Corrected phone callback slot", desc: "Routes to the firm's verified intake line configuration with clear hours fallback." },
+    { id: "summary_alert", title: "Written intake summary alert", desc: "Formats a non-personal n8n JSON card for staff inbox triage." },
+    { id: "escalated_triage", title: "Escalated desk triage note", desc: "Marks the preview payload for supervisor glance before outreach." }
+  ];
+
+  var WINDOWS = [
+    { id: "next_block", label: "Next business block" },
+    { id: "same_day", label: "Same-day check" },
+    { id: "standard", label: "Standard queue" }
+  ];
+
+  var state = {
+    step: 1,
+    visited: { 1: true, 2: false, 3: false },
+    track: "billing",
+    branch: "pre_dispute",
+    channel: "phone_slot",
+    window: "next_block"
+  };
+
+  var STEP_TITLES = {
+    1: "Inquiry Track",
+    2: "Specific Branch",
+    3: "Handoff Preference"
+  };
+
+  var trackChoicesEl = document.getElementById("trackChoices");
+  var branchChoicesEl = document.getElementById("branchChoices");
+  var channelChoicesEl = document.getElementById("channelChoices");
+  var windowChoicesEl = document.getElementById("windowChoices");
+  var liveEl = document.getElementById("liveAnnounce");
+  var renderedBranchTrack = null;
+
+  function clearChildren(el) {
+    while (el.firstChild) {
+      el.removeChild(el.firstChild);
+    }
+  }
+
+  function announce(msg) {
+    liveEl.textContent = "";
+    window.setTimeout(function () { liveEl.textContent = msg; }, 20);
+  }
+
+  function buildRadioList(container, name, items, selectedValue, onSelect) {
+    clearChildren(container);
+    items.forEach(function (item) {
+      var label = document.createElement("label");
+      label.className = "choice-option" + (item.id === selectedValue ? " is-selected" : "");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = name;
+      input.value = item.id;
+      input.checked = item.id === selectedValue;
+      input.addEventListener("change", function () {
+        onSelect(item.id);
+      });
+      var textWrap = document.createElement("span");
+      var t = document.createElement("span");
+      t.className = "choice-title";
+      t.textContent = item.title;
+      var d = document.createElement("span");
+      d.className = "choice-desc";
+      d.textContent = item.desc;
+      textWrap.appendChild(t);
+      textWrap.appendChild(d);
+      label.appendChild(input);
+      label.appendChild(textWrap);
+      container.appendChild(label);
+    });
+  }
+
+  function syncRadioGroup(container, selectedValue, selectedClass) {
+    var labels = container.querySelectorAll("label");
+    labels.forEach(function (label) {
+      var input = label.querySelector("input[type=\"radio\"]");
+      if (!input) { return; }
+      var isSelected = input.value === selectedValue;
+      input.checked = isSelected;
+      label.classList.toggle(selectedClass, isSelected);
+    });
+  }
+
+  function initTracks() {
+    var items = Object.keys(TRACKS).map(function (k) { return TRACKS[k]; });
+    buildRadioList(trackChoicesEl, "track", items, state.track, function (val) {
+      state.track = val;
+      state.branch = Object.keys(TRACKS[val].branches)[0];
+      syncRadioGroup(trackChoicesEl, state.track, "is-selected");
+      syncBranches();
+      renderPreview();
+      announce("Track set to " + TRACKS[val].title + ".");
+    });
+  }
+
+  function syncBranches() {
+    var trackObj = TRACKS[state.track];
+    document.getElementById("step2Legend").textContent = "2. Branch within " + trackObj.title;
+    document.getElementById("step2Helper").textContent = "Showing illustrative sub-options tailored exclusively to the " + trackObj.title + " track.";
+    if (renderedBranchTrack !== state.track) {
+      var items = Object.keys(trackObj.branches).map(function (k) {
+        return { id: k, title: trackObj.branches[k].title, desc: trackObj.branches[k].desc };
+      });
+      buildRadioList(branchChoicesEl, "branch", items, state.branch, function (val) {
+        state.branch = val;
+        syncRadioGroup(branchChoicesEl, state.branch, "is-selected");
+        renderPreview();
+        announce("Branch set to " + TRACKS[state.track].branches[val].title + ".");
+      });
+      renderedBranchTrack = state.track;
+    } else {
+      syncRadioGroup(branchChoicesEl, state.branch, "is-selected");
+    }
+  }
+
+  function initChannels() {
+    buildRadioList(channelChoicesEl, "channel", CHANNELS, state.channel, function (val) {
+      state.channel = val;
+      syncRadioGroup(channelChoicesEl, state.channel, "is-selected");
+      renderPreview();
+      var chosen = CHANNELS.find(function (c) { return c.id === val; });
+      announce("Channel set to " + chosen.title + ".");
+    });
+  }
+
+  function initWindows() {
+    clearChildren(windowChoicesEl);
+    WINDOWS.forEach(function (w) {
+      var label = document.createElement("label");
+      label.className = "window-option" + (w.id === state.window ? " is-selected" : "");
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "window";
+      input.value = w.id;
+      input.checked = w.id === state.window;
+      input.addEventListener("change", function () {
+        state.window = w.id;
+        syncRadioGroup(windowChoicesEl, state.window, "is-selected");
+        renderPreview();
+        announce("Review window set to " + w.label + ".");
+      });
+      var span = document.createElement("span");
+      span.textContent = w.label;
+      label.appendChild(input);
+      label.appendChild(span);
+      windowChoicesEl.appendChild(label);
+    });
+  }
+
+  function renderStepVisibility() {
+    [1, 2, 3].forEach(function (n) {
+      var panel = document.getElementById("stepPanel" + n);
+      var tab = document.getElementById("tabStep" + n);
+      panel.hidden = state.step !== n;
+      tab.classList.remove("is-active", "is-done");
+      tab.removeAttribute("aria-current");
+      if (state.step === n) {
+        tab.classList.add("is-active");
+        tab.setAttribute("aria-current", "step");
+      } else if (state.visited[n]) {
+        tab.classList.add("is-done");
+      }
+    });
+    var backBtn = document.getElementById("btnBack");
+    var nextBtn = document.getElementById("btnNext");
+    backBtn.disabled = state.step === 1;
+    if (state.step === 1) {
+      nextBtn.textContent = "Continue to Step 2";
+    } else if (state.step === 2) {
+      nextBtn.textContent = "Continue to Step 3";
+    } else {
+      nextBtn.textContent = "Review Step 1";
+    }
+  }
+
+  function renderPreview() {
+    var trackObj = TRACKS[state.track];
+    var branchObj = trackObj.branches[state.branch];
+    var channelObj = CHANNELS.find(function (c) { return c.id === state.channel; });
+    var windowObj = WINDOWS.find(function (w) { return w.id === state.window; });
+
+    document.getElementById("previewBadge").textContent = "Step " + state.step + " of 3 | Simulated";
+    document.getElementById("consoleHeading").textContent = branchObj.title;
+    document.getElementById("consoleSummary").textContent = "Routed under " + trackObj.title + " using " + channelObj.title.toLowerCase() + ". Illustrative preview only; no live telephony, live data, or message sending.";
+    document.getElementById("outDesk").textContent = trackObj.desk;
+    document.getElementById("outSubject").textContent = branchObj.subject;
+    document.getElementById("outPriority").textContent = branchObj.tier;
+    document.getElementById("outPhone").textContent = state.channel === "phone_slot"
+      ? "[Confirmed firm line slot plus hours check, disabled offline]"
+      : "[Fallback line slot held on standby, disabled offline]";
+    document.getElementById("outWindow").textContent = windowObj.label;
+    document.getElementById("outNextStep").textContent = branchObj.next;
+
+    var payload = {
+      mode: "independent_demo_preview",
+      live_automation: false,
+      live_telephony: false,
+      delivery_status: "disabled_offline",
+      intake_track: state.track,
+      branch_code: state.branch,
+      assigned_desk: trackObj.desk,
+      handoff_channel: state.channel,
+      review_window: state.window,
+      pii_collected: false,
+      pilot_quote: "$450_in_48_hours_after_access_and_approval"
+    };
+    document.getElementById("outJson").textContent = JSON.stringify(payload, null, 2);
+  }
+
+  function syncAllGroups() {
+    syncRadioGroup(trackChoicesEl, state.track, "is-selected");
+    syncBranches();
+    syncRadioGroup(channelChoicesEl, state.channel, "is-selected");
+    syncRadioGroup(windowChoicesEl, state.window, "is-selected");
+  }
+
+  function goToStep(stepNum, announceText) {
+    state.step = stepNum;
+    state.visited[stepNum] = true;
+    renderStepVisibility();
+    renderPreview();
+    if (announceText) {
+      announce(announceText);
+    }
+  }
+
+  document.getElementById("tabStep1").addEventListener("click", function () {
+    goToStep(1, "Step 1 of 3: " + STEP_TITLES[1] + ".");
+  });
+  document.getElementById("tabStep2").addEventListener("click", function () {
+    goToStep(2, "Step 2 of 3: " + STEP_TITLES[2] + ".");
+  });
+  document.getElementById("tabStep3").addEventListener("click", function () {
+    goToStep(3, "Step 3 of 3: " + STEP_TITLES[3] + ".");
+  });
+
+  document.getElementById("btnBack").addEventListener("click", function () {
+    if (state.step > 1) {
+      var prev = state.step - 1;
+      goToStep(prev, "Step " + prev + " of 3: " + STEP_TITLES[prev] + ".");
+    }
+  });
+
+  document.getElementById("btnNext").addEventListener("click", function () {
+    if (state.step < 3) {
+      var nxt = state.step + 1;
+      goToStep(nxt, "Step " + nxt + " of 3: " + STEP_TITLES[nxt] + ".");
+    } else {
+      goToStep(1, "Step 1 of 3: " + STEP_TITLES[1] + ".");
+    }
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function () {
+    state.step = 1;
+    state.visited = { 1: true, 2: false, 3: false };
+    state.track = "billing";
+    state.branch = "pre_dispute";
+    state.channel = "phone_slot";
+    state.window = "next_block";
+    syncAllGroups();
+    renderStepVisibility();
+    renderPreview();
+    document.getElementById("tabStep1").focus();
+    announce("Preview reset to initial defaults.");
+  });
+
+  var btnBefore = document.getElementById("btnModeBefore");
+  var btnAfter = document.getElementById("btnModeAfter");
+  var svgBefore = document.getElementById("svgBeforeLayer");
+  var svgAfter = document.getElementById("svgAfterLayer");
+  var svgEl = document.getElementById("handoffSvg");
+  var noteEl = document.getElementById("schematicNote");
+
+  var mobileFlowEl = document.getElementById("mobileFlowCards");
+  function renderMobileFlow(mode) {
+    var steps = mode === "after"
+      ? [
+          { tag: "1. Visitor Choice", title: "Guided Category", desc: "Matter track plus window. No private facts entered.", gap: false },
+          { tag: "2. Phone Handoff", title: "Verified Line Slot", desc: "Hours check and fallback confirmed prior to launch.", gap: false },
+          { tag: "3. AI + n8n Spec", title: "Structured Payload", desc: "Tag validation and priority with human review kept.", gap: false },
+          { tag: "4. Desk Alert", title: "Assigned Queue", desc: "Clear next step prepared. Preview only, not sent.", gap: false }
+        ]
+      : [
+          { tag: "1. Unguided Click", title: "Single Call Link", desc: "No inquiry topic captured and no after-hours routing.", gap: true },
+          { tag: "2. Handoff Friction", title: "Dropped Context Risk", desc: "Unverified dial target risk forces repeated triage.", gap: true },
+          { tag: "3. Delayed Alert", title: "Unstructured Voicemail", desc: "Missing priority tag or assigned desk owner.", gap: true }
+        ];
+    clearChildren(mobileFlowEl);
+    steps.forEach(function (st) {
+      var card = document.createElement("div");
+      card.className = "mf-step" + (st.gap ? " is-gap" : "");
+      var tg = document.createElement("div");
+      tg.className = "mf-tag";
+      tg.textContent = st.tag;
+      var ti = document.createElement("div");
+      ti.className = "mf-title";
+      ti.textContent = st.title;
+      var de = document.createElement("p");
+      de.className = "mf-desc";
+      de.textContent = st.desc;
+      card.appendChild(tg);
+      card.appendChild(ti);
+      card.appendChild(de);
+      mobileFlowEl.appendChild(card);
+    });
+  }
+
+  function setSchematicNote(prefix, body) {
+    clearChildren(noteEl);
+    var strong = document.createElement("strong");
+    strong.textContent = prefix;
+    noteEl.appendChild(strong);
+    noteEl.appendChild(document.createTextNode(" " + body));
+  }
+
+  function setDiagramMode(mode, shouldAnnounce) {
+    var showAfter = mode === "after";
+    btnAfter.setAttribute("aria-pressed", showAfter ? "true" : "false");
+    btnBefore.setAttribute("aria-pressed", showAfter ? "false" : "true");
+    svgAfter.style.display = showAfter ? "inline" : "none";
+    svgBefore.style.display = showAfter ? "none" : "inline";
+    renderMobileFlow(mode);
+    if (showAfter) {
+      svgEl.setAttribute("aria-label", "Proposed phone handoff and alert routing schematic showing visitor path through intake classification to desk alert");
+      setSchematicNote(
+        "Proposed pilot flow (illustrative):",
+        "Visitor selects non-personal routing categories before reaching the verified phone handoff slot after access and approval, while an illustrative AI plus n8n alert schema prepares structured desk triage. No live telephony, live data, or actual scheduling runs in this offline preview."
+      );
+      if (shouldAnnounce) {
+        announce("Showing proposed pilot handoff view.");
+      }
+    } else {
+      svgEl.setAttribute("aria-label", "Legacy contact-page handoff gap schematic illustrating verified Telphone label and single-digit call controls leading to dropped context");
+      setSchematicNote(
+        "Legacy gap illustration:",
+        "Reflects verified contact-page findings where the label reads Telphone and both call controls point to a single digit with a trailing equals sign, leaving callers without a verified handoff or structured routing priority."
+      );
+      if (shouldAnnounce) {
+        announce("Showing legacy gap handoff view.");
+      }
+    }
+  }
+
+  btnBefore.addEventListener("click", function () { setDiagramMode("before", true); });
+  btnAfter.addEventListener("click", function () { setDiagramMode("after", true); });
+
+  renderMobileFlow("after");
+  initTracks();
+  syncBranches();
+  initChannels();
+  initWindows();
+  renderStepVisibility();
+  renderPreview();
+}());
+</script>
+</body>
+</html>
