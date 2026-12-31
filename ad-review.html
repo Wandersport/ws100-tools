@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuefolio: Ad Creative Discovery &amp; Review Concept</title>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --surface: #ffffff;
+      --surface-subtle: #eff1ed;
+      --surface-hover: #f9faf8;
+      --border: #dfe2db;
+      --border-strong: #c4cac0;
+      --ink: #171a17;
+      --ink-secondary: #4c524b;
+      --ink-muted: #5d635c;
+      --accent: #1f45c9;
+      --accent-hover: #1737a8;
+      --accent-soft: #edf2ff;
+      --accent-border: #c6d4fb;
+      --green: #0f6248;
+      --green-soft: #e8f5ef;
+      --amber: #8f4707;
+      --amber-soft: #fdf2e3;
+      --slate: #434a54;
+      --slate-soft: #eef0f3;
+      --shadow-xs: 0 1px 2px rgba(23, 26, 23, 0.04);
+      --shadow-sm: 0 4px 12px rgba(23, 26, 23, 0.06);
+      --shadow-lg: 0 18px 44px rgba(23, 26, 23, 0.16);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      line-height: 1.45;
+      background: var(--bg);
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 120;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      visibility: hidden;
+      transition: top 140ms ease;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+      visibility: visible;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .concept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .concept-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 550;
+      padding: 6px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 19px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tab-btn[aria-pressed="true"] .count-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-hover);
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-heading h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .page-heading p {
+      margin: 6px 0 0;
+      max-width: 62ch;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .data-notice {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      max-width: 440px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .data-notice svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: var(--accent);
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+    }
+
+    button.metric-card {
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    button.metric-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .metric-link-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-xs);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 250px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 38px 0 35px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-hover);
+      font-size: 13.5px;
+      color: var(--ink);
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .search-input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 0;
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .search-wrap.has-value .search-clear {
+      display: inline-flex;
+    }
+
+    .search-wrap.has-value .kbd-hint {
+      display: none;
+    }
+
+    .segmented {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 550;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .select-field {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .select-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      height: 38px;
+      padding: 0 30px 0 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 120ms ease;
+    }
+
+    .select-field select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 9px;
+      pointer-events: none;
+      color: var(--ink-muted);
+    }
+
+    .layout-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .layout-btn {
+      width: 32px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--ink-secondary);
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .layout-btn:hover {
+      color: var(--ink);
+    }
+
+    .layout-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+
+    .results-count {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      scroll-margin-top: 76px;
+    }
+
+    .results-count strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .active-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 550;
+    }
+
+    .chip-remove {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .chip-remove:hover {
+      background: rgba(31, 69, 201, 0.14);
+    }
+
+    .reset-link {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .reset-link:hover {
+      color: var(--ink);
+      background: var(--surface-subtle);
+      text-decoration-color: var(--ink);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .ad-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .ad-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ad-card.is-shortlisted {
+      border-color: #b7c6fa;
+    }
+
+    .ad-card:focus-within {
+      border-color: var(--accent-border);
+    }
+
+    .creative-stage {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: var(--surface-subtle);
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      display: block;
+      text-align: left;
+    }
+
+    .creative-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-overlay-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .format-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(23, 26, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      backdrop-filter: blur(4px);
+    }
+
+    .duration-badge {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-body {
+      padding: 15px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      border: 1px solid rgba(23, 26, 23, 0.08);
+    }
+
+    .brand-meta {
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .status-active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-testing {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .status-paused {
+      background: var(--slate-soft);
+      color: var(--slate);
+    }
+
+    .save-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+
+    .save-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .save-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .save-btn[aria-pressed="true"]:hover {
+      background: #2b302b;
+      border-color: #2b302b;
+    }
+
+    .hook-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .hook-snippet {
+      margin: 0;
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      font-weight: 550;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fbfcfa;
+    }
+
+    .metrics-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      flex-wrap: wrap;
+    }
+
+    .metrics-inline strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .inspect-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 5px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 120ms ease, color 120ms ease;
+    }
+
+    .inspect-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+    }
+
+    .results-grid.is-list {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .results-grid.is-list .ad-card {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .results-grid.is-list .creative-stage {
+      width: 196px;
+      flex-shrink: 0;
+      aspect-ratio: auto;
+      min-height: 128px;
+    }
+
+    .results-grid.is-list .card-main-col {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .results-grid.is-list .card-body {
+      padding: 13px 16px 10px;
+      gap: 7px;
+    }
+
+    .results-grid.is-list .hook-snippet {
+      -webkit-line-clamp: 1;
+    }
+
+    .card-main-col {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 56px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .empty-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 120ms ease;
+    }
+
+    .btn-primary:hover {
+      background: #2c312c;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+    }
+
+    .page-footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(23, 26, 23, 0.36);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(520px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 1px solid var(--border);
+    }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .drawer-preview {
+      flex-shrink: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: var(--surface-subtle);
+    }
+
+    .drawer-preview svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drawer-body > * {
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .drawer-brand-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .spec-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .spec-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .spec-value {
+      margin-top: 3px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-block h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .detail-copy {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .insight-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #182b6e;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 78px;
+      resize: vertical;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .note-input:focus {
+      border-color: var(--accent);
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 0;
+    }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #fbfcfa;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(23, 26, 23, 0.36);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(400px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .shortcut-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .shortcut-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 650;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 16px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 550;
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+      z-index: 110;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1060px) {
+      .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .metrics-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .brand-divider,
+      .concept-pill {
+        display: none;
+      }
+
+      .results-grid.is-list .ad-card {
+        flex-direction: column;
+      }
+
+      .results-grid.is-list .creative-stage {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+      }
+
+      .layout-toggle {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 8px 14px;
+        min-height: 54px;
+        gap: 10px;
+      }
+
+      .tab-btn {
+        padding: 7px 10px;
+        font-size: 12.5px;
+        min-height: 36px;
+      }
+
+      .shell {
+        padding: 20px 14px 48px;
+      }
+
+      .page-header {
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .data-notice {
+        max-width: none;
+        width: 100%;
+      }
+
+      .results-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .search-wrap {
+        flex: 1 1 100%;
+      }
+
+      .search-input {
+        height: 44px;
+        font-size: 14px;
+        padding-right: 38px;
+      }
+
+      .kbd-hint,
+      #shortcuts-btn {
+        display: none;
+      }
+
+      .segmented {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .seg-btn {
+        flex: 1;
+        text-align: center;
+        min-height: 36px;
+        padding: 6px 4px;
+      }
+
+      .select-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .select-field,
+      .select-field select {
+        width: 100%;
+        min-height: 42px;
+      }
+
+      .select-field:nth-child(3) {
+        grid-column: 1 / -1;
+      }
+
+      .layout-toggle {
+        display: none;
+      }
+
+      .save-btn {
+        min-height: 36px;
+        padding: 0 11px;
+      }
+
+      .inspect-btn {
+        min-height: 36px;
+        padding: 5px 10px;
+      }
+
+      .drawer-panel {
+        width: 100vw;
+        border-left: 0;
+      }
+
+      .spec-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .page-footer {
+        padding: 0 14px 28px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#results-heading" class="skip-link">Skip to ad creatives</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-label="Cuefolio ad creative review workspace">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="#171a17"/>
+            <rect x="6" y="7" width="8" height="10" rx="2" fill="#ffffff"/>
+            <rect x="16" y="7" width="2.5" height="6" rx="1.25" fill="#7aa2ff"/>
+            <rect x="16" y="15" width="2.5" height="2" rx="1" fill="#7aa2ff"/>
+          </svg>
+          <span>Cuefolio</span>
+        </div>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="concept-pill">
+          <span class="concept-dot" aria-hidden="true"></span>
+          Illustrative redesign concept
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+        <nav class="view-tabs" aria-label="Creative views">
+          <button type="button" class="tab-btn" id="tab-all" aria-pressed="true">
+            Library
+            <span class="count-badge" id="all-count">9</span>
+          </button>
+          <button type="button" class="tab-btn" id="tab-shortlist" aria-pressed="false">
+            Shortlist
+            <span class="count-badge" id="shortlist-count">2</span>
+          </button>
+        </nav>
+
+        <button type="button" class="icon-btn" id="shortcuts-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M7 13h10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="page-heading">
+        <h1 id="page-title">Ad Creative Discovery &amp; Review</h1>
+        <p>A cleaner, higher-signal workspace for scanning hooks, filtering active ad formats, and building team shortlists.</p>
+      </div>
+
+      <aside class="data-notice" role="note" aria-label="Example data notice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+        <span>Example data only. Original synthetic brands and simulated metrics for an illustrative SaaS UI/UX redesign concept. No live account access or external tracking.</span>
+      </aside>
+    </section>
+
+    <section class="metrics-strip" aria-label="Summary of filtered creatives">
+      <div class="metric-card">
+        <span class="metric-label">Visible creatives</span>
+        <span class="metric-value" id="metric-visible">9 / 9</span>
+        <span class="metric-sub" id="metric-active-sub">6 active, 2 testing</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Average longevity</span>
+        <span class="metric-value" id="metric-longevity">50d</span>
+        <span class="metric-sub">Days live in current set</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label">Mean hook score</span>
+        <span class="metric-value" id="metric-hook">8.3</span>
+        <span class="metric-sub">Simulated 1 to 10 clarity index</span>
+      </div>
+      <button type="button" class="metric-card" id="metric-shortlist-btn" aria-label="Toggle shortlist view">
+        <span class="metric-label">
+          <span>Saved shortlist</span>
+          <span class="metric-link-tag" id="metric-shortlist-cta">View</span>
+        </span>
+        <span class="metric-value" id="metric-shortlist">2</span>
+        <span class="metric-sub">Click to review saved ads</span>
+      </button>
+    </section>
+
+    <section class="toolbar" aria-label="Filter and sort ad creatives">
+      <div class="toolbar-row">
+        <div class="search-wrap" id="search-wrap">
+          <label for="search-input" class="sr-only">Search creatives by brand, hook, angle, or copy</label>
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Search brand, hook, angle, or copy" autocomplete="off">
+          <span class="kbd-hint" aria-hidden="true">/</span>
+          <button type="button" class="search-clear" id="search-clear" aria-label="Clear search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Filter by format">
+          <button type="button" class="seg-btn" data-format="All" aria-pressed="true">All</button>
+          <button type="button" class="seg-btn" data-format="Video" aria-pressed="false">Video</button>
+          <button type="button" class="seg-btn" data-format="Static" aria-pressed="false">Static</button>
+          <button type="button" class="seg-btn" data-format="Carousel" aria-pressed="false">Carousel</button>
+        </div>
+
+        <div class="select-group">
+          <div class="select-field">
+            <label for="platform-filter" class="sr-only">Platform</label>
+            <select id="platform-filter">
+              <option value="All">All platforms</option>
+              <option value="Instagram Reels">Instagram Reels</option>
+              <option value="Meta Feed">Meta Feed</option>
+              <option value="TikTok">TikTok</option>
+              <option value="YouTube Shorts">YouTube Shorts</option>
+            </select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+
+          <div class="select-field">
+            <label for="status-filter" class="sr-only">Status</label>
+            <select id="status-filter">
+              <option value="All">All statuses</option>
+              <option value="Active">Active</option>
+              <option value="Testing">Testing</option>
+              <option value="Paused">Paused</option>
+            </select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+
+          <div class="select-field">
+            <label for="sort-select" class="sr-only">Sort order</label>
+            <select id="sort-select">
+              <option value="longevity">Sort: Longest live</option>
+              <option value="hook">Sort: Hook score</option>
+              <option value="newest">Sort: Newest launch</option>
+              <option value="shortlist">Sort: Shortlist first</option>
+            </select>
+            <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="layout-toggle" role="group" aria-label="Results layout">
+          <button type="button" class="layout-btn" id="layout-grid" aria-label="Grid view" aria-pressed="true" title="Grid view">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </button>
+          <button type="button" class="layout-btn" id="layout-list" aria-label="List view" aria-pressed="false" title="List view">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-meta">
+      <div class="results-count" id="results-heading" tabindex="-1">
+        Showing <strong>9</strong> of 9 creatives
+      </div>
+      <div class="active-chips" id="active-chips" aria-live="polite"></div>
+    </div>
+
+    <section class="results-grid" id="results-grid" aria-label="Ad creatives"></section>
+  </main>
+
+  <footer class="page-footer">
+    <span>Cuefolio standalone UI/UX concept. Synthetic ad library screen built for review only.</span>
+    <span>Press / to search, S to shortlist, ? for shortcuts.</span>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel" id="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-nav">
+          <button type="button" class="icon-btn" id="drawer-prev" aria-label="Previous creative" title="Previous (Left Arrow)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="drawer-next" aria-label="Next creative" title="Next (Right Arrow)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+          <span style="font-size: 12px; color: var(--ink-muted); margin-left: 6px; font-variant-numeric: tabular-nums;" id="drawer-position">1 of 9</span>
+        </div>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close detail panel" title="Close (Escape)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-footer">
+        <button type="button" class="btn-secondary" id="drawer-close-secondary">Close</button>
+        <button type="button" class="btn-primary" id="drawer-save-btn" aria-pressed="false">Save to shortlist</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button type="button" class="icon-btn" id="shortcuts-close" aria-label="Close shortcuts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <ul class="shortcut-list">
+        <li><span>Focus search field</span><kbd class="kbd-key">/</kbd></li>
+        <li><span>Toggle shortlist on focused or open ad</span><kbd class="kbd-key">S</kbd></li>
+        <li><span>Previous or next creative in drawer</span><span><kbd class="kbd-key">&larr;</kbd> <kbd class="kbd-key">&rarr;</kbd></span></li>
+        <li><span>Close panel or clear search</span><kbd class="kbd-key">Esc</kbd></li>
+        <li><span>Show this shortcuts guide</span><kbd class="kbd-key">?</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const INITIAL_SHORTLIST = new Set(["cr-1", "cr-4"]);
+
+      const ADS = [
+        {
+          id: "cr-1",
+          brand: "Maren Botanicals",
+          initials: "MB",
+          monogramBg: "#edf4ee",
+          monogramInk: "#21503b",
+          category: "Skincare",
+          platform: "Instagram Reels",
+          format: "Video",
+          duration: "0:24",
+          status: "Active",
+          launchDate: "2026-10-18",
+          launchLabel: "Oct 18, 2026",
+          daysLive: 74,
+          variants: 4,
+          hookScore: 9.1,
+          funnel: "Mid-Funnel",
+          angle: "Routine simplification",
+          hook: "Replaced a 4-step night routine with one calm barrier serum",
+          copy: "Dry winter skin does not need six harsh actives. One ceramide and oat lipid serum takes 15 seconds after cleansing and leaves a matte, calm finish before bed.",
+          cta: "Compare routine chart",
+          insight: "Opens with side-by-side shelf clutter dissolving into one bottle within two seconds. Strong visual proof keeps attention high without aggressive discount language.",
+          art: "skincare"
+        },
+        {
+          id: "cr-2",
+          brand: "Kestrel Coffee",
+          initials: "KC",
+          monogramBg: "#f5ece3",
+          monogramInk: "#6d3b14",
+          category: "Beverage",
+          platform: "TikTok",
+          format: "Video",
+          duration: "0:19",
+          status: "Active",
+          launchDate: "2026-11-02",
+          launchLabel: "Nov 2, 2026",
+          daysLive: 59,
+          variants: 3,
+          hookScore: 8.7,
+          funnel: "Top-Funnel",
+          angle: "Cost per cup math",
+          hook: "Fourteen iced coffees from one recyclable pantry bottle",
+          copy: "Skip the morning line and stale pods. Pour one ounce of Kestrel cold brew concentrate over oat milk or sparkling water in under ten seconds for roughly $1.10 a glass.",
+          cta: "See tasting sampler",
+          insight: "Anchors value immediately through simple unit arithmetic on screen. Overhead pour framing translates cleanly to muted autoplay feeds.",
+          art: "coffee"
+        },
+        {
+          id: "cr-3",
+          brand: "Alder & Loom",
+          initials: "AL",
+          monogramBg: "#efeef5",
+          monogramInk: "#3a3562",
+          category: "Home Goods",
+          platform: "Meta Feed",
+          format: "Carousel",
+          duration: "5 slides",
+          status: "Active",
+          launchDate: "2026-11-09",
+          launchLabel: "Nov 9, 2026",
+          daysLive: 52,
+          variants: 2,
+          hookScore: 8.4,
+          funnel: "Mid-Funnel",
+          angle: "Fabric weave proof",
+          hook: "Five washes later: how long-staple linen actually softens",
+          copy: "Swipe through macro texture frames taken at wash 1, wash 3, and wash 10. Pre-washed European flax breathes through warm nights and holds its stitched corner seams.",
+          cta: "Explore swatch guide",
+          insight: "Uses numbered comparison frames so skeptical buyers swipe deliberately. Neutral tones stand apart from high-saturation sale banners in feed.",
+          art: "linen"
+        },
+        {
+          id: "cr-4",
+          brand: "Cinder Trail",
+          initials: "CT",
+          monogramBg: "#e8f0f6",
+          monogramInk: "#1d4563",
+          category: "Outdoor Gear",
+          platform: "YouTube Shorts",
+          format: "Video",
+          duration: "0:31",
+          status: "Active",
+          launchDate: "2026-10-08",
+          launchLabel: "Oct 8, 2026",
+          daysLive: 84,
+          variants: 5,
+          hookScore: 9.3,
+          funnel: "Bottom-Funnel",
+          angle: "Durability stress test",
+          hook: "We poured two liters across a 210g packable rain shell",
+          copy: "Seams taped flat, pit vents open fast, and the full jacket folds inside its chest pocket smaller than a paperback. Built for wet ridge climbs and city bike commutes.",
+          cta: "Inspect seam specs",
+          insight: "Longest-running creative in the sample set. Clear physical demonstration earns trust early and pairs cleanly with a quiet single-line spec footer.",
+          art: "trail"
+        },
+        {
+          id: "cr-5",
+          brand: "Bramble Pantry",
+          initials: "BP",
+          monogramBg: "#fbf0e6",
+          monogramInk: "#8b3f16",
+          category: "Food & Pantry",
+          platform: "Meta Feed",
+          format: "Static",
+          duration: "Static",
+          status: "Testing",
+          launchDate: "2026-12-12",
+          launchLabel: "Dec 12, 2026",
+          daysLive: 19,
+          variants: 4,
+          hookScore: 7.9,
+          funnel: "Top-Funnel",
+          angle: "Ingredient transparency",
+          hook: "First-harvest olive oil toasted with whole garlic and sesame",
+          copy: "No seed oil fillers, no powdered heat extracts. Crisp garlic slices suspended in cold-pressed olive oil for weeknight eggs, roasted carrots, and dumplings.",
+          cta: "Read label breakdown",
+          insight: "Clean overhead diagram callouts keep the static frame readable in a half-second thumb scroll. Testing bright cream versus warm terracotta framing.",
+          art: "pantry"
+        },
+        {
+          id: "cr-6",
+          brand: "Clearfield Optics",
+          initials: "CO",
+          monogramBg: "#ecf1fc",
+          monogramInk: "#1d3d8f",
+          category: "Eyewear",
+          platform: "Instagram Reels",
+          format: "Carousel",
+          duration: "4 slides",
+          status: "Active",
+          launchDate: "2026-11-20",
+          launchLabel: "Nov 20, 2026",
+          daysLive: 41,
+          variants: 3,
+          hookScore: 8.2,
+          funnel: "Mid-Funnel",
+          angle: "Fit by face width",
+          hook: "Why frames slip by 2 p.m. and how bridge geometry fixes it",
+          copy: "Narrow, balanced, and wide acetate bridges shown side by side with millimeter temple labels. Match your daily pair in thirty seconds before checkout.",
+          cta: "Check fit chart",
+          insight: "Turns a common return objection into educational utility. High contrast measurements make each swipe self-contained for mobile readers.",
+          art: "optics"
+        },
+        {
+          id: "cr-7",
+          brand: "Linden Pet Co.",
+          initials: "LP",
+          monogramBg: "#eef5eb",
+          monogramInk: "#2f5a29",
+          category: "Pet Care",
+          platform: "TikTok",
+          format: "Video",
+          duration: "0:22",
+          status: "Testing",
+          launchDate: "2026-12-08",
+          launchLabel: "Dec 8, 2026",
+          daysLive: 23,
+          variants: 2,
+          hookScore: 7.6,
+          funnel: "Top-Funnel",
+          angle: "Veterinary checklist",
+          hook: "Three texture checks we ran before launching a dental chew",
+          copy: "Designed with textured parsley and pumpkin ridges that hold up longer than brittle starch sticks. Gently flexes so pups actually chew each groove.",
+          cta: "See ingredient notes",
+          insight: "Replaces novelty pet humor with calm checklist framing aimed at first-time buyers. Early test phase suggests strong completion through step two.",
+          art: "pet"
+        },
+        {
+          id: "cr-8",
+          brand: "Solvara Lighting",
+          initials: "SL",
+          monogramBg: "#faf3e3",
+          monogramInk: "#765110",
+          category: "Home Goods",
+          platform: "Meta Feed",
+          format: "Static",
+          duration: "Static",
+          status: "Active",
+          launchDate: "2026-10-29",
+          launchLabel: "Oct 29, 2026",
+          daysLive: 63,
+          variants: 2,
+          hookScore: 8.6,
+          funnel: "Bottom-Funnel",
+          angle: "Before and after mood",
+          hook: "Cold ceiling glare versus one warm ceramic table lamp",
+          copy: "A matte stoneware base with a hand-pleated cotton shade tuned to 2700K warm dimming. Shifts a flat work desk into a calm evening corner instantly.",
+          cta: "Preview warm tone",
+          insight: "Split lighting contrast explains the product benefit in a single glance without needing body copy. Works well for retargeting carousel anchors.",
+          art: "lamp"
+        },
+        {
+          id: "cr-9",
+          brand: "Verdant Counter",
+          initials: "VC",
+          monogramBg: "#eaf4f1",
+          monogramInk: "#175349",
+          category: "Kitchen",
+          platform: "YouTube Shorts",
+          format: "Static",
+          duration: "Static",
+          status: "Paused",
+          launchDate: "2026-11-26",
+          launchLabel: "Nov 26, 2026",
+          daysLive: 35,
+          variants: 1,
+          hookScore: 7.1,
+          funnel: "Mid-Funnel",
+          angle: "Small space footprint",
+          hook: "Fresh basil and thyme in a 7-inch windowsill strip",
+          copy: "Self-watering wicks keep roots evenly hydrated for up to twelve days while hiding refill lines behind powder-coated steel.",
+          cta: "View counter sizing",
+          insight: "Clean blueprint diagram communicates dimensions clearly, though the paused static test trailed motion hooks showing live watering cadence.",
+          art: "kitchen"
+        }
+      ];
+
+      function renderArtwork(art) {
+        switch (art) {
+          case "skincare":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minimal skincare bottle composition">
+              <defs>
+                <linearGradient id="g-skin" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e5efe7"/>
+                  <stop offset="100%" stop-color="#c9dfd0"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="225" fill="url(#g-skin)"/>
+              <circle cx="290" cy="48" r="68" fill="#f5faf6" opacity="0.55"/>
+              <rect x="28" y="168" width="304" height="2" rx="1" fill="#8fb39b" opacity="0.55"/>
+              <rect x="74" y="96" width="38" height="72" rx="6" fill="#ffffff" opacity="0.45"/>
+              <rect x="122" y="110" width="30" height="58" rx="6" fill="#ffffff" opacity="0.38"/>
+              <rect x="176" y="74" width="54" height="94" rx="10" fill="#fbfdfb" stroke="#4c735b" stroke-width="1.5"/>
+              <rect x="191" y="54" width="24" height="20" rx="4" fill="#21503b"/>
+              <rect x="197" y="44" width="12" height="12" rx="3" fill="#3a6b52"/>
+              <rect x="184" y="102" width="38" height="44" rx="4" fill="#e9f2ec"/>
+              <rect x="190" y="114" width="26" height="4" rx="2" fill="#21503b"/>
+              <rect x="190" y="123" width="18" height="3" rx="1.5" fill="#5e806b"/>
+              <text x="28" y="62" fill="#1f4130" font-size="13" font-weight="700" font-family="ui-sans-serif, sans-serif">4 STEPS</text>
+              <line x1="27" y1="57.5" x2="82" y2="57.5" stroke="#1f4130" stroke-width="1.6" opacity="0.72"/>
+              <text x="252" y="110" fill="#183a29" font-size="28" font-weight="800" font-family="ui-sans-serif, sans-serif">1</text>
+              <text x="252" y="128" fill="#2b5540" font-size="11" font-weight="600" font-family="ui-sans-serif, sans-serif">BARRIER</text>
+              <text x="252" y="142" fill="#2b5540" font-size="11" font-weight="600" font-family="ui-sans-serif, sans-serif">SERUM</text>
+              <text x="28" y="196" fill="#264b38" font-size="10.5" font-weight="600" font-family="ui-sans-serif, sans-serif" letter-spacing="0.06em">CERAMIDE + OAT LIPID</text>
+            </svg>`;
+          case "coffee":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cold brew bottle and glass illustration">
+              <defs>
+                <linearGradient id="g-cof" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f6ebdf"/>
+                  <stop offset="100%" stop-color="#e7cfba"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="225" fill="url(#g-cof)"/>
+              <circle cx="88" cy="144" r="76" fill="#d9b290" opacity="0.45"/>
+              <rect x="66" y="72" width="52" height="106" rx="12" fill="#5e3416"/>
+              <rect x="78" y="50" width="28" height="24" rx="5" fill="#2f1a0a"/>
+              <rect x="73" y="106" width="38" height="48" rx="4" fill="#faf4ee"/>
+              <rect x="79" y="118" width="26" height="4" rx="2" fill="#5e3416"/>
+              <rect x="79" y="127" width="18" height="3" rx="1.5" fill="#8f5d38"/>
+              <path d="M140 94h54l-6 84h-42z" fill="#fffaf5" stroke="#6d3b14" stroke-width="1.5"/>
+              <path d="M143 122h48l-4 53h-40z" fill="#8d5327" opacity="0.88"/>
+              <rect x="150" y="110" width="14" height="14" rx="3" fill="#ffffff" opacity="0.72" transform="rotate(-10 157 117)"/>
+              <rect x="169" y="116" width="13" height="13" rx="3" fill="#ffffff" opacity="0.6" transform="rotate(12 175 122)"/>
+              <rect x="220" y="64" width="110" height="104" rx="12" fill="#ffffff" opacity="0.9"/>
+              <text x="236" y="106" fill="#5e3416" font-size="36" font-weight="800" font-family="ui-sans-serif, sans-serif">14</text>
+              <text x="236" y="125" fill="#6d3b14" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">CUPS PER</text>
+              <text x="236" y="139" fill="#6d3b14" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">BOTTLE</text>
+              <text x="236" y="156" fill="#8f5d38" font-size="10.5" font-weight="600" font-family="ui-sans-serif, sans-serif">~$1.10 / glass</text>
+            </svg>`;
+          case "linen":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three linen weave swatch comparison cards">
+              <rect width="360" height="225" fill="#eeedf4"/>
+              <rect x="26" y="56" width="96" height="122" rx="10" fill="#dcd9e6" stroke="#b9b4cb"/>
+              <rect x="132" y="48" width="96" height="130" rx="10" fill="#e8e5ef" stroke="#a6a0bc"/>
+              <rect x="238" y="40" width="96" height="138" rx="10" fill="#ffffff" stroke="#787199"/>
+              <g stroke="#8e88a6" stroke-width="1" opacity="0.35">
+                <line x1="38" y1="80" x2="110" y2="80"/><line x1="38" y1="92" x2="110" y2="92"/>
+                <line x1="38" y1="104" x2="110" y2="104"/><line x1="38" y1="116" x2="110" y2="116"/>
+                <line x1="50" y1="70" x2="50" y2="128"/><line x1="66" y1="70" x2="66" y2="128"/>
+                <line x1="82" y1="70" x2="82" y2="128"/><line x1="98" y1="70" x2="98" y2="128"/>
+              </g>
+              <g stroke="#8e88a6" stroke-width="1" opacity="0.28">
+                <line x1="144" y1="76" x2="216" y2="76"/><line x1="144" y1="90" x2="216" y2="90"/>
+                <line x1="144" y1="104" x2="216" y2="104"/><line x1="144" y1="118" x2="216" y2="118"/>
+              </g>
+              <g stroke="#6c6589" stroke-width="1" opacity="0.2">
+                <line x1="250" y1="72" x2="322" y2="72"/><line x1="250" y1="88" x2="322" y2="88"/>
+                <line x1="250" y1="104" x2="322" y2="104"/><line x1="250" y1="120" x2="322" y2="120"/>
+              </g>
+              <text x="40" y="156" fill="#3a3562" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">WASH 01</text>
+              <text x="146" y="156" fill="#3a3562" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">WASH 03</text>
+              <text x="252" y="156" fill="#2c2651" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">WASH 10</text>
+              <circle cx="164" cy="202" r="3.5" fill="#3a3562"/>
+              <circle cx="176" cy="202" r="3" fill="#b9b4cb"/>
+              <circle cx="187" cy="202" r="3" fill="#b9b4cb"/>
+              <circle cx="198" cy="202" r="3" fill="#b9b4cb"/>
+            </svg>`;
+          case "trail":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Packable rain shell mountain contour diagram">
+              <defs>
+                <linearGradient id="g-trail" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#173851"/>
+                  <stop offset="100%" stop-color="#275574"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="225" fill="url(#g-trail)"/>
+              <path d="M0 164 L68 106 L124 142 L206 72 L274 128 L360 88 L360 225 L0 225 Z" fill="#10293d" opacity="0.72"/>
+              <path d="M0 186 L92 134 L164 166 L246 112 L360 156 L360 225 L0 225 Z" fill="#0b1f2f" opacity="0.82"/>
+              <g stroke="#8fc7ea" stroke-width="2" stroke-linecap="round" opacity="0.75">
+                <line x1="76" y1="42" x2="68" y2="62"/>
+                <line x1="112" y1="36" x2="104" y2="56"/>
+                <line x1="152" y1="48" x2="144" y2="68"/>
+                <line x1="286" y1="40" x2="278" y2="60"/>
+                <line x1="318" y1="54" x2="310" y2="74"/>
+              </g>
+              <rect x="28" y="138" width="144" height="58" rx="10" fill="#ffffff" opacity="0.96"/>
+              <text x="42" y="164" fill="#10293d" font-size="22" font-weight="800" font-family="ui-sans-serif, sans-serif">210g</text>
+              <text x="102" y="162" fill="#275574" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">SHELL</text>
+              <text x="42" y="182" fill="#46657c" font-size="10.5" font-weight="600" font-family="ui-sans-serif, sans-serif">Taped seam water test</text>
+            </svg>`;
+          case "pantry":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Olive oil and whole ingredient callout graphic">
+              <rect width="360" height="225" fill="#faf0e2"/>
+              <circle cx="132" cy="116" r="74" fill="#e9c89f"/>
+              <circle cx="132" cy="116" r="56" fill="#be4b1d"/>
+              <circle cx="132" cy="116" r="46" fill="#cf5925"/>
+              <circle cx="115" cy="100" r="8" fill="#f7e7c8"/>
+              <circle cx="146" cy="106" r="6" fill="#f2d6a6"/>
+              <circle cx="128" cy="134" r="9" fill="#f7e7c8"/>
+              <circle cx="151" cy="129" r="4" fill="#fff8eb"/>
+              <circle cx="109" cy="125" r="4" fill="#fff8eb"/>
+              <circle cx="134" cy="89" r="4" fill="#4f2912"/>
+              <line x1="176" y1="88" x2="226" y2="88" stroke="#7d3a15" stroke-width="1.5"/>
+              <line x1="184" y1="120" x2="226" y2="120" stroke="#7d3a15" stroke-width="1.5"/>
+              <line x1="172" y1="152" x2="226" y2="152" stroke="#7d3a15" stroke-width="1.5"/>
+              <text x="234" y="92" fill="#5e2a0f" font-size="11.5" font-weight="700" font-family="ui-sans-serif, sans-serif">Olive oil base</text>
+              <text x="234" y="124" fill="#5e2a0f" font-size="11.5" font-weight="700" font-family="ui-sans-serif, sans-serif">Toasted garlic</text>
+              <text x="234" y="156" fill="#5e2a0f" font-size="11.5" font-weight="700" font-family="ui-sans-serif, sans-serif">Zero seed oil</text>
+            </svg>`;
+          case "optics":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eyewear bridge width comparison diagram">
+              <rect width="360" height="225" fill="#edf2fd"/>
+              <g fill="none" stroke="#1d3d8f" stroke-width="5">
+                <circle cx="130" cy="108" r="38" fill="#ffffff"/>
+                <circle cx="230" cy="108" r="38" fill="#ffffff"/>
+                <path d="M168 104 Q180 92 192 104"/>
+              </g>
+              <line x1="168" y1="158" x2="192" y2="158" stroke="#1d3d8f" stroke-width="2"/>
+              <line x1="168" y1="152" x2="168" y2="164" stroke="#1d3d8f" stroke-width="2"/>
+              <line x1="192" y1="152" x2="192" y2="164" stroke="#1d3d8f" stroke-width="2"/>
+              <text x="161" y="178" fill="#1d3d8f" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">19 mm</text>
+              <rect x="34" y="186" width="84" height="22" rx="11" fill="#ffffff" stroke="#c3d2f8"/>
+              <rect x="138" y="186" width="84" height="22" rx="11" fill="#1d3d8f"/>
+              <rect x="242" y="186" width="84" height="22" rx="11" fill="#ffffff" stroke="#c3d2f8"/>
+              <text x="53" y="201" fill="#1d3d8f" font-size="10.5" font-weight="700" font-family="ui-sans-serif, sans-serif">NARROW</text>
+              <text x="150" y="201" fill="#ffffff" font-size="10.5" font-weight="700" font-family="ui-sans-serif, sans-serif">BALANCED</text>
+              <text x="270" y="201" fill="#1d3d8f" font-size="10.5" font-weight="700" font-family="ui-sans-serif, sans-serif">WIDE</text>
+            </svg>`;
+          case "pet":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dental chew checklist graphic">
+              <rect width="360" height="225" fill="#edf5ea"/>
+              <rect x="34" y="54" width="132" height="122" rx="14" fill="#ffffff" stroke="#b9d1b2"/>
+              <path d="M58 114 C58 94 76 92 86 102 H116 C126 92 144 94 144 114 C144 134 126 136 116 126 H86 C76 136 58 134 58 114 Z" fill="#5d8b47"/>
+              <line x1="88" y1="106" x2="88" y2="122" stroke="#dcecd5" stroke-width="3" stroke-linecap="round"/>
+              <line x1="101" y1="106" x2="101" y2="122" stroke="#dcecd5" stroke-width="3" stroke-linecap="round"/>
+              <line x1="114" y1="106" x2="114" y2="122" stroke="#dcecd5" stroke-width="3" stroke-linecap="round"/>
+              <g font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="650" fill="#22451d">
+                <circle cx="198" cy="82" r="10" fill="#2f5a29"/>
+                <path d="M194 82l3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="216" y="86">Flex ridge grip</text>
+                <circle cx="198" cy="116" r="10" fill="#2f5a29"/>
+                <path d="M194 116l3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="216" y="120">No starch filler</text>
+                <circle cx="198" cy="150" r="10" fill="#2f5a29"/>
+                <path d="M194 150l3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="216" y="154">Slow chew profile</text>
+              </g>
+            </svg>`;
+          case "lamp":
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Split warm versus cool room lighting illustration">
+              <defs>
+                <radialGradient id="g-glow" cx="50%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#ffd585" stop-opacity="0.95"/>
+                  <stop offset="100%" stop-color="#2e2318" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="180" height="225" fill="#d9e0e8"/>
+              <rect x="180" width="180" height="225" fill="#2e2318"/>
+              <circle cx="270" cy="108" r="95" fill="url(#g-glow)"/>
+              <line x1="180" y1="0" x2="180" y2="225" stroke="#ffffff" stroke-width="2"/>
+              <polygon points="244,74 296,74 312,118 228,118" fill="#fbf0d5"/>
+              <rect x="256" y="118" width="28" height="44" rx="12" fill="#c9b69a"/>
+              <rect x="242" y="162" width="56" height="6" rx="3" fill="#1b140d"/>
+              <rect x="58" y="42" width="64" height="10" rx="5" fill="#f7fbff" opacity="0.95"/>
+              <text x="38" y="196" fill="#3a4450" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">5000K GLARE</text>
+              <text x="220" y="196" fill="#f8e1b4" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">2700K CERAMIC</text>
+            </svg>`;
+          default:
+            return `<svg viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Compact windowsill herb planter illustration">
+              <rect width="360" height="225" fill="#e6f2ee"/>
+              <rect x="34" y="164" width="292" height="10" rx="4" fill="#c5ddd5"/>
+              <rect x="78" y="118" width="204" height="48" rx="10" fill="#175349"/>
+              <rect x="92" y="128" width="176" height="4" rx="2" fill="#70b3a4" opacity="0.65"/>
+              <g fill="#2e7d63">
+                <ellipse cx="122" cy="94" rx="14" ry="22" transform="rotate(-18 122 94)"/>
+                <ellipse cx="144" cy="90" rx="14" ry="24" transform="rotate(14 144 90)"/>
+                <ellipse cx="182" cy="86" rx="15" ry="28" transform="rotate(-12 182 86)"/>
+                <ellipse cx="204" cy="94" rx="13" ry="21" transform="rotate(20 204 94)"/>
+                <ellipse cx="236" cy="96" rx="12" ry="18" transform="rotate(-8 236 96)"/>
+              </g>
+              <line x1="78" y1="186" x2="282" y2="186" stroke="#175349" stroke-width="1.5"/>
+              <text x="148" y="204" fill="#175349" font-size="11" font-weight="700" font-family="ui-sans-serif, sans-serif">7 INCH STRIP</text>
+            </svg>`;
+        }
+      }
+
+      const state = {
+        view: "all",
+        format: "All",
+        platform: "All",
+        status: "All",
+        sort: "longevity",
+        search: "",
+        layout: "grid",
+        shortlist: new Set(INITIAL_SHORTLIST),
+        notes: new Map(),
+        openId: null,
+        lastTriggerId: null
+      };
+
+      const els = {
+        tabAll: document.getElementById("tab-all"),
+        tabShortlist: document.getElementById("tab-shortlist"),
+        allCount: document.getElementById("all-count"),
+        shortlistCount: document.getElementById("shortlist-count"),
+        metricVisible: document.getElementById("metric-visible"),
+        metricActiveSub: document.getElementById("metric-active-sub"),
+        metricLongevity: document.getElementById("metric-longevity"),
+        metricHook: document.getElementById("metric-hook"),
+        metricShortlist: document.getElementById("metric-shortlist"),
+        metricShortlistBtn: document.getElementById("metric-shortlist-btn"),
+        metricShortlistCta: document.getElementById("metric-shortlist-cta"),
+        searchWrap: document.getElementById("search-wrap"),
+        searchInput: document.getElementById("search-input"),
+        searchClear: document.getElementById("search-clear"),
+        formatBtns: Array.from(document.querySelectorAll("[data-format]")),
+        platformFilter: document.getElementById("platform-filter"),
+        statusFilter: document.getElementById("status-filter"),
+        sortSelect: document.getElementById("sort-select"),
+        layoutGrid: document.getElementById("layout-grid"),
+        layoutList: document.getElementById("layout-list"),
+        resultsHeading: document.getElementById("results-heading"),
+        activeChips: document.getElementById("active-chips"),
+        resultsGrid: document.getElementById("results-grid"),
+        drawerBackdrop: document.getElementById("drawer-backdrop"),
+        drawerBody: document.getElementById("drawer-body"),
+        drawerClose: document.getElementById("drawer-close"),
+        drawerCloseSecondary: document.getElementById("drawer-close-secondary"),
+        drawerPrev: document.getElementById("drawer-prev"),
+        drawerNext: document.getElementById("drawer-next"),
+        drawerPosition: document.getElementById("drawer-position"),
+        drawerSaveBtn: document.getElementById("drawer-save-btn"),
+        shortcutsBtn: document.getElementById("shortcuts-btn"),
+        shortcutsModal: document.getElementById("shortcuts-modal"),
+        shortcutsClose: document.getElementById("shortcuts-close"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(message) {
+        els.toast.textContent = message;
+        els.toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      function getFilteredAds() {
+        const query = state.search.trim().toLowerCase();
+        const filtered = ADS.filter(function (ad) {
+          if (state.view === "shortlist" && !state.shortlist.has(ad.id)) return false;
+          if (state.format !== "All" && ad.format !== state.format) return false;
+          if (state.platform !== "All" && ad.platform !== state.platform) return false;
+          if (state.status !== "All" && ad.status !== state.status) return false;
+          if (query) {
+            const haystack = [
+              ad.brand,
+              ad.category,
+              ad.platform,
+              ad.format,
+              ad.angle,
+              ad.funnel,
+              ad.hook,
+              ad.copy,
+              ad.cta
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (state.sort === "hook") return b.hookScore - a.hookScore;
+          if (state.sort === "newest") return b.launchDate.localeCompare(a.launchDate);
+          if (state.sort === "shortlist") {
+            const aSaved = state.shortlist.has(a.id) ? 1 : 0;
+            const bSaved = state.shortlist.has(b.id) ? 1 : 0;
+            if (bSaved !== aSaved) return bSaved - aSaved;
+            return b.daysLive - a.daysLive;
+          }
+          return b.daysLive - a.daysLive;
+        });
+
+        return filtered;
+      }
+
+      function hasActiveFilters() {
+        return (
+          state.view !== "all" ||
+          state.format !== "All" ||
+          state.platform !== "All" ||
+          state.status !== "All" ||
+          state.search.trim() !== "" ||
+          state.sort !== "longevity"
+        );
+      }
+
+      function statusClass(status) {
+        if (status === "Active") return "status-active";
+        if (status === "Testing") return "status-testing";
+        return "status-paused";
+      }
+
+      function formatIcon(format) {
+        if (format === "Video") {
+          return `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>`;
+        }
+        if (format === "Carousel") {
+          return `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="5" width="12" height="14" rx="2"/><path d="M19 7v10"/></svg>`;
+        }
+        return `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/></svg>`;
+      }
+
+      function bookmarkIcon(saved) {
+        return saved
+          ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>`
+          : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>`;
+      }
+
+      function renderMetrics(visible) {
+        els.allCount.textContent = String(ADS.length);
+        els.shortlistCount.textContent = String(state.shortlist.size);
+        els.metricShortlist.textContent = String(state.shortlist.size);
+        els.metricShortlistCta.textContent = state.view === "shortlist" ? "Show all" : "View";
+
+        els.metricVisible.textContent = visible.length + " / " + ADS.length;
+
+        const activeCount = visible.filter(function (a) { return a.status === "Active"; }).length;
+        const testingCount = visible.filter(function (a) { return a.status === "Testing"; }).length;
+        const pausedCount = visible.filter(function (a) { return a.status === "Paused"; }).length;
+
+        if (visible.length === 0) {
+          els.metricActiveSub.textContent = "No matching records";
+          els.metricLongevity.textContent = "0d";
+          els.metricHook.textContent = "0.0";
+        } else {
+          const parts = [activeCount + " active", testingCount + " testing"];
+          if (pausedCount > 0) parts.push(pausedCount + " paused");
+          els.metricActiveSub.textContent = parts.join(", ");
+
+          const avgDays = Math.round(visible.reduce(function (sum, a) { return sum + a.daysLive; }, 0) / visible.length);
+          const avgHook = (visible.reduce(function (sum, a) { return sum + a.hookScore; }, 0) / visible.length).toFixed(1);
+          els.metricLongevity.textContent = avgDays + "d";
+          els.metricHook.textContent = avgHook;
+        }
+      }
+
+      function renderChips() {
+        const chips = [];
+        if (state.view === "shortlist") {
+          chips.push({ key: "view", label: "Shortlist only" });
+        }
+        if (state.search.trim()) {
+          chips.push({ key: "search", label: 'Search: "' + state.search.trim() + '"' });
+        }
+        if (state.format !== "All") {
+          chips.push({ key: "format", label: "Format: " + state.format });
+        }
+        if (state.platform !== "All") {
+          chips.push({ key: "platform", label: state.platform });
+        }
+        if (state.status !== "All") {
+          chips.push({ key: "status", label: "Status: " + state.status });
+        }
+        if (state.sort !== "longevity") {
+          const labelMap = {
+            hook: "Sort: Hook score",
+            newest: "Sort: Newest launch",
+            shortlist: "Sort: Shortlist first"
+          };
+          chips.push({ key: "sort", label: labelMap[state.sort] || state.sort });
+        }
+
+        if (chips.length === 0) {
+          els.activeChips.innerHTML = "";
+          return;
+        }
+
+        const chipHtml = chips.map(function (c) {
+          return `<span class="chip">${escapeHtml(c.label)}<button type="button" class="chip-remove" data-clear-chip="${escapeHtml(c.key)}" aria-label="Remove ${escapeHtml(c.label)}">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button></span>`;
+        }).join("");
+
+        els.activeChips.innerHTML = chipHtml + `<button type="button" class="reset-link" data-reset-all="true">Reset filters</button>`;
+      }
+
+      function renderEmptyState() {
+        if (state.view === "shortlist" && state.shortlist.size === 0) {
+          return `<div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+            </div>
+            <h2>Your shortlist is empty</h2>
+            <p>Select Save on any creative card, or press S while reviewing, to gather strong ad references in one place.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn-primary" data-reset-all="true">Browse all creatives</button>
+            </div>
+          </div>`;
+        }
+
+        const summary = state.search.trim()
+          ? 'No creatives matched "' + escapeHtml(state.search.trim()) + '" with your current filters.'
+          : "No creatives match the selected combination of filters.";
+
+        const secondaryBtn = state.shortlist.size > 0 && state.view !== "shortlist"
+          ? `<button type="button" class="btn-secondary" data-view-shortlist="true">Open shortlist (${state.shortlist.size})</button>`
+          : "";
+
+        return `<div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6"/></svg>
+          </div>
+          <h2>No matching ad creatives</h2>
+          <p>${summary} Clear a filter or reset everything to return to all ${ADS.length} example ads.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn-primary" data-reset-all="true">Reset all filters</button>
+            ${secondaryBtn}
+          </div>
+        </div>`;
+      }
+
+      function renderCards(visible) {
+        els.resultsGrid.classList.toggle("is-list", state.layout === "list");
+
+        if (visible.length === 0) {
+          els.resultsGrid.innerHTML = renderEmptyState();
+          return;
+        }
+
+        els.resultsGrid.innerHTML = visible.map(function (ad) {
+          const saved = state.shortlist.has(ad.id);
+          const durationBadge = ad.duration !== "Static"
+            ? `<span class="duration-badge">${escapeHtml(ad.duration)}</span>`
+            : "";
+          return `<article class="ad-card ${saved ? "is-shortlisted" : ""}" data-card-id="${escapeHtml(ad.id)}">
+            <button type="button" class="creative-stage" data-inspect="${escapeHtml(ad.id)}" aria-label="Inspect creative from ${escapeHtml(ad.brand)}: ${escapeHtml(ad.hook)}">
+              ${renderArtwork(ad.art)}
+              <span class="stage-overlay-top">
+                <span class="format-badge">${formatIcon(ad.format)}${escapeHtml(ad.format)}</span>
+                ${durationBadge}
+              </span>
+            </button>
+            <div class="card-main-col">
+              <div class="card-body">
+                <div class="card-head">
+                  <div class="brand-row">
+                    <span class="monogram" style="background:${ad.monogramBg};color:${ad.monogramInk};" aria-hidden="true">${escapeHtml(ad.initials)}</span>
+                    <div class="brand-meta">
+                      <div class="brand-name">${escapeHtml(ad.brand)}</div>
+                      <div class="brand-sub">
+                        <span class="status-pill ${statusClass(ad.status)}">
+                          <span class="status-dot" aria-hidden="true"></span>${escapeHtml(ad.status)}
+                        </span>
+                        <span>${escapeHtml(ad.platform)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="save-btn" data-toggle-save="${escapeHtml(ad.id)}" aria-pressed="${saved}" aria-label="${saved ? "Remove " + escapeHtml(ad.brand) + " from shortlist" : "Save " + escapeHtml(ad.brand) + " to shortlist"}">
+                    ${bookmarkIcon(saved)}
+                    <span>${saved ? "Saved" : "Save"}</span>
+                  </button>
+                </div>
+
+                <h2 class="hook-title">${escapeHtml(ad.hook)}</h2>
+                <p class="hook-snippet">${escapeHtml(ad.copy)}</p>
+
+                <div class="tag-row">
+                  <span class="tag">${escapeHtml(ad.angle)}</span>
+                  <span class="tag">${escapeHtml(ad.funnel)}</span>
+                </div>
+              </div>
+
+              <div class="card-footer">
+                <div class="metrics-inline">
+                  <span><strong>${ad.daysLive}d</strong> live</span>
+                  <span><strong>${ad.hookScore.toFixed(1)}</strong> hook</span>
+                  <span><strong>${ad.variants}</strong> var.</span>
+                </div>
+                <button type="button" class="inspect-btn" data-inspect="${escapeHtml(ad.id)}">Inspect</button>
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+      }
+
+      function renderDrawer() {
+        if (!state.openId) {
+          els.drawerBackdrop.classList.remove("is-open");
+          document.body.style.overflow = "";
+          return;
+        }
+
+        const list = getFilteredAds();
+        const navList = list.length > 0 && list.some(function (a) { return a.id === state.openId; }) ? list : ADS;
+        const idx = navList.findIndex(function (a) { return a.id === state.openId; });
+        const ad = navList[idx >= 0 ? idx : 0];
+        if (!ad) return;
+
+        const saved = state.shortlist.has(ad.id);
+        const noteValue = state.notes.get(ad.id) || "";
+
+        els.drawerPosition.textContent = (idx + 1) + " of " + navList.length;
+        els.drawerPrev.disabled = navList.length <= 1;
+        els.drawerNext.disabled = navList.length <= 1;
+        const formatText = ad.duration === "Static" ? ad.format : ad.format + " (" + ad.duration + ")";
+
+        els.drawerSaveBtn.setAttribute("aria-pressed", String(saved));
+        els.drawerSaveBtn.textContent = saved ? "Saved in shortlist" : "Save to shortlist";
+
+        els.drawerBody.innerHTML = `
+          <div class="drawer-preview">${renderArtwork(ad.art)}</div>
+
+          <div>
+            <div class="drawer-brand-line">
+              <span class="monogram" style="background:${ad.monogramBg};color:${ad.monogramInk};" aria-hidden="true">${escapeHtml(ad.initials)}</span>
+              <strong style="color:var(--ink);">${escapeHtml(ad.brand)}</strong>
+              <span class="status-pill ${statusClass(ad.status)}">
+                <span class="status-dot" aria-hidden="true"></span>${escapeHtml(ad.status)}
+              </span>
+              <span>${escapeHtml(ad.category)}</span>
+            </div>
+            <h2 class="drawer-title" id="drawer-title" style="margin-top:10px;">${escapeHtml(ad.hook)}</h2>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-item">
+              <div class="spec-label">Platform</div>
+              <div class="spec-value">${escapeHtml(ad.platform)}</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Format</div>
+              <div class="spec-value">${escapeHtml(formatText)}</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Run time</div>
+              <div class="spec-value">${ad.daysLive} days</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Hook score</div>
+              <div class="spec-value">${ad.hookScore.toFixed(1)} / 10</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Variants</div>
+              <div class="spec-value">${ad.variants} active sets</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Launched</div>
+              <div class="spec-value">${escapeHtml(ad.launchLabel)}</div>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Primary ad copy (synthetic)</h3>
+            <p class="detail-copy">${escapeHtml(ad.copy)}<br><br><strong>Call to action:</strong> ${escapeHtml(ad.cta)}</p>
+          </div>
+
+          <div class="detail-block">
+            <h3>Why it stands out</h3>
+            <div class="insight-box">${escapeHtml(ad.insight)}</div>
+          </div>
+
+          <div class="detail-block">
+            <h3><label for="drawer-note">Review note (local to this page)</label></h3>
+            <textarea id="drawer-note" class="note-input" placeholder="Capture a hook idea, test hypothesis, or team feedback">${escapeHtml(noteValue)}</textarea>
+          </div>
+        `;
+
+        const noteEl = document.getElementById("drawer-note");
+        if (noteEl) {
+          noteEl.addEventListener("input", function () {
+            state.notes.set(ad.id, noteEl.value);
+          });
+        }
+
+        els.drawerBackdrop.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function render() {
+        const visible = getFilteredAds();
+
+        els.tabAll.setAttribute("aria-pressed", String(state.view === "all"));
+        els.tabShortlist.setAttribute("aria-pressed", String(state.view === "shortlist"));
+        els.layoutGrid.setAttribute("aria-pressed", String(state.layout === "grid"));
+        els.layoutList.setAttribute("aria-pressed", String(state.layout === "list"));
+
+        els.formatBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.format === state.format));
+        });
+
+        els.searchWrap.classList.toggle("has-value", state.search.length > 0);
+        els.platformFilter.value = state.platform;
+        els.statusFilter.value = state.status;
+        els.sortSelect.value = state.sort;
+
+        const viewLabel = state.view === "shortlist" ? " in shortlist" : "";
+        els.resultsHeading.innerHTML = "Showing <strong>" + visible.length + "</strong> of " + ADS.length + " creatives" + viewLabel;
+
+        renderMetrics(visible);
+        renderChips();
+        renderCards(visible);
+        renderDrawer();
+      }
+
+      function resetFilters() {
+        state.view = "all";
+        state.format = "All";
+        state.platform = "All";
+        state.status = "All";
+        state.sort = "longevity";
+        state.search = "";
+        els.searchInput.value = "";
+        render();
+        showToast("Filters reset. Showing all " + ADS.length + " creatives.");
+      }
+
+      function toggleShortlist(id) {
+        const ad = ADS.find(function (item) { return item.id === id; });
+        if (!ad) return;
+        if (state.shortlist.has(id)) {
+          state.shortlist.delete(id);
+          showToast("Removed " + ad.brand + " from shortlist");
+        } else {
+          state.shortlist.add(id);
+          showToast("Saved " + ad.brand + " to shortlist");
+        }
+        render();
+      }
+
+      function openDrawer(id, triggerEl) {
+        state.openId = id;
+        state.lastTriggerId = triggerEl && triggerEl.dataset ? id : id;
+        renderDrawer();
+        els.drawerClose.focus();
+      }
+
+      function closeDrawer() {
+        if (!state.openId) return;
+        const restoreId = state.lastTriggerId || state.openId;
+        state.openId = null;
+        renderDrawer();
+        const cardBtn = document.querySelector('[data-inspect="' + restoreId + '"]');
+        if (cardBtn) cardBtn.focus();
+      }
+
+      function stepDrawer(delta) {
+        if (!state.openId) return;
+        const list = getFilteredAds();
+        const navList = list.length > 0 && list.some(function (a) { return a.id === state.openId; }) ? list : ADS;
+        if (navList.length <= 1) return;
+        const idx = navList.findIndex(function (a) { return a.id === state.openId; });
+        const nextIdx = (idx + delta + navList.length) % navList.length;
+        state.openId = navList[nextIdx].id;
+        renderDrawer();
+      }
+
+      function openShortcutsModal() {
+        els.shortcutsModal.classList.add("is-open");
+        els.shortcutsClose.focus();
+      }
+
+      function closeShortcutsModal() {
+        if (!els.shortcutsModal.classList.contains("is-open")) return;
+        els.shortcutsModal.classList.remove("is-open");
+        els.shortcutsBtn.focus();
+      }
+
+      els.tabAll.addEventListener("click", function () {
+        state.view = "all";
+        render();
+      });
+
+      els.tabShortlist.addEventListener("click", function () {
+        state.view = "shortlist";
+        render();
+      });
+
+      els.metricShortlistBtn.addEventListener("click", function () {
+        state.view = state.view === "shortlist" ? "all" : "shortlist";
+        render();
+      });
+
+      els.searchInput.addEventListener("input", function (event) {
+        state.search = event.target.value;
+        render();
+      });
+
+      els.searchClear.addEventListener("click", function () {
+        state.search = "";
+        els.searchInput.value = "";
+        els.searchInput.focus();
+        render();
+      });
+
+      els.formatBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.format = btn.dataset.format;
+          render();
+        });
+      });
+
+      els.platformFilter.addEventListener("change", function (event) {
+        state.platform = event.target.value;
+        render();
+      });
+
+      els.statusFilter.addEventListener("change", function (event) {
+        state.status = event.target.value;
+        render();
+      });
+
+      els.sortSelect.addEventListener("change", function (event) {
+        state.sort = event.target.value;
+        render();
+      });
+
+      els.layoutGrid.addEventListener("click", function () {
+        state.layout = "grid";
+        render();
+      });
+
+      els.layoutList.addEventListener("click", function () {
+        state.layout = "list";
+        render();
+      });
+
+      els.drawerClose.addEventListener("click", closeDrawer);
+      els.drawerCloseSecondary.addEventListener("click", closeDrawer);
+      els.drawerPrev.addEventListener("click", function () { stepDrawer(-1); });
+      els.drawerNext.addEventListener("click", function () { stepDrawer(1); });
+      els.drawerSaveBtn.addEventListener("click", function () {
+        if (state.openId) toggleShortlist(state.openId);
+      });
+
+      els.drawerBackdrop.addEventListener("click", function (event) {
+        if (event.target === els.drawerBackdrop) closeDrawer();
+      });
+
+      els.shortcutsBtn.addEventListener("click", openShortcutsModal);
+      els.shortcutsClose.addEventListener("click", closeShortcutsModal);
+      els.shortcutsModal.addEventListener("click", function (event) {
+        if (event.target === els.shortcutsModal) closeShortcutsModal();
+      });
+
+      document.addEventListener("click", function (event) {
+        const saveBtn = event.target.closest("[data-toggle-save]");
+        if (saveBtn) {
+          const targetId = saveBtn.dataset.toggleSave;
+          toggleShortlist(targetId);
+          const refreshed = document.querySelector('[data-toggle-save="' + targetId + '"]');
+          if (refreshed) refreshed.focus();
+          return;
+        }
+
+        const inspectBtn = event.target.closest("[data-inspect]");
+        if (inspectBtn) {
+          openDrawer(inspectBtn.dataset.inspect, inspectBtn);
+          return;
+        }
+
+        const chipBtn = event.target.closest("[data-clear-chip]");
+        if (chipBtn) {
+          const key = chipBtn.dataset.clearChip;
+          if (key === "view") state.view = "all";
+          if (key === "search") {
+            state.search = "";
+            els.searchInput.value = "";
+          }
+          if (key === "format") state.format = "All";
+          if (key === "platform") state.platform = "All";
+          if (key === "status") state.status = "All";
+          if (key === "sort") state.sort = "longevity";
+          render();
+          return;
+        }
+
+        if (event.target.closest("[data-reset-all]")) {
+          resetFilters();
+          els.resultsHeading.focus();
+          return;
+        }
+
+        if (event.target.closest("[data-view-shortlist]")) {
+          state.view = "shortlist";
+          state.search = "";
+          state.format = "All";
+          state.platform = "All";
+          state.status = "All";
+          els.searchInput.value = "";
+          render();
+        }
+      });
+
+      function trapDialogFocus(event, container) {
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(container.querySelectorAll(
+          "button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex=\"-1\"])"
+        )).filter(function (el) {
+          return el.offsetParent !== null;
+        });
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (els.shortcutsModal.classList.contains("is-open")) {
+          trapDialogFocus(event, els.shortcutsModal);
+        } else if (state.openId) {
+          trapDialogFocus(event, els.drawerBackdrop);
+        }
+
+        const tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+        const isTyping = tag === "input" || tag === "textarea" || tag === "select";
+
+        if (event.key === "Escape") {
+          if (els.shortcutsModal.classList.contains("is-open")) {
+            event.preventDefault();
+            closeShortcutsModal();
+            return;
+          }
+          if (state.openId) {
+            event.preventDefault();
+            closeDrawer();
+            return;
+          }
+          if (state.search) {
+            event.preventDefault();
+            state.search = "";
+            els.searchInput.value = "";
+            render();
+          }
+          return;
+        }
+
+        if (state.openId && !isTyping) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            stepDrawer(-1);
+            return;
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            stepDrawer(1);
+            return;
+          }
+          if (event.key.toLowerCase() === "s") {
+            event.preventDefault();
+            toggleShortlist(state.openId);
+            return;
+          }
+        }
+
+        if (isTyping) return;
+
+        if (event.key === "/") {
+          event.preventDefault();
+          els.searchInput.focus();
+          els.searchInput.select();
+          return;
+        }
+
+        if (event.key === "?") {
+          event.preventDefault();
+          if (els.shortcutsModal.classList.contains("is-open")) {
+            closeShortcutsModal();
+          } else {
+            openShortcutsModal();
+          }
+          return;
+        }
+
+        if (event.key.toLowerCase() === "s") {
+          const card = event.target.closest && event.target.closest("[data-card-id]");
+          if (card) {
+            event.preventDefault();
+            const cid = card.dataset.cardId;
+            toggleShortlist(cid);
+            const refreshed = document.querySelector('[data-toggle-save="' + cid + '"]');
+            if (refreshed) refreshed.focus();
+          }
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
