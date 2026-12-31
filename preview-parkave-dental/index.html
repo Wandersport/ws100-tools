@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Park Avenue Dental Boutique | Independent Consultation Pre-Qualifier Preview</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141311'/%3E%3Crect x='5' y='5' width='54' height='54' fill='none' stroke='%23DAC59E' stroke-width='1.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' letter-spacing='1' fill='%23F8F5EE'%3EPA%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ivory: #f8f5ee;
+      --alabaster: #fcfbf7;
+      --linen: #efe9dc;
+      --stone-rule: #d5ccbc;
+      --control-border: #8b8173;
+      --obsidian: #141311;
+      --onyx: #1d1b18;
+      --charcoal: #2c2925;
+      --ink-secondary: #433e37;
+      --ink-muted: #59534a;
+      --bronze: #6b5028;
+      --bronze-tint: #f4eee2;
+      --champagne: #dac59e;
+      --bone: #d5cec2;
+      --ash: #b3aba0;
+      --dark-rule: #3b362f;
+      --oxblood: #5e1919;
+      --oxblood-border: #7a2424;
+      --oxblood-tint: #fbf2f1;
+      --oxblood-dark-bg: #2e1717;
+      --oxblood-dark-border: #e09a94;
+      --oxblood-dark-text: #faeae8;
+      --pine: #1c3d2b;
+      --pine-border: #28543b;
+      --pine-tint: #eef3ef;
+      --pine-dark-bg: #182a20;
+      --pine-dark-border: #94c7a7;
+      --pine-dark-text: #e3f0e8;
+      --serif: Didot, "Bodoni MT", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+      --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --max-w: 1240px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--ivory);
+      color: var(--obsidian);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      line-height: 1.55;
+      color: var(--obsidian);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(ellipse 90% 55% at 12% 0%, rgba(218, 197, 158, 0.18), transparent 62%),
+        radial-gradient(ellipse 75% 45% at 92% 6%, rgba(20, 19, 17, 0.035), transparent 60%);
+      overflow-x: hidden;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--obsidian);
+      outline-offset: 3px;
+    }
+
+    .band-obsidian button:focus-visible,
+    .band-obsidian [tabindex="0"]:focus-visible {
+      outline: 2px solid var(--champagne);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .band-obsidian .eyebrow {
+      color: var(--champagne);
+    }
+
+    /* Top Preview Ribbon */
+    .preview-ribbon {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      border-bottom: 1px solid var(--dark-rule);
+    }
+
+    .preview-ribbon-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      text-align: center;
+      padding-block: 0.52rem;
+    }
+
+    .ribbon-exact {
+      margin: 0;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.035em;
+      color: var(--ivory);
+    }
+
+    .ribbon-note {
+      margin: 0;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      border-bottom: 1px solid var(--stone-rule);
+      background-color: rgba(248, 245, 238, 0.92);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.85rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      min-width: 0;
+    }
+
+    .brand-crest {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      line-height: 1.15;
+      color: var(--obsidian);
+    }
+
+    .brand-place {
+      margin-top: 0.14rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .masthead-tag {
+      flex-shrink: 0;
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      border: 1px solid var(--stone-rule);
+      background-color: var(--alabaster);
+      padding: 0.3rem 0.6rem;
+      white-space: nowrap;
+    }
+
+    /* Band 1: Opening Split + Mobile-First Pre-Qualifier */
+    .hero-band {
+      padding-top: 1.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
+      align-items: start;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 6.2vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--obsidian);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--bronze);
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+    }
+
+    .hero-concept-note {
+      display: none;
+      margin: 0.2rem 0 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 44ch;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--bronze);
+    }
+
+    .hero-arch-frame {
+      display: none;
+      margin-top: 0.9rem;
+      padding: 1.15rem 1.25rem 0;
+      background-color: var(--linen);
+      border: 1px solid var(--stone-rule);
+      border-bottom: 1.5px solid var(--obsidian);
+      max-width: 420px;
+      overflow: hidden;
+    }
+
+    .hero-arch-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .hero-arch-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 0.55rem;
+      vertical-align: bottom;
+    }
+
+    /* Pre-Qualifier Studio Card */
+    .qualifier-card {
+      background-color: var(--alabaster);
+      border: 1px solid var(--obsidian);
+      box-shadow: 0 18px 40px -28px rgba(20, 19, 17, 0.36);
+      padding: 1rem;
+    }
+
+    .qualifier-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .qualifier-heading-wrap {
+      min-width: 0;
+    }
+
+    .qualifier-title {
+      margin: 0.18rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--obsidian);
+    }
+
+    .qualifier-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.28rem 0.56rem;
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--control-border);
+      background-color: var(--ivory);
+      color: var(--obsidian);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--bronze);
+      flex-shrink: 0;
+    }
+
+    .status-pill.is-partial {
+      border-color: var(--bronze);
+      background-color: var(--bronze-tint);
+      color: var(--obsidian);
+    }
+
+    .status-pill.is-ready {
+      border-color: var(--pine-border);
+      background-color: var(--pine-tint);
+      color: var(--pine);
+    }
+
+    .status-pill.is-ready .status-dot {
+      background-color: var(--pine);
+    }
+
+    .status-pill.is-urgent {
+      border-color: var(--oxblood-border);
+      background-color: var(--oxblood-tint);
+      color: var(--oxblood);
+    }
+
+    .status-pill.is-urgent .status-dot {
+      background-color: var(--oxblood);
+    }
+
+    .band-obsidian .status-pill {
+      border-color: var(--ash);
+      background-color: var(--onyx);
+      color: var(--ivory);
+    }
+
+    .band-obsidian .status-dot {
+      background-color: var(--champagne);
+    }
+
+    .band-obsidian .status-pill.is-ready {
+      border-color: var(--pine-dark-border);
+      background-color: var(--pine-dark-bg);
+      color: var(--pine-dark-text);
+    }
+
+    .band-obsidian .status-pill.is-ready .status-dot {
+      background-color: var(--pine-dark-border);
+    }
+
+    .band-obsidian .status-pill.is-urgent {
+      border-color: var(--oxblood-dark-border);
+      background-color: var(--oxblood-dark-bg);
+      color: var(--oxblood-dark-text);
+    }
+
+    .band-obsidian .status-pill.is-urgent .status-dot {
+      background-color: var(--oxblood-dark-border);
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--control-border);
+      background-color: transparent;
+      color: var(--obsidian);
+      padding: 0.34rem 0.65rem;
+      min-height: 34px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: border-color 160ms var(--ease);
+    }
+
+    .reset-btn:hover {
+      background-color: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--ivory);
+    }
+
+    .step-block {
+      padding-top: 0.9rem;
+    }
+
+    .step-block + .step-block {
+      margin-top: 0.85rem;
+      border-top: 1px solid var(--stone-rule);
+    }
+
+    .step-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .step-label {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step-label .step-num {
+      color: var(--bronze);
+      margin-right: 0.35rem;
+    }
+
+    .step-hint {
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    .choices-grid-four {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .choices-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .choice-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 0.24rem;
+      width: 100%;
+      min-height: 62px;
+      padding: 0.72rem 0.82rem;
+      text-align: left;
+      background-color: var(--ivory);
+      border: 1px solid var(--control-border);
+      color: var(--obsidian);
+      transition: border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .choice-btn:hover {
+      border-color: var(--obsidian);
+      background-color: var(--linen);
+    }
+
+    .choice-btn:active {
+      transform: translateY(1px);
+    }
+
+    .choice-btn[aria-pressed="true"] {
+      background-color: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--ivory);
+    }
+
+    .choice-btn.is-emergency[aria-pressed="true"] {
+      background-color: var(--oxblood);
+      border-color: var(--oxblood);
+      color: var(--ivory);
+    }
+
+    .choice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 0.4rem;
+    }
+
+    .choice-title {
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: inherit;
+    }
+
+    .choice-indicator {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--control-border);
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .choice-indicator::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: transparent;
+      transition: background-color 160ms var(--ease);
+    }
+
+    .choice-btn[aria-pressed="true"] .choice-indicator {
+      border-color: var(--champagne);
+      background-color: transparent;
+    }
+
+    .choice-btn[aria-pressed="true"] .choice-indicator::after {
+      background-color: var(--champagne);
+    }
+
+    .choice-btn.is-emergency[aria-pressed="true"] .choice-indicator {
+      border-color: var(--ivory);
+    }
+
+    .choice-btn.is-emergency[aria-pressed="true"] .choice-indicator::after {
+      background-color: var(--ivory);
+    }
+
+    .choice-sub {
+      font-size: 0.72rem;
+      line-height: 1.25;
+      color: var(--ink-muted);
+    }
+
+    .choice-btn[aria-pressed="true"] .choice-sub {
+      color: var(--bone);
+    }
+
+    .choice-btn.is-emergency[aria-pressed="true"] .choice-sub {
+      color: var(--oxblood-dark-text);
+    }
+
+    /* Emergency Inline Guidance */
+    .emergency-callout {
+      margin-top: 0.78rem;
+      padding: 0.85rem 0.92rem;
+      background-color: var(--oxblood-tint);
+      border: 1px solid var(--oxblood-border);
+      border-left: 4px solid var(--oxblood);
+      color: var(--oxblood);
+    }
+
+    .emergency-callout[hidden] {
+      display: none;
+    }
+
+    .emergency-callout-title {
+      margin: 0 0 0.32rem;
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--oxblood);
+    }
+
+    .emergency-callout p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #461313;
+    }
+
+    .emergency-callout p + p {
+      margin-top: 0.38rem;
+      font-size: 0.76rem;
+      color: var(--oxblood);
+    }
+
+    .qualifier-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+      padding-top: 0.72rem;
+      border-top: 1px solid var(--stone-rule);
+    }
+
+    .privacy-note {
+      margin: 0;
+      font-size: 0.73rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .compact-summary {
+      margin-top: 0.72rem;
+      padding: 0.65rem 0.78rem;
+      background-color: var(--linen);
+      border: 1px solid var(--stone-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--obsidian);
+    }
+
+    .compact-summary.is-urgent {
+      background-color: var(--oxblood-tint);
+      border-color: var(--oxblood-border);
+      color: var(--oxblood);
+    }
+
+    .compact-summary strong {
+      font-weight: 600;
+    }
+
+    .compact-summary-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .compact-summary.is-urgent .compact-summary-tag {
+      color: var(--oxblood);
+    }
+
+    /* Band 2: Obsidian Simulated Handoff Workbench */
+    .band-obsidian {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding-block: 3rem;
+      border-bottom: 1px solid var(--dark-rule);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--stone-rule);
+      margin-bottom: 1.6rem;
+    }
+
+    .band-obsidian .section-head {
+      border-bottom-color: var(--dark-rule);
+    }
+
+    .section-title {
+      margin: 0.25rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--obsidian);
+    }
+
+    .band-obsidian .section-title {
+      color: var(--ivory);
+    }
+
+    .section-desc {
+      margin: 0.45rem 0 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .band-obsidian .section-desc {
+      color: var(--bone);
+    }
+
+    /* 4-Stage Pipeline Strip */
+    .pipeline-strip {
+      list-style: none;
+      margin: 0 0 1.6rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .pipeline-node {
+      min-width: 0;
+      padding: 0.85rem 0.9rem;
+      background-color: var(--onyx);
+      border: 1px solid var(--dark-rule);
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .pipeline-node.is-active {
+      border-color: var(--champagne);
+      background-color: #211e19;
+    }
+
+    .pipeline-node.is-complete {
+      border-color: var(--pine-dark-border);
+      background-color: var(--pine-dark-bg);
+    }
+
+    .pipeline-node.is-urgent {
+      border-color: var(--oxblood-dark-border);
+      background-color: var(--oxblood-dark-bg);
+    }
+
+    .pipeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .pipeline-step {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--champagne);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pipeline-node.is-urgent .pipeline-step {
+      color: var(--oxblood-dark-text);
+    }
+
+    .pipeline-node.is-complete .pipeline-step {
+      color: var(--pine-dark-text);
+    }
+
+    .pipeline-state {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .pipeline-node.is-active .pipeline-state {
+      color: var(--champagne);
+    }
+
+    .pipeline-node.is-complete .pipeline-state {
+      color: var(--pine-dark-text);
+    }
+
+    .pipeline-node.is-urgent .pipeline-state {
+      color: var(--oxblood-dark-text);
+    }
+
+    .pipeline-name {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ivory);
+    }
+
+    .pipeline-detail {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--bone);
+    }
+
+    /* Handoff Cards Grid */
+    .handoff-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .handoff-card {
+      min-width: 0;
+      background-color: var(--onyx);
+      border: 1px solid var(--dark-rule);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .handoff-card.is-highlighted {
+      border-color: var(--champagne);
+    }
+
+    .handoff-card.is-urgent {
+      border-color: var(--oxblood-dark-border);
+      background-color: #241616;
+    }
+
+    .handoff-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--dark-rule);
+    }
+
+    .handoff-card.is-urgent .handoff-card-head {
+      border-bottom-color: #552b2a;
+    }
+
+    .handoff-card-title {
+      margin: 0.16rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.28rem;
+      font-weight: 400;
+      color: var(--ivory);
+    }
+
+    .micro-badge {
+      flex-shrink: 0;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      border: 1px solid var(--ash);
+      color: var(--bone);
+      white-space: nowrap;
+    }
+
+    .handoff-card.is-urgent .micro-badge {
+      border-color: var(--oxblood-dark-border);
+      color: var(--oxblood-dark-text);
+    }
+
+    .data-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.62rem;
+    }
+
+    .data-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .data-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .data-row dt {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .data-row dd {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.42;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono-value {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--champagne);
+    }
+
+    .handoff-card.is-urgent .mono-value {
+      color: var(--oxblood-dark-text);
+    }
+
+    /* Illustrative Schedule Window Bar */
+    .window-visual {
+      padding: 0.75rem;
+      background-color: #161412;
+      border: 1px solid var(--dark-rule);
+    }
+
+    .window-visual-label {
+      margin: 0 0 0.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    .window-bars {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .window-slot {
+      padding: 0.55rem 0.62rem;
+      border: 1px solid var(--dark-rule);
+      background-color: var(--onyx);
+      font-size: 0.76rem;
+      color: var(--bone);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .window-slot strong {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      margin-bottom: 0.14rem;
+    }
+
+    .window-slot.is-selected {
+      border-color: var(--champagne);
+      background-color: #26221a;
+      color: var(--ivory);
+    }
+
+    .window-slot.is-selected strong {
+      color: var(--champagne);
+    }
+
+    .window-slot.is-blocked {
+      border-color: var(--oxblood-dark-border);
+      background-color: var(--oxblood-dark-bg);
+      color: var(--oxblood-dark-text);
+    }
+
+    .window-slot.is-blocked strong {
+      color: var(--oxblood-dark-text);
+    }
+
+    .rationale-line {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--bone);
+    }
+
+    .payload-box {
+      margin: 0;
+      max-width: 100%;
+      padding: 0.8rem;
+      background-color: #100f0d;
+      border: 1px solid var(--dark-rule);
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      line-height: 1.52;
+      color: var(--champagne);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .handoff-footnote {
+      margin: 1.25rem 0 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ash);
+    }
+
+    /* Band 3: Transparent Routing Rules (Ivory) */
+    .band-ivory {
+      background-color: var(--ivory);
+      padding-block: 3.2rem;
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .rules-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .rule-item {
+      min-width: 0;
+      background-color: var(--alabaster);
+      border: 1px solid var(--stone-rule);
+      border-left: 3px solid var(--stone-rule);
+      padding: 1rem 1.15rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      transition: border-color 180ms var(--ease);
+    }
+
+    .rule-item.is-matched {
+      border-color: var(--obsidian);
+      border-left: 4px solid var(--obsidian);
+      background-color: var(--bronze-tint);
+    }
+
+    .rule-item.is-matched-urgent {
+      border-color: var(--oxblood-border);
+      border-left: 4px solid var(--oxblood);
+      background-color: var(--oxblood-tint);
+    }
+
+    .rule-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 0.65rem;
+    }
+
+    .rule-code {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rule-item.is-matched-urgent .rule-code {
+      color: var(--oxblood);
+    }
+
+    .rule-status {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .rule-item.is-matched .rule-status {
+      color: var(--obsidian);
+    }
+
+    .rule-item.is-matched-urgent .rule-status {
+      color: var(--oxblood);
+    }
+
+    .rule-name {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--obsidian);
+    }
+
+    .rule-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .rule-meta-grid strong {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+      margin-bottom: 0.08rem;
+    }
+
+    .modifiers-strip {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .modifier-card {
+      padding: 0.88rem 1.05rem;
+      background-color: var(--linen);
+      border: 1px solid var(--stone-rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .modifier-card.is-matched {
+      border-color: var(--obsidian);
+      background-color: var(--alabaster);
+    }
+
+    .modifier-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .modifier-card strong {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--obsidian);
+      display: block;
+    }
+
+    .modifier-id {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--bronze);
+      flex-shrink: 0;
+    }
+
+    /* Band 4: Observed HTML Note & Fixed Scope (Linen) */
+    .band-linen {
+      background-color: var(--linen);
+      padding-block: 3.2rem;
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .scope-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .finding-panel {
+      min-width: 0;
+      background-color: var(--alabaster);
+      border: 1px solid var(--stone-rule);
+      padding: 1.4rem;
+    }
+
+    .finding-title {
+      margin: 0.25rem 0 0.75rem;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--obsidian);
+    }
+
+    .finding-panel p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .finding-panel p + p {
+      margin-top: 0.75rem;
+    }
+
+    .specimen-box {
+      margin-block: 1.1rem;
+      padding: 1rem 1.1rem;
+      background-color: var(--ivory);
+      border: 1px solid var(--obsidian);
+      border-left: 4px solid var(--bronze);
+    }
+
+    .specimen-label {
+      margin: 0 0 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .specimen-quote {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--obsidian);
+    }
+
+    .specimen-code {
+      margin: 0.35rem 0 0;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .pricing-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .scope-card {
+      min-width: 0;
+      padding: 1.4rem;
+      border: 1px solid var(--obsidian);
+      background-color: var(--alabaster);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .scope-card.is-addon {
+      background-color: var(--obsidian);
+      border-color: var(--obsidian);
+      color: var(--ivory);
+    }
+
+    .scope-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.45rem 0.75rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--stone-rule);
+    }
+
+    .scope-card.is-addon .scope-top {
+      border-bottom-color: var(--dark-rule);
+    }
+
+    .scope-name {
+      margin: 0.18rem 0 0;
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--obsidian);
+    }
+
+    .scope-card.is-addon .scope-name {
+      color: var(--ivory);
+    }
+
+    .scope-price-wrap {
+      text-align: left;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (min-width: 480px) {
+      .scope-price-wrap {
+        text-align: right;
+      }
+    }
+
+    .scope-price {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--obsidian);
+    }
+
+    .scope-card.is-addon .scope-price {
+      color: var(--champagne);
+    }
+
+    .scope-terms {
+      display: block;
+      margin-top: 0.22rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .scope-card.is-addon .scope-terms {
+      color: var(--ash);
+    }
+
+    .scope-card .eyebrow {
+      color: var(--bronze);
+    }
+
+    .scope-card.is-addon .eyebrow {
+      color: var(--champagne);
+    }
+
+    .scope-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .scope-list li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: 0.88rem;
+      line-height: 1.48;
+      color: var(--ink-secondary);
+    }
+
+    .scope-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.56em;
+      width: 5px;
+      height: 1px;
+      background-color: var(--bronze);
+    }
+
+    .scope-card.is-addon .scope-list li {
+      color: var(--bone);
+    }
+
+    .scope-card.is-addon .scope-list li::before {
+      background-color: var(--champagne);
+    }
+
+    .scope-disclaimer {
+      margin: 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      padding-block: 2.25rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .footer-brand-name {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      letter-spacing: 0.03em;
+      color: var(--ivory);
+    }
+
+    .footer-brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .footer-copy {
+      margin: 0;
+      max-width: 72ch;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--bone);
+    }
+
+    .footer-meta {
+      margin: 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--dark-rule);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--ash);
+    }
+
+    /* Responsive Desktop & Tablet Refinements */
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 2rem;
+      }
+
+      .preview-ribbon-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.56rem;
+      }
+
+      .qualifier-card {
+        padding: 1.35rem;
+      }
+
+      .pipeline-strip {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .modifiers-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .rule-meta-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .pricing-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-band {
+        padding-top: 3.1rem;
+        padding-bottom: 4.5rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero-copy {
+        gap: 0.95rem;
+      }
+
+      .hero-lead {
+        font-size: 1rem;
+        line-height: 1.62;
+      }
+
+      .hero-concept-note,
+      .hero-arch-frame {
+        display: block;
+      }
+
+      .qualifier-card {
+        padding: 1.65rem 1.75rem;
+      }
+
+      .choice-btn {
+        min-height: 70px;
+        padding: 0.85rem 1rem;
+      }
+
+      .section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .handoff-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.18fr);
+        gap: 1.15rem;
+      }
+
+      .rule-item {
+        grid-template-columns: 245px minmax(0, 1fr);
+        align-items: center;
+        gap: 1.6rem;
+        padding: 1.15rem 1.35rem;
+      }
+
+      .rule-head-col {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .scope-layout {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 2rem;
+      }
+
+      .pricing-cards {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .masthead-inner {
+        padding-block: 0.68rem;
+        gap: 0.5rem;
+      }
+
+      .masthead-tag {
+        display: none;
+      }
+
+      .brand-name {
+        font-size: 1rem;
+      }
+
+      .brand-place {
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-band {
+        padding-top: 1rem;
+        padding-bottom: 2rem;
+      }
+
+      .hero-copy {
+        gap: 0.48rem;
+      }
+
+      .hero-lead {
+        font-size: 0.89rem;
+        line-height: 1.46;
+      }
+
+      .qualifier-card {
+        padding: 0.92rem;
+      }
+
+      .qualifier-header {
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        padding-bottom: 0.65rem;
+      }
+
+      .step-block {
+        padding-top: 0.72rem;
+      }
+
+      .step-block + .step-block {
+        margin-top: 0.68rem;
+      }
+
+      .choice-btn {
+        padding: 0.62rem 0.68rem;
+        min-height: 58px;
+      }
+
+      .choice-title {
+        font-size: 1.02rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="preview-ribbon" role="note" aria-label="Independent preview notice">
+      <div class="container preview-ribbon-inner">
+        <p class="ribbon-exact">Private redesign and automated intake preview prepared by Daniel Vazquez.</p>
+        <p class="ribbon-note">Independent concept · Not the official practice</p>
+      </div>
+    </div>
+
+    <div class="masthead">
+      <div class="container masthead-inner">
+        <div class="brand-lockup">
+          <svg class="brand-crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" fill="#141311" stroke="#6B5028" stroke-width="1"/>
+            <path d="M9 32V18C9 11.925 13.925 7 20 7C26.075 7 31 11.925 31 18V32" stroke="#DAC59E" stroke-width="1.15"/>
+            <line x1="7" y1="32" x2="33" y2="32" stroke="#DAC59E" stroke-width="1"/>
+            <text x="20" y="25.5" text-anchor="middle" font-family="Didot, Georgia, serif" font-size="11.5" letter-spacing="0.8" fill="#F8F5EE">PA</text>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">Park Avenue Dental Boutique</span>
+            <span class="brand-place">Upper East Side · Manhattan</span>
+          </div>
+        </div>
+        <span class="masthead-tag">Offline Preview</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent Editorial Concept</p>
+          <h1 id="hero-heading" class="hero-title">A calmer front door for <em>consultation</em> intake.</h1>
+          <p class="hero-lead">Two quick taps route a visit focus and preferred window through transparent, simulated CRM and calendar logic. No forms, no personal data, and no live booking.</p>
+          <p class="hero-concept-note">Independent concept prepared for review only. Not affiliated with, endorsed by, or operating as the official website of Park Avenue Dental Boutique.</p>
+
+          <figure class="hero-arch-frame" aria-hidden="true">
+            <div class="hero-arch-caption">
+              <span>Architectural Study</span>
+              <span>Upper East Side</span>
+            </div>
+            <svg class="hero-arch-svg" viewBox="0 0 380 155" fill="none">
+              <rect x="26" y="18" width="328" height="137" stroke="#D5CCBC" stroke-width="1"/>
+              <line x1="78" y1="18" x2="78" y2="155" stroke="#D5CCBC" stroke-width="0.9"/>
+              <line x1="302" y1="18" x2="302" y2="155" stroke="#D5CCBC" stroke-width="0.9"/>
+              <line x1="94" y1="18" x2="94" y2="155" stroke="#D5CCBC" stroke-width="0.6"/>
+              <line x1="286" y1="18" x2="286" y2="155" stroke="#D5CCBC" stroke-width="0.6"/>
+              <path d="M128 155V92C128 57.758 155.758 30 190 30C224.242 30 252 57.758 252 92V155" fill="#FCFBF7" stroke="#141311" stroke-width="1.25"/>
+              <path d="M140 155V93C140 65.386 162.386 43 190 43C217.614 43 240 65.386 240 93V155" stroke="#6B5028" stroke-width="0.9"/>
+              <line x1="190" y1="43" x2="190" y2="155" stroke="#D5CCBC" stroke-width="0.9"/>
+              <line x1="140" y1="100" x2="240" y2="100" stroke="#D5CCBC" stroke-width="0.9"/>
+              <circle cx="190" cy="68" r="4" fill="#141311"/>
+              <circle cx="110" cy="92" r="3" stroke="#6B5028" stroke-width="1"/>
+              <circle cx="270" cy="92" r="3" stroke="#6B5028" stroke-width="1"/>
+            </svg>
+          </figure>
+        </div>
+
+        <section class="qualifier-card" aria-labelledby="qualifier-heading">
+          <div class="qualifier-header">
+            <div class="qualifier-heading-wrap">
+              <p class="eyebrow">Two-Tap Intake</p>
+              <h2 id="qualifier-heading" class="qualifier-title">Patient Consultation Pre-Qualifier</h2>
+            </div>
+            <div class="qualifier-controls">
+              <span id="top-status-pill" class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="top-status-text">Idle</span>
+              </span>
+              <button type="button" id="reset-btn" class="reset-btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-meta">
+              <p id="step1-label" class="step-label"><span class="step-num">01</span>Visit focus</p>
+              <span class="step-hint">Tap one option</span>
+            </div>
+            <div class="choices-grid-four" role="group" aria-labelledby="step1-label">
+              <button type="button" class="choice-btn" data-focus="Cosmetic" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Cosmetic</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub">Smile design &amp; aesthetics</span>
+              </button>
+              <button type="button" class="choice-btn" data-focus="Implants" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Implants</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub">Tooth replacement consult</span>
+              </button>
+              <button type="button" class="choice-btn" data-focus="Routine Care" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Routine Care</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub">Checkups &amp; cleanings</span>
+              </button>
+              <button type="button" class="choice-btn is-emergency" data-focus="Emergency" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Emergency</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub">Urgent concern guidance</span>
+              </button>
+            </div>
+
+            <div id="emergency-callout" class="emergency-callout" role="note" aria-labelledby="emergency-heading" hidden>
+              <h3 id="emergency-heading" class="emergency-callout-title">Seek immediate care directly</h3>
+              <p>This preview is a simulated workflow only, not a real booking, triage assessment, or medical recommendation. For severe pain, uncontrolled bleeding, facial swelling, dental trauma, or difficulty breathing or swallowing, seek immediate in-person emergency dental or medical care right away, or contact local emergency services.</p>
+              <p>You may still select Morning or Afternoon below to preview how a simulated urgent callback alert is logged. Do not wait for a callback during an active emergency.</p>
+            </div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-meta">
+              <p id="step2-label" class="step-label"><span class="step-num">02</span>Preferred window</p>
+              <span id="step2-hint" class="step-hint">Illustrative block</span>
+            </div>
+            <div class="choices-grid-two" role="group" aria-labelledby="step2-label">
+              <button type="button" class="choice-btn" data-window="Morning" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Morning</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub" id="morning-sub">09:00 to 12:00 window</span>
+              </button>
+              <button type="button" class="choice-btn" data-window="Afternoon" aria-pressed="false">
+                <span class="choice-row">
+                  <span class="choice-title">Afternoon</span>
+                  <span class="choice-indicator" aria-hidden="true"></span>
+                </span>
+                <span class="choice-sub" id="afternoon-sub">13:00 to 17:00 window</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="compact-summary" class="compact-summary" aria-live="off">
+            <span id="compact-summary-text">Select a visit focus and preferred window to preview the simulated handoff.</span>
+            <span id="compact-summary-tag" class="compact-summary-tag">SIM-IDLE</span>
+          </div>
+
+          <div class="qualifier-footer">
+            <p class="privacy-note">No personal data collected. No appointments booked. Local simulation only.</p>
+          </div>
+          <p id="live-status" class="sr-only" aria-live="polite" aria-atomic="true">Pre-qualifier ready. No options selected.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="band-obsidian" aria-labelledby="handoff-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Live Local Simulation</p>
+            <h2 id="handoff-heading" class="section-title">Simulated CRM, Calendar, and AI/n8n Handoff</h2>
+            <p class="section-desc">Every tap above updates the deterministic workflow preview below. No message leaves this browser, no external service is called, and no real schedule slot is reserved.</p>
+          </div>
+          <span id="workbench-status-pill" class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="workbench-status-text">Awaiting selection</span>
+          </span>
+        </div>
+
+        <ol class="pipeline-strip" aria-label="Simulated routing pipeline stages">
+          <li id="pipe-1" class="pipeline-node">
+            <div class="pipeline-top">
+              <span class="pipeline-step">01</span>
+              <span id="pipe-1-state" class="pipeline-state">Waiting</span>
+            </div>
+            <h3 class="pipeline-name">Pre-Qualifier Tap</h3>
+            <p id="pipe-1-detail" class="pipeline-detail">Select visit focus in Step 1.</p>
+          </li>
+          <li id="pipe-2" class="pipeline-node">
+            <div class="pipeline-top">
+              <span class="pipeline-step">02</span>
+              <span id="pipe-2-state" class="pipeline-state">Waiting</span>
+            </div>
+            <h3 class="pipeline-name">Rule Engine</h3>
+            <p id="pipe-2-detail" class="pipeline-detail">Deterministic rule awaits trigger.</p>
+          </li>
+          <li id="pipe-3" class="pipeline-node">
+            <div class="pipeline-top">
+              <span class="pipeline-step">03</span>
+              <span id="pipe-3-state" class="pipeline-state">Waiting</span>
+            </div>
+            <h3 class="pipeline-name">Simulated CRM</h3>
+            <p id="pipe-3-detail" class="pipeline-detail">Queue tag not assigned yet.</p>
+          </li>
+          <li id="pipe-4" class="pipeline-node">
+            <div class="pipeline-top">
+              <span class="pipeline-step">04</span>
+              <span id="pipe-4-state" class="pipeline-state">Waiting</span>
+            </div>
+            <h3 class="pipeline-name" id="pipe-4-title">Calendar Handoff</h3>
+            <p id="pipe-4-detail" class="pipeline-detail">Select Morning or Afternoon.</p>
+          </li>
+        </ol>
+
+        <div class="handoff-grid">
+          <article id="card-crm" class="handoff-card" aria-labelledby="crm-heading">
+            <div class="handoff-card-head">
+              <div>
+                <p class="eyebrow">Module A</p>
+                <h3 id="crm-heading" class="handoff-card-title">Simulated CRM</h3>
+              </div>
+              <span id="crm-badge" class="micro-badge">Idle</span>
+            </div>
+            <dl class="data-list">
+              <div class="data-row">
+                <dt>Simulated Record Tag</dt>
+                <dd><span id="crm-tag" class="mono-value">SIM-IDLE</span></dd>
+              </div>
+              <div class="data-row">
+                <dt>Assigned Queue</dt>
+                <dd id="crm-queue">None selected</dd>
+              </div>
+              <div class="data-row">
+                <dt>Owner Role</dt>
+                <dd id="crm-owner">Unassigned</dd>
+              </div>
+              <div class="data-row">
+                <dt>Priority Tier</dt>
+                <dd id="crm-priority">Pending Step 1</dd>
+              </div>
+              <div class="data-row">
+                <dt>Response Target (Illustrative)</dt>
+                <dd id="crm-sla">Pending selection</dd>
+              </div>
+              <div class="data-row">
+                <dt>Simulated Next Step</dt>
+                <dd id="crm-action">Choose a visit focus above to inspect front-desk routing.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article id="card-calendar" class="handoff-card" aria-labelledby="cal-heading">
+            <div class="handoff-card-head">
+              <div>
+                <p class="eyebrow">Module B</p>
+                <h3 id="cal-heading" class="handoff-card-title">Simulated Calendar</h3>
+              </div>
+              <span id="cal-badge" class="micro-badge">Not Booked</span>
+            </div>
+            <dl class="data-list">
+              <div class="data-row">
+                <dt>Template Type</dt>
+                <dd id="cal-template">Awaiting visit focus</dd>
+              </div>
+              <div class="data-row">
+                <dt>Preferred Window</dt>
+                <dd id="cal-window">None selected</dd>
+              </div>
+              <div class="data-row">
+                <dt>Booking Status</dt>
+                <dd id="cal-status">Simulation only. No appointment created.</dd>
+              </div>
+              <div class="data-row">
+                <dt>Hold Duration (Illustrative)</dt>
+                <dd id="cal-duration">Pending Step 1</dd>
+              </div>
+            </dl>
+            <div class="window-visual">
+              <p class="window-visual-label" id="window-visual-label">Illustrative daily preference windows</p>
+              <div class="window-bars">
+                <div id="slot-morning" class="window-slot">
+                  <strong>Morning</strong>
+                  <span>09:00 to 12:00</span>
+                </div>
+                <div id="slot-afternoon" class="window-slot">
+                  <strong>Afternoon</strong>
+                  <span>13:00 to 17:00</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article id="card-workflow" class="handoff-card" aria-labelledby="wf-heading">
+            <div class="handoff-card-head">
+              <div>
+                <p class="eyebrow">Module C · Optional +$350</p>
+                <h3 id="wf-heading" class="handoff-card-title">AI / n8n Routing Preview</h3>
+              </div>
+              <span id="wf-badge" class="micro-badge">Local JSON</span>
+            </div>
+            <p id="wf-rationale" class="rationale-line">Deterministic routing keeps intake transparent. An optional AI step classifies free-text inquiries into these exact four categories before applying the same visible rules.</p>
+            <pre id="wf-payload" class="payload-box" tabindex="0" role="region" aria-label="Simulated n8n routing JSON payload"></pre>
+          </article>
+        </div>
+
+        <p class="handoff-footnote">All tags, queues, response windows, and JSON fields above are illustrative mock values generated locally in browser memory. Nothing is saved, transmitted, or treated as clinical guidance.</p>
+      </div>
+    </section>
+
+    <section class="band-ivory" aria-labelledby="rules-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transparent Routing Logic</p>
+            <h2 id="rules-heading" class="section-title">Visible rules behind every handoff</h2>
+            <p class="section-desc">Each visit category maps to one clear administrative rule. The active row highlights automatically when selected above, with zero hidden scoring or medical claims.</p>
+          </div>
+        </div>
+
+        <ol class="rules-list">
+          <li id="rule-Cosmetic" class="rule-item">
+            <div class="rule-head-col">
+              <div class="rule-head">
+                <span class="rule-code">RULE R-01</span>
+                <span id="rule-status-Cosmetic" class="rule-status">Standby</span>
+              </div>
+              <h3 class="rule-name">Cosmetic</h3>
+            </div>
+            <div class="rule-meta-grid">
+              <div><strong>Queue &amp; Owner</strong>Aesthetic Consultations · Treatment Coordinator</div>
+              <div><strong>Illustrative SLA</strong>Within 4 business hours (simulated)</div>
+              <div><strong>Calendar Action</strong>Queue 45-minute elective consult template</div>
+            </div>
+          </li>
+          <li id="rule-Implants" class="rule-item">
+            <div class="rule-head-col">
+              <div class="rule-head">
+                <span class="rule-code">RULE R-02</span>
+                <span id="rule-status-Implants" class="rule-status">Standby</span>
+              </div>
+              <h3 class="rule-name">Implants</h3>
+            </div>
+            <div class="rule-meta-grid">
+              <div><strong>Queue &amp; Owner</strong>Restorative Desk · Implant Coordinator</div>
+              <div><strong>Illustrative SLA</strong>Within 4 business hours (simulated)</div>
+              <div><strong>Calendar Action</strong>Queue 60-minute consult hold template</div>
+            </div>
+          </li>
+          <li id="rule-Routine Care" class="rule-item">
+            <div class="rule-head-col">
+              <div class="rule-head">
+                <span class="rule-code">RULE R-03</span>
+                <span id="rule-status-Routine Care" class="rule-status">Standby</span>
+              </div>
+              <h3 class="rule-name">Routine Care</h3>
+            </div>
+            <div class="rule-meta-grid">
+              <div><strong>Queue &amp; Owner</strong>Preventive Desk · Hygiene Scheduler</div>
+              <div><strong>Illustrative SLA</strong>Within 1 business day (simulated)</div>
+              <div><strong>Calendar Action</strong>Queue 45-minute preventive template</div>
+            </div>
+          </li>
+          <li id="rule-Emergency" class="rule-item">
+            <div class="rule-head-col">
+              <div class="rule-head">
+                <span class="rule-code">RULE R-04</span>
+                <span id="rule-status-Emergency" class="rule-status">Standby</span>
+              </div>
+              <h3 class="rule-name">Emergency</h3>
+            </div>
+            <div class="rule-meta-grid">
+              <div><strong>Queue &amp; Owner</strong>Urgent Triage Desk · Front Desk Lead</div>
+              <div><strong>Escalation Rule</strong>Bypass auto-waitlist; display immediate-care notice</div>
+              <div><strong>Calendar Action</strong>No routine slot booked; manual alert only</div>
+            </div>
+          </li>
+        </ol>
+
+        <div class="modifiers-strip" aria-label="Preferred window modifiers">
+          <div id="mod-Morning" class="modifier-card">
+            <p><strong>Morning</strong>Maps to illustrative 09:00 to 12:00 preference tag.</p>
+            <span class="modifier-id">MOD W-AM</span>
+          </div>
+          <div id="mod-Afternoon" class="modifier-card">
+            <p><strong>Afternoon</strong>Maps to illustrative 13:00 to 17:00 preference tag.</p>
+            <span class="modifier-id">MOD W-PM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-linen" aria-labelledby="scope-heading">
+      <div class="container scope-layout">
+        <article class="finding-panel" aria-labelledby="finding-heading">
+          <p class="eyebrow">Confirmed HTML Observation</p>
+          <h2 id="finding-heading" class="finding-title">Contact page placeholder copy</h2>
+          <p>The reviewed public contact page HTML contains a paragraph with the literal placeholder text shown below.</p>
+          <div class="specimen-box">
+            <p class="specimen-label">Literal Paragraph Text</p>
+            <p class="specimen-quote">Your Custom Text Here</p>
+            <p class="specimen-code">&lt;p&gt;Your Custom Text Here&lt;/p&gt;</p>
+          </div>
+          <p>This independent preview replaces that placeholder area conceptually with a calm, two-tap intake flow and clear follow-up structure. It records only what is present in the HTML itself, without assuming visitor reactions or overstating broader impact.</p>
+        </article>
+
+        <div class="pricing-column">
+          <div>
+            <p class="eyebrow">Engagement Scope</p>
+            <h2 id="scope-heading" class="section-title">Fixed 48h fix and optional workflow</h2>
+          </div>
+
+          <div class="pricing-cards">
+            <article class="scope-card" aria-labelledby="core-scope-heading">
+              <div class="scope-top">
+                <div>
+                  <p class="eyebrow">Core Deliverable</p>
+                  <h3 id="core-scope-heading" class="scope-name">48h Contact Fix &amp; Basic Intake</h3>
+                </div>
+                <div class="scope-price-wrap">
+                  <span class="scope-price">$390</span>
+                  <span class="scope-terms">Fixed · 48h</span>
+                </div>
+              </div>
+              <ul class="scope-list">
+                <li>Replace the literal &ldquo;Your Custom Text Here&rdquo; paragraph with approved practice copy.</li>
+                <li>Deliver a clean, mobile-friendly basic intake flow matching the two-tap structure above.</li>
+                <li>Set up clear follow-up handling and transparent status messaging without intrusive forms.</li>
+                <li>Verify keyboard access, responsive breakpoints, and clean markup prior to handoff.</li>
+              </ul>
+            </article>
+
+            <article class="scope-card is-addon" aria-labelledby="addon-scope-heading">
+              <div class="scope-top">
+                <div>
+                  <p class="eyebrow">Optional Add-On</p>
+                  <h3 id="addon-scope-heading" class="scope-name">n8n / AI Lead Routing Workflow</h3>
+                </div>
+                <div class="scope-price-wrap">
+                  <span class="scope-price">+$350</span>
+                  <span class="scope-terms">Optional</span>
+                </div>
+              </div>
+              <ul class="scope-list">
+                <li>Route intake selections into CRM tags, assigned queues, and illustrative calendar windows.</li>
+                <li>Optional AI sorting strictly constrained to the four approved categories with visible rules.</li>
+                <li>Immediate-care escalation notice for emergency selections instead of automated booking.</li>
+                <li>Plain-language documentation and local rule verification before any live connection.</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="scope-disclaimer">Scope summary for private evaluation only. No checkout, live connection, message transmission, or clinical service is active in this file.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Park Avenue Dental Boutique</span>
+        <span class="footer-brand-sub">Upper East Side · Manhattan · Independent Concept</span>
+      </div>
+      <p class="footer-copy">Independent redesign and automated intake preview prepared by Daniel Vazquez. This page is not the official website, appointment portal, or communication channel of Park Avenue Dental Boutique. It contains no real patient data, no contact details, no external links, no medical recommendations, and no clinical outcome claims.</p>
+      <p class="footer-meta">Strictly offline single-file HTML preview · Zero external requests · Zero tracking · Local browser simulation only</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var ROUTES = {
+        "Cosmetic": {
+          code: "COS",
+          ruleId: "R-01",
+          queue: "Aesthetic Consultations",
+          owner: "Treatment Coordinator",
+          priority: "High (Elective)",
+          sla: "Within 4 business hours",
+          template: "Elective Cosmetic Consultation",
+          duration: "45 minutes (illustrative)",
+          action: "Send simulated consultation preparation note for front-desk review.",
+          calendarAction: "queue_elective_template",
+          rationale: "Rule R-01 routes elective aesthetic requests to the Treatment Coordinator queue and pairs them with a 45-minute illustrative template."
+        },
+        "Implants": {
+          code: "IMP",
+          ruleId: "R-02",
+          queue: "Restorative Desk",
+          owner: "Implant Coordinator",
+          priority: "High (Consult Review)",
+          sla: "Within 4 business hours",
+          template: "Implant Consultation Hold",
+          duration: "60 minutes (illustrative)",
+          action: "Route to Implant Coordinator queue for simulated consultation scheduling review.",
+          calendarAction: "queue_implant_template",
+          rationale: "Rule R-02 assigns implant inquiries to the Implant Coordinator queue with a 60-minute illustrative consult block."
+        },
+        "Routine Care": {
+          code: "RTN",
+          ruleId: "R-03",
+          queue: "Preventive Desk",
+          owner: "Hygiene Scheduler",
+          priority: "Standard",
+          sla: "Within 1 business day",
+          template: "Routine Checkup & Hygiene",
+          duration: "45 minutes (illustrative)",
+          action: "Match preferred daily block to simulated preventive calendar template.",
+          calendarAction: "queue_preventive_template",
+          rationale: "Rule R-03 keeps routine checkup requests in the Preventive Desk queue for standard front-desk follow-up."
+        },
+        "Emergency": {
+          code: "URG",
+          ruleId: "R-04",
+          queue: "Urgent Triage Desk",
+          owner: "Senior Front Desk Lead",
+          priority: "Urgent (Bypass Auto-Waitlist)",
+          sla: "Immediate manual desk alert",
+          template: "No routine slot booked",
+          duration: "Manual escalation only",
+          action: "Display immediate-care notice and trigger simulated manual desk alert without auto-booking.",
+          calendarAction: "block_autobook_alert_desk",
+          rationale: "Rule R-04 prevents automated scheduling for urgent concerns, displays immediate-care guidance, and routes a simulated alert directly to a person."
+        }
+      };
+
+      var WINDOWS = {
+        "Morning": {
+          code: "AM",
+          modId: "W-AM",
+          range: "09:00 to 12:00",
+          label: "Morning (09:00 to 12:00 illustrative)"
+        },
+        "Afternoon": {
+          code: "PM",
+          modId: "W-PM",
+          range: "13:00 to 17:00",
+          label: "Afternoon (13:00 to 17:00 illustrative)"
+        }
+      };
+
+      var state = {
+        focus: null,
+        window: null
+      };
+
+      var focusButtons = Array.prototype.slice.call(document.querySelectorAll("[data-focus]"));
+      var windowButtons = Array.prototype.slice.call(document.querySelectorAll("[data-window]"));
+      var resetBtn = document.getElementById("reset-btn");
+      var liveStatus = document.getElementById("live-status");
+
+      var topStatusPill = document.getElementById("top-status-pill");
+      var topStatusText = document.getElementById("top-status-text");
+      var workbenchStatusPill = document.getElementById("workbench-status-pill");
+      var workbenchStatusText = document.getElementById("workbench-status-text");
+
+      var emergencyCallout = document.getElementById("emergency-callout");
+      var step2Hint = document.getElementById("step2-hint");
+      var morningSub = document.getElementById("morning-sub");
+      var afternoonSub = document.getElementById("afternoon-sub");
+      var compactSummary = document.getElementById("compact-summary");
+      var compactSummaryText = document.getElementById("compact-summary-text");
+      var compactSummaryTag = document.getElementById("compact-summary-tag");
+
+      var pipe1 = document.getElementById("pipe-1");
+      var pipe2 = document.getElementById("pipe-2");
+      var pipe3 = document.getElementById("pipe-3");
+      var pipe4 = document.getElementById("pipe-4");
+      var pipe1State = document.getElementById("pipe-1-state");
+      var pipe2State = document.getElementById("pipe-2-state");
+      var pipe3State = document.getElementById("pipe-3-state");
+      var pipe4State = document.getElementById("pipe-4-state");
+      var pipe1Detail = document.getElementById("pipe-1-detail");
+      var pipe2Detail = document.getElementById("pipe-2-detail");
+      var pipe3Detail = document.getElementById("pipe-3-detail");
+      var pipe4Title = document.getElementById("pipe-4-title");
+      var pipe4Detail = document.getElementById("pipe-4-detail");
+
+      var cardCrm = document.getElementById("card-crm");
+      var cardCalendar = document.getElementById("card-calendar");
+      var cardWorkflow = document.getElementById("card-workflow");
+
+      var crmBadge = document.getElementById("crm-badge");
+      var crmTag = document.getElementById("crm-tag");
+      var crmQueue = document.getElementById("crm-queue");
+      var crmOwner = document.getElementById("crm-owner");
+      var crmPriority = document.getElementById("crm-priority");
+      var crmSla = document.getElementById("crm-sla");
+      var crmAction = document.getElementById("crm-action");
+
+      var calBadge = document.getElementById("cal-badge");
+      var calTemplate = document.getElementById("cal-template");
+      var calWindow = document.getElementById("cal-window");
+      var calStatus = document.getElementById("cal-status");
+      var calDuration = document.getElementById("cal-duration");
+      var windowVisualLabel = document.getElementById("window-visual-label");
+      var slotMorning = document.getElementById("slot-morning");
+      var slotAfternoon = document.getElementById("slot-afternoon");
+
+      var wfBadge = document.getElementById("wf-badge");
+      var wfRationale = document.getElementById("wf-rationale");
+      var wfPayload = document.getElementById("wf-payload");
+
+      var modMorning = document.getElementById("mod-Morning");
+      var modAfternoon = document.getElementById("mod-Afternoon");
+
+      function setPill(el, textEl, modifier, label) {
+        el.className = "status-pill" + (modifier ? " " + modifier : "");
+        textEl.textContent = label;
+      }
+
+      function setNode(node, stateEl, stateClass, stateLabel, detailEl, detailText) {
+        node.className = "pipeline-node" + (stateClass ? " " + stateClass : "");
+        stateEl.textContent = stateLabel;
+        detailEl.textContent = detailText;
+      }
+
+      function announce(message) {
+        liveStatus.textContent = "";
+        window.setTimeout(function () {
+          liveStatus.textContent = message;
+        }, 16);
+      }
+
+      function render(announcementText) {
+        var route = state.focus ? ROUTES[state.focus] : null;
+        var win = state.window ? WINDOWS[state.window] : null;
+        var isEmergency = state.focus === "Emergency";
+        var complete = Boolean(route && win);
+
+        focusButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-focus") === state.focus ? "true" : "false");
+        });
+
+        windowButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-window") === state.window ? "true" : "false");
+        });
+
+        emergencyCallout.hidden = !isEmergency;
+
+        if (isEmergency) {
+          step2Hint.textContent = "Simulated callback only";
+          morningSub.textContent = "Callback preference (not booked)";
+          afternoonSub.textContent = "Callback preference (not booked)";
+        } else {
+          step2Hint.textContent = "Illustrative block";
+          morningSub.textContent = "09:00 to 12:00 window";
+          afternoonSub.textContent = "13:00 to 17:00 window";
+        }
+
+        var simTag = "SIM-IDLE";
+        if (route && win) {
+          simTag = "SIM-" + route.code + "-" + win.code;
+        } else if (route) {
+          simTag = "SIM-" + route.code + "-OPEN";
+        } else if (win) {
+          simTag = "SIM-OPEN-" + win.code;
+        }
+
+        if (isEmergency) {
+          setPill(topStatusPill, topStatusText, "is-urgent", "Escalation");
+          setPill(workbenchStatusPill, workbenchStatusText, "is-urgent", complete ? "Escalation simulated · Not booked" : "Immediate care notice active");
+          compactSummary.className = "compact-summary is-urgent";
+          compactSummaryText.textContent = complete
+            ? "Emergency escalation simulated with " + state.window + " callback preference. Not booked. Seek immediate care directly."
+            : "Emergency selected. Seek immediate care directly. Choose Morning or Afternoon to preview callback logging.";
+        } else if (complete) {
+          setPill(topStatusPill, topStatusText, "is-ready", "Simulated");
+          setPill(workbenchStatusPill, workbenchStatusText, "is-ready", "Simulated handoff ready");
+          compactSummary.className = "compact-summary";
+          compactSummaryText.textContent = state.focus + " + " + state.window + " routed to " + route.queue + " (simulation only).";
+        } else if (route || win) {
+          setPill(topStatusPill, topStatusText, "is-partial", "Step 1 of 2");
+          setPill(workbenchStatusPill, workbenchStatusText, "", "Partial · Complete both taps");
+          compactSummary.className = "compact-summary";
+          compactSummaryText.textContent = route
+            ? state.focus + " selected. Tap Morning or Afternoon to complete the simulation."
+            : state.window + " selected. Tap a visit focus in Step 1 to assign a routing rule.";
+        } else {
+          setPill(topStatusPill, topStatusText, "", "Idle");
+          setPill(workbenchStatusPill, workbenchStatusText, "", "Awaiting selection");
+          compactSummary.className = "compact-summary";
+          compactSummaryText.textContent = "Select a visit focus and preferred window to preview the simulated handoff.";
+        }
+        compactSummaryTag.textContent = simTag;
+
+        /* Pipeline Strip */
+        if (route) {
+          setNode(
+            pipe1,
+            pipe1State,
+            isEmergency ? "is-urgent" : "is-complete",
+            "Captured",
+            pipe1Detail,
+            state.focus + (win ? " · " + state.window : " · window pending")
+          );
+          setNode(
+            pipe2,
+            pipe2State,
+            isEmergency ? "is-urgent" : "is-complete",
+            "Matched",
+            pipe2Detail,
+            "Rule " + route.ruleId + (win ? " + " + win.modId : " active")
+          );
+          setNode(
+            pipe3,
+            pipe3State,
+            isEmergency ? "is-urgent" : (complete ? "is-complete" : "is-active"),
+            isEmergency ? "Escalated" : "Simulated",
+            pipe3Detail,
+            route.queue
+          );
+          pipe4Title.textContent = isEmergency ? "Urgent Desk Alert" : "Calendar Handoff";
+          if (isEmergency) {
+            setNode(
+              pipe4,
+              pipe4State,
+              "is-urgent",
+              "Not Booked",
+              pipe4Detail,
+              win ? "Callback note (" + win.range + ") only." : "Routine auto-booking bypassed."
+            );
+          } else if (complete) {
+            setNode(
+              pipe4,
+              pipe4State,
+              "is-complete",
+              "Ready",
+              pipe4Detail,
+              win.range + " template queued."
+            );
+          } else {
+            setNode(
+              pipe4,
+              pipe4State,
+              "is-active",
+              "Waiting",
+              pipe4Detail,
+              "Tap Morning or Afternoon."
+            );
+          }
+        } else if (win) {
+          setNode(pipe1, pipe1State, "is-active", "Partial", pipe1Detail, state.window + " chosen · focus pending.");
+          setNode(pipe2, pipe2State, "", "Waiting", pipe2Detail, "Needs Step 1 visit focus.");
+          setNode(pipe3, pipe3State, "", "Waiting", pipe3Detail, "Queue awaits Step 1 rule.");
+          pipe4Title.textContent = "Calendar Handoff";
+          setNode(pipe4, pipe4State, "is-active", "Staged", pipe4Detail, win.range + " noted.");
+        } else {
+          setNode(pipe1, pipe1State, "", "Waiting", pipe1Detail, "Select visit focus in Step 1.");
+          setNode(pipe2, pipe2State, "", "Waiting", pipe2Detail, "Deterministic rule awaits trigger.");
+          setNode(pipe3, pipe3State, "", "Waiting", pipe3Detail, "Queue tag not assigned yet.");
+          pipe4Title.textContent = "Calendar Handoff";
+          setNode(pipe4, pipe4State, "", "Waiting", pipe4Detail, "Select Morning or Afternoon.");
+        }
+
+        /* Card styling */
+        var cardMod = isEmergency ? " is-urgent" : (complete ? " is-highlighted" : "");
+        cardCrm.className = "handoff-card" + (route ? cardMod : "");
+        cardCalendar.className = "handoff-card" + ((route || win) ? cardMod : "");
+        cardWorkflow.className = "handoff-card" + (route ? cardMod : "");
+
+        /* CRM Card */
+        crmBadge.textContent = isEmergency ? "Escalated" : (route ? "Simulated" : "Idle");
+        crmTag.textContent = simTag;
+        crmQueue.textContent = route ? route.queue : "None selected";
+        crmOwner.textContent = route ? route.owner : "Unassigned";
+        crmPriority.textContent = route ? route.priority : "Pending Step 1";
+        crmSla.textContent = route ? route.sla : "Pending selection";
+        crmAction.textContent = route ? route.action : "Choose a visit focus above to inspect front-desk routing.";
+
+        /* Calendar Card */
+        calBadge.textContent = isEmergency ? "Bypassed" : (complete ? "Template Ready" : "Not Booked");
+        calTemplate.textContent = route ? route.template : "Awaiting visit focus";
+        calWindow.textContent = win
+          ? (isEmergency ? state.window + " callback preference (not a booking)" : win.label)
+          : "None selected";
+        calStatus.textContent = isEmergency
+          ? "Emergency selected. Routine calendar blocked. Not a real booking."
+          : (complete
+            ? "Simulated hold template queued. No live slot reserved."
+            : "Simulation only. No appointment created.");
+        calDuration.textContent = route ? route.duration : "Pending Step 1";
+
+        if (isEmergency) {
+          windowVisualLabel.textContent = "Routine auto-booking bypassed (callback preference only)";
+          slotMorning.className = "window-slot" + (state.window === "Morning" ? " is-blocked" : "");
+          slotAfternoon.className = "window-slot" + (state.window === "Afternoon" ? " is-blocked" : "");
+        } else {
+          windowVisualLabel.textContent = "Illustrative daily preference windows";
+          slotMorning.className = "window-slot" + (state.window === "Morning" ? " is-selected" : "");
+          slotAfternoon.className = "window-slot" + (state.window === "Afternoon" ? " is-selected" : "");
+        }
+
+        /* Workflow Card */
+        wfBadge.textContent = route ? ("Rule " + route.ruleId) : "Local JSON";
+        wfRationale.textContent = route
+          ? route.rationale
+          : "Deterministic routing keeps intake transparent. An optional AI step classifies free-text inquiries into these exact four categories before applying the same visible rules.";
+
+        var payload = {
+          simulation: true,
+          liveTransmission: false,
+          personalDataCollected: false,
+          recordTag: simTag,
+          ruleId: route ? route.ruleId : null,
+          category: state.focus,
+          window: state.window,
+          queue: route ? route.queue : null,
+          ownerRole: route ? route.owner : null,
+          calendarAction: route ? route.calendarAction : "awaiting_selection",
+          emergencyGuidanceShown: isEmergency
+        };
+        wfPayload.textContent = JSON.stringify(payload, null, 2);
+
+        /* Transparent Rules Matrix Highlights */
+        Object.keys(ROUTES).forEach(function (key) {
+          var row = document.getElementById("rule-" + key);
+          var statusEl = document.getElementById("rule-status-" + key);
+          if (state.focus === key) {
+            if (key === "Emergency") {
+              row.className = "rule-item is-matched-urgent";
+              statusEl.textContent = "Active escalation";
+            } else {
+              row.className = "rule-item is-matched";
+              statusEl.textContent = "Active rule";
+            }
+          } else {
+            row.className = "rule-item";
+            statusEl.textContent = "Standby";
+          }
+        });
+
+        modMorning.className = "modifier-card" + (state.window === "Morning" ? " is-matched" : "");
+        modAfternoon.className = "modifier-card" + (state.window === "Afternoon" ? " is-matched" : "");
+
+        if (announcementText) {
+          announce(announcementText);
+        }
+      }
+
+      focusButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextFocus = btn.getAttribute("data-focus");
+          state.focus = nextFocus;
+          if (nextFocus === "Emergency") {
+            render("Emergency selected. This is a simulation only, not a booking or medical recommendation. Seek immediate in-person emergency care directly.");
+          } else if (state.window) {
+            render(nextFocus + " selected with " + state.window + ". Simulated handoff updated for " + ROUTES[nextFocus].queue + ".");
+          } else {
+            render(nextFocus + " selected. Step 1 complete. Select Morning or Afternoon.");
+          }
+        });
+      });
+
+      windowButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var nextWindow = btn.getAttribute("data-window");
+          state.window = nextWindow;
+          if (state.focus === "Emergency") {
+            render("Emergency with " + nextWindow + " callback preference logged as simulation only. Do not wait for a callback in an emergency; seek immediate care directly.");
+          } else if (state.focus) {
+            render(nextWindow + " selected. Simulated handoff ready for " + state.focus + " in " + ROUTES[state.focus].queue + ".");
+          } else {
+            render(nextWindow + " window selected. Now select a visit focus in Step 1.");
+          }
+        });
+      });
+
+      resetBtn.addEventListener("click", function () {
+        state.focus = null;
+        state.window = null;
+        render("Pre-qualifier reset. No options selected.");
+        focusButtons[0].focus();
+      });
+
+      render("");
+    }());
+  </script>
+</body>
+</html>

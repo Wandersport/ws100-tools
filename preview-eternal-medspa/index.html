@@ -1,0 +1,3714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Eternal Beauty Medical Spa | Independent Contact Us &amp; Intake Preview</title>
+  <meta name="description" content="Offline independent concept preview exploring a Contact Us upgrade that replaces a social feed slot returning the admin-only diagnostic 'Error: No feed found.' with a treatment prequalifier, instant consultation brief, and simulated AI/n8n pilot.">
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoUlEQVR42mNgQAPyBpo0xTgBUDIFiK8C8X8aY5AdKdgs/09nnILsgKsD4ICryHH+f4DwEHfA5zcPwZiuDoBZigvT1AGELCfDEcQ7gBgLyHAEcQ4gxWASHUHYAeQELQl6iHcAjXLIEHfAyZVlYDwgDoBZjssRNHUAuuXYHDG8Q2BQpIHRbDjyHEAuHt5NslEHUMUBA94xGRRdswHvnA5k9xwAJdVBIz+RRHoAAAAASUVORK5CYII=">
+  <style>
+    :root {
+      --canvas: #FAF7F2;
+      --surface-linen: #F2ECE3;
+      --surface-card: #FFFFFF;
+      --surface-sage: #E7EEE9;
+      --surface-warm: #F5EFE6;
+      --surface-terracotta: #F9EFEC;
+      --surface-gold: #F4EBDC;
+      --ink: #231F1B;
+      --ink-muted: #554C43;
+      --ink-soft: #62584D;
+      --forest: #2C463B;
+      --forest-deep: #1E3129;
+      --forest-hover: #22382E;
+      --forest-ink: #FAF7F2;
+      --forest-muted: #D8E4DD;
+      --bronze: #6B4D28;
+      --bronze-line: #B7976B;
+      --border: #DDD3C4;
+      --border-strong: #9E9180;
+      --focus: #2C463B;
+      --shadow-soft: 0 18px 45px rgba(35, 31, 27, 0.06);
+      --shadow-card: 0 8px 24px rgba(35, 31, 27, 0.045);
+      --shadow-hover: 0 14px 32px rgba(35, 31, 27, 0.08);
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Avenir Next', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      --container: 1200px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      background-image:
+        radial-gradient(ellipse 900px 460px at 88% -8%, rgba(215, 200, 177, 0.34), transparent 70%),
+        radial-gradient(ellipse 760px 420px at 6% 14%, rgba(212, 224, 215, 0.36), transparent 68%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+      }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-btn {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      z-index: 200;
+      padding: 0.7rem 1.15rem;
+      background: var(--forest-deep);
+      color: var(--forest-ink);
+      border: 2px solid var(--bronze-line);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skip-btn:focus {
+      top: 0.75rem;
+      outline: 3px solid var(--bronze-line);
+      outline-offset: 2px;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1.1rem, 3.5vw, 2.25rem);
+    }
+
+    /* Top Ribbon */
+    .preview-ribbon {
+      background-color: var(--forest-deep);
+      color: var(--forest-ink);
+      border-bottom: 1px solid rgba(201, 169, 118, 0.35);
+      padding-block: 0.62rem;
+      padding-inline: 1rem;
+      text-align: center;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      line-height: 1.45;
+    }
+
+    .preview-ribbon-inner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      max-width: 100%;
+    }
+
+    .ribbon-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background-color: #D9BC8C;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: rgba(250, 247, 242, 0.94);
+    }
+
+    .site-header-bar {
+      width: 100%;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block: 0.78rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-seal {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      margin: 0.14rem 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.52rem 0.85rem;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: border-color 180ms ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background-color: var(--surface-linen);
+    }
+
+    .nav-btn-accent {
+      background-color: var(--forest);
+      color: var(--forest-ink);
+      padding-inline: 1.1rem;
+      margin-left: 0.25rem;
+    }
+
+    .nav-btn-accent:hover {
+      background-color: var(--forest-hover);
+      color: var(--forest-ink);
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      background-color: var(--bronze-line);
+    }
+
+    .hero-title {
+      margin: 0 0 0.9rem;
+      font-family: var(--font-serif);
+      font-size: clamp(2.05rem, 4.1vw, 3.3rem);
+      font-weight: 500;
+      line-height: 1.09;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      max-width: 17ch;
+    }
+
+    .section-title {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.7rem, 3vw, 2.45rem);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 1.03rem;
+      color: var(--ink-muted);
+      max-width: 66ch;
+      line-height: 1.65;
+    }
+
+    .section-block {
+      padding-block: clamp(3rem, 6vw, 5.2rem);
+    }
+
+    .section-head {
+      margin-bottom: clamp(1.75rem, 3.5vw, 2.65rem);
+    }
+
+    /* Editorial Botanical Divider */
+    .editorial-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1.1rem, 3.5vw, 2.25rem);
+    }
+
+    .editorial-divider::before,
+    .editorial-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border);
+    }
+
+    .editorial-divider svg {
+      width: 44px;
+      height: 18px;
+      color: var(--bronze-line);
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.93rem;
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--forest);
+      color: var(--forest-ink);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--forest-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-card);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-linen);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--ink-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-linen);
+      color: var(--ink);
+    }
+
+    section[id],
+    main[id],
+    header[id],
+    h1[id],
+    h2[id] {
+      scroll-margin-top: 1.5rem;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-size: 0.86rem;
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(1.35rem, 2.8vw, 2.2rem) clamp(2rem, 3.8vw, 3rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(1.8rem, 4vw, 3.8rem);
+      align-items: center;
+    }
+
+    .hero-grid > * {
+      min-width: 0;
+    }
+
+    .hero-copy-text {
+      margin: 0 0 1.35rem;
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+      line-height: 1.62;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-fact-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .hero-fact-sub {
+      display: block;
+      margin-top: 0.22rem;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .hero-disclaimer {
+      margin: 0.95rem 0 0;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 0.9rem;
+      max-width: 56ch;
+      line-height: 1.48;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-art-frame {
+      width: 100%;
+      max-width: 470px;
+      background: linear-gradient(165deg, #F6F0E6 0%, #ECE4D7 55%, #E3EAE4 100%);
+      border: 1px solid var(--border);
+      border-radius: 260px 260px 20px 20px;
+      padding: 1.15rem 1.15rem 1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .hero-art-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 240px 240px 12px 12px;
+    }
+
+    .hero-art-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-top: 0.8rem;
+      padding: 0.62rem 0.85rem;
+      background-color: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+    }
+
+    .hero-art-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.68rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .chip-sage {
+      background-color: var(--surface-sage);
+      color: var(--forest-deep);
+      border: 1px solid #B5C8BC;
+    }
+
+    .chip-gold {
+      background-color: var(--surface-gold);
+      color: var(--bronze);
+      border: 1px solid #D3B88C;
+    }
+
+    .chip-neutral {
+      background-color: var(--surface-linen);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Comparison Section (Before / After) */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    .comparison-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bronze);
+    }
+
+    .comparison-arrow-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background-color: var(--surface-gold);
+      border: 1px solid #D3B88C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comparison-arrow svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .compare-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 2.5vw, 1.8rem);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      min-width: 0;
+    }
+
+    .compare-foot {
+      margin-top: auto;
+      padding-top: 0.25rem;
+    }
+
+    .compare-scope-note {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .compare-card-after {
+      border-color: #B2C6B9;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBF9 100%);
+    }
+
+    .compare-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .compare-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 0.25rem;
+    }
+
+    .compare-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .diagnostic-card {
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .diagnostic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diagnostic-head strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .diagnostic-code {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--bronze-line);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .diagnostic-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .diagnostic-note {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .after-mock {
+      background-color: var(--surface-linen);
+      border: 1px solid #C6D5CB;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .after-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .after-mini-pill {
+      background-color: var(--surface-card);
+      border: 1px solid #C5D4CA;
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--forest-deep);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .after-mini-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--forest);
+      flex-shrink: 0;
+    }
+
+    .after-mini-brief {
+      background-color: var(--surface-card);
+      border: 1px solid #C5D4CA;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .after-mini-brief strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .after-line {
+      height: 7px;
+      border-radius: 99px;
+      background-color: #DCE5DF;
+      margin-top: 0.42rem;
+    }
+
+    .after-line.short {
+      width: 68%;
+    }
+
+    .compare-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      font-size: 0.91rem;
+      color: var(--ink-muted);
+    }
+
+    .compare-points li {
+      position: relative;
+      padding-left: 1.35rem;
+    }
+
+    .compare-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .compare-points-note li::before {
+      background-color: var(--bronze);
+    }
+
+    .compare-points-good li::before {
+      background-color: var(--forest);
+    }
+
+    /* Prequalifier Section */
+    .prequalifier-shell {
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.25rem, 3vw, 2.3rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .prequalifier-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(1.4rem, 3vw, 2.4rem);
+      align-items: start;
+    }
+
+    .prequalifier-grid > * {
+      min-width: 0;
+    }
+
+    .step-group {
+      border: 0;
+      margin: 0 0 1.65rem;
+      padding: 0;
+      min-inline-size: 0;
+    }
+
+    .step-group:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .step-legend {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      width: 100%;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--bronze);
+      background-color: var(--surface-gold);
+      border: 1px solid #D3B88C;
+      border-radius: var(--radius-pill);
+      padding: 0.18rem 0.58rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-helper {
+      margin: -0.35rem 0 0.8rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    /* Treatment cards */
+    .treatment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .option-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      min-height: 98px;
+      cursor: pointer;
+      transition: border-color 170ms ease, box-shadow 170ms ease, transform 170ms ease;
+    }
+
+    .option-card:hover {
+      border-color: var(--forest);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    .option-card:has(input:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .option-card:has(input:checked) {
+      background-color: var(--forest);
+      border-color: var(--forest-deep);
+      color: var(--forest-ink);
+      box-shadow: 0 10px 26px rgba(30, 49, 41, 0.18);
+    }
+
+    .option-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .option-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--surface-linen);
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .option-card:has(input:checked) .option-icon {
+      background-color: rgba(250, 247, 242, 0.15);
+      color: #F0DEC0;
+    }
+
+    .radio-indicator {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-card:has(input:checked) .radio-indicator {
+      border-color: #E7CE9F;
+      background-color: #E7CE9F;
+    }
+
+    .option-card:has(input:checked) .radio-indicator::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--forest-deep);
+    }
+
+    .option-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .option-card:has(input:checked) .option-title {
+      color: var(--forest-ink);
+    }
+
+    .option-desc {
+      font-size: 0.82rem;
+      line-height: 1.42;
+      color: var(--ink-muted);
+    }
+
+    .option-card:has(input:checked) .option-desc {
+      color: var(--forest-muted);
+    }
+
+    /* Pill choice cards (focus, experience, timing) */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .choice-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-grid-3 .choice-pill {
+      padding-inline: 0.68rem;
+      font-size: 0.83rem;
+      gap: 0.48rem;
+    }
+
+    .choice-span-full {
+      grid-column: 1 / -1;
+    }
+
+    .choice-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-height: 46px;
+      padding: 0.62rem 0.85rem;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 160ms ease;
+    }
+
+    .choice-pill:hover {
+      border-color: var(--forest);
+      background-color: #FCFBF8;
+    }
+
+    .choice-pill:has(input:focus-visible) {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .choice-pill:has(input:checked) {
+      background-color: var(--surface-sage);
+      border-color: var(--forest);
+      color: var(--forest-deep);
+      font-weight: 600;
+    }
+
+    .choice-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .choice-pill:has(input:checked) .choice-dot {
+      border-color: var(--forest);
+      background-color: var(--forest);
+    }
+
+    .choice-pill:has(input:checked) .choice-dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background-color: var(--forest-ink);
+    }
+
+    /* Brief Dossier Card */
+    .brief-panel {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(1.2rem, 2.5vw, 1.7rem);
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 1.25rem;
+    }
+
+    .brief-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .brief-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--bronze);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0 0 0.2rem;
+    }
+
+    .brief-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .brief-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .brief-summary {
+      margin: 1rem 0 0;
+      padding: 0.85rem 0.95rem;
+      background-color: var(--surface-warm);
+      border-left: 3px solid var(--forest);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.56;
+    }
+
+    .brief-section {
+      margin-top: 1.15rem;
+    }
+
+    .brief-subhead {
+      margin: 0 0 0.5rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .brief-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+      font-size: 0.89rem;
+      color: var(--ink);
+      line-height: 1.48;
+    }
+
+    .brief-route-box {
+      margin-top: 1.15rem;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--surface-sage);
+      border: 1px solid #B5C8BC;
+      border-radius: var(--radius-sm);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1rem;
+      font-size: 0.82rem;
+    }
+
+    .brief-route-label {
+      display: block;
+      color: var(--forest);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brief-route-val {
+      display: block;
+      color: var(--forest-deep);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.12rem;
+      word-break: break-word;
+    }
+
+    .brief-note {
+      margin: 1rem 0 0;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .brief-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .feedback-bar {
+      margin-top: 0.7rem;
+      min-height: 1.4rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--forest-deep);
+    }
+
+    .manual-copy-box {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .manual-copy-box[hidden] {
+      display: none;
+    }
+
+    .manual-copy-label {
+      display: block;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.4rem;
+    }
+
+    .manual-copy-pre {
+      margin: 0;
+      padding: 0.65rem;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      white-space: pre-wrap;
+      color: var(--ink);
+      max-height: 180px;
+      overflow: auto;
+    }
+
+    /* Workflow Section */
+    .workflow-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 1rem 1.2rem;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .workflow-status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .workflow-status-text {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .workflow-status-text strong {
+      color: var(--ink);
+    }
+
+    .workflow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .pipeline-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stage-node {
+      appearance: none;
+      text-align: left;
+      background-color: var(--surface-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.85rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-height: 108px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .stage-node:hover {
+      border-color: var(--forest);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stage-node[data-state="done"] {
+      background-color: var(--surface-sage);
+      border-color: #9EB9A8;
+    }
+
+    .stage-node[data-state="active"] {
+      background-color: var(--forest);
+      border-color: var(--forest-deep);
+      color: var(--forest-ink);
+      box-shadow: 0 10px 24px rgba(30, 49, 41, 0.2);
+    }
+
+    .stage-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .stage-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--bronze);
+    }
+
+    .stage-node[data-state="done"] .stage-num {
+      color: var(--forest-deep);
+    }
+
+    .stage-node[data-state="active"] .stage-num {
+      color: #EAD2A8;
+    }
+
+    .stage-badge {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.14rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background-color: var(--surface-linen);
+      color: var(--ink-muted);
+    }
+
+    .stage-node[data-state="done"] .stage-badge {
+      background-color: #FFFFFF;
+      color: var(--forest-deep);
+    }
+
+    .stage-node[data-state="active"] .stage-badge {
+      background-color: #EAD2A8;
+      color: #1E3129;
+    }
+
+    .stage-name {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .stage-node[data-state="active"] .stage-name {
+      color: var(--forest-ink);
+    }
+
+    .stage-sub {
+      font-size: 0.76rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    .stage-node[data-state="active"] .stage-sub {
+      color: var(--forest-muted);
+    }
+
+    /* Pipeline inspection panels */
+    .workflow-detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+
+    .workflow-top-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 1.1rem;
+    }
+
+    .wf-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .wf-card-full {
+      grid-column: 1 / -1;
+    }
+
+    .cal-caption-note {
+      margin-top: 0.75rem;
+    }
+
+    .wf-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .wf-card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .code-sample {
+      margin: 0;
+      padding: 0.9rem;
+      background-color: #F6F2EB;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .rules-table th {
+      text-align: left;
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1.5px solid var(--border-strong);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .rules-table td {
+      padding: 0.62rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .rules-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .table-wrap {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .rule-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--bronze);
+      white-space: nowrap;
+    }
+
+    .ai-draft-box {
+      background-color: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem 1rem;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .guardrail-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .crm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .crm-field {
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 0.58rem 0.75rem;
+    }
+
+    .crm-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .crm-value {
+      display: block;
+      margin-top: 0.16rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* Simulated Calendar Table */
+    .cal-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0.35rem;
+      table-layout: fixed;
+      font-size: 0.76rem;
+    }
+
+    .cal-table caption {
+      text-align: left;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      padding: 0 0.2rem 0.45rem;
+      caption-side: top;
+    }
+
+    .cal-table thead th {
+      text-align: center;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.2rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.71rem;
+    }
+
+    .cal-table thead th:first-child {
+      width: 92px;
+      text-align: left;
+    }
+
+    .cal-table tbody th {
+      text-align: left;
+      vertical-align: middle;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-size: 0.75rem;
+      padding: 0.28rem 0.25rem 0.28rem 0.15rem;
+    }
+
+    .cal-table td {
+      padding: 0;
+      vertical-align: stretch;
+    }
+
+    .cal-slot-pill {
+      min-height: 40px;
+      height: 100%;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background-color: #FAF7F2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.3rem 0.25rem;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      line-height: 1.25;
+    }
+
+    .cal-slot-match {
+      background-color: var(--forest);
+      border-color: var(--forest-deep);
+      color: var(--forest-ink);
+      font-weight: 600;
+    }
+
+    .cal-slot-alt {
+      background-color: var(--surface-sage);
+      border-color: #A6C0B0;
+      color: var(--forest-deep);
+      font-weight: 600;
+    }
+
+    .cadence-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .cadence-step {
+      padding: 0.7rem 0.8rem;
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      font-size: 0.8rem;
+    }
+
+    .cadence-time {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--bronze);
+      display: block;
+      margin-bottom: 0.18rem;
+    }
+
+    /* Governance Row */
+    .governance-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .gov-item {
+      background-color: var(--surface-linen);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+    }
+
+    .gov-item h3 {
+      margin: 0 0 0.3rem;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .gov-item p {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* Pilot Offer Section */
+    .pilot-card {
+      background: linear-gradient(155deg, #21352C 0%, #2C463B 100%);
+      color: var(--forest-ink);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 3.8vw, 3rem);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pilot-ornament {
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 240px;
+      height: 240px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .pilot-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(1.6rem, 4vw, 3.2rem);
+      align-items: start;
+    }
+
+    .pilot-title {
+      color: var(--forest-ink);
+      margin-bottom: 1rem;
+    }
+
+    .pilot-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #EAD2A8;
+      margin: 0 0 0.65rem;
+    }
+
+    .pilot-price {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--forest-ink);
+      margin: 0;
+    }
+
+    .pilot-price-meta {
+      margin: 0.55rem 0 1.25rem;
+      font-size: 1.02rem;
+      color: var(--forest-muted);
+      line-height: 1.5;
+    }
+
+    .pilot-note-box {
+      padding: 0.9rem 1rem;
+      background-color: rgba(250, 247, 242, 0.09);
+      border: 1px solid rgba(234, 210, 168, 0.36);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--forest-muted);
+      line-height: 1.52;
+    }
+
+    .pilot-note-box strong {
+      color: var(--forest-ink);
+    }
+
+    .deliverable-list {
+      margin: 0 0 1.5rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .deliverable-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      background-color: rgba(250, 247, 242, 0.08);
+      border: 1px solid rgba(250, 247, 242, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: var(--forest-ink);
+    }
+
+    .deliverable-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: #EAD2A8;
+      color: var(--forest-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .timeline-step {
+      padding: 0.8rem 0.85rem;
+      background-color: rgba(20, 33, 27, 0.42);
+      border: 1px solid rgba(234, 210, 168, 0.25);
+      border-radius: var(--radius-sm);
+    }
+
+    .timeline-hours {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #EAD2A8;
+      margin-bottom: 0.22rem;
+    }
+
+    .timeline-step p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--forest-muted);
+      line-height: 1.42;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface-linen);
+      padding-block: 2.2rem 2.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      max-width: 68ch;
+      line-height: 1.58;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .prequalifier-grid,
+      .pilot-grid,
+      .workflow-top-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brief-panel {
+        position: static;
+      }
+
+      .comparison-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .comparison-arrow {
+        transform: rotate(90deg);
+        padding-block: 0.25rem;
+      }
+
+      .pipeline-track {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .governance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .workflow-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-facts,
+      .treatment-grid,
+      .choice-grid,
+      .choice-grid-3,
+      .crm-grid,
+      .cadence-strip,
+      .timeline-row,
+      .governance-grid,
+      .brief-route-box {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .choice-span-full {
+        grid-column: auto;
+      }
+
+      .pipeline-track {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .rules-table,
+      .rules-table tbody,
+      .cal-table,
+      .cal-table tbody {
+        display: block;
+        width: 100%;
+      }
+
+      .rules-table thead,
+      .cal-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .rules-table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.4rem 0.65rem;
+        align-items: start;
+        background-color: var(--surface-linen);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.72rem 0.85rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .rules-table tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .rules-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .rules-table td.rule-code {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .rules-table td.rule-status {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+      }
+
+      .rules-table td.rule-cond,
+      .rules-table td.rule-result {
+        grid-column: 1 / -1;
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+
+      .rules-table td.rule-cond::before,
+      .rules-table td.rule-result::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.69rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 0.12rem;
+      }
+
+      .cal-table caption {
+        display: block;
+        padding: 0 0 0.55rem;
+      }
+
+      .cal-table tbody tr {
+        display: block;
+        background-color: var(--surface-linen);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 0.65rem 0.75rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .cal-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+
+      .cal-table tbody th {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--ink);
+        padding: 0 0 0.45rem;
+        margin-bottom: 0.45rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cal-table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.22rem 0;
+      }
+
+      .cal-table td::before {
+        content: attr(data-day);
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        min-width: 2.6rem;
+      }
+
+      .cal-slot-pill {
+        min-height: 28px;
+        min-width: 96px;
+        height: auto;
+        padding: 0.24rem 0.65rem;
+        font-size: 0.74rem;
+      }
+
+      .site-nav {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+
+      .nav-btn {
+        width: 100%;
+        padding: 0.45rem 0.65rem;
+        font-size: 0.85rem;
+        border-color: var(--border);
+        background-color: var(--surface-card);
+      }
+
+      .nav-btn-accent {
+        margin-left: 0;
+        padding-inline: 0.85rem;
+        border-color: var(--forest-deep);
+        background-color: var(--forest);
+        color: var(--forest-ink);
+      }
+    }
+
+    @media (max-width: 440px) {
+      .after-pill-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-art-caption {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="skip-btn" data-scroll-target="main-content">Skip to main content</button>
+
+  <header class="site-header" id="site-header" tabindex="-1">
+    <div class="preview-ribbon">
+      <span class="preview-ribbon-inner">
+        <span class="ribbon-dot" aria-hidden="true"></span>
+        <span>Private redesign and automated intake preview prepared by Daniel Vazquez</span>
+      </span>
+    </div>
+
+    <div class="site-header-bar">
+      <div class="container header-inner">
+        <div class="brand-lockup">
+          <svg class="brand-seal" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+            <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="#1E3129" stroke="#C6A672" stroke-width="1.2"/>
+            <path d="M12.5 31.5V20.5a9.5 9.5 0 0 1 19 0v11H12.5Z" fill="none" stroke="#F3ECE1" stroke-width="1.35"/>
+            <path d="M22 15.5c2.2 2.4 2.2 6.2 0 8.6-2.2-2.4-2.2-6.2 0-8.6Z" fill="#D9BC8C"/>
+            <line x1="22" y1="24" x2="22" y2="30" stroke="#D9BC8C" stroke-width="1.15" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <p class="brand-name">Eternal Beauty Medical Spa</p>
+            <p class="brand-sub">Burr Ridge, IL · Independent Concept Preview</p>
+          </div>
+        </div>
+
+        <nav class="site-nav" aria-label="Preview sections">
+          <button type="button" class="nav-btn" data-scroll-target="comparison">Before &amp; After</button>
+          <button type="button" class="nav-btn" data-scroll-target="prequalifier">Prequalifier</button>
+          <button type="button" class="nav-btn" data-scroll-target="workflow">AI/n8n Flow</button>
+          <button type="button" class="nav-btn nav-btn-accent" data-scroll-target="pilot">$350 Pilot</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Contact Us Upgrade Concept</p>
+          <h1 id="hero-heading" class="hero-title">Replace a social feed slot with a calm, guided prequalifier.</h1>
+          <p class="hero-copy-text">
+            A concise offline concept for Eternal Beauty Medical Spa in Burr Ridge, IL. The Contact Us HTML returned the plugin diagnostic "Error: No feed found.", labeled admin only. This preview replaces that slot with four treatment pathways, a copyable consultation brief, and a simulated AI/n8n speed to lead pilot with transparent human-review rules.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-scroll-target="prequalifier">
+              Try the Treatment Prequalifier
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M4.5 10h11m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" data-scroll-target="comparison">Inspect the Finding</button>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <span class="hero-fact-label">$350 Fixed</span>
+              <span class="hero-fact-sub">48-hour Contact Us pilot and intake preview</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">4 Pathways</span>
+              <span class="hero-fact-sub">Tailored brief per selected treatment</span>
+            </div>
+            <div>
+              <span class="hero-fact-label">Zero Tracking</span>
+              <span class="hero-fact-sub">No forms, cookies, or network requests</span>
+            </div>
+          </div>
+
+          <p class="hero-disclaimer">
+            <strong>Independent concept notice:</strong> This preview is not the official Eternal Beauty Medical Spa website. It contains no real patient or clinic data, no medical recommendations, no outcome claims, and no live booking or message transmission.
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-art-frame">
+            <svg viewBox="0 0 420 468" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DCE5DF"/>
+                  <stop offset="52%" stop-color="#EFE9DE"/>
+                  <stop offset="100%" stop-color="#E7DAC8"/>
+                </linearGradient>
+                <linearGradient id="sunGlow" x1="0.5" y1="0" x2="0.5" y2="1">
+                  <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.96"/>
+                  <stop offset="100%" stop-color="#E9D6B7" stop-opacity="0.08"/>
+                </linearGradient>
+                <linearGradient id="stoneGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F7F1E8"/>
+                  <stop offset="100%" stop-color="#CFC2AF"/>
+                </linearGradient>
+                <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#2C463B"/>
+                  <stop offset="40%" stop-color="#486858"/>
+                  <stop offset="76%" stop-color="#2B4439"/>
+                  <stop offset="100%" stop-color="#1B2E26"/>
+                </linearGradient>
+                <linearGradient id="ledgeGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F8F3EB"/>
+                  <stop offset="100%" stop-color="#DED2C1"/>
+                </linearGradient>
+              </defs>
+
+              <rect width="420" height="468" fill="url(#skyGrad)"/>
+
+              <!-- Layered serene sunlight and contour arcs -->
+              <circle cx="212" cy="184" r="108" fill="url(#sunGlow)"/>
+              <circle cx="212" cy="184" r="142" fill="none" stroke="#CBB99B" stroke-opacity="0.55" stroke-width="0.9"/>
+              <circle cx="212" cy="184" r="176" fill="none" stroke="#CBB99B" stroke-opacity="0.35" stroke-width="0.9"/>
+
+              <!-- Soft architectural interior arch -->
+              <path d="M54 468V200C54 112 124 44 210 44S366 112 366 200v268" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="1.4"/>
+              <path d="M74 468V206C74 128 135 66 210 66s136 62 136 140v262" fill="none" stroke="#9B8D78" stroke-opacity="0.36" stroke-width="1"/>
+
+              <!-- Soft limestone hills -->
+              <path d="M0 326c62-28 118-32 184-6 68 27 132 16 236-18v166H0Z" fill="#D5DEC8" fill-opacity="0.46"/>
+              <path d="M0 356c84-26 154-8 232 12 72 18 128 4 188-18v118H0Z" fill="#C9C0B0" fill-opacity="0.35"/>
+
+              <!-- Botanical olive / eucalyptus branch -->
+              <g fill="none" stroke="#2C463B" stroke-linecap="round">
+                <path d="M62 296C98 258 128 212 146 152c9-30 10-56 5-79" stroke-width="1.7" stroke-opacity="0.78"/>
+                <path d="M126 208c20-16 40-26 62-28" stroke-width="1.1" stroke-opacity="0.62"/>
+              </g>
+              <g fill="#5C7A69" fill-opacity="0.72">
+                <path d="M148 116c-18-10-28-24-26-40 16 6 26 20 26 40Z"/>
+                <path d="M150 112c14-16 30-24 44-22-8 16-24 24-44 22Z"/>
+                <path d="M141 156c-20-8-34-22-34-38 18 4 30 18 34 38Z"/>
+                <path d="M146 154c18-10 34-12 46-4-12 12-28 14-46 4Z"/>
+                <path d="M126 202c-22-6-38-18-42-34 18 2 34 14 42 34Z"/>
+                <path d="M136 204c18-8 36-6 48 6-16 8-34 6-48-6Z"/>
+                <path d="M104 248c-20-2-36-10-44-24 18-2 34 8 44 24Z"/>
+                <path d="M116 248c16-6 34-2 44 10-16 6-32 4-44-10Z"/>
+              </g>
+              <g fill="#2C463B" fill-opacity="0.24">
+                <path d="M312 178c16-12 34-18 48-16-8 14-26 20-48 16Z"/>
+                <path d="M324 218c18-10 36-12 52-4-14 12-32 14-52 4Z"/>
+              </g>
+              <path d="M358 318c-26-50-42-98-48-146" fill="none" stroke="#2C463B" stroke-opacity="0.34" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Travertine plinth ledge -->
+              <rect x="0" y="382" width="420" height="86" fill="url(#ledgeGrad)"/>
+              <line x1="0" y1="382" x2="420" y2="382" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.5"/>
+
+              <!-- Sculptural stacked travertine stones -->
+              <ellipse cx="148" cy="395" rx="68" ry="11" fill="#231F1B" fill-opacity="0.09"/>
+              <path d="M90 388c-4-20 20-34 56-34 38 0 60 12 62 31 1 13-22 20-59 20-36 0-56-6-59-17Z" fill="url(#stoneGrad)" stroke="#BDB09D" stroke-width="0.9"/>
+              <path d="M108 359c-2-15 16-24 41-24 26 0 42 8 43 22 0 10-16 15-42 15-26 0-40-4-42-13Z" fill="#FBF7F0" stroke="#C5B9A6" stroke-width="0.8"/>
+
+              <!-- Minimalist apothecary serum vessel -->
+              <ellipse cx="268" cy="397" rx="54" ry="10" fill="#231F1B" fill-opacity="0.14"/>
+              <rect x="234" y="294" width="68" height="100" rx="14" fill="url(#bottleGrad)"/>
+              <rect x="242" y="302" width="12" height="82" rx="6" fill="#FFFFFF" fill-opacity="0.13"/>
+              <!-- Cream editorial bottle label -->
+              <rect x="238" y="324" width="60" height="44" rx="2" fill="#F6F0E5"/>
+              <line x1="248" y1="336" x2="288" y2="336" stroke="#2C463B" stroke-width="1.2"/>
+              <line x1="254" y1="344" x2="282" y2="344" stroke="#B7976B" stroke-width="1"/>
+              <line x1="250" y1="354" x2="286" y2="354" stroke="#7F766B" stroke-width="0.8"/>
+              <circle cx="268" cy="361" r="2.2" fill="#2C463B"/>
+              <!-- Dropper collar and cap -->
+              <path d="M251 294v-10c0-4 3-7 7-7h20c4 0 7 3 7 7v10Z" fill="#E6D9C5"/>
+              <rect x="255" y="266" width="26" height="12" rx="3" fill="#B7976B"/>
+              <path d="M261 266v-16a7 7 0 0 1 14 0v16Z" fill="#231F1B"/>
+
+              <!-- Minimal gold botanical star accent -->
+              <g fill="#B7976B">
+                <path d="M286 124l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2 2.2-6.8Z"/>
+                <circle cx="192" cy="96" r="2.2"/>
+                <circle cx="316" cy="146" r="1.8"/>
+              </g>
+
+              <!-- Editorial frame hairline -->
+              <rect x="12" y="12" width="396" height="444" rx="220" ry="220" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.8"/>
+            </svg>
+            <div class="hero-art-caption">
+              <span><strong>Contact Us Concept</strong> · Offline preview</span>
+              <span class="status-chip chip-sage">No Live Transmission</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-divider" aria-hidden="true">
+      <svg viewBox="0 0 44 18" fill="none" focusable="false">
+        <path d="M2 9h14M28 9h14" stroke="currentColor" stroke-width="1"/>
+        <path d="M22 2.5L26.5 9 22 15.5 17.5 9 22 2.5Z" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="22" cy="9" r="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Before & After Comparison -->
+    <section id="comparison" class="section-block" aria-labelledby="comparison-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Before &amp; After</p>
+          <h2 id="comparison-heading" class="section-title">From a recorded HTML feed diagnostic to guided intake</h2>
+          <p class="section-lead">
+            The sole confirmed finding is that the Contact Us HTML returned the plugin diagnostic "Error: No feed found.", labeled admin only. This concept proposes replacing that social feed slot with a self-contained treatment prequalifier, without claiming root cause, visitor impact, or live-site layout issues.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <!-- BEFORE -->
+          <article class="compare-card" aria-labelledby="before-title">
+            <div class="compare-card-head">
+              <div>
+                <p class="compare-kicker">Before · Recorded HTML Finding</p>
+                <h3 id="before-title" class="compare-title">Social Feed Slot</h3>
+              </div>
+              <span class="status-chip chip-gold">Admin Only</span>
+            </div>
+
+            <div class="diagnostic-card" role="group" aria-label="Recorded Contact Us HTML plugin diagnostic summary">
+              <div class="diagnostic-head">
+                <span><strong>Contact Us HTML</strong> · Plugin Diagnostic</span>
+                <span>Recorded output</span>
+              </div>
+              <p class="diagnostic-code">Error: No feed found.</p>
+              <div class="diagnostic-meta">
+                <span class="status-chip chip-gold">Plugin label: admin only</span>
+                <span class="status-chip chip-neutral">No mock error UI</span>
+              </div>
+              <p class="diagnostic-note">
+                Diagnostic only: public visibility, root cause, live-site layout, and inquiry impact are not established by this output.
+              </p>
+            </div>
+
+            <ul class="compare-points compare-points-note">
+              <li>Contact Us HTML returned the plugin diagnostic "Error: No feed found.", labeled admin only.</li>
+              <li>Root cause and public visitor visibility are not inferred from this diagnostic.</li>
+              <li>No live-site layout problem or abandoned-lead claim is made.</li>
+            </ul>
+
+            <div class="compare-foot">
+              <span class="compare-scope-note">Scope: Contact Us HTML diagnostic only</span>
+            </div>
+          </article>
+
+          <div class="comparison-arrow" aria-hidden="true">
+            <span class="comparison-arrow-badge">
+              <svg viewBox="0 0 22 22" fill="none" focusable="false">
+                <path d="M4 11h14m-5.5-5.5L18 11l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+
+          <!-- AFTER -->
+          <article class="compare-card compare-card-after" aria-labelledby="after-title">
+            <div class="compare-card-head">
+              <div>
+                <p class="compare-kicker">After · Proposed Replacement</p>
+                <h3 id="after-title" class="compare-title">Treatment Prequalifier &amp; Brief</h3>
+              </div>
+              <span class="status-chip chip-sage">Zero External Calls</span>
+            </div>
+
+            <div class="after-mock" role="group" aria-label="Illustrative diagram of the replacement treatment prequalifier">
+              <div class="after-pill-grid">
+                <div class="after-mini-pill"><span class="after-mini-pill-dot" aria-hidden="true"></span>Botox &amp; Fillers</div>
+                <div class="after-mini-pill"><span class="after-mini-pill-dot" aria-hidden="true"></span>Morpheus8</div>
+                <div class="after-mini-pill"><span class="after-mini-pill-dot" aria-hidden="true"></span>Laser</div>
+                <div class="after-mini-pill"><span class="after-mini-pill-dot" aria-hidden="true"></span>Weight Loss</div>
+              </div>
+              <div class="after-mini-brief">
+                <strong>Instant Consultation Brief + Optional Timing</strong>
+                <span>Copyable summary routed into transparent AI/n8n triage rules.</span>
+                <div class="after-line" aria-hidden="true"></div>
+                <div class="after-line short" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <ul class="compare-points compare-points-good">
+              <li>Self-contained HTML and CSS with no external social feed plugin dependency or network calls.</li>
+              <li>Generates a distinct, copyable consultation brief tailored to the visitor's chosen pathway.</li>
+              <li>Feeds an inspectable AI/n8n speed to lead workflow preview with clear human review rules.</li>
+            </ul>
+
+            <div class="compare-foot">
+              <button type="button" class="btn btn-primary btn-sm" data-scroll-target="prequalifier">Jump to Live Prequalifier</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-divider" aria-hidden="true">
+      <svg viewBox="0 0 44 18" fill="none" focusable="false">
+        <path d="M2 9h14M28 9h14" stroke="currentColor" stroke-width="1"/>
+        <path d="M22 2.5L26.5 9 22 15.5 17.5 9 22 2.5Z" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="22" cy="9" r="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Interactive Treatment Prequalifier -->
+    <section id="prequalifier" class="section-block" aria-labelledby="prequalifier-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Interactive Preview</p>
+          <h2 id="prequalifier-heading" class="section-title">Treatment prequalifier &amp; instant consultation brief</h2>
+          <p class="section-lead">
+            Select a treatment pathway, focus theme, and optional timing preference. No personal information is requested or stored. Use Tab and arrow keys to navigate every option and copy or reset the generated brief at any time.
+          </p>
+        </div>
+
+        <div class="prequalifier-shell">
+          <div class="prequalifier-grid">
+            <!-- Controls Column (no form tag, no personal data fields) -->
+            <div role="region" aria-label="Prequalifier selection controls">
+              <!-- Step 1: Treatment -->
+              <fieldset class="step-group">
+                <legend class="step-legend">
+                  <span>Choose a treatment pathway</span>
+                  <span class="step-num">Step 01</span>
+                </legend>
+                <p class="step-helper">Selecting a pathway refreshes the focus themes, preparation checklist, routing tag, and simulated workflow preview.</p>
+
+                <div class="treatment-grid">
+                  <label class="option-card">
+                    <input class="sr-only" type="radio" name="treatment" value="botox-fillers" checked>
+                    <span class="option-card-top">
+                      <span class="option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                          <path d="M12 3.5c2.7 3.8 5.8 7.5 5.8 11.1a5.8 5.8 0 0 1-11.6 0c0-3.6 3.1-7.3 5.8-11.1Z" stroke="currentColor" stroke-width="1.45"/>
+                          <path d="M9.6 15.2a2.6 2.6 0 0 0 2.4 2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="radio-indicator" aria-hidden="true"></span>
+                    </span>
+                    <span class="option-title">Botox &amp; Fillers</span>
+                    <span class="option-desc">Expression lines, facial balance, and proportion inquiry topics.</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input class="sr-only" type="radio" name="treatment" value="morpheus8">
+                    <span class="option-card-top">
+                      <span class="option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                          <rect x="5" y="5" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.4"/>
+                          <circle cx="9.2" cy="9.2" r="1.1" fill="currentColor"/>
+                          <circle cx="14.8" cy="9.2" r="1.1" fill="currentColor"/>
+                          <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+                          <circle cx="9.2" cy="14.8" r="1.1" fill="currentColor"/>
+                          <circle cx="14.8" cy="14.8" r="1.1" fill="currentColor"/>
+                        </svg>
+                      </span>
+                      <span class="radio-indicator" aria-hidden="true"></span>
+                    </span>
+                    <span class="option-title">Morpheus8</span>
+                    <span class="option-desc">Texture refinement, jawline contours, and session pacing topics.</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input class="sr-only" type="radio" name="treatment" value="laser">
+                    <span class="option-card-top">
+                      <span class="option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                          <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.45"/>
+                          <path d="M12 3.5v2.8M12 17.7v2.8M3.5 12h2.8M17.7 12h2.8M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="radio-indicator" aria-hidden="true"></span>
+                    </span>
+                    <span class="option-title">Laser</span>
+                    <span class="option-desc">Tone clarity, light-based series overview, and prep questions.</span>
+                  </label>
+
+                  <label class="option-card">
+                    <input class="sr-only" type="radio" name="treatment" value="weight-loss">
+                    <span class="option-card-top">
+                      <span class="option-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                          <path d="M5.5 16.5C5.5 10.5 10.5 6 18.5 5.5c-.5 8-5 13-11 13-1.2 0-2-.8-2-2Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+                          <path d="M6.5 17.5L13.5 10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <span class="radio-indicator" aria-hidden="true"></span>
+                    </span>
+                    <span class="option-title">Weight Loss</span>
+                    <span class="option-desc">Program structure, check-in cadence, and intake overview topics.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Step 2: Dynamic Focus Theme -->
+              <fieldset class="step-group">
+                <legend class="step-legend">
+                  <span>Primary discussion focus</span>
+                  <span class="step-num">Step 02</span>
+                </legend>
+                <p class="step-helper" id="focus-helper">Tailored non-medical topics for your selected treatment pathway.</p>
+                <div class="choice-grid" id="focus-options"></div>
+              </fieldset>
+
+              <!-- Step 3: Experience Context -->
+              <fieldset class="step-group">
+                <legend class="step-legend">
+                  <span>Consultation familiarity</span>
+                  <span class="step-num">Step 03</span>
+                </legend>
+                <div class="choice-grid choice-grid-3">
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="experience" value="first-visit" checked>
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>First exploration</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="experience" value="comparing">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Comparing options</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="experience" value="returning">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Returning guest</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- Step 4: Optional Timing Preference -->
+              <fieldset class="step-group">
+                <legend class="step-legend">
+                  <span>Timing preference (Optional)</span>
+                  <span class="step-num">Optional</span>
+                </legend>
+                <p class="step-helper">Optional preference used only to preview provisional calendar window highlighting below.</p>
+                <div class="choice-grid">
+                  <label class="choice-pill choice-span-full">
+                    <input class="sr-only" type="radio" name="timing" value="none" checked>
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>No preference yet</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="timing" value="weekday-morning">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Weekday mornings</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="timing" value="weekday-afternoon">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Weekday afternoons</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="timing" value="early-evening">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Early evenings</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input class="sr-only" type="radio" name="timing" value="next-available">
+                    <span class="choice-dot" aria-hidden="true"></span>
+                    <span>Next available consultation</span>
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Live Consultation Brief Output -->
+            <aside class="brief-panel" aria-labelledby="brief-heading">
+              <div class="brief-header">
+                <div>
+                  <p class="brief-kicker" id="brief-ref">Sample Brief · SIM-BF-01</p>
+                  <h3 id="brief-heading" class="brief-title">Consultation Brief</h3>
+                </div>
+                <span class="status-chip chip-gold" id="brief-pathway-badge">Botox &amp; Fillers</span>
+              </div>
+
+              <div class="brief-meta-row">
+                <span class="status-chip chip-sage" id="brief-exp-badge">First exploration</span>
+                <span class="status-chip chip-neutral" id="brief-timing-badge">Timing: No preference yet</span>
+              </div>
+
+              <p class="brief-summary" id="brief-summary"></p>
+
+              <div class="brief-section">
+                <h4 class="brief-subhead">Suggested Consultation Topics</h4>
+                <ul class="brief-list" id="brief-topics"></ul>
+              </div>
+
+              <div class="brief-section">
+                <h4 class="brief-subhead">Logistical Prep Notes to Bring</h4>
+                <ul class="brief-list" id="brief-prep"></ul>
+              </div>
+
+              <div class="brief-route-box">
+                <div>
+                  <span class="brief-route-label">Front-Desk Queue</span>
+                  <span class="brief-route-val" id="brief-queue"></span>
+                </div>
+                <div>
+                  <span class="brief-route-label">Routing Tag</span>
+                  <span class="brief-route-val" id="brief-tag"></span>
+                </div>
+              </div>
+
+              <div class="brief-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="copy-brief-btn">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                    <rect x="7" y="7" width="9.5" height="9.5" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5V5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  Copy Consultation Brief
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="run-from-brief-btn">Simulate AI/n8n Handoff</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="reset-btn">Reset</button>
+              </div>
+
+              <div class="feedback-bar" id="brief-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+
+              <div class="manual-copy-box" id="manual-copy-box" hidden>
+                <span class="manual-copy-label">Copy fallback (select and press Ctrl+C or Cmd+C):</span>
+                <pre class="manual-copy-pre" id="manual-copy-pre" tabindex="0"></pre>
+              </div>
+
+              <p class="brief-note">
+                Informational discussion brief only. Not a medical assessment, eligibility decision, diagnosis, or treatment recommendation. Generated locally in this browser with no transmission or storage.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-divider" aria-hidden="true">
+      <svg viewBox="0 0 44 18" fill="none" focusable="false">
+        <path d="M2 9h14M28 9h14" stroke="currentColor" stroke-width="1"/>
+        <path d="M22 2.5L26.5 9 22 15.5 17.5 9 22 2.5Z" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="22" cy="9" r="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- Simulated AI/n8n Speed to Lead Workflow -->
+    <section id="workflow" class="section-block" aria-labelledby="workflow-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Automated Intake Architecture</p>
+          <h2 id="workflow-heading" class="section-title">Simulated CRM, calendar &amp; AI/n8n speed to lead handoff</h2>
+          <p class="section-lead">
+            Every change you make in the prequalifier updates this offline workflow sandbox live. Step through each node to inspect deterministic routing rules, the guardrailed greeting draft, the synthetic CRM record, and provisional calendar window holds.
+          </p>
+        </div>
+
+        <div class="workflow-toolbar">
+          <div class="workflow-status-group">
+            <span class="status-chip chip-neutral" id="sim-status-chip">Idle · Ready</span>
+            <span class="workflow-status-text" id="sim-status-text" role="status" aria-live="polite" aria-atomic="true">
+              <strong>Offline sandbox:</strong> Ready for Botox &amp; Fillers (SIM-BF-01F).
+            </span>
+          </div>
+          <div class="workflow-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="wf-run-btn">Run Full Simulation</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="wf-step-btn">Step Forward</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="wf-reset-btn">Reset Flow</button>
+          </div>
+        </div>
+
+        <!-- 5-Stage Connected Pipeline Selector -->
+        <div class="pipeline-track" role="group" aria-label="Five-stage simulated n8n workflow nodes">
+          <button type="button" class="stage-node" data-stage="1" data-state="idle" aria-controls="wf-card-1">
+            <span class="stage-node-head">
+              <span class="stage-num">01</span>
+              <span class="stage-badge" data-stage-badge="1">Ready</span>
+            </span>
+            <span class="stage-name">Structured Intake</span>
+            <span class="stage-sub">Sanitized payload with zero personal fields</span>
+          </button>
+
+          <button type="button" class="stage-node" data-stage="2" data-state="idle" aria-controls="wf-card-2">
+            <span class="stage-node-head">
+              <span class="stage-num">02</span>
+              <span class="stage-badge" data-stage-badge="2">Ready</span>
+            </span>
+            <span class="stage-name">Routing Rules</span>
+            <span class="stage-sub">Deterministic queue &amp; timing logic</span>
+          </button>
+
+          <button type="button" class="stage-node" data-stage="3" data-state="idle" aria-controls="wf-card-3">
+            <span class="stage-node-head">
+              <span class="stage-num">03</span>
+              <span class="stage-badge" data-stage-badge="3">Ready</span>
+            </span>
+            <span class="stage-name">AI Draft Formatter</span>
+            <span class="stage-sub">Guardrailed front-desk reply draft</span>
+          </button>
+
+          <button type="button" class="stage-node" data-stage="4" data-state="idle" aria-controls="wf-card-4">
+            <span class="stage-node-head">
+              <span class="stage-num">04</span>
+              <span class="stage-badge" data-stage-badge="4">Ready</span>
+            </span>
+            <span class="stage-name">Simulated CRM</span>
+            <span class="stage-sub">Sample record, queue, and SLA target</span>
+          </button>
+
+          <button type="button" class="stage-node" data-stage="5" data-state="idle" aria-controls="wf-card-5">
+            <span class="stage-node-head">
+              <span class="stage-num">05</span>
+              <span class="stage-badge" data-stage-badge="5">Ready</span>
+            </span>
+            <span class="stage-name">Calendar &amp; Follow-Up</span>
+            <span class="stage-sub">Provisional window &amp; draft cadence</span>
+          </button>
+        </div>
+
+        <!-- Detailed Live Inspector Grid (strict 01 to 05 order) -->
+        <div class="workflow-detail-grid">
+          <div class="workflow-top-row">
+            <!-- Stage 1: Payload -->
+            <article class="wf-card" id="wf-card-1">
+              <div class="wf-card-head">
+                <h3 class="wf-card-title">01 · Sanitized Intake Payload</h3>
+                <span class="status-chip chip-neutral" id="wf-chip-1">Pending</span>
+              </div>
+              <pre class="code-sample" id="wf-payload-pre" aria-label="Sanitized intake payload JSON"></pre>
+            </article>
+
+            <!-- Stage 2: Transparent Rules Table -->
+            <article class="wf-card" id="wf-card-2">
+              <div class="wf-card-head">
+                <h3 class="wf-card-title">02 · Transparent Routing Rules (Live)</h3>
+                <span class="status-chip chip-neutral" id="wf-chip-2">Pending</span>
+              </div>
+              <div class="table-wrap">
+                <table class="rules-table" role="table" aria-label="Live routing rules">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Rule</th>
+                      <th scope="col" role="columnheader">Condition</th>
+                      <th scope="col" role="columnheader">Evaluated Result</th>
+                      <th scope="col" role="columnheader">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wf-rules-body" role="rowgroup"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <!-- Stage 3: AI Draft -->
+          <article class="wf-card" id="wf-card-3">
+            <div class="wf-card-head">
+              <h3 class="wf-card-title">03 · Guardrailed AI Front-Desk Draft</h3>
+              <span class="status-chip chip-neutral" id="wf-chip-3">Pending</span>
+            </div>
+            <div class="ai-draft-box" id="wf-ai-draft"></div>
+            <div class="guardrail-chips">
+              <span class="status-chip chip-sage">Human approval required</span>
+              <span class="status-chip chip-gold">No medical advice</span>
+              <span class="status-chip chip-neutral">Draft only · Not sent</span>
+            </div>
+          </article>
+
+          <!-- Stage 4: Simulated CRM -->
+          <article class="wf-card" id="wf-card-4">
+            <div class="wf-card-head">
+              <h3 class="wf-card-title">04 · Simulated CRM Record</h3>
+              <span class="status-chip chip-neutral" id="wf-chip-4">Pending</span>
+            </div>
+            <div class="crm-grid" id="wf-crm-grid"></div>
+          </article>
+
+          <!-- Stage 5: Simulated Calendar & Cadence -->
+          <article class="wf-card wf-card-full" id="wf-card-5">
+            <div class="wf-card-head">
+              <h3 class="wf-card-title">05 · Simulated Calendar &amp; Follow-Up Cadence</h3>
+              <span class="status-chip chip-neutral" id="wf-chip-5">Pending</span>
+            </div>
+            <div class="table-wrap">
+              <table class="cal-table" id="wf-cal-grid" role="table" aria-describedby="wf-cal-caption"></table>
+            </div>
+            <p class="brief-note cal-caption-note" id="wf-cal-caption"></p>
+            <div class="cadence-strip">
+              <div class="cadence-step">
+                <span class="cadence-time">T+0 Target</span>
+                Receipt draft queued with consultation brief attached (pilot goal: under 2 min staffed triage).
+              </div>
+              <div class="cadence-step">
+                <span class="cadence-time">T+24h Draft</span>
+                Optional gentle check-in draft held for staff sign-off if no reply is logged.
+              </div>
+              <div class="cadence-step">
+                <span class="cadence-time">Auto Pause</span>
+                Stops immediately on reply, booking confirmation, or opt-out signal.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Governance Guardrails -->
+        <div class="governance-grid" role="group" aria-label="Automation guardrails">
+          <div class="gov-item">
+            <h3>No autonomous medical advice</h3>
+            <p>AI formatting is restricted to neutral scheduling logistics and greeting drafts. Clinical questions route straight to licensed staff.</p>
+          </div>
+          <div class="gov-item">
+            <h3>Inspectable rules</h3>
+            <p>Every queue assignment and hold window uses explicit if/else logic staff can read and revise before pilot activation.</p>
+          </div>
+          <div class="gov-item">
+            <h3>Human sign-off first</h3>
+            <p>Messages remain drafts during the pilot phase until the front desk verifies availability and approves outbound replies.</p>
+          </div>
+          <div class="gov-item">
+            <h3>Clean data boundary</h3>
+            <p>This offline concept stores zero personal data, skips ad pixels, and avoids third-party social trackers entirely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="editorial-divider" aria-hidden="true">
+      <svg viewBox="0 0 44 18" fill="none" focusable="false">
+        <path d="M2 9h14M28 9h14" stroke="currentColor" stroke-width="1"/>
+        <path d="M22 2.5L26.5 9 22 15.5 17.5 9 22 2.5Z" stroke="currentColor" stroke-width="1.1"/>
+        <circle cx="22" cy="9" r="1.6" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- $350 Pilot Scope -->
+    <section id="pilot" class="section-block" aria-labelledby="pilot-heading">
+      <div class="container">
+        <div class="pilot-card">
+          <svg class="pilot-ornament" viewBox="0 0 240 240" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="120" cy="120" r="110" stroke="#EAD2A8" stroke-width="1.2"/>
+            <circle cx="120" cy="120" r="82" stroke="#EAD2A8" stroke-width="0.9"/>
+            <path d="M120 18v204M18 120h204" stroke="#EAD2A8" stroke-width="0.8"/>
+          </svg>
+
+          <div class="pilot-grid">
+            <div>
+              <p class="pilot-eyebrow">Transparent Pilot Scope</p>
+              <p class="pilot-price">$350</p>
+              <p class="pilot-price-meta">
+                Fixed price for the <strong>48-hour pilot</strong> replacing the Contact Us social feed slot with the working treatment prequalifier plus automated intake and follow-up blueprint.
+              </p>
+              <div class="pilot-note-box">
+                <strong>Scope boundaries:</strong> Designed as a lean, low-risk pilot. Live EHR integrations, third-party SaaS subscriptions, paid ads, and clinical intake forms are outside this $350 scope. No ongoing retainer required to approve or keep the front-end module.
+              </div>
+            </div>
+
+            <div>
+              <h2 id="pilot-heading" class="section-title pilot-title">Included in the 48-hour pilot</h2>
+              <ul class="deliverable-list">
+                <li>
+                  <span class="deliverable-check" aria-hidden="true">&#10003;</span>
+                  <span><strong>Contact Us replacement module:</strong> Replace the Contact Us social feed slot returning the admin-only diagnostic with the responsive four-pathway treatment prequalifier (Botox &amp; Fillers, Morpheus8, Laser, Weight Loss).</span>
+                </li>
+                <li>
+                  <span class="deliverable-check" aria-hidden="true">&#10003;</span>
+                  <span><strong>Instant consultation brief:</strong> Brand-matched brief output with copy button, optional timing preference, and clear non-medical discussion framing.</span>
+                </li>
+                <li>
+                  <span class="deliverable-check" aria-hidden="true">&#10003;</span>
+                  <span><strong>Starter AI/n8n speed to lead blueprint:</strong> Deterministic routing rules, CRM tag schema, provisional calendar-window mapping, and human-approved follow-up drafts.</span>
+                </li>
+                <li>
+                  <span class="deliverable-check" aria-hidden="true">&#10003;</span>
+                  <span><strong>Desktop, mobile, and accessibility QA:</strong> Verified responsive layouts, keyboard navigation, contrast checks, and concise handoff documentation.</span>
+                </li>
+              </ul>
+
+              <div class="timeline-row" role="group" aria-label="48-hour delivery schedule">
+                <div class="timeline-step">
+                  <span class="timeline-hours">Hours 0 to 12</span>
+                  <p>Confirm styling tokens, exact wording, and queue routing rules.</p>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-hours">Hours 12 to 36</span>
+                  <p>Build prequalifier module, brief output, and n8n sandbox workflow.</p>
+                </div>
+                <div class="timeline-step">
+                  <span class="timeline-hours">Hours 36 to 48</span>
+                  <p>Mobile/desktop QA, accessibility verification, and clean handoff.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Eternal Beauty Medical Spa · Burr Ridge, IL</p>
+        <p class="footer-copy">
+          Private redesign and automated intake preview prepared by Daniel Vazquez. Independent concept only, not affiliated with or endorsed by the official practice. Offline prototype with zero real data, zero medical recommendations, zero results claims, zero contact details, zero tracking, and zero external links or network requests.
+        </p>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="back-to-top-btn">Back to top</button>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var TREATMENTS = {
+        'botox-fillers': {
+          label: 'Botox & Fillers',
+          code: 'BF',
+          queue: 'Injectables Desk Queue',
+          tag: 'INJECTABLES-EXPLORE',
+          slaTarget: 'Under 2 min (staffed hours target)',
+          focusHelper: 'Common non-medical discussion topics for a Botox & Fillers consultation.',
+          focusOptions: [
+            { id: 'expression-lines', label: 'Expression line softening' },
+            { id: 'facial-balance', label: 'Subtle balance & contour' },
+            { id: 'lip-proportion', label: 'Lip hydration & proportion' },
+            { id: 'injectables-overview', label: 'General overview first' }
+          ],
+          summary: 'Visitor is exploring a Botox & Fillers consultation focused on {focus} ({experience}). Prepare neutral, provider-led context on facial aesthetics, pacing, and questions before scheduling.',
+          topics: [
+            'High-level discussion of desired subtle refinements and overall facial harmony.',
+            'Overview of typical consultation steps and how licensed providers evaluate goals.',
+            'Review of personal timeline considerations around upcoming events or travel.',
+            'Open Q&A covering comfort preferences, visit duration, and maintenance cadence.'
+          ],
+          prep: [
+            'Note any upcoming milestone dates over the next 4 to 8 weeks to discuss timing.',
+            'Bring a brief list of cosmetic goals expressed in your own words.',
+            'Keep any recent skincare or wellness questions ready for the licensed clinician.'
+          ],
+          calendarNote: 'Prioritizes Injectables Desk review windows. Sample slots shown are illustrative only.'
+        },
+        'morpheus8': {
+          label: 'Morpheus8',
+          code: 'M8',
+          queue: 'Skin Remodeling Queue',
+          tag: 'RF-MICRONEEDLE-CONSULT',
+          slaTarget: 'Under 2 min (staffed hours target)',
+          focusHelper: 'Common non-medical discussion topics for a Morpheus8 consultation.',
+          focusOptions: [
+            { id: 'texture-pores', label: 'Texture & pore refinement' },
+            { id: 'jawline-neck', label: 'Jawline & neck firmness' },
+            { id: 'surface-smooth', label: 'Surface smoothness focus' },
+            { id: 'm8-overview', label: 'Series overview & pacing' }
+          ],
+          summary: 'Visitor is exploring a Morpheus8 consultation centered on {focus} ({experience}). Queue for the skin remodeling team to share neutral process context, pacing, and prep questions.',
+          topics: [
+            'Discussion of target facial or neck zones and preferred subtlety of change.',
+            'Overview of how session spacing and seasonal planning are commonly coordinated.',
+            'Review of typical appointment flow and post-visit social downtime planning.',
+            'Questions for the clinician regarding current home skincare routines.'
+          ],
+          prep: [
+            'Think about upcoming outdoor or sun-heavy travel plans across the next season.',
+            'Note the names of any active topical products you currently use to mention in person.',
+            'Prepare scheduling preferences for multi-visit pacing if recommended by staff.'
+          ],
+          calendarNote: 'Routes to Skin Remodeling consultation blocks. No live slots are checked or held.'
+        },
+        'laser': {
+          label: 'Laser',
+          code: 'LS',
+          queue: 'Light & Laser Queue',
+          tag: 'LASER-SERIES-REVIEW',
+          slaTarget: 'Under 2 min (staffed hours target)',
+          focusHelper: 'Common non-medical discussion topics for a Laser consultation.',
+          focusOptions: [
+            { id: 'tone-spots', label: 'Tone & sun-spot concerns' },
+            { id: 'redness-clarity', label: 'Redness & clarity goals' },
+            { id: 'hair-reduction', label: 'Hair reduction overview' },
+            { id: 'laser-overview', label: 'Light-based options intro' }
+          ],
+          summary: 'Visitor is exploring a Laser consultation regarding {focus} ({experience}). Route to the light and laser desk to walk through session planning, seasonal timing, and sensitivity questions.',
+          topics: [
+            'Clarifying the primary area of interest and whether single or series visits are preferred.',
+            'Discussion of recent sun exposure history and comfortable seasonal scheduling.',
+            'Overview of whether the provider suggests a test patch or phased consultation step.',
+            'General questions covering appointment comfort and gentle pre-visit preparation.'
+          ],
+          prep: [
+            'Note any recent sun exposure or upcoming beach or outdoor trips to share at intake.',
+            'List questions about how different light-based devices are selected during evaluation.',
+            'Confirm which days of the week work best for quiet post-visit calendar space.'
+          ],
+          calendarNote: 'Maps to Light & Laser review windows. Sample grid is strictly simulated.'
+        },
+        'weight-loss': {
+          label: 'Weight Loss',
+          code: 'WL',
+          queue: 'Wellness Intake Queue',
+          tag: 'WEIGHT-PROGRAM-INTAKE',
+          slaTarget: 'Under 2 min (staffed hours target)',
+          focusHelper: 'Common non-medical discussion topics for a Weight Loss program inquiry.',
+          focusOptions: [
+            { id: 'program-structure', label: 'Program structure overview' },
+            { id: 'habit-support', label: 'Nutrition & habit support' },
+            { id: 'maintenance-plan', label: 'Long-term maintenance Q&A' },
+            { id: 'intake-cadence', label: 'Eligibility & visit cadence' }
+          ],
+          summary: 'Visitor is exploring a Weight Loss program consultation focused on {focus} ({experience}). Queue for the wellness intake coordinator to outline onboarding steps and clinician-led evaluation.',
+          topics: [
+            'High-level overview of program onboarding steps and clinician supervision.',
+            'Discussion of check-in cadence, visit format options, and ongoing support structure.',
+            'Questions on what health history documents are helpful to review with a provider.',
+            'Transparent conversation on program structure, scheduling, and pause policies.'
+          ],
+          prep: [
+            'Write down your preferred rhythm for periodic wellness check-ins.',
+            'Prepare general questions about initial intake steps and clinician review timing.',
+            'Avoid entering sensitive health history in web previews; save it for private care visits.'
+          ],
+          calendarNote: 'Assigns to Wellness Intake coordinator queue. Zero personal health data captured.'
+        }
+      };
+
+      var EXPERIENCE_LABELS = {
+        'first-visit': 'First exploration',
+        'comparing': 'Comparing options',
+        'returning': 'Returning guest'
+      };
+
+      var TIMING_META = {
+        'none': {
+          label: 'No preference yet',
+          shortLabel: 'Open window',
+          ruleAction: 'Hold in asynchronous desk queue for manual callback window selection',
+          matchSlots: ['mon-am', 'wed-pm'],
+          altSlots: ['tue-am', 'thu-pm']
+        },
+        'weekday-morning': {
+          label: 'Weekday mornings',
+          shortLabel: 'Mornings',
+          ruleAction: 'Highlight provisional Tue/Thu/Fri morning review blocks',
+          matchSlots: ['tue-am', 'thu-am', 'fri-am'],
+          altSlots: ['mon-am', 'wed-am']
+        },
+        'weekday-afternoon': {
+          label: 'Weekday afternoons',
+          shortLabel: 'Afternoons',
+          ruleAction: 'Highlight provisional Mon/Wed/Fri afternoon review blocks',
+          matchSlots: ['mon-pm', 'wed-pm', 'fri-pm'],
+          altSlots: ['tue-pm', 'thu-pm']
+        },
+        'early-evening': {
+          label: 'Early evenings',
+          shortLabel: 'Early eve',
+          ruleAction: 'Highlight provisional Tue/Thu early evening review blocks',
+          matchSlots: ['tue-eve', 'thu-eve'],
+          altSlots: ['wed-eve']
+        },
+        'next-available': {
+          label: 'Next available consultation',
+          shortLabel: 'Earliest open',
+          ruleAction: 'Flag priority desk triage for earliest open consultation review',
+          matchSlots: ['mon-am', 'mon-pm'],
+          altSlots: ['tue-am', 'tue-pm']
+        }
+      };
+
+      var STAGE_NAMES = {
+        1: 'Structured Intake',
+        2: 'Routing Rules',
+        3: 'AI Draft Formatter',
+        4: 'Simulated CRM',
+        5: 'Calendar & Follow-Up'
+      };
+
+      function formatInlineLabel(label) {
+        return label.charAt(0).toLowerCase() + label.slice(1).replace(/\bq&a\b/gi, 'Q&A');
+      }
+
+      var state = {
+        treatment: 'botox-fillers',
+        focusId: 'expression-lines',
+        experience: 'first-visit',
+        timing: 'none',
+        simStage: 0,
+        simRunning: false,
+        simComplete: false,
+        runTimer: null
+      };
+
+      var focusOptionsEl = document.getElementById('focus-options');
+      var focusHelperEl = document.getElementById('focus-helper');
+      var briefRefEl = document.getElementById('brief-ref');
+      var briefPathwayBadgeEl = document.getElementById('brief-pathway-badge');
+      var briefExpBadgeEl = document.getElementById('brief-exp-badge');
+      var briefTimingBadgeEl = document.getElementById('brief-timing-badge');
+      var briefSummaryEl = document.getElementById('brief-summary');
+      var briefTopicsEl = document.getElementById('brief-topics');
+      var briefPrepEl = document.getElementById('brief-prep');
+      var briefQueueEl = document.getElementById('brief-queue');
+      var briefTagEl = document.getElementById('brief-tag');
+      var briefFeedbackEl = document.getElementById('brief-feedback');
+      var manualCopyBoxEl = document.getElementById('manual-copy-box');
+      var manualCopyPreEl = document.getElementById('manual-copy-pre');
+
+      var simStatusChipEl = document.getElementById('sim-status-chip');
+      var simStatusTextEl = document.getElementById('sim-status-text');
+      var wfPayloadPreEl = document.getElementById('wf-payload-pre');
+      var wfAiDraftEl = document.getElementById('wf-ai-draft');
+      var wfRulesBodyEl = document.getElementById('wf-rules-body');
+      var wfCrmGridEl = document.getElementById('wf-crm-grid');
+      var wfCalGridEl = document.getElementById('wf-cal-grid');
+      var wfCalCaptionEl = document.getElementById('wf-cal-caption');
+
+      function getCurrentTreatment() {
+        return TREATMENTS[state.treatment];
+      }
+
+      function getCurrentFocus() {
+        var t = getCurrentTreatment();
+        for (var i = 0; i < t.focusOptions.length; i += 1) {
+          if (t.focusOptions[i].id === state.focusId) {
+            return t.focusOptions[i];
+          }
+        }
+        state.focusId = t.focusOptions[0].id;
+        return t.focusOptions[0];
+      }
+
+      function getRefCode() {
+        var t = getCurrentTreatment();
+        var focusIdx = 1;
+        for (var i = 0; i < t.focusOptions.length; i += 1) {
+          if (t.focusOptions[i].id === state.focusId) {
+            focusIdx = i + 1;
+            break;
+          }
+        }
+        var expCode = state.experience === 'first-visit' ? 'F' : (state.experience === 'comparing' ? 'C' : 'R');
+        return 'SIM-' + t.code + '-0' + focusIdx + expCode;
+      }
+
+      function getBriefText() {
+        var t = getCurrentTreatment();
+        var focus = getCurrentFocus();
+        var expLabel = EXPERIENCE_LABELS[state.experience];
+        var timing = TIMING_META[state.timing];
+        var summary = t.summary
+          .replace('{focus}', focus.label)
+          .replace('{experience}', expLabel.toLowerCase());
+
+        var lines = [
+          'Eternal Beauty Medical Spa (Burr Ridge, IL) - Sample Consultation Brief',
+          'Independent concept preview. Not an official clinic record or live request.',
+          'Reference: ' + getRefCode(),
+          'Treatment Pathway: ' + t.label,
+          'Primary Discussion Focus: ' + focus.label,
+          'Familiarity: ' + expLabel,
+          'Timing Preference (Optional): ' + timing.label,
+          '',
+          'Overview:',
+          summary,
+          '',
+          'Suggested Consultation Topics:'
+        ];
+
+        for (var i = 0; i < t.topics.length; i += 1) {
+          lines.push('- ' + t.topics[i]);
+        }
+
+        lines.push('');
+        lines.push('Logistical Prep Notes:');
+        for (var j = 0; j < t.prep.length; j += 1) {
+          lines.push('- ' + t.prep[j]);
+        }
+
+        lines.push('');
+        lines.push('Routing Queue: ' + t.queue);
+        lines.push('Routing Tag: ' + t.tag);
+        lines.push('Note: Informational discussion brief only. Not medical advice or a booking.');
+
+        return lines.join('\n');
+      }
+
+      function renderFocusOptions() {
+        var t = getCurrentTreatment();
+        focusHelperEl.textContent = t.focusHelper;
+        focusOptionsEl.innerHTML = '';
+
+        var valid = false;
+        for (var k = 0; k < t.focusOptions.length; k += 1) {
+          if (t.focusOptions[k].id === state.focusId) {
+            valid = true;
+            break;
+          }
+        }
+        if (!valid) {
+          state.focusId = t.focusOptions[0].id;
+        }
+
+        for (var i = 0; i < t.focusOptions.length; i += 1) {
+          var opt = t.focusOptions[i];
+          var label = document.createElement('label');
+          label.className = 'choice-pill';
+
+          var input = document.createElement('input');
+          input.className = 'sr-only';
+          input.type = 'radio';
+          input.name = 'focus';
+          input.value = opt.id;
+          input.checked = opt.id === state.focusId;
+
+          var dot = document.createElement('span');
+          dot.className = 'choice-dot';
+          dot.setAttribute('aria-hidden', 'true');
+
+          var text = document.createElement('span');
+          text.textContent = opt.label;
+
+          label.appendChild(input);
+          label.appendChild(dot);
+          label.appendChild(text);
+          focusOptionsEl.appendChild(label);
+        }
+      }
+
+      function populateList(el, items) {
+        el.innerHTML = '';
+        for (var i = 0; i < items.length; i += 1) {
+          var li = document.createElement('li');
+          li.textContent = items[i];
+          el.appendChild(li);
+        }
+      }
+
+      function renderBrief() {
+        var t = getCurrentTreatment();
+        var focus = getCurrentFocus();
+        var expLabel = EXPERIENCE_LABELS[state.experience];
+        var timing = TIMING_META[state.timing];
+        var refCode = getRefCode();
+
+        briefRefEl.textContent = 'Sample Brief · ' + refCode;
+        briefPathwayBadgeEl.textContent = t.label;
+        briefExpBadgeEl.textContent = expLabel;
+        briefTimingBadgeEl.textContent = 'Timing: ' + timing.label;
+        briefSummaryEl.textContent = t.summary
+          .replace('{focus}', focus.label)
+          .replace('{experience}', expLabel.toLowerCase());
+
+        populateList(briefTopicsEl, t.topics);
+        populateList(briefPrepEl, t.prep);
+
+        briefQueueEl.textContent = t.queue;
+        briefTagEl.textContent = t.tag;
+
+        if (!manualCopyBoxEl.hidden) {
+          manualCopyPreEl.textContent = getBriefText();
+        }
+      }
+
+      function renderWorkflowDetails() {
+        var t = getCurrentTreatment();
+        var focus = getCurrentFocus();
+        var expLabel = EXPERIENCE_LABELS[state.experience];
+        var timing = TIMING_META[state.timing];
+        var refCode = getRefCode();
+
+        var payloadObj = {
+          mode: 'offline_simulation',
+          brief_ref: refCode,
+          pathway: t.label,
+          focus_topic: focus.label,
+          familiarity: expLabel,
+          timing_preference: timing.label,
+          personal_data_collected: false,
+          external_requests: 0
+        };
+        wfPayloadPreEl.textContent = JSON.stringify(payloadObj, null, 2);
+
+        var timingPhrase = state.timing === 'none'
+          ? 'Whenever you are ready, share a morning, afternoon, or early evening window that fits your week.'
+          : 'Based on your optional timing note (' + timing.label.toLowerCase() + '), our coordinator can review matching consultation windows with you.';
+
+        var expPhrase = state.experience === 'returning'
+          ? 'We appreciate your continued interest and can keep this note ready for your next visit conversation.'
+          : 'Our consultation is designed as a calm, no-pressure conversation where a licensed provider answers your questions.';
+
+        wfAiDraftEl.textContent =
+          '"Hello, thank you for sharing your ' + t.label + ' consultation brief regarding ' +
+          formatInlineLabel(focus.label) + '. ' + expPhrase + ' ' + timingPhrase +
+          ' Note: this draft is held for front-desk review and contains no medical advice or pricing commitments."';
+
+        var rules = [
+          {
+            code: 'R1',
+            cond: 'IF pathway == "' + t.label + '"',
+            result: 'Assign to ' + t.queue + ' with tag ' + t.tag,
+            status: 'Matched'
+          },
+          {
+            code: 'R2',
+            cond: 'IF timing == "' + timing.label + '"',
+            result: timing.ruleAction,
+            status: state.timing === 'none' ? 'Fallback' : 'Matched'
+          },
+          {
+            code: 'R3',
+            cond: 'IF clinical_question OR medical_eligibility',
+            result: 'Bypass AI reply; route straight to licensed clinic staff review',
+            status: 'Guardrail'
+          },
+          {
+            code: 'R4',
+            cond: 'IF mode == "pilot_preview"',
+            result: 'Keep messages as drafts; zero external webhook or CRM write',
+            status: 'Enforced'
+          }
+        ];
+
+        wfRulesBodyEl.innerHTML = '';
+        for (var i = 0; i < rules.length; i += 1) {
+          var r = rules[i];
+          var tr = document.createElement('tr');
+          tr.setAttribute('role', 'row');
+
+          var tdCode = document.createElement('td');
+          tdCode.className = 'rule-code';
+          tdCode.setAttribute('role', 'cell');
+          tdCode.setAttribute('data-label', 'Rule');
+          tdCode.textContent = r.code;
+
+          var tdCond = document.createElement('td');
+          tdCond.className = 'rule-cond';
+          tdCond.setAttribute('role', 'cell');
+          tdCond.setAttribute('data-label', 'Condition');
+          tdCond.textContent = r.cond;
+
+          var tdRes = document.createElement('td');
+          tdRes.className = 'rule-result';
+          tdRes.setAttribute('role', 'cell');
+          tdRes.setAttribute('data-label', 'Evaluated Result');
+          tdRes.textContent = r.result;
+
+          var tdStatus = document.createElement('td');
+          tdStatus.className = 'rule-status';
+          tdStatus.setAttribute('role', 'cell');
+          tdStatus.setAttribute('data-label', 'Status');
+          var badge = document.createElement('span');
+          badge.className = 'status-chip ' + (r.status === 'Matched' ? 'chip-sage' : (r.status === 'Guardrail' ? 'chip-gold' : 'chip-neutral'));
+          badge.textContent = r.status;
+          tdStatus.appendChild(badge);
+
+          tr.appendChild(tdCode);
+          tr.appendChild(tdCond);
+          tr.appendChild(tdRes);
+          tr.appendChild(tdStatus);
+          wfRulesBodyEl.appendChild(tr);
+        }
+
+        var crmFields = [
+          { label: 'Contact Placeholder', value: 'Sample Visitor (No PII)' },
+          { label: 'Reference ID', value: refCode },
+          { label: 'Pipeline Stage', value: state.simStage >= 4 ? 'Qualified Brief Ready (Sim)' : 'Awaiting Simulation' },
+          { label: 'Assigned Queue', value: t.queue },
+          { label: 'Routing Tag', value: t.tag },
+          { label: 'Pilot SLA Goal', value: t.slaTarget },
+          { label: 'Focus Theme', value: focus.label },
+          { label: 'Brief Attached', value: 'Yes · Offline Preview' }
+        ];
+
+        wfCrmGridEl.innerHTML = '';
+        for (var c = 0; c < crmFields.length; c += 1) {
+          var box = document.createElement('div');
+          box.className = 'crm-field';
+
+          var l = document.createElement('span');
+          l.className = 'crm-label';
+          l.textContent = crmFields[c].label;
+
+          var v = document.createElement('span');
+          v.className = 'crm-value';
+          v.textContent = crmFields[c].value;
+
+          box.appendChild(l);
+          box.appendChild(v);
+          wfCrmGridEl.appendChild(box);
+        }
+
+        // Semantic weekly provisional calendar table
+        var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+        var bands = [
+          { id: 'am', label: 'Morning' },
+          { id: 'pm', label: 'Afternoon' },
+          { id: 'eve', label: 'Early Eve' }
+        ];
+
+        wfCalGridEl.innerHTML = '';
+        var caption = document.createElement('caption');
+        caption.textContent = 'Sample weekly consultation windows (illustrative only, no real availability).';
+        wfCalGridEl.appendChild(caption);
+
+        var thead = document.createElement('thead');
+        thead.setAttribute('role', 'rowgroup');
+        var headRow = document.createElement('tr');
+        headRow.setAttribute('role', 'row');
+
+        var corner = document.createElement('th');
+        corner.setAttribute('scope', 'col');
+        corner.setAttribute('role', 'columnheader');
+        corner.textContent = 'Window';
+        headRow.appendChild(corner);
+
+        for (var d = 0; d < days.length; d += 1) {
+          var dh = document.createElement('th');
+          dh.setAttribute('scope', 'col');
+          dh.setAttribute('role', 'columnheader');
+          dh.textContent = days[d];
+          headRow.appendChild(dh);
+        }
+        thead.appendChild(headRow);
+        wfCalGridEl.appendChild(thead);
+
+        var tbody = document.createElement('tbody');
+        tbody.setAttribute('role', 'rowgroup');
+
+        for (var b = 0; b < bands.length; b += 1) {
+          var row = document.createElement('tr');
+          row.setAttribute('role', 'row');
+
+          var rl = document.createElement('th');
+          rl.setAttribute('scope', 'row');
+          rl.setAttribute('role', 'rowheader');
+          rl.textContent = bands[b].label;
+          row.appendChild(rl);
+
+          for (var d2 = 0; d2 < days.length; d2 += 1) {
+            var key = days[d2].toLowerCase() + '-' + bands[b].id;
+            var td = document.createElement('td');
+            td.setAttribute('role', 'cell');
+            td.setAttribute('data-day', days[d2]);
+
+            var pill = document.createElement('span');
+            pill.className = 'cal-slot-pill';
+
+            if (timing.matchSlots.indexOf(key) !== -1) {
+              pill.className += ' cal-slot-match';
+              pill.textContent = state.simStage >= 5 ? 'Sim Hold' : 'Preferred';
+            } else if (timing.altSlots.indexOf(key) !== -1) {
+              pill.className += ' cal-slot-alt';
+              pill.textContent = 'Alternate';
+            } else {
+              pill.textContent = 'Standard';
+            }
+            td.appendChild(pill);
+            row.appendChild(td);
+          }
+          tbody.appendChild(row);
+        }
+        wfCalGridEl.appendChild(tbody);
+
+        wfCalCaptionEl.textContent =
+          t.calendarNote + ' Highlighted windows correspond to "' + timing.label + '". No appointment is created.';
+      }
+
+      function setSimStatusMessage(label, body) {
+        simStatusTextEl.textContent = '';
+        var strong = document.createElement('strong');
+        strong.textContent = label + ' ';
+        simStatusTextEl.appendChild(strong);
+        simStatusTextEl.appendChild(document.createTextNode(body));
+      }
+
+      function renderSimStageStatus() {
+        var nodes = document.querySelectorAll('.stage-node');
+        for (var i = 0; i < nodes.length; i += 1) {
+          var node = nodes[i];
+          var num = parseInt(node.getAttribute('data-stage'), 10);
+          var badge = node.querySelector('[data-stage-badge]');
+          var chip = document.getElementById('wf-chip-' + num);
+
+          if (state.simStage === num && state.simStage > 0) {
+            node.setAttribute('aria-current', 'step');
+          } else {
+            node.removeAttribute('aria-current');
+          }
+
+          if (state.simStage === 0) {
+            node.setAttribute('data-state', 'idle');
+            if (badge) badge.textContent = 'Ready';
+            if (chip) {
+              chip.className = 'status-chip chip-neutral';
+              chip.textContent = 'Pending';
+            }
+          } else if (num < state.simStage || (state.simComplete && num === 5)) {
+            node.setAttribute('data-state', 'done');
+            if (badge) badge.textContent = 'Done';
+            if (chip) {
+              chip.className = 'status-chip chip-sage';
+              chip.textContent = 'Simulated';
+            }
+          } else if (num === state.simStage) {
+            node.setAttribute('data-state', 'active');
+            if (badge) badge.textContent = state.simRunning ? 'Active' : 'Inspect';
+            if (chip) {
+              chip.className = 'status-chip chip-gold';
+              chip.textContent = state.simRunning ? 'Running' : 'Selected';
+            }
+          } else {
+            node.setAttribute('data-state', 'idle');
+            if (badge) badge.textContent = 'Queued';
+            if (chip) {
+              chip.className = 'status-chip chip-neutral';
+              chip.textContent = 'Queued';
+            }
+          }
+        }
+
+        if (state.simRunning) {
+          simStatusChipEl.className = 'status-chip chip-gold';
+          simStatusChipEl.textContent = 'Running · Step ' + state.simStage + ' of 5';
+          setSimStatusMessage('Simulating locally:', 'Node 0' + state.simStage + ' (' + STAGE_NAMES[state.simStage] + ') with zero network calls.');
+        } else if (state.simComplete) {
+          simStatusChipEl.className = 'status-chip chip-sage';
+          simStatusChipEl.textContent = 'Complete · Offline';
+          setSimStatusMessage('Simulation complete:', 'All five nodes evaluated for ' + getCurrentTreatment().label + ' (' + getRefCode() + '). No data left this browser.');
+        } else if (state.simStage > 0) {
+          simStatusChipEl.className = 'status-chip chip-gold';
+          simStatusChipEl.textContent = 'Step ' + state.simStage + ' of 5';
+          setSimStatusMessage('Inspecting node 0' + state.simStage + ':', STAGE_NAMES[state.simStage] + '. Use Step Forward to advance.');
+        } else {
+          simStatusChipEl.className = 'status-chip chip-neutral';
+          simStatusChipEl.textContent = 'Idle · Ready';
+          setSimStatusMessage('Offline sandbox:', 'Ready for ' + getCurrentTreatment().label + ' (' + getRefCode() + ').');
+        }
+      }
+
+      function stopSimTimer() {
+        if (state.runTimer !== null) {
+          window.clearInterval(state.runTimer);
+          state.runTimer = null;
+        }
+        state.simRunning = false;
+      }
+
+      function runFullSimulation(shouldScroll) {
+        stopSimTimer();
+        state.simComplete = false;
+        state.simStage = 1;
+        state.simRunning = true;
+        renderWorkflowDetails();
+        renderSimStageStatus();
+        announce('Started simulated AI/n8n handoff for ' + getCurrentTreatment().label + '.');
+
+        if (shouldScroll) {
+          scrollToSection('workflow', true);
+        }
+
+        state.runTimer = window.setInterval(function () {
+          if (state.simStage < 5) {
+            state.simStage += 1;
+            renderWorkflowDetails();
+            renderSimStageStatus();
+          } else {
+            stopSimTimer();
+            state.simComplete = true;
+            renderWorkflowDetails();
+            renderSimStageStatus();
+            announce('Simulation complete. All five offline workflow nodes evaluated for ' + getCurrentTreatment().label + '.');
+          }
+        }, 420);
+      }
+
+      function stepForwardSimulation() {
+        stopSimTimer();
+        if (state.simStage >= 5 && state.simComplete) {
+          state.simStage = 1;
+          state.simComplete = false;
+        } else if (state.simStage < 5) {
+          state.simStage += 1;
+          if (state.simStage === 5) {
+            state.simComplete = true;
+          }
+        }
+        renderWorkflowDetails();
+        renderSimStageStatus();
+        announce('Advanced workflow preview to step ' + state.simStage + ' of 5.');
+      }
+
+      function resetSimulationOnly() {
+        stopSimTimer();
+        state.simStage = 0;
+        state.simComplete = false;
+        renderWorkflowDetails();
+        renderSimStageStatus();
+        announce('Workflow simulation reset to ready state.');
+      }
+
+      function resetAll() {
+        stopSimTimer();
+        state.treatment = 'botox-fillers';
+        state.focusId = 'expression-lines';
+        state.experience = 'first-visit';
+        state.timing = 'none';
+        state.simStage = 0;
+        state.simComplete = false;
+
+        var treatmentInput = document.querySelector('input[name="treatment"][value="botox-fillers"]');
+        if (treatmentInput) treatmentInput.checked = true;
+        var expInput = document.querySelector('input[name="experience"][value="first-visit"]');
+        if (expInput) expInput.checked = true;
+        var timingInput = document.querySelector('input[name="timing"][value="none"]');
+        if (timingInput) timingInput.checked = true;
+
+        manualCopyBoxEl.hidden = true;
+        renderFocusOptions();
+        renderBrief();
+        renderWorkflowDetails();
+        renderSimStageStatus();
+        announce('Preview reset to Botox & Fillers defaults with no timing preference.');
+      }
+
+      function announce(msg) {
+        briefFeedbackEl.textContent = msg;
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function handleCopyBrief() {
+        var text = getBriefText();
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(function () {
+            manualCopyBoxEl.hidden = true;
+            announce('Consultation brief copied (' + getCurrentTreatment().label + ').');
+          }).catch(function () {
+            if (fallbackCopy(text)) {
+              manualCopyBoxEl.hidden = true;
+              announce('Consultation brief copied (' + getCurrentTreatment().label + ').');
+            } else {
+              manualCopyPreEl.textContent = text;
+              manualCopyBoxEl.hidden = false;
+              announce('Clipboard blocked in this browser. Brief opened below for manual copy.');
+            }
+          });
+        } else if (fallbackCopy(text)) {
+          manualCopyBoxEl.hidden = true;
+          announce('Consultation brief copied (' + getCurrentTreatment().label + ').');
+        } else {
+          manualCopyPreEl.textContent = text;
+          manualCopyBoxEl.hidden = false;
+          announce('Brief opened below for manual copy.');
+        }
+      }
+
+      function scrollToSection(id, moveFocus) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+        if (moveFocus) {
+          var focusTarget = id === 'main-content' ? el : (el.querySelector('h1, h2') || el);
+          if (!focusTarget.hasAttribute('tabindex')) {
+            focusTarget.setAttribute('tabindex', '-1');
+          }
+          focusTarget.focus({ preventScroll: true });
+        }
+      }
+
+      // Wire navigation buttons
+      var scrollBtns = document.querySelectorAll('[data-scroll-target]');
+      for (var s = 0; s < scrollBtns.length; s += 1) {
+        scrollBtns[s].addEventListener('click', function () {
+          var targetId = this.getAttribute('data-scroll-target');
+          scrollToSection(targetId, true);
+        });
+      }
+
+      document.getElementById('back-to-top-btn').addEventListener('click', function () {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+        var topLandmark = document.getElementById('site-header');
+        if (topLandmark) {
+          topLandmark.focus({ preventScroll: true });
+        }
+      });
+
+      function resetSimStateOnInputChange() {
+        stopSimTimer();
+        state.simStage = 0;
+        state.simComplete = false;
+      }
+
+      // Wire radio groups via delegation
+      document.addEventListener('change', function (e) {
+        var target = e.target;
+        if (!target || target.tagName !== 'INPUT') return;
+
+        if (target.name === 'treatment') {
+          state.treatment = target.value;
+          state.focusId = TREATMENTS[state.treatment].focusOptions[0].id;
+          resetSimStateOnInputChange();
+          renderFocusOptions();
+          renderBrief();
+          renderWorkflowDetails();
+          renderSimStageStatus();
+          announce('Updated consultation brief for ' + getCurrentTreatment().label + '. Workflow preview reset to ready.');
+        } else if (target.name === 'focus') {
+          state.focusId = target.value;
+          resetSimStateOnInputChange();
+          renderBrief();
+          renderWorkflowDetails();
+          renderSimStageStatus();
+          announce('Focus updated to ' + getCurrentFocus().label + '.');
+        } else if (target.name === 'experience') {
+          state.experience = target.value;
+          resetSimStateOnInputChange();
+          renderBrief();
+          renderWorkflowDetails();
+          renderSimStageStatus();
+          announce('Consultation familiarity updated to ' + EXPERIENCE_LABELS[state.experience] + '.');
+        } else if (target.name === 'timing') {
+          state.timing = target.value;
+          resetSimStateOnInputChange();
+          renderBrief();
+          renderWorkflowDetails();
+          renderSimStageStatus();
+          announce('Optional timing preference set to ' + TIMING_META[state.timing].label + '.');
+        }
+      });
+
+      // Wire action buttons
+      document.getElementById('copy-brief-btn').addEventListener('click', handleCopyBrief);
+      document.getElementById('run-from-brief-btn').addEventListener('click', function () {
+        runFullSimulation(true);
+      });
+      document.getElementById('reset-btn').addEventListener('click', resetAll);
+      document.getElementById('wf-run-btn').addEventListener('click', function () {
+        runFullSimulation(false);
+      });
+      document.getElementById('wf-step-btn').addEventListener('click', stepForwardSimulation);
+      document.getElementById('wf-reset-btn').addEventListener('click', resetSimulationOnly);
+
+      // Wire stage node clicks for direct inspection
+      var stageNodes = document.querySelectorAll('.stage-node');
+      for (var n = 0; n < stageNodes.length; n += 1) {
+        stageNodes[n].addEventListener('click', function () {
+          stopSimTimer();
+          var num = parseInt(this.getAttribute('data-stage'), 10);
+          state.simStage = num;
+          state.simComplete = num === 5;
+          renderWorkflowDetails();
+          renderSimStageStatus();
+          var card = document.getElementById('wf-card-' + num);
+          if (card) {
+            var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            card.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      // Initial render
+      renderFocusOptions();
+      renderBrief();
+      renderWorkflowDetails();
+      renderSimStageStatus();
+    })();
+  </script>
+</body>
+</html>
