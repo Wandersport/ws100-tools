@@ -1578,7 +1578,7 @@
         <span class="metric-value" id="metric-hook">8.3</span>
         <span class="metric-sub">Simulated 1 to 10 clarity index</span>
       </div>
-      <button type="button" class="metric-card" id="metric-shortlist-btn" aria-label="Toggle shortlist view">
+      <button type="button" class="metric-card" id="metric-shortlist-btn">
         <span class="metric-label">
           <span>Saved shortlist</span>
           <span class="metric-link-tag" id="metric-shortlist-cta">View</span>
@@ -2427,7 +2427,8 @@
             ? `<span class="duration-badge">${escapeHtml(ad.duration)}</span>`
             : "";
           return `<article class="ad-card ${saved ? "is-shortlisted" : ""}" data-card-id="${escapeHtml(ad.id)}">
-            <button type="button" class="creative-stage" data-inspect="${escapeHtml(ad.id)}" aria-label="Inspect creative from ${escapeHtml(ad.brand)}: ${escapeHtml(ad.hook)}">
+            <button type="button" class="creative-stage" data-inspect="${escapeHtml(ad.id)}">
+              <span class="sr-only">Inspect creative from ${escapeHtml(ad.brand)}: ${escapeHtml(ad.hook)}</span>
               ${renderArtwork(ad.art)}
               <span class="stage-overlay-top">
                 <span class="format-badge">${formatIcon(ad.format)}${escapeHtml(ad.format)}</span>
@@ -2449,7 +2450,7 @@
                       </div>
                     </div>
                   </div>
-                  <button type="button" class="save-btn" data-toggle-save="${escapeHtml(ad.id)}" aria-pressed="${saved}" aria-label="${saved ? "Remove " + escapeHtml(ad.brand) + " from shortlist" : "Save " + escapeHtml(ad.brand) + " to shortlist"}">
+                  <button type="button" class="save-btn" data-toggle-save="${escapeHtml(ad.id)}" aria-pressed="${saved}" aria-label="${saved ? "Saved. Remove " + escapeHtml(ad.brand) + " from shortlist" : "Save " + escapeHtml(ad.brand) + " to shortlist"}">
                     ${bookmarkIcon(saved)}
                     <span>${saved ? "Saved" : "Save"}</span>
                   </button>
