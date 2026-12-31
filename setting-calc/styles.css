@@ -161,7 +161,6 @@ body {
   border-radius: 999px;
   cursor: pointer;
   min-width: 44px;
-  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .lang-btn[aria-pressed="true"] {
