@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Betti &amp; Associates | Independent Legal Contact Proposal</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:#FAF7F2;color:#1A1F24;font:400 1rem/1.48 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.skip{position:absolute;left:-999px;top:8px;background:#6E242E;color:#FFF;padding:10px 14px;font-weight:700;border-radius:4px;z-index:10;text-decoration:none}
+.skip:focus{left:12px;outline:3px solid #1A1F24;outline-offset:2px}
+a{color:#6E242E;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #6E242E;outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.notice{background:#F1ECE3;border-bottom:1px solid #C8BEB0;font-size:.77rem;color:#3D352B;padding:6px 0}
+.notice-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:center}
+.notice strong{color:#6E242E;letter-spacing:.03em;text-transform:uppercase;font-size:.72rem}
+.masthead{border-bottom:2px solid #1A1F24;padding:12px 0 11px}
+.mast-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.brand{min-width:0;flex:1 1 260px}
+.eyebrow{margin:0 0 2px;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:#6E242E;font-weight:700}
+h1,h2,h3,.scope-price{font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1A1F24}
+h1{margin:0;font-weight:600;font-size:clamp(1.5rem,3.1vw,2.2rem);line-height:1.12;letter-spacing:-.01em}
+.lead{margin:4px 0 0;color:#454B52;font-size:.91rem;max-width:54ch}
+.seal{flex:0 0 auto;width:220px;height:auto;display:block}
+.nav-strip{background:#FFF;border-bottom:1px solid #C8BEB0;padding:7px 0}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font-size:.82rem}
+.nav-list a{color:#1A1F24;text-decoration:none;font-weight:600;padding:3px 2px;border-bottom:2px solid transparent}
+.nav-list a:hover{color:#6E242E;border-bottom-color:#6E242E}
+.fix-tag{font-size:.7rem;font-weight:700;color:#6E242E;background:#F6ECEC;border:1px solid #8F525A;border-radius:3px;padding:1px 5px;margin-left:3px}
+.nav-meta{margin-left:auto;font-size:.75rem;color:#454B52}
+main{padding:16px 0 26px}
+.router,.sections{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.sections{margin-top:18px}
+.panel,.result-card{background:#FFF;border:1px solid #BFB4A4;border-radius:4px;padding:14px}
+.result-card{border-top:4px solid #6E242E}
+.result-card.pulse{background:#FCF9F5}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #DDD4C8;padding-bottom:7px;margin-bottom:10px}
+h2{margin:0;font-size:1.18rem;font-weight:600;line-height:1.2}
+h3{margin:0;font-size:1.22rem;font-weight:600;line-height:1.2}
+.step-tag{font-size:.71rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6E4F16;white-space:nowrap}
+.hint{margin:0 0 9px;font-size:.85rem;color:#454B52}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{font:inherit;cursor:pointer}
+.choice{text-align:left;background:#FAF7F2;color:#1A1F24;border:1.5px solid #7C7062;border-radius:4px;padding:9px 10px;min-height:48px}
+.choice:hover{background:#F1ECE3;border-color:#6E242E}
+.choice strong{display:block;font-size:.88rem;line-height:1.2}
+.choice span{display:block;font-size:.75rem;color:#454B52;margin-top:2px;line-height:1.22}
+.choice[aria-pressed="true"]{background:#6E242E;border-color:#6E242E;color:#FFF}
+.choice[aria-pressed="true"] span{color:#F5E8E9}
+.prefs,.actions-bar{margin-top:10px;padding-top:9px;border-top:1px solid #DDD4C8}
+.pref-label{font-size:.75rem;font-weight:700;color:#3D352B;margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.pref-row{display:flex;flex-wrap:wrap;gap:6px}
+.pref{background:#FFF;color:#1A1F24;border:1.5px solid #7C7062;border-radius:3px;padding:6px 10px;min-height:38px;font-size:.79rem;font-weight:600}
+.pref:hover{background:#F1ECE3;border-color:#6E242E}
+.pref[aria-pressed="true"]{background:#1A1F24;border-color:#1A1F24;color:#FFF}
+.actions-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.reset-btn{background:#FFF;color:#6E242E;border:1.5px solid #6E242E;border-radius:3px;padding:6px 12px;min-height:40px;font-size:.81rem;font-weight:700}
+.reset-btn:hover{background:#6E242E;color:#FFF}
+.safe-note{font-size:.75rem;color:#454B52;margin:0}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:7px}
+.pill{font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:3px;background:#F1ECE3;color:#3D352B;border:1px solid #9B8E7C}
+.pill-sim{background:#F6ECEC;color:#6E242E;border-color:#8F525A}
+.res-summary{margin:5px 0 9px;font-size:.88rem;color:#2C3238}
+.meta-grid{display:grid;grid-template-columns:1fr;gap:5px;border:solid #DDD4C8;border-width:1px 0;padding:8px 0;margin:0 0 9px;font-size:.81rem}
+.meta-grid div{display:flex;justify-content:space-between;gap:8px}
+.meta-grid dt{font-weight:700;color:#454B52}
+.meta-grid dd{margin:0;color:#1A1F24;font-weight:600;text-align:right}
+.res-list{margin:0 0 9px;padding-left:18px;font-size:.83rem;color:#2C3238}
+.res-list li{margin-bottom:2px}
+.packet-label{margin:0 0 4px;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#454B52}
+pre.packet{margin:0;background:#1A1F24;color:#F5F0E8;padding:9px 11px;border-radius:3px;font:.76rem/1.42 ui-monospace,"SFMono-Regular",Menlo,monospace;overflow-x:auto}
+.audit-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:6px}
+.audit-table th,.audit-table td{text-align:left;padding:7px 6px;border-bottom:1px solid #DDD4C8;vertical-align:top}
+.audit-table th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#454B52;border-bottom:1.5px solid #1A1F24}
+.audit-table tbody th{text-transform:none;letter-spacing:0;font-size:.84rem;color:#1A1F24;border-bottom:1px solid #DDD4C8}
+.typo{text-decoration:line-through;color:#6E242E;font-weight:600}
+.fixed{color:#1F4D36;font-weight:700}
+.scope-price{font-size:1.5rem;color:#6E242E;font-weight:600;margin:2px 0}
+.scope-list{margin:6px 0 0;padding-left:18px;font-size:.84rem;color:#2C3238}
+.scope-list li{margin-bottom:3px}
+.disclaimer{margin:9px 0 0;padding-top:9px;border-top:1px solid #DDD4C8;font-size:.79rem;color:#454B52}
+footer{border-top:1px solid #C8BEB0;background:#F1ECE3;padding:12px 0 20px;font-size:.79rem;color:#3D352B}
+footer p{margin:0 0 3px}
+@media (min-width:760px){
+.wrap{padding:0 24px}
+.router{grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:18px}
+.sections{grid-template-columns:1.25fr .95fr;gap:18px}
+.meta-grid{grid-template-columns:1fr 1fr;gap:6px 16px}
+.meta-grid div{display:block}
+.meta-grid dd{text-align:left}
+}
+@media (max-width:480px){
+.seal{display:none}
+.notice{padding:5px 0;font-size:.73rem}
+.masthead{padding:9px 0 8px}
+.lead{font-size:.83rem}
+.nav-strip{padding:5px 0}
+.nav-list{gap:2px 12px;font-size:.78rem}
+.nav-meta{margin-left:0;width:100%;font-size:.72rem}
+main{padding:11px 0 22px}
+h2{font-size:1.06rem}
+.panel,.result-card{padding:11px}
+.choice{padding:7px 8px;min-height:44px}
+.choice span{font-size:.71rem}
+.pref{padding:5px 8px;font-size:.74rem;min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<div class="notice">
+  <div class="wrap notice-row">
+    <span><strong>Independent Design Proposal</strong> Simulated intake pilot, not live. Not affiliated with or endorsed by Betti &amp; Associates.</span>
+    <span>Fixed scope: $450 in 48 hours after approval</span>
+  </div>
+</div>
+<div class="masthead">
+  <div class="wrap mast-grid">
+    <div class="brand">
+      <p class="eyebrow">New York Legal Contact Concept</p>
+      <h1>Betti &amp; Associates</h1>
+      <p class="lead">Accessible navigation correction paired with an anonymous contact preference router. Zero confidential facts collected and no legal advice.</p>
+    </div>
+    <svg class="seal" viewBox="0 0 240 96" role="img" aria-label="Architectural courthouse arch emblem symbolizing calm structured navigation">
+      <rect x="2" y="2" width="236" height="92" rx="3" fill="#FFFFFF" stroke="#BFB4A4" stroke-width="1"/>
+      <line x1="18" y1="80" x2="222" y2="80" stroke="#1A1F24" stroke-width="1.5"/>
+      <line x1="30" y1="22" x2="210" y2="22" stroke="#1A1F24" stroke-width="1.5"/>
+      <polygon points="120,8 28,22 212,22" fill="#F1ECE3" stroke="#1A1F24" stroke-width="1.2"/>
+      <rect x="44" y="26" width="8" height="50" fill="none" stroke="#454B52" stroke-width="1.2"/>
+      <rect x="64" y="26" width="8" height="50" fill="none" stroke="#454B52" stroke-width="1.2"/>
+      <rect x="168" y="26" width="8" height="50" fill="none" stroke="#454B52" stroke-width="1.2"/>
+      <rect x="188" y="26" width="8" height="50" fill="none" stroke="#454B52" stroke-width="1.2"/>
+      <path d="M92,79 L92,48 A28,28 0 0,1 148,48 L148,79" fill="#FAF7F2" stroke="#6E242E" stroke-width="2"/>
+      <path d="M100,79 L100,50 A20,20 0 0,1 140,50 L140,79" fill="none" stroke="#BFB4A4" stroke-width="1"/>
+      <circle cx="120" cy="20" r="3.2" fill="#6E242E"/>
+      <line x1="106" y1="54" x2="134" y2="54" stroke="#6E4F16" stroke-width="1.4"/>
+      <path d="M108,54 L104,63 L112,63 Z" fill="none" stroke="#6E4F16" stroke-width="1"/>
+      <path d="M132,54 L128,63 L136,63 Z" fill="none" stroke="#6E4F16" stroke-width="1"/>
+      <line x1="120" y1="45" x2="120" y2="69" stroke="#6E4F16" stroke-width="1.2"/>
+      <line x1="18" y1="86" x2="222" y2="86" stroke="#C8BEB0" stroke-width="1"/>
+    </svg>
+  </div>
+</div>
+</header>
+
+<nav class="nav-strip" aria-label="Corrected navigation preview">
+  <div class="wrap">
+    <ul class="nav-list">
+      <li><a href="#router">Contact Router</a></li>
+      <li><a href="#audit">Limitations <span class="fix-tag">Fixed</span></a></li>
+      <li><a href="#audit">Navigation Notes</a></li>
+      <li><a href="#scope">Pilot Scope</a></li>
+      <li class="nav-meta">Social link: held for confirmed profile URL</li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <section id="router" class="router" aria-label="Anonymous contact preference router">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Anonymous Intake Router</h2>
+        <span class="step-tag">Simulated Pilot</span>
+      </div>
+      <p class="hint">Select a non-confidential topic to preview how the desk routes your preference. No personal data is entered or sent.</p>
+      <div class="choices" role="group" aria-label="Contact topic selection">
+        <button type="button" class="choice" data-choice="general" aria-pressed="true">
+          <strong>General inquiry</strong>
+          <span>Hours, office access, logistics</span>
+        </button>
+        <button type="button" class="choice" data-choice="limitations" aria-pressed="false">
+          <strong>Limitations guide</strong>
+          <span>Corrected menu destination</span>
+        </button>
+        <button type="button" class="choice" data-choice="scheduling" aria-pressed="false">
+          <strong>Scheduling window</strong>
+          <span>Preferred callback timing</span>
+        </button>
+        <button type="button" class="choice" data-choice="access" aria-pressed="false">
+          <strong>Access &amp; language</strong>
+          <span>Accommodation preference</span>
+        </button>
+      </div>
+
+      <div class="prefs">
+        <p class="pref-label" id="pref-label">Preferred contact style</p>
+        <div class="pref-row" role="group" aria-labelledby="pref-label">
+          <button type="button" class="pref" data-pref="written" aria-pressed="true">Written reply</button>
+          <button type="button" class="pref" data-pref="hours" aria-pressed="false">Business-hours call</button>
+          <button type="button" class="pref" data-pref="accessible" aria-pressed="false">Accessible format</button>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" id="reset" class="reset-btn">Reset to default</button>
+        <p class="safe-note">Do not enter case facts, injury details, or private records.</p>
+      </div>
+    </div>
+
+    <div id="result" class="result-card" role="status" aria-live="polite" aria-atomic="true">
+      <div class="pill-row">
+        <span class="pill pill-sim">Simulated Output</span>
+        <span class="pill" id="res-queue">Queue: NY-ADMIN</span>
+      </div>
+      <h3 class="res-title" id="res-title">General office inquiry</h3>
+      <p class="res-summary" id="res-summary">Routes non-sensitive administrative questions to the front desk with your reply preference. Zero case details leave this page.</p>
+      <dl class="meta-grid">
+        <div><dt>Route path</dt><dd id="res-path">General inquiry &gt; Front desk</dd></div>
+        <div><dt>Contact preference</dt><dd id="res-pref">Written reply</dd></div>
+        <div><dt>Data collected</dt><dd>None (anonymous code only)</dd></div>
+        <div><dt>Legal advice</dt><dd>Not provided by this router</dd></div>
+      </dl>
+      <ul class="res-list" id="res-steps"><li>Display standard office logistics and public contact hours.</li><li>Keep intake free of trauma descriptions or confidential records.</li><li>Tag n8n pilot event as admin triage without sender identity.</li></ul>
+      <p class="packet-label">Anonymous n8n pilot payload sample</p>
+      <pre class="packet" id="res-packet">{
+  "mode": "simulated_not_live",
+  "route": "general_inquiry",
+  "queue": "NY-ADMIN",
+  "preference": "written_reply",
+  "contains_case_facts": false
+}</pre>
+    </div>
+  </section>
+
+  <section class="sections" aria-label="Observed findings and pilot scope">
+    <article id="audit" class="panel">
+      <div class="panel-head">
+        <h2>Observed Public Fixes</h2>
+        <span class="step-tag">Factual Scope</span>
+      </div>
+      <p class="hint">Only verified navigation and link items appear below. This proposal makes no claim of a broken form and includes no unverified testimonials.</p>
+      <table class="audit-table">
+        <thead>
+          <tr>
+            <th scope="col">Public item</th>
+            <th scope="col">Observed</th>
+            <th scope="col">Proposed update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Navigation label</th>
+            <td><span class="typo">Liminitations</span></td>
+            <td><span class="fixed">Limitations</span> with clear landmark and focus ring</td>
+          </tr>
+          <tr>
+            <th scope="row">Instagram link</th>
+            <td>Generic homepage destination</td>
+            <td>Point to confirmed firm profile URL, or omit until approved</td>
+          </tr>
+          <tr>
+            <th scope="row">Contact preference</th>
+            <td>No anonymous triage preview</td>
+            <td>Non-sensitive routing choice before any formal firm outreach</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <aside id="scope" class="panel">
+      <div class="panel-head">
+        <h2>Proposal Scope</h2>
+        <span class="step-tag">Fixed Fee</span>
+      </div>
+      <p class="scope-price">$450 in 48 hours</p>
+      <p class="hint">Delivery window begins after written approval for the fixes and n8n pilot.</p>
+      <ul class="scope-list">
+        <li>Correct the navigation spelling to <strong>Limitations</strong> with accessible focus and keyboard states.</li>
+        <li>Resolve the generic Instagram homepage destination once the exact profile URL is confirmed.</li>
+        <li>Deploy this anonymous contact preference router with a simulated n8n triage alert template.</li>
+      </ul>
+      <p class="disclaimer">Independent design proposal only. Not a live intake portal, not affiliated with Betti &amp; Associates, and not legal advice.</p>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Simulated pilot notice:</strong> Interactive choices run locally in this document with no network calls, storage, cookies, forms, or real contact details.</p>
+    <p>Prepared as an independent proposal for Betti &amp; Associates. Zero client endorsement implied.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var R={
+general:{q:"Queue: NY-ADMIN",t:"General office inquiry",s:"Routes non-sensitive administrative questions to the front desk with your reply preference. Zero case details leave this page.",p:"General inquiry > Front desk",c:"general_inquiry",qc:"NY-ADMIN",l:["Display standard office logistics and public contact hours.","Keep intake free of trauma descriptions or confidential records.","Tag n8n pilot event as admin triage without sender identity."]},
+limitations:{q:"Queue: NY-GUIDE",t:"Limitations navigation guide",s:"Shows the corrected Limitations menu entry leading to neutral orientation. Does not calculate deadlines or give legal advice.",p:"Limitations (corrected) > Reading guide",c:"limitations_guide",qc:"NY-GUIDE",l:["Replace misspelled Liminitations label with Limitations.","State that only a licensed attorney can assess timelines.","Log an anonymous topic ping for navigation clarity."]},
+scheduling:{q:"Queue: NY-DESK",t:"Scheduling preference preview",s:"Lets a visitor choose a callback preference before direct firm outreach. No dates, names, or phone numbers are collected here.",p:"Scheduling > Desk availability",c:"scheduling_window",qc:"NY-DESK",l:["Record channel style only, never phone numbers or emails.","Pair routing with clear business-hour expectations.","Hand off approved inquiries directly without automated advice."]},
+access:{q:"Queue: NY-ACCESS",t:"Accessibility and language flag",s:"Flags plain-language, screen-reader, or interpretation needs ahead of a conversation so staff can prepare respectfully.",p:"Access flag > Accommodation desk",c:"access_language",qc:"NY-ACCESS",l:["Surface accommodation notes with high-contrast keyboard focus.","Offer written follow-up summaries instead of voice calls.","Keep payload strictly anonymous until direct contact."]}
+},P={written:["Written reply","written_reply"],hours:["Business-hours call","business_hours_call"],accessible:["Accessible format","accessible_format"]},
+cb=[].slice.call(document.querySelectorAll("button[data-choice]")),
+pb=[].slice.call(document.querySelectorAll("button[data-pref]")),
+$=function(i){return document.getElementById(i)},st={c:"general",p:"written"},res=$("result");
+function draw(f){
+var r=R[st.c],p=P[st.p],ul=$("res-steps");
+cb.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.choice===st.c))});
+pb.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.pref===st.p))});
+$("res-queue").textContent=r.q;$("res-title").textContent=r.t;$("res-summary").textContent=r.s;
+$("res-path").textContent=r.p;$("res-pref").textContent=p[0];ul.textContent="";
+r.l.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});
+$("res-packet").textContent=JSON.stringify({mode:"simulated_not_live",route:r.c,queue:r.qc,preference:p[1],contains_case_facts:false},null,2);
+if(f){res.classList.add("pulse");setTimeout(function(){res.classList.remove("pulse")},160)}
+}
+function keys(a){a.forEach(function(b,i){b.addEventListener("keydown",function(e){
+var n=-1,k=e.key;
+if(k==="ArrowRight"||k==="ArrowDown")n=(i+1)%a.length;
+else if(k==="ArrowLeft"||k==="ArrowUp")n=(i-1+a.length)%a.length;
+else if(k==="Home")n=0;else if(k==="End")n=a.length-1;
+if(n>=0){e.preventDefault();a[n].focus()}})})}
+cb.forEach(function(b){b.onclick=function(){st.c=b.dataset.choice;draw(true)}});
+pb.forEach(function(b){b.onclick=function(){st.p=b.dataset.pref;draw(true)}});
+$("reset").onclick=function(){st.c=cb[0].dataset.choice;st.p=pb[0].dataset.pref;draw(false)};
+keys(cb);keys(pb);
+})();
+</script>
+</body>
+</html>
